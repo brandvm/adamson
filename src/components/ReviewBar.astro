@@ -1,10 +1,10 @@
 ---
 // Review-only toolbar (not part of the site, stripped from the export).
-// Press H to hide it. Toggles reload the page with ?nosmooth / ?reduced.
+// Hidden unless the URL has ?review; press H to toggle it. Toggles reload with ?nosmooth / ?reduced.
 const base = import.meta.env.BASE_URL;
 ---
 
-<div class="review-bar" data-review-only>
+<div class="review-bar" data-review-only hidden>
   <a href={base}>Full page</a>
   <a href={`${base}sections/`}>Sections</a>
   <span class="sep"></span>
@@ -17,6 +17,8 @@ const base = import.meta.env.BASE_URL;
 <script>
   const bar = document.querySelector<HTMLElement>('.review-bar')!;
   const params = new URLSearchParams(location.search);
+  // Off by default so the page looks final; ?review shows it
+  bar.hidden = !params.has('review');
   const reduced = params.has('reduced') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Button state: "Smooth scroll" is on unless ?nosmooth; "Reduced motion" is on with ?reduced

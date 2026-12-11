@@ -9,8 +9,9 @@ site is handed to the developer for WordPress + Elementor.
 
 ## Reviewing
 
-Every push to `main` deploys in about a minute. On any page, the review bar at the bottom left:
+Every push to `main` deploys in about a minute.
 
+- Add `?review` to any URL to show the review bar (it is hidden by default so pages look final). `?intro` replays the preloader.
 - **Full page / Sections** switch between the whole homepage and the list of sections (each can be opened on its own at `/s/<id>/`).
 - **Smooth scroll** turns Lenis off and on (`?nosmooth`).
 - **Reduced motion** shows what visitors with reduced motion get (`?reduced`).
