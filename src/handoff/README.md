@@ -37,3 +37,7 @@ GSAP and all its plugins are free for commercial use. Lenis provides the smooth 
 - Keep the class names: the motion scripts select by them.
 - Sizes are in `em` and scale with the viewport through the body font-size (`tokens.css` → Scaling). Set Elementor's widget font sizes to `em`, or leave them to the classes.
 - Don't turn on Elementor's own entrance animations or sticky options on these sections: motion is handled by the scripts.
+
+## Line breaks
+
+`global/tokens.css` sets `text-wrap: pretty` on the body (no short last lines) and `text-wrap: balance` on every heading and `.ad-h1`–`.ad-h6` / `.ad-quote` class. In Elementor, add the same two rules to the site's global custom CSS.
