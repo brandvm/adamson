@@ -17,7 +17,7 @@ Video master: `VGx Animation - 20260524 - Trim A.mp4` (3840×2160, 30fps, 444 fr
 
 - The ADAMSON wordmark sits **behind the driver**: `.ad-hero__cover` is clipped by the driver's traced outline (a 48-point polygon, `driver-outline.json` from `scripts/trace-driver.mjs`), which motion.js animates over the clip's last 1.47s as the driver settles, ending on the face-on outline.
 - Portrait screens (`max-aspect-ratio: 3/4`) use no clip: the wordmark is sized so it ends 0.5em above the highest point the driver reaches.
-- Steps 1–5 play on every page load in the prototype. Esc skips to the end; `?skip` opens straight on the face-on frame. (For the live site, decide with the client whether to play it once per visit instead: one sessionStorage check in the inline script.)
+- Steps 1–5 play **once per browser session** (sessionStorage `adamson-intro`, so once per tab until it's closed). Later loads and visits in that session open on the face-on frame with the hero in place. Esc skips to the end. For review: `?intro` forces it, `?skip` skips it.
 - Never leaves the page locked: if the clip hasn't loaded 12s after ENGINEERED, or nothing has played after 25s, it skips.
 
 ## Video files (`media/01-hero/vgx/`)
