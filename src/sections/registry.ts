@@ -11,6 +11,7 @@
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 import Header from './00-header/Section.astro';
 import Hero from './01-hero/Section.astro';
+import Categories from './02-categories/Section.astro';
 
 export const FIGMA_FILE = 'https://www.figma.com/design/Z9vjuAohqnHDLjOBc5ZQBb/Adamson';
 export const figmaLink = (node: string) => `${FIGMA_FILE}?node-id=${node.replace(':', '-')}`;
@@ -27,7 +28,7 @@ export interface SectionEntry {
 export const sections: SectionEntry[] = [
   { id: '00-header', name: 'Header', figma: '486:219', status: 'in-progress', component: Header },
   { id: '01-hero', name: 'Hero · VGx preloader + scroll video', figma: '783:7248', status: 'in-progress', component: Hero },
-  { id: '02-categories', name: 'Product categories', figma: '712:7946', status: 'placeholder', height: '66.1875em' },
+  { id: '02-categories', name: 'Product categories · drum scroll', figma: '712:7946', status: 'in-progress', component: Categories },
   { id: '03-technology', name: 'Technology', figma: '463:894', status: 'placeholder', height: '64.125em' },
   { id: '04-products-in-action', name: 'Products in action', figma: '463:767', status: 'placeholder', height: '58em' },
   { id: '05-applications', name: 'Applications', figma: '463:871', status: 'placeholder', height: '63.125em' },

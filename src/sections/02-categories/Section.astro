@@ -1,0 +1,125 @@
+---
+// Product categories (Figma 712:7946, 712:8109, 712:8165, 712:8200), ported from the POC study
+// brandvm.github.io/adamson-poc/category-scroll.
+//
+// Four full-screen categories. Each one's picture rides up on a drum curve (it zooms in and tilts
+// level as it rises, and tilts away as it leaves). When it lands it pins for a while and the rest
+// comes in: the big word behind the product, the copy, the buttons and the series cards. It all
+// clears again as the picture leaves. The tabs on top follow the scroll: the line under each one
+// fills as you scroll through its category; clicking a tab scrolls there.
+import './section.css';
+
+const base = import.meta.env.BASE_URL;
+const m = (f: string) => `${base}media/02-categories/${f}`;
+const c = (f: string) => m(`${f}.webp`);
+
+// box: the picture's crop inside the 244 × 132 render area, from Figma, in % [left, top, width, height].
+// Without one the picture covers the area; fit: 'contain' shows all of it.
+type Card = { name: string; meta: string; img?: string; box?: [number, number, number, number]; fit?: 'contain'; dim?: boolean };
+type Category = {
+  key: string; tab: string; count: string; word: string; wordSize: number; wordTop: number;
+  title: string; text: string; meta: string; cta: string; alt: string;
+  box: { w: number; h: number; y: number };   // picture box, % of the 1680 × 1059 frame; y = its centre
+  cards: Card[];
+};
+const categories: Category[] = [
+  {
+    key: 'ls', tab: 'Loudspeakers', count: '6 series', word: 'LOUDSPEAKERS', wordSize: 13.28, wordTop: 8.4375,
+    title: 'Loudspeakers', text: 'Intelligently designed for the main stage.', meta: '6 series · 40 models', cta: 'Explore Loudspeakers',
+    alt: 'Three Adamson line array loudspeakers on a dark stage', box: { w: 131.31, h: 133.52, y: 39.85 },
+    cards: [
+      { name: 'Vergence Group', meta: '5 models', img: 'ls-vergence', box: [-40.89, -39.11, 181.83, 194.28] },
+      { name: 'CS Series', meta: '7 models', img: 'ls-cs' },
+      { name: 'IS Series', meta: '12 models', img: 'ls-is', box: [-33.92, -39.64, 167.84, 179.5] },
+      { name: 'Monitors', meta: '5 models', img: 'ls-monitors', box: [-6.85, -10.52, 113.7, 121.6] },
+      { name: 'E Series', meta: '4 models', img: 'ls-e', box: [-13.53, -17.81, 126.69, 135.61] },
+      { name: 'S Series', meta: '7 models', img: 'ls-s', box: [-8.93, -13.06, 117.93, 126.12] },
+    ],
+  },
+  {
+    key: 'el', tab: 'Electronics', count: '4 groups', word: 'ELECTRONICS', wordSize: 15.12, wordTop: 7.625,
+    title: 'Electronics', text: 'Amplification, DSP, media conversion and audio distribution, built in Port Perry, Ontario, Canada.', meta: '4 categories · up to 16 kW', cta: 'Explore Electronics',
+    alt: 'Adamson XG8 amplifier with its lid off', box: { w: 112.02, h: 105.57, y: 47.03 },
+    cards: [
+      { name: 'XG Series', meta: '4 models', img: 'el-xg', box: [-7.55, 0, 115.09, 118.69] },
+      { name: 'Loudspeaker Modules', meta: 'XX models' },   // placeholder in Figma: no picture, no number yet
+      { name: 'Media Converters', meta: '3 models', img: 'el-media', fit: 'contain' },
+      { name: 'Network', meta: '3 models', img: 'el-network', fit: 'contain' },
+      { name: 'Racks', meta: '3 models', img: 'el-racks', box: [-2.27, 3.22, 100.2, 93.56] },
+    ],
+  },
+  {
+    key: 'sw', tab: 'Software', count: '2 tools', word: 'SOFTWARE', wordSize: 17.38, wordTop: 6.5625,
+    title: 'Software', text: 'The brilliance behind the scenes.', meta: '2 tools · both free', cta: 'Explore Software',
+    alt: 'Adamson Blueprint AV running on a laptop', box: { w: 100, h: 94.24, y: 47.03 },
+    cards: [
+      { name: 'ArrayIntelligence', meta: 'Free · Windows', img: 'sw-array' },
+      { name: 'Blueprint AV™', meta: 'Free · PC and Mac', img: 'sw-blueprint', dim: true },
+    ],
+  },
+  {
+    key: 'im', tab: 'Immersive', count: '5 models', word: 'IMMERSIVE', wordSize: 17.38, wordTop: 6.5625,
+    title: 'Immersive', text: 'FletcherMachine: reference class spatial audio rendering system.', meta: '5 system models', cta: 'Explore FletcherMachine',
+    alt: 'FletcherMachine spatial audio renderer', box: { w: 110.6, h: 104.25, y: 47.03 },
+    cards: [{ name: 'FletcherMachine', meta: '5 system models', img: 'im-fletcher', box: [-12.1, -14, 124.12, 128] }],
+  },
+];
+---
+
+<section class="ad-cats" data-section="02-categories" aria-label="Product categories">
+  <nav class="ad-cats__tabs" aria-label="Product categories">
+    <ul>
+      {categories.map((k, i) => (
+        <li>
+          <button class="ad-cats__tab" type="button" data-go={i}>
+            <span class="ad-cats__tab-row"><span class="ad-cats__tab-name">{k.tab}</span><span class="ad-cats__tab-count">{k.count}</span></span>
+            <span class="ad-cats__track" aria-hidden="true"><i></i></span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  {categories.map((k) => (
+    <div class="ad-cats__slot">
+      <article class={`ad-cats__panel ad-cats__panel--${k.key}`} aria-labelledby={`ad-cat-${k.key}`}
+        style={`--w: ${k.box.w}%; --h: ${k.box.h}%; --y: ${k.box.y}%; --word-size: ${k.wordSize}cqw; --word-top: ${k.wordTop}em`}>
+        <div class="ad-cats__zoom ad-cats__back"><img class="ad-cats__pic" src={c(`${k.key}-bg`)} alt={k.alt} decoding="async" /></div>
+        <p class="ad-cats__word" aria-hidden="true"><span>{[...k.word].map((l, n) => <span class="ad-cats__l" style={`--n: ${n}`}>{l}</span>)}</span></p>
+        <div class="ad-cats__zoom ad-cats__front"><img class="ad-cats__pic" src={c(k.key === 'ls' ? 'ls-bg' : `${k.key}-product`)} alt="" decoding="async" /></div>
+        <div class="ad-cats__shade ad-cats__shade--top" aria-hidden="true"></div>
+        <div class="ad-cats__shade ad-cats__shade--bottom" aria-hidden="true"></div>
+
+        <div class="ad-cats__content">
+          <div class="ad-cats__copy">
+            <div class="ad-cats__text">
+              <h2 id={`ad-cat-${k.key}`} class="ad-cats__title ad-cats__in" style="--d: 0">{k.title}</h2>
+              <p class="ad-cats__desc ad-cats__in" style="--d: 1">{k.text}</p>
+              <p class="ad-cats__meta ad-cats__in" style="--d: 2">{k.meta}</p>
+            </div>
+            <div class="ad-cats__buttons ad-cats__in" style="--d: 3">
+              <a class="ad-btn ad-btn--lg ad-btn--primary" href="#">{k.cta}</a>
+              <a class="ad-btn ad-btn--lg ad-btn--secondary" href="#">All Products</a>
+            </div>
+          </div>
+          <ul class="ad-cats__series">
+            {k.cards.map((s, n) => (
+              <li class="ad-cats__in" style={`--d: ${4 + n}`}>
+                <a class="ad-cats__card" href="#">
+                  <span class="ad-cats__render">
+                    {s.img && <img class:list={[{ 'is-boxed': s.box, 'is-contain': s.fit === 'contain', 'is-dim': s.dim }]} src={c(s.img)} alt="" loading="lazy" decoding="async"
+                      style={s.box ? `left:${s.box[0]}%; top:${s.box[1]}%; width:${s.box[2]}%; height:${s.box[3]}%` : undefined} />}
+                  </span>
+                  <span class="ad-cats__label">
+                    <span><span class="ad-cats__card-title">{s.name}</span><span class="ad-cats__card-sub">{s.meta}</span></span>
+                    <span class="ad-cats__arrow" aria-hidden="true"><img src={m('icon-arrow-right-16.svg')} alt="" width="16" height="16" /></span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </article>
+    </div>
+  ))}
+</section>
