@@ -23,14 +23,14 @@ const posts = [
         <p class="ad-eyebrow ad-news__eyebrow" data-reveal>News</p>
         <h2 id="ad-news-title" class="ad-h1 ad-news__title" data-reveal>Making Waves</h2>
       </div>
-      <a class="ad-btn ad-news__all" href="#" data-reveal>All News</a>
+      <a class="ad-btn ad-btn--secondary ad-news__all" href="#" data-reveal>All News</a>
     </header>
 
     <ul class="ad-news__row">
       {posts.map((p) => (
         <li class="ad-news__item" data-card>
           <a class="ad-news__card" href="#">
-            <div class="ad-news__media">
+            <div class="ad-news__media ad-surface-dark">
               <div class="ad-news__zoom" aria-hidden="true">
                 <img class="ad-news__img" src={m(p.img)} alt="" width="504" height="504" loading="lazy" decoding="async" />
               </div>

@@ -25,7 +25,7 @@
 .ad-trust__card:hover { border-color: var(--ad-border); }
 
 /* Gold quote mark: a 28px row holding the 26 × 31 glyph (it overhangs 3px, as in Figma) */
-.ad-trust__mark { display: block; height: 1.75em; color: #8b6f4c; }
+.ad-trust__mark { display: block; height: 1.75em; color: var(--ad-gold); }
 .ad-trust__mark svg { display: block; width: 1.625em; height: 1.9375em; transition: translate 0.6s var(--ad-ease-out); }
 .ad-trust__card:hover .ad-trust__mark svg { translate: 0 -0.25em; }
 
@@ -68,7 +68,7 @@ blockquote.ad-trust__feature-quote, blockquote.ad-trust__quote-text { margin: 0;
 .ad-trust__avatar img { position: absolute; inset: -6.52%; width: 113.04%; height: 113.04%; max-width: none; }
 .ad-trust__stat-text { margin: 0; display: grid; gap: 1em; justify-items: start; }
 .ad-trust__stat-num { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ad-trust__stat-label { font: 300 0.9375em/1.26 var(--ad-font); color: var(--ad-text-muted); } /* Outfit Light 15 */
+.ad-trust__stat-label { font: 400 0.875em/1.4286 var(--ad-font); color: var(--ad-text-muted); } /* Body/S */
 
 /* ---- Tablet and phone ---- */
 @media (max-width: 991px) {

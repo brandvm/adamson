@@ -17,26 +17,19 @@
   --ad-margin: 4.25em;
   --ad-container: 96.5em;
 
-  /* ---- Colour ---- */
-  --ad-bg-page: #000;
-  --ad-bg-raised: #232323;
-  --ad-bg-glass: #0000003d;
-  --ad-text-primary: #fff;
-  --ad-text-secondary: #c0c1c2;
-  --ad-text-muted: #7e8182;
-  --ad-text-inverse: #000;
-  --ad-gold: #8a6e4b;
-  --ad-gold-light: #ab9981;
+  /* ---- Colour: primitives (Figma Design System › 01 Color) ---- */
+  --ad-gold: #8a6e4b;          /* Premium Gold, brand/gold */
+  --ad-gold-light: #ab9981;    /* Premium Gold/600 */
+  --ad-gold-800: #937d5e;      /* Premium Gold/800 */
   --ad-gold-50: #f4f2ef;
-  --ad-action-primary: #8a6e4b;
-  --ad-action-secondary: #9d896f0a;
-  --ad-action-secondary-hover: #9d896f1a;
-  --ad-action-secondary-border-hover: #9d896f66;
-  --ad-action-contrast: #fff;
-  --ad-border: #ffffff33;
-  --ad-border-subtle: #ffffff1a;
+  --ad-charcoal: #232323;      /* Charcoal Black */
+  --ad-charcoal-50: #f1f2f2;
+  --ad-action-primary: var(--ad-gold);
+  --ad-action-primary-hover: var(--ad-gold-800);
+  --ad-bg-overlay: #00000099;  /* Alpha/Black 60: modal / image scrim */
 
   /* ---- Radius ---- */
+  --ad-radius-sm: 0.75em;  /* 12 */
   --ad-radius-md: 1em;     /* 16 */
   --ad-radius-lg: 1.25em;  /* 20 */
   --ad-radius-full: 999px;
@@ -56,6 +49,45 @@
   --ad-dur-base: 0.6s;
   --ad-dur-slow: 1.2s;
 }
+
+/* ---- Colour tokens by surface (Figma: "Dark surface" / "Light surface" modes) ----
+   Dark is the default. A light section sets data-theme="light"; a dark card inside it adds
+   .ad-surface-dark to switch back. Design only with these tokens, never hex values. */
+:root, .ad-surface-dark {
+  --ad-bg-page: #000;
+  --ad-bg-raised: var(--ad-charcoal);
+  --ad-bg-glass: #0000003d;                     /* Alpha/Black 24 */
+  --ad-text-primary: #fff;
+  --ad-text-secondary: #c0c1c2;                 /* Charcoal Black/200 */
+  --ad-text-muted: #7e8182;                     /* Charcoal Black/500 */
+  --ad-text-accent: var(--ad-gold-light);       /* eyebrows */
+  --ad-text-inverse: #000;
+  --ad-border-subtle: #ffffff1a;                /* Alpha/White 10 */
+  --ad-border: #ffffff33;                       /* Alpha/White 20 */
+  --ad-action-contrast: #fff;
+  --ad-action-contrast-hover: var(--ad-charcoal-50);
+  --ad-action-secondary: #9d896f0a;             /* Alpha/Gold 4 */
+  --ad-action-secondary-hover: #9d896f1a;       /* Alpha/Gold 10 */
+  --ad-action-secondary-border-hover: #9d896f66; /* Alpha/Gold 40 */
+}
+[data-theme="light"] {
+  --ad-bg-page: #fff;
+  --ad-bg-raised: var(--ad-charcoal-50);
+  --ad-bg-glass: #0000000a;                     /* Alpha/Black 4 */
+  --ad-text-primary: #000;
+  --ad-text-secondary: #686b6d;                 /* Charcoal Black/600 */
+  --ad-text-muted: #949698;                     /* Charcoal Black/400 */
+  --ad-text-accent: var(--ad-gold);
+  --ad-text-inverse: #fff;
+  --ad-border-subtle: #00000014;                /* Alpha/Black 8 */
+  --ad-border: #00000024;                       /* Alpha/Black 14 */
+  --ad-action-contrast: #000;
+  --ad-action-contrast-hover: var(--ad-charcoal);
+  --ad-action-secondary: transparent;
+  --ad-action-secondary-hover: #0000000a;
+  --ad-action-secondary-border-hover: #00000024;
+}
+[data-theme="light"], .ad-surface-dark { color: var(--ad-text-primary); }
 
 @media screen and (max-width: 991px) {
   :root { --ad-size-font: 1rem; --ad-margin: 1.25em; }
@@ -90,9 +122,15 @@ body { text-wrap: pretty; }
 .ad-body-s-strong { font: 500 0.875em/1.4286 var(--ad-font); }
 .ad-body-xs { font: 400 0.8125em/1.3846 var(--ad-font); }                     /* 13/18 */
 .ad-quote { font: 400 1.375em/1.3636 var(--ad-font); }                        /* 22/30 */
-.ad-eyebrow { font: 500 0.75em/1.3333 var(--ad-font); letter-spacing: 0.1em; text-transform: uppercase; } /* 12/16 */
+.ad-eyebrow { font: 500 0.75em/1.3333 var(--ad-font); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ad-text-accent); } /* 12/16 */
 .ad-counter { font: 300 1.75em/1.1429 var(--ad-font); }                       /* 28/32 */
 .ad-number-m { font: 400 6.25em/1.1 var(--ad-font); letter-spacing: -0.05em; } /* 100/110 */
+.ad-number-l { font: 400 12.5em/0.9 var(--ad-font); letter-spacing: -0.05em; }    /* 200/180 */
+.ad-wordmark { font: 400 18.5em/0.86 var(--ad-font); }                          /* 296 / 86% */
+.ad-label-footer { font: 500 0.625em/1.4 var(--ad-font); letter-spacing: 0.4em; text-transform: uppercase; } /* 10/14 */
+.ad-label-nav { font: 400 0.875em/1.4286 var(--ad-font); letter-spacing: -0.01em; } /* 14/20 */
+.ad-label-tag { font: 500 0.75em/1.3333 var(--ad-font); letter-spacing: -0.02em; }  /* 12/16 */
+.ad-label-marquee { font: 500 1.25em/1.3 var(--ad-font); letter-spacing: -0.01em; } /* 20/26 */
 .ad-number-xl { font: 500 18.75em/0.7867 var(--ad-font); letter-spacing: -0.05em; } /* 300/236 */
 
 /* ---- Buttons (Figma "Button": S = 36px, L = 40px) ---- */
@@ -105,8 +143,8 @@ body { text-wrap: pretty; }
 }
 .ad-btn--lg { font-size: 1em; min-height: 2.5em; padding: 0 1.25em; }
 .ad-btn--primary { background: var(--ad-action-primary); }
-.ad-btn--primary:hover { background: #9c7e58; }
+.ad-btn--primary:hover { background: var(--ad-action-primary-hover); }
 .ad-btn--secondary { background: var(--ad-action-secondary); border-color: var(--ad-border); backdrop-filter: blur(var(--ad-blur-s)); }
 .ad-btn--secondary:hover { background: var(--ad-action-secondary-hover); border-color: var(--ad-action-secondary-border-hover); }
 .ad-btn--contrast { background: var(--ad-action-contrast); color: var(--ad-text-inverse); }
-.ad-btn--contrast:hover { background: #e9e2d8; }
+.ad-btn--contrast:hover { background: var(--ad-action-contrast-hover); }

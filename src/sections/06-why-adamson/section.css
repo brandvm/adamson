@@ -20,7 +20,7 @@
 .ad-why__head > * { margin: 0; }
 .ad-why__eyebrow { color: var(--ad-gold-light); }
 .ad-why__lead { width: 23.5714em; max-width: 100%; color: var(--ad-text-secondary); } /* 330px at 14px */
-.ad-why__btn { margin-top: 0.5714em; backdrop-filter: blur(5px); } /* 24px below the copy (16 gap + 8) */
+.ad-why__btn { margin-top: 0.5714em; backdrop-filter: blur(var(--ad-blur-s)); } /* 24px below the copy (16 gap + 8) */
 
 /* ---- Grid ---- */
 .ad-why__grid { flex: none; display: grid; grid-template-columns: repeat(2, 31.25em); grid-auto-rows: 27.5em; gap: 1em; }

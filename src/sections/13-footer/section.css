@@ -19,7 +19,7 @@
   --ease: cubic-bezier(0.64, 0.05, 0, 1);
   --mark-dur: 1.6s; --word-dur: 0.9s; --stagger: 0.04s; --slide: 0.35;
   --word-delay: calc(var(--mark-dur) - var(--word-dur) - 6 * var(--stagger));
-  display: block; width: 100%; height: auto; overflow: visible; fill: #ac885d;
+  display: block; width: 100%; height: auto; overflow: visible; fill: var(--ad-gold);
 }
 .ad-footer__logo-svg.is-waiting .ad-footer__logo-mark { clip-path: polygon(101% 101%, 101% 101%, 101% 101%); }
 .ad-footer__logo-svg.is-waiting .ad-footer__logo-letter { clip-path: inset(-2% 100% -2% 0); }
@@ -38,7 +38,7 @@
 .ad-footer__address { color: var(--ad-text-muted); }
 
 /* Column title: Figma "Label/Footer", 10/14, Medium, 40% tracking, accent gold */
-.ad-footer__label { font: 500 0.625em/1.4 var(--ad-font); letter-spacing: 0.4em; text-transform: uppercase; color: var(--ad-gold-light); }
+.ad-footer__label { font: 500 0.625em/1.4 var(--ad-font); letter-spacing: 0.4em; text-transform: uppercase; color: var(--ad-text-accent); }
 
 .ad-footer__nav { display: flex; gap: 4em; }
 .ad-footer__col { display: grid; gap: 0.75em; justify-items: start; }
