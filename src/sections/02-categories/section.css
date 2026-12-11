@@ -69,6 +69,8 @@ body:has(.ad-header:not(.is-hidden)) .ad-cats__tabs ul { translate: 0 6em; }
 .ad-cats__slot { position: relative; z-index: 2; height: calc(100vh + var(--hold)); }
 .ad-cats__pin + .ad-cats__slot { margin-top: var(--centre); }
 .ad-cats__slot + .ad-cats__slot { margin-top: 70vh; }
+/* The last category stays pinned longer, so it has room before it leaves and the sentence goes */
+.ad-cats__slot:not(:has(~ .ad-cats__slot)) { --hold: 180vh; }
 .ad-cats__panel {
   position: sticky; top: 0; height: 100vh; min-height: 40em; overflow: hidden; container-type: inline-size; isolation: isolate; background: #000;
   will-change: transform;   /* motion.js sets the drum transform and the corners */
@@ -153,6 +155,7 @@ body:has(.ad-header:not(.is-hidden)) .ad-cats__tabs ul { translate: 0 6em; }
   .ad-cats__word-btn { font-size: 1.75em; }
   .ad-cats__tiles { display: none; }
   .ad-cats__slot + .ad-cats__slot { margin-top: 60vh; }
+  .ad-cats__slot:not(:has(~ .ad-cats__slot)) { --hold: 130vh; }
   .ad-cats__slot { height: calc(100svh + var(--hold)); }
   .ad-cats__panel { height: 100svh; min-height: 36em; }
   .ad-cats__tabs ul { padding-top: 1.25em; gap: 0.625em; }
