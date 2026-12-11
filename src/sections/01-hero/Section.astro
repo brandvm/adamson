@@ -8,7 +8,8 @@
 //   3. Header, ADAMSON wordmark (behind the driver), headline and Heard At come in over the end of the clip.
 //   4. From there, scrolling plays the rest of the video, frame by frame.
 //
-// Steps 1–3 play on every load (`?skip` opens straight on the face-on frame).
+// Steps 1–3 play once per browser session (`?intro` forces them, `?skip` skips them); after
+// that the page opens on the face-on frame.
 // The video files come from scripts/encode-vgx.mjs (see its header for the cut).
 import './section.css';
 import AdamsonLogo from '../../components/AdamsonLogo.astro';
@@ -44,9 +45,13 @@ const heardAt = [
   <script is:inline>
     // Runs before the page paints, so a visit that skips the intro never flashes it
     (function () {
-      // Prototype: the intro plays on every load (skipped only for reduced motion)
-      var html = document.documentElement;
-      var skip = /[?&](reduced|skip)\b/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // The intro plays once per browser session (tab); later loads open on the face-on frame.
+      // ?intro forces it, ?skip skips it; reduced motion always skips it.
+      var html = document.documentElement, q = location.search, seen = false;
+      try { seen = sessionStorage.getItem('adamson-intro') === '1'; } catch (e) {}
+      var reducedMotion = /[?&]reduced\b/.test(q) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var skip = reducedMotion || /[?&]skip\b/.test(q) || (seen && !/[?&]intro\b/.test(q));
+      if (!skip) try { sessionStorage.setItem('adamson-intro', '1'); } catch (e) {}
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       html.classList.add(skip ? 'ad-intro-skip' : 'ad-intro-play');
     })();
