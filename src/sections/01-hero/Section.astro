@@ -13,7 +13,7 @@
 import './section.css';
 import AdamsonLogo from '../../components/AdamsonLogo.astro';
 import vgx from './vgx.json';
-import mask from './driver-mask.json';
+import driver from './driver-outline.json';
 
 const base = import.meta.env.BASE_URL;
 const v = (f: string) => `${base}media/01-hero/vgx/${f}`;
@@ -21,6 +21,11 @@ const m = (f: string) => `${base}media/01-hero/${f}`;
 
 // Screens of scroll for the scrubbed part: about one screen per 3.5s of video
 const LENGTH = Math.max(4, Math.round(vgx.scrubSeconds / 3.5));
+
+// The wordmark is cut away inside the driver's outline, so it reads as being behind it.
+// The outline follows the driver over the end of the clip (scripts/trace-driver.mjs).
+const cut = (o: string) => `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${o}, ${o.split(', ')[0]}, 0 0)`;
+const cuts = driver.outlines.map(cut);
 
 const heardAt = [
   { name: 'Linkin Park', context: 'From Zero World Tour' },
@@ -55,7 +60,7 @@ const heardAt = [
     <!-- data-in: how the part comes in; data-ms: how long before the clip ends it starts -->
     <div class="ad-hero__over">
       <div class="ad-hero__shade" data-in="fade" data-ms="1700"></div>
-      <div class="ad-hero__cover" aria-hidden="true" style={`--ad-hero-driver: url(${m('driver-mask.png')}); --ad-hero-masks: ${mask.count}`} data-masks={JSON.stringify(mask)}>
+      <div class="ad-hero__cover" aria-hidden="true" style={`--ad-hero-driver: ${cuts.at(-1)}`} data-cuts={JSON.stringify(cuts)} data-cuts-ms={driver.ms}>
         <div class="ad-hero__wordmark" data-in="word" data-ms="1050" style={`--ad-hero-mask: url(${m('hero-wordmark-mask.svg')})`}>
           <img src={m('hero-wordmark-2.svg')} alt="" /><img src={m('hero-wordmark-2.svg')} alt="" />
         </div>
