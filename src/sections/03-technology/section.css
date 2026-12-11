@@ -8,7 +8,7 @@
 
 /* ---- The row: flex-grow in Figma's widths (760 open / 376 closed, 16px apart), so the open card
    takes 760 / (760 + 2 × 376) of the row and the widths animate together ---- */
-.ad-tech__row { display: flex; gap: 1em; height: 37.5em; }
+.ad-tech__row { display: flex; gap: 1em; height: 37.5em; container-type: inline-size; }
 .ad-tech__card {
   --ease: cubic-bezier(0.65, 0, 0.35, 1);
   --dur: 0.7s;
@@ -42,8 +42,10 @@
 .ad-tech__copy { position: absolute; left: 2em; right: 2em; bottom: 2em; z-index: 1; display: grid; }
 .ad-tech__copy > p, .ad-tech__card-title { margin: 0; }
 .ad-tech__card-eyebrow { color: var(--ad-gold-light); }
-.ad-tech__card-title { margin-top: 0.3333em; max-width: 10.8333em; } /* 260px closed */
-.ad-tech__card.is-open .ad-tech__card-title { max-width: none; }
+/* The title keeps one width whether its card is open or closed: a closed card's text width
+   (376 of the 1504px the three cards share, less the 32px padding each side). So it never
+   re-wraps as the card grows or shrinks; at 1680 that's 312px, and every title fits on one line. */
+.ad-tech__card-title { margin-top: 0.3333em; width: calc((100cqw - 1.3333em) * 376 / 1504 - 2.6667em); } /* 1.3333em / 2.6667em = the 2 × 16px gaps / 64px padding at this 24px size */
 .ad-tech__more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur) var(--ease); }
 .ad-tech__card.is-open .ad-tech__more { grid-template-rows: 1fr; }
 /* Fixed width (535px) so the text never re-wraps while the card grows or shrinks */
@@ -68,7 +70,7 @@
   .ad-tech__card--transducers .ad-tech__product, .ad-tech__card--transducers.is-open .ad-tech__product { left: 25%; }
   .ad-tech__card .ad-tech__more { grid-template-rows: 1fr; }
   .ad-tech__card .ad-tech__more-inner { opacity: 1; translate: none; width: 100%; }
-  .ad-tech__card-title { max-width: none; }
+  .ad-tech__card-title { width: auto; }
   .ad-tech__copy { left: 1.5em; right: 1.5em; bottom: 1.5em; }
 }
 

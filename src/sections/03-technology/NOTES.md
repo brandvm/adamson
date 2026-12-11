@@ -10,7 +10,7 @@ Figma: 463:894 (cards: Card / Feature 486:568). Light section (`data-theme="ligh
 | 2 | **Hover to open**: hovering (or keyboard-focusing) a card opens it; the last one opened stays open. Transducers is open to start | hover / focus |
 | 3 | Widths: cards are `flex-grow` 760 (open) / 376 (closed) with 16px gaps, so at 1680 they are exactly 760 / 376 / 376 px, and they animate together: 0.7s `cubic-bezier(0.65, 0, 0.35, 1)` | 0.7s |
 | 4 | Picture: closed cards' picture (photo, glows, render) sits at 40% opacity, open at 100% (0.7s). The render keeps the card's height and its proportions; only its position across the card moves (`left`, same 0.7s curve), so it never rescales | 0.7s |
-| 5 | Copy: eyebrow and title always show (closed titles wrap at 260px). The description and **Learn More** button open below the title (`grid-template-rows 0fr → 1fr`, 0.7s), then fade and rise 12px in (0.5s / 0.7s, after 0.25s). Closing, they fade out in 0.25s. The text keeps a fixed 535px width so it never re-wraps while the card changes width | 0.7s |
+| 5 | Copy: eyebrow and title always show. The title has one fixed width in both states (a closed card's text width: 312px at 1680), so it never re-wraps on hover. The description and **Learn More** button open below the title (`grid-template-rows 0fr → 1fr`, 0.7s), then fade and rise 12px in (0.5s / 0.7s, after 0.25s). Closing, they fade out in 0.25s. The text keeps a fixed 535px width so it never re-wraps while the card changes width | 0.7s |
 | 6 | Touch on desktop widths: tapping a closed card opens it instead of following its link | tap |
 
 - Under 992px the cards stack, all open, 448px tall; no hover.
