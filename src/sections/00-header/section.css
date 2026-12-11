@@ -41,3 +41,13 @@
   .ad-header__nav, .ad-header__actions > .ad-header__link { display: none; }
   .ad-header__logo img { width: 2.75em; }
 }
+
+/* ---- Over a light section ([data-theme="light"] under the bar): white glass, dark text ---- */
+.ad-header__bar::before, .ad-header__link, .ad-header__search img, .ad-header__login img, .ad-header__more::after, .ad-header .ad-btn--contrast {
+  transition: opacity var(--ad-dur-base) ease, background-color var(--ad-dur-base) ease, color var(--ad-dur-base) ease, filter var(--ad-dur-base) ease, border-color var(--ad-dur-base) ease;
+}
+.ad-header.is-light .ad-header__bar::before { background: rgba(255, 255, 255, 0.72); border-bottom-color: rgba(0, 0, 0, 0.08); }
+.ad-header.is-light .ad-header__link { color: #000; }
+.ad-header.is-light .ad-header__link:hover { color: var(--ad-gold); }
+.ad-header.is-light :is(.ad-header__search img, .ad-header__login img, .ad-header__more::after) { filter: invert(1); }
+.ad-header.is-light .ad-btn--contrast { background: #000; color: #fff; }
