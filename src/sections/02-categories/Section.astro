@@ -7,6 +7,12 @@
 // comes in: the big word behind the product, the copy, the buttons and the series cards. It all
 // clears again as the picture leaves. The tabs on top follow the scroll: the line under each one
 // fills as you scroll through its category; clicking a tab scrolls there.
+//
+// Behind it all, the sentence "Adamson designs and builds loudspeakers, electronics, software and
+// immersive audio." (Figma 632:5193) is pinned in the middle of the screen, as on the POC's
+// home-stack study: the categories scroll up in front of it and it shows again between them.
+// Hovering a category word dims the rest, turns the word gold and gathers product tiles around
+// it; while scrolling, the word of the category that's coming in lights up the same way.
 import './section.css';
 
 const base = import.meta.env.BASE_URL;
@@ -64,6 +70,17 @@ const categories: Category[] = [
     cards: [{ name: 'FletcherMachine', meta: '5 system models', img: 'im-fletcher', box: [-12.1, -14, 124.12, 128] }],
   },
 ];
+
+// The sentence's category words, one per category, and the product tiles that gather around each
+// on hover (Figma "Home - Section - Product Group" states): px relative to the 762px-wide sentence.
+const words = ['loudspeakers,', 'electronics,', 'software', 'immersive audio.'];
+const tiles: [number, number, number][][] = [
+  [[200, -18, 4], [430, 8, 1], [19, 25, 5], [390, 117, 2], [107, 159, 3]],
+  [[493, -17, 4], [722, 8, 1], [313, 25, 5], [682, 117, 2], [400, 159, 3]],
+  [[38, 55, 4], [-62, 122, 5], [231, 106, 1], [112, 203, 3]],
+  [[396, 55, 4], [297, 123, 5], [705, 107, 1], [470, 203, 3]],
+];
+const em = (px: number) => `${px / 16}em`;
 ---
 
 <section class="ad-cats" data-section="02-categories" aria-label="Product categories">
@@ -79,6 +96,25 @@ const categories: Category[] = [
       ))}
     </ul>
   </nav>
+
+  <div class="ad-cats__pin">
+    <h2 class="ad-cats__sentence">
+      <span class="ad-cats__plain">Adamson designs and builds</span>
+      {words.map((w, i) => (
+        <>
+          {i === words.length - 1 && <span class="ad-cats__plain">and</span>}
+          <button class="ad-cats__word-btn" type="button" data-go={i} aria-label={`${w.replace(/[,.]$/, '')}: go to ${categories[i].title}`}>{w}</button>
+        </>
+      ))}
+      {tiles.map((group) => (
+        <span class="ad-cats__tiles" aria-hidden="true">
+          {group.map(([x, y, img], k) => (
+            <span class="ad-cats__tile" style={`left:${em(x)}; top:${em(y)}; --k:${k}; background-image:url(${m(`tile-${img}.webp`)}), url(${m('tile-base.webp')})`}></span>
+          ))}
+        </span>
+      ))}
+    </h2>
+  </div>
 
   {categories.map((k) => (
     <div class="ad-cats__slot">
