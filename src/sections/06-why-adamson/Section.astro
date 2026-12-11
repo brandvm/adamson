@@ -1,0 +1,83 @@
+---
+// Why Adamson · "Manufactured with passion" (Figma 463:922). Dark section: the section header on
+// the left (440px), a 2 × 2 grid of stat cards on the right (500 × 440px each, 16px apart).
+// Cards (Figma "Card / Stat", 488:505) come in three backgrounds: Image (photo + gradient
+// overlay), Raised (solid #232323) and Glow (black with a gold radial glow). Each card is one link:
+// the round arrow is the visible control, its hit area stretches over the whole card.
+import './section.css';
+
+const base = import.meta.env.BASE_URL;
+const m = (f: string) => `${base}media/06-why-adamson/${f}`;
+
+// The number is split so motion.js can count it up: `prefix` + counted `value` + `suffix`.
+// `text` is the full figure, as in Figma (also what screen readers hear).
+const stats = [
+  {
+    key: 'years', bg: 'image', img: 'stat-years.webp',
+    text: '45+ Years', prefix: '', value: 45, suffix: '+ Years',
+    title: 'Building loudspeakers',
+    desc: 'Founded by Brock Adamson in Ontario, Canada.',
+    href: '#', // History & Patents page
+  },
+  {
+    key: 'factory', bg: 'raised',
+    text: '+100k ft²', prefix: '+', value: 100, suffix: 'k ft²',
+    title: 'Built in-house',
+    desc: 'Custom-built factory in Port Perry, Ontario, from raw materials to finished systems.',
+    href: '#', // Manufacturing & Innovation page
+  },
+  {
+    key: 'patents', bg: 'glow',
+    text: '14+', prefix: '', value: 14, suffix: '+',
+    title: 'Patents',
+    desc: '[ Text needs to be provided ]', // placeholder in Figma
+    href: '#', // History & Patents page → Patents section
+  },
+  {
+    key: 'shows', bg: 'image', img: 'stat-shows.webp',
+    text: '2,000+', prefix: '', value: 2000, suffix: '+',
+    title: 'Shows and events',
+    desc: 'Concerts, stadiums, houses of worship and broadcast.',
+    href: '#', // YouTube channel: https://www.youtube.com/c/adamsonsystemsengineering
+  },
+];
+---
+
+<section class="ad-why" data-section="06-why-adamson" aria-labelledby="ad-why-title">
+  <div class="ad-why__inner">
+    <header class="ad-why__head">
+      <p class="ad-eyebrow ad-why__eyebrow" data-reveal>Why Adamson</p>
+      <h2 id="ad-why-title" class="ad-h2 ad-why__title" data-reveal>Manufactured with passion</h2>
+      <p class="ad-body-s ad-why__lead" data-reveal>Canada’s most recognized exporter of loudspeaker technology for the pro-audio sector.</p>
+      <a class="ad-btn ad-btn--secondary ad-why__btn" href="#" data-reveal>About Adamson</a>
+    </header>
+
+    <ul class="ad-why__grid">
+      {stats.map((s) => (
+        <li class:list={['ad-why__card', `ad-why__card--${s.bg}`, `ad-why__card--${s.key}`]} data-card>
+          {s.img && (
+            <div class="ad-why__media" aria-hidden="true">
+              <img class="ad-why__img" src={m(s.img)} alt="" width="1400" height="933" loading="lazy" decoding="async" />
+            </div>
+          )}
+          <div class="ad-why__shade" aria-hidden="true"></div>
+
+          <p class="ad-number-m ad-why__number">
+            <span class="ad-why__sr">{s.text}</span>
+            <span aria-hidden="true">{s.prefix}<span class="ad-why__count" data-count={s.value}>{s.value.toLocaleString('en-US')}</span>{s.suffix}</span>
+          </p>
+
+          <div class="ad-why__bottom">
+            <div class="ad-why__text">
+              <h3 class="ad-h6 ad-why__card-title">{s.title}</h3>
+              <p class="ad-body-xs ad-why__desc">{s.desc}</p>
+            </div>
+            <a class="ad-why__link" href={s.href} aria-label={`${s.title}: learn more`}>
+              <img src={m('icon-arrow-right.svg')} alt="" width="20" height="20" />
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

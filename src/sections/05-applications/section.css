@@ -1,0 +1,103 @@
+/* Applications (Figma 463:871): 120px top and bottom, two cards 765 + 763 × 770, 16px apart. */
+.ad-apps { position: relative; background: var(--ad-bg-page); padding: 7.5em 0; }
+.ad-apps__inner {
+  width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); margin: 0 auto;
+  display: grid; grid-template-columns: 765fr 763fr; gap: 1em;
+}
+
+/* ---- Card: a container, so --u (one Figma px of this card) follows the card's width ---- */
+.ad-apps__card {
+  --u: calc(100cqw / var(--w));
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  position: relative; display: block; aspect-ratio: var(--w) / 770;
+  container-type: inline-size; overflow: hidden; isolation: isolate;
+  border-radius: var(--ad-radius-lg); background: #000; color: var(--ad-text-primary); text-decoration: none;
+}
+
+/* Photo: a render of Figma's photo layer as it shows in the card (its crop and exposure
+   filter baked in), so it simply fills the card. */
+.ad-apps__bg { position: absolute; inset: 0; pointer-events: none; }
+.ad-apps__bg img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; transform-origin: 50% 50%; transition: scale 1.2s var(--ease); }
+
+/* Cut-out: its Figma box is 802.667px wide (wider than the card, cut at the right) from the
+   card's top-left. Touring's file is that box exactly (crop and exposure -0.29 baked in);
+   Install's is the box's width, 58.4px down, its bottom past the card (file cropped below
+   what can show). */
+.ad-apps__fg { position: absolute; left: 0; top: 0; width: calc(802.667 * var(--u)); height: 100%; pointer-events: none; }
+.ad-apps__fg img { position: absolute; left: 0; width: 100%; max-width: none; transform-origin: 50% 100%; transition: scale 1.2s var(--ease); }
+.ad-apps__card--touring .ad-apps__fg img { top: 0; height: 100%; }
+.ad-apps__card--install .ad-apps__fg img { top: calc(58.4 * var(--u)); height: auto; }
+
+/* Bottom gradient, over the cut-out (Figma: 34.621% → 91.136%) */
+.ad-apps__shade { position: absolute; inset: 0; pointer-events: none; }
+.ad-apps__card--touring .ad-apps__shade { background: linear-gradient(transparent 34.621%, #000000b3 91.136%); }
+/* Install's gradient spans the cut-out's 831.833px box, so on the card it runs 37.4% → 98.45% */
+.ad-apps__card--install .ad-apps__shade { background: linear-gradient(transparent 37.4%, #00000080 98.45%); }
+
+/* ---- The word: three stacked copies (soft-light white, a tinted normal layer, soft-light white
+   again), as in Figma. Nothing here may transform or fade the <p> itself: that would make it a
+   stacking context and the soft-light layers would stop blending with the photo. ---- */
+.ad-apps__word {
+  position: absolute; left: calc(var(--dx) * var(--u)); top: calc(var(--top) * var(--u)); width: 100%;
+  margin: 0; display: grid; justify-content: center;
+  font: 400 calc(var(--size) * var(--u)) / 1 var(--ad-font); letter-spacing: calc(var(--track) * var(--u));
+  white-space: nowrap; text-align: center; pointer-events: none; user-select: none;
+}
+.ad-apps__word-layer { grid-area: 1 / 1; display: block; margin-right: calc(-1 * var(--track) * var(--u)); } /* drop the last letter's trailing spacing, as Figma does */
+.ad-apps__word-layer--soft { color: var(--soft); mix-blend-mode: soft-light; }
+/* Frost (Figma: Group background blur 64): each letter shows a blurred copy of the photo, card-
+   sized; motion.js sets each letter's --fx / --fy (its offset in the card) so the copies line up. */
+.ad-apps__word-layer--frost .ad-apps__ch {
+  color: transparent; background: var(--frost) no-repeat;
+  background-size: calc(var(--w) * var(--u)) calc(770 * var(--u));
+  background-position: calc(-1 * var(--fx, 0px)) calc(-1 * var(--fy, 0px));
+  -webkit-background-clip: text; background-clip: text;
+}
+.ad-apps__word-layer--tint { color: var(--tint); }
+.ad-apps__ch { display: inline-block; }
+
+/* ---- Label row: 32px in from the bottom and sides ---- */
+.ad-apps__row {
+  position: absolute; left: 2em; right: 2em; bottom: 2em; z-index: 1;
+  display: flex; align-items: center; justify-content: space-between; gap: 1em;
+}
+.ad-apps__title { margin: 0; color: var(--ad-text-primary); }
+
+/* Arrow link, size 60 (Figma component 463:1514), Default → Hover */
+.ad-apps__arrow {
+  flex: none; display: grid; place-items: center; width: 3.75em; aspect-ratio: 1; overflow: hidden;
+  border-radius: var(--ad-radius-full); border: 1px solid var(--ad-border);
+  background: var(--ad-action-secondary); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.ad-apps__arrow img { width: 1.25em; height: 1.25em; transition: translate 0.5s var(--ad-ease-out); }
+
+/* ---- Hover / focus: the photo eases in, the cut-out a touch more (from its base), so the
+   subject seems to step forward; the arrow takes its Hover state and nudges right ---- */
+@media (hover: hover) {
+  .ad-apps__card:hover .ad-apps__bg img { scale: 1.04; }
+  .ad-apps__card:hover .ad-apps__fg img { scale: 1.06; }
+  .ad-apps__card:hover .ad-apps__arrow { background: var(--ad-action-secondary-hover); border-color: var(--ad-action-secondary-border-hover); }
+  .ad-apps__card:hover .ad-apps__arrow img { translate: 0.1875em 0; }
+}
+.ad-apps__card:focus-visible { outline-offset: 4px; }
+.ad-apps__card:focus-visible .ad-apps__arrow { background: var(--ad-action-secondary-hover); border-color: var(--ad-action-secondary-border-hover); }
+
+/* ---- Phones and tablets: the cards stack, each keeping its Figma proportions ---- */
+@media (max-width: 991px) {
+  .ad-apps { padding: 5em 0; }
+  .ad-apps__inner { grid-template-columns: 1fr; gap: 1em; }
+  .ad-apps__card { max-width: 40em; width: 100%; margin-inline: auto; }
+  .ad-apps__row { left: 1.25em; right: 1.25em; bottom: 1.25em; }
+  .ad-apps__title { font-size: 1.5em; }
+  .ad-apps__arrow { width: 2.75em; }
+  .ad-apps__arrow img { width: 1em; height: 1em; }
+}
+
+/* ---- Reduced motion: hover states still change, without movement ---- */
+.ad-reduced .ad-apps__card img { transition: none !important; scale: none !important; }
+.ad-reduced .ad-apps__arrow img { translate: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ad-apps__card img { transition: none !important; scale: none !important; }
+  .ad-apps__card .ad-apps__arrow img { translate: none !important; }
+}

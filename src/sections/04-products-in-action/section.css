@@ -4,10 +4,11 @@
 .ad-pia { --per: 90vh; --n: 6; position: relative; height: calc(100vh + (var(--n) - 1) * var(--per)); background: #000; color: #fff; }
 .ad-pia__stage { position: sticky; top: 0; height: 100vh; min-height: 40em; overflow: hidden; }
 
-/* Photos side by side, one screen each; each photo drifts a little inside its frame (parallax) */
+/* Photos side by side, one screen each. Each photo is held still on screen while its frame
+   moves, like a fixed background: the next venue wipes in over the last */
 .ad-pia__track { position: absolute; inset: 0; display: flex; will-change: transform; }
 .ad-pia__slide { position: relative; flex: 0 0 100%; height: 100%; overflow: hidden; }
-.ad-pia__photo { position: absolute; top: 0; left: -10%; width: 120%; height: 100%; max-width: none; object-fit: cover; will-change: transform; }
+.ad-pia__photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; will-change: transform; }
 /* Figma's shade: clear above 29%, black 80% at 91%, and a soft dark corner bottom right */
 .ad-pia__shade {
   position: absolute; inset: 0; pointer-events: none;
@@ -33,7 +34,7 @@
 .ad-pia__current { font: 300 1.75em/1.1429 var(--ad-font); font-variant-numeric: tabular-nums; }
 .ad-pia__total { font: 400 0.8125em/1.3846 var(--ad-font); color: var(--ad-text-muted); }
 .ad-pia__arrow {
-  display: grid; place-items: center; width: 2.75em; aspect-ratio: 1; padding: 0; cursor: pointer;
+  display: grid; place-items: center; width: 2.75em; aspect-ratio: 1; padding: 0; cursor: pointer; font-size: inherit;
   border: 1px solid var(--ad-border); border-radius: var(--ad-radius-full);
   background: var(--ad-action-secondary); backdrop-filter: blur(4.5px);
   transition: background-color var(--ad-dur-fast) ease, border-color var(--ad-dur-fast) ease, opacity var(--ad-dur-fast) ease;

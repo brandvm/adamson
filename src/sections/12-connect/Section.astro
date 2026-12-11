@@ -1,0 +1,35 @@
+---
+// Let's connect (Figma 505:770, the "Section / Let's connect" component 505:756). The closing call
+// to action used at the foot of every page: logo mark, title, line and a Contact Us button over a
+// gold-toned concert photo, with a giant "ADAMSON" wordmark rising along the bottom edge.
+// Layers, bottom to top (as in Figma): photo (gold hue, darkening fade) · wordmark · black fade over
+// the top · the line-array hang (the photo again, masked, so it stands above that fade) · bottom
+// fade · copy.
+import './section.css';
+
+const base = import.meta.env.BASE_URL;
+const m = (f: string) => `${base}media/12-connect/${f}`;
+---
+
+<section class="ad-connect" data-section="12-connect" aria-labelledby="ad-connect-title" style={`--ad-connect-word: url('${m('wordmark.svg')}'); --ad-connect-hang: url('${m('hang-mask.webp')}')`}>
+  <div class="ad-connect__photo" aria-hidden="true">
+    <img src={m('photo.webp')} alt="" loading="lazy" decoding="async" />
+  </div>
+  <!-- The wordmark, three times as in Figma; siblings (not grouped) so their blend modes reach the photo -->
+  <span class="ad-connect__word ad-connect__word--soft" aria-hidden="true"></span>
+  <span class="ad-connect__word ad-connect__word--tint" aria-hidden="true"></span>
+  <span class="ad-connect__word ad-connect__word--soft" aria-hidden="true"></span>
+  <div class="ad-connect__fade-top" aria-hidden="true"></div>
+  <!-- The hang: the same photo again, masked to the line array, so it stands above the top fade -->
+  <div class="ad-connect__photo ad-connect__photo--hang" aria-hidden="true">
+    <img src={m('photo.webp')} alt="" loading="lazy" decoding="async" />
+  </div>
+  <div class="ad-connect__fade-bottom" aria-hidden="true"></div>
+
+  <div class="ad-connect__copy">
+    <span class="ad-connect__mark" data-reveal><img src={m('logo-mark.svg')} alt="" width="65" height="56" /></span>
+    <h2 id="ad-connect-title" class="ad-h2 ad-connect__title" data-reveal>Let’s connect</h2>
+    <p class="ad-body-m ad-connect__text" data-reveal>We’re here to collaborate, answer questions, and problem solve.</p>
+    <a class="ad-btn ad-btn--lg ad-btn--contrast ad-connect__btn" href="#" data-reveal>Contact Us</a>
+  </div>
+</section>

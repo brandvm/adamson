@@ -1,0 +1,63 @@
+---
+// Applications (Figma 463:871). Two photo cards side by side, Touring and Install. Each card is
+// four layers, back to front: the photo, a huge word (TOURING / INSTALL) cut off by the card's
+// top edge, a cut-out of the subject so the word sits *behind* the performer / the speaker
+// stack, then a dark gradient. The label and round arrow sit bottom left / right.
+//
+// Every position inside a card is in Figma px × --u (one Figma px of that card, from its width:
+// cards are container-query containers), so a card scales as one picture at any width, phones too.
+import './section.css';
+
+const base = import.meta.env.BASE_URL;
+const m = (f: string) => `${base}media/05-applications/${f}`;
+
+// w: the card's width in Figma (its aspect is w / 770). dx: the word's centre, off the card's
+// centre, in Figma px. size / track: the word's font size and letter-spacing (Figma px).
+// tint: the word's middle (normal-blend) layer; it sits between two soft-light white layers.
+const cards = [
+  {
+    key: 'touring', word: 'TOURING', label: 'Applications', w: 765,
+    dx: 2, top: -29, size: 175.44, track: -3.5088, tint: '#564e8133', soft: '#ffffff99',
+  },
+  {
+    key: 'install', word: 'INSTALL', label: 'Installed sound', w: 763,
+    dx: -1, top: -28, size: 175.202, track: 14.229, tint: '#9e583733', soft: '#fff',
+  },
+];
+// Bottom to top. "frost" stands in for Figma's 64px background blur on the word: each letter is
+// filled with a pre-blurred copy of the photo (placed by motion.js to line up with the photo).
+const layers = ['frost', 'soft', 'tint', 'soft'];
+---
+
+<section class="ad-apps" data-section="05-applications" aria-label="Applications">
+  <div class="ad-apps__inner">
+    {cards.map((c) => (
+      <a
+        class:list={['ad-apps__card', `ad-apps__card--${c.key}`]}
+        href="#"
+        style={`--frost: url(${m(`${c.key}-frost.webp`)}); --w: ${c.w}; --dx: ${c.dx}; --top: ${c.top}; --size: ${c.size}; --track: ${c.track}; --tint: ${c.tint}; --soft: ${c.soft}`}
+      >
+        <div class="ad-apps__bg" aria-hidden="true">
+          <img src={m(`${c.key}-bg.webp`)} alt="" loading="lazy" decoding="async" />
+        </div>
+        <p class="ad-apps__word" aria-hidden="true">
+          {layers.map((l) => (
+            <span class={`ad-apps__word-layer ad-apps__word-layer--${l}`}>
+              {[...c.word].map((ch) => <span class="ad-apps__ch">{ch}</span>)}
+            </span>
+          ))}
+        </p>
+        <div class="ad-apps__fg" aria-hidden="true">
+          <img src={m(`${c.key}-fg.webp`)} alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="ad-apps__shade" aria-hidden="true"></div>
+        <div class="ad-apps__row">
+          <h3 class="ad-h4 ad-apps__title">{c.label}</h3>
+          <span class="ad-apps__arrow" aria-hidden="true">
+            <img src={m('icon-arrow-right.svg')} alt="" width="20" height="20" />
+          </span>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

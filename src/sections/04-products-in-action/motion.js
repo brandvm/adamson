@@ -1,6 +1,6 @@
 // Products in action: the section pins and vertical scroll slides the venues sideways, one
 // screen per slide. Each slide settles for a moment (the first and last 12% of its stretch hold
-// still), the photo drifts inside its frame, the title strip and the gold progress line follow,
+// still), each photo stays fixed on screen while its frame wipes across it, the title strip and the gold progress line follow,
 // and the arrows scroll the page to the previous / next venue.
 export default function init(root, { lenis, reduced }) {
   const $ = (s) => root.querySelector(s);
@@ -11,7 +11,8 @@ export default function init(root, { lenis, reduced }) {
   const [prev, next] = root.querySelectorAll('.ad-pia__arrow');
   const n = photos.length, last = n - 1;
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-  const HOLD = 0.12, DRIFT = 8; // hold: share of a slide's stretch held still at each end; drift: % of the photo
+  const HOLD = 0.12; // share of a slide's stretch held still at each end
+  const FIX = 0.82;  // how much of the frame's move each photo cancels: 1 = fully fixed, so 18% parallax
 
   let shown = -1, pos = 0;
   function draw(p) {
@@ -19,7 +20,9 @@ export default function init(root, { lenis, reduced }) {
     track.style.transform = `translate3d(${-p * 100}%, 0, 0)`;
     photos.forEach((ph, k) => {
       const d = p - k;
-      ph.style.transform = Math.abs(d) < 1.01 ? `translate3d(${(d * DRIFT).toFixed(3)}%, 0, 0)` : '';
+      // Cancel most of the frame's move: the photo looks like a fixed background with a little
+      // parallax drift. Its visible part is always covered, so it needs no extra width
+      ph.style.transform = Math.abs(d) < 1.01 ? `translate3d(${(d * FIX * 100).toFixed(3)}%, 0, 0)` : '';
     });
     // Title: fully in within 0.15 of its slide, gone by 0.45; drifts 3em the way the photos go
     titleEls.forEach((t, k) => {

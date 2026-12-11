@@ -1,0 +1,97 @@
+/* Trusted by top engineers (Figma 463:1002): black, 120px top and bottom, 60px header → row. */
+.ad-trust { position: relative; background: var(--ad-bg-page); color: var(--ad-text-primary); padding: 7.5em 0; }
+.ad-trust__inner { width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); margin: 0 auto; display: grid; gap: 3.75em; }
+
+/* ---- Header: title left, button right, bottom-aligned ---- */
+.ad-trust__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2em; }
+.ad-trust__heading { display: grid; gap: 1em; justify-items: start; }
+.ad-trust__heading > * { margin: 0; }
+.ad-trust__eyebrow { color: var(--ad-gold-light); }
+.ad-trust__action { flex: none; }
+
+/* ---- Row: feature card + 2 × 2 grid, 723px tall. Figma's widths are 648 / 856 (1520 of the
+   1544 content); here they keep that ratio and fill the content width, so the right edge lines
+   up with the header button. ---- */
+.ad-trust__row { display: flex; gap: 1em; height: 45.1875em; }
+.ad-trust__feature { flex: 648 1 0; min-width: 0; }
+.ad-trust__grid { flex: 856 1 0; min-width: 0; display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: 1em; }
+
+/* Shared card: black, subtle 1px border, 20px radius. Hover lifts the border. */
+.ad-trust__card {
+  position: relative; margin: 0; border: 1px solid var(--ad-border-subtle); border-radius: var(--ad-radius-lg);
+  background: var(--ad-bg-page); overflow: hidden; isolation: isolate;
+  transition: border-color 0.5s var(--ad-ease-out), background-color 0.5s var(--ad-ease-out);
+}
+.ad-trust__card:hover { border-color: var(--ad-border); }
+
+/* Gold quote mark: a 28px row holding the 26 × 31 glyph (it overhangs 3px, as in Figma) */
+.ad-trust__mark { display: block; height: 1.75em; color: #8b6f4c; }
+.ad-trust__mark svg { display: block; width: 1.625em; height: 1.9375em; transition: translate 0.6s var(--ad-ease-out); }
+.ad-trust__card:hover .ad-trust__mark svg { translate: 0 -0.25em; }
+
+blockquote.ad-trust__feature-quote, blockquote.ad-trust__quote-text { margin: 0; }
+.ad-trust__feature-quote p, .ad-trust__quote-text p { margin: 0; }
+
+/* Footer: name + role left, Watch Video right, bottom-aligned */
+.ad-trust__foot { display: flex; align-items: flex-end; gap: 1.875em; }
+.ad-trust__who { flex: 1 1 0; min-width: 0; display: grid; gap: 0.25em; }
+.ad-trust__name { color: var(--ad-text-primary); }
+.ad-trust__role { color: var(--ad-text-muted); }
+.ad-trust__btn { flex: none; }
+.ad-trust__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- Feature card: photo (695 × 618 at the top left of a 648 × 723 card, so it overhangs the
+   right edge), a 20% → 92% black gradient over it, copy at the bottom ---- */
+.ad-trust__media { position: absolute; left: 0; top: 0; width: 107.25%; height: 85.48%; will-change: transform; }
+/* Three layers, one transform each: media = scroll parallax (GSAP), zoom = hover (CSS),
+   photo = reveal zoom (GSAP) */
+.ad-trust__zoom { width: 100%; height: 100%; transition: scale 1.4s var(--ad-ease-out); }
+.ad-trust__feature:hover .ad-trust__zoom { scale: 1.04; }
+.ad-trust__photo { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.ad-trust__shade { position: absolute; inset: 0; background: linear-gradient(#00000033, #000000eb 70%); }
+.ad-trust__feature-body {
+  position: absolute; left: 2em; right: 2em; bottom: 2.8125em; z-index: 1;
+  display: grid; gap: 1.75em;
+}
+.ad-trust__feature-quote p { max-width: 12.53em; } /* 401px at 32px */
+.ad-trust__feature .ad-trust__foot { gap: 1.75em; }
+
+/* ---- Grid cards: 32px padding, content spread top to bottom ---- */
+.ad-trust__quote, .ad-trust__stat { display: flex; flex-direction: column; justify-content: space-between; padding: 2em; min-height: 18.875em; }
+.ad-trust__quote-text p { max-width: 15.045em; } /* 331px at 22px */
+.ad-trust__quote:hover, .ad-trust__stat:hover { background: #070605; }
+
+/* Stat: four 46px avatars overlapping by 17px (each image has its own 3px black ring) */
+.ad-trust__avatars { display: flex; }
+.ad-trust__avatar { position: relative; width: 2.875em; height: 2.875em; flex: none; }
+.ad-trust__avatar + .ad-trust__avatar { margin-left: -1.0625em; }
+.ad-trust__avatar img { position: absolute; inset: -6.52%; width: 113.04%; height: 113.04%; max-width: none; }
+.ad-trust__stat-text { margin: 0; display: grid; gap: 1em; justify-items: start; }
+.ad-trust__stat-num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ad-trust__stat-label { font: 300 0.9375em/1.26 var(--ad-font); color: var(--ad-text-muted); } /* Outfit Light 15 */
+
+/* ---- Tablet and phone ---- */
+@media (max-width: 991px) {
+  .ad-trust { padding: 5em 0; }
+  .ad-trust__inner { gap: 2.5em; }
+  .ad-trust__head { flex-direction: column; align-items: flex-start; gap: 1.5em; }
+  .ad-trust__title { font-size: 2.5em; }
+  .ad-trust__row { flex-direction: column; height: auto; }
+  .ad-trust__feature { flex: none; height: 32em; }
+  .ad-trust__media { width: 100%; height: 82%; }
+  .ad-trust__feature-body { left: 1.5em; right: 1.5em; bottom: 1.5em; gap: 1.25em; }
+  .ad-trust__feature-quote p { font-size: 1.625em; }
+  .ad-trust__grid { flex: none; grid-template: auto / 1fr 1fr; }
+  .ad-trust__quote, .ad-trust__stat { padding: 1.5em; min-height: 17em; gap: 2em; }
+}
+@media (max-width: 639px) {
+  .ad-trust__grid { grid-template-columns: 1fr; }
+  .ad-trust__feature { height: 28em; }
+  .ad-trust__quote .ad-trust__foot { flex-wrap: wrap; gap: 1em; }
+}
+
+/* ---- Reduced motion: hover colour changes stay, nothing moves ---- */
+.ad-reduced .ad-trust__zoom, .ad-reduced .ad-trust__mark svg { transition: none !important; scale: none !important; translate: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ad-trust__zoom, .ad-trust__mark svg { transition: none !important; scale: none !important; translate: none !important; }
+}

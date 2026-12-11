@@ -1,0 +1,110 @@
+/* Why Adamson (Figma 463:922): 1680 × 1136 at the frame. 120px top and bottom; header (440px)
+   left, 2 × 2 stat grid (500 × 440 cards, 16px gaps) right, both top-aligned. */
+.ad-why {
+  position: relative; padding: 7.5em 0; color: var(--ad-text-primary);
+  /* Figma: gold radial glow from the bottom-left corner (centre 48.5, 1094.8 of 1680 × 1136,
+     22% → 0 at 60% of its ~1500px radius), on black */
+  background:
+    radial-gradient(94.4em 93.7em at 2.89% 96.37%, rgba(139, 111, 76, 0.22), rgba(139, 111, 76, 0) 60%),
+    var(--ad-bg-page);
+  overflow: clip;
+}
+.ad-why__inner {
+  width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 2em;
+}
+
+/* ---- Header: eyebrow, H2, body, button (Figma "Section header", Stacked) ---- */
+/* Sticky: holds under the site header while the taller card grid scrolls past */
+.ad-why__head { position: sticky; top: 7.5em; flex: none; width: 27.5em; display: grid; justify-items: start; gap: 1em; }
+.ad-why__head > * { margin: 0; }
+.ad-why__eyebrow { color: var(--ad-gold-light); }
+.ad-why__lead { width: 23.5714em; max-width: 100%; color: var(--ad-text-secondary); } /* 330px at 14px */
+.ad-why__btn { margin-top: 0.5714em; backdrop-filter: blur(5px); } /* 24px below the copy (16 gap + 8) */
+
+/* ---- Grid ---- */
+.ad-why__grid { flex: none; display: grid; grid-template-columns: repeat(2, 31.25em); grid-auto-rows: 27.5em; gap: 1em; }
+
+/* ---- Card ---- */
+.ad-why__card {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  padding: 1.5em 2em 2em; border-radius: var(--ad-radius-md); background: var(--ad-bg-page);
+  transition: background-color 0.6s var(--ad-ease-out);
+}
+.ad-why__card--raised { background: var(--ad-bg-raised); }
+.ad-why__card--raised:hover { background: #2a2a2a; }
+.ad-why__card--glow { box-shadow: inset 0 0 0 1px var(--ad-border-subtle); }
+/* Glow: Figma centre (49.3, 408.7) of 500 × 440, 32% → 0 at 60% */
+.ad-why__card--glow::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(33.9em 52.1em at 9.85% 92.88%, rgba(139, 111, 76, 0.32), rgba(139, 111, 76, 0) 60%);
+  transform-origin: 9.85% 92.88%; transition: transform 1.2s var(--ad-ease-out);
+}
+.ad-why__card--glow:hover::before { transform: scale(1.15); }
+
+/* Photo: the wrapper is taller than the card so motion.js can drift it on scroll (parallax);
+   the image itself scales on hover. */
+.ad-why__media { position: absolute; inset: -6% 0; z-index: -2; overflow: hidden; will-change: transform; }
+.ad-why__img {
+  width: 100%; height: 100%; max-width: none; object-fit: cover;
+  transform: scale(1.001); transition: transform 1.4s var(--ad-ease-out);
+}
+.ad-why__card:hover .ad-why__img { transform: scale(1.05); }
+.ad-why__shade { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.ad-why__card--years .ad-why__shade {
+  background:
+    linear-gradient(209.13deg, rgba(0, 0, 0, 0.7) 11.36%, rgba(0, 0, 0, 0) 66.35%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.05) 40%, rgba(0, 0, 0, 0.75) 100%);
+}
+.ad-why__card--shows .ad-why__shade { background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.05) 47.67%, rgba(0, 0, 0, 0.8) 85.11%); }
+
+/* Number: Display / Number M (100/110, -5%). The counted digits sit in a box held at the final
+   value's width (set by motion.js), right-aligned, so the text around them never shifts. */
+.ad-why__number { margin: 0; white-space: nowrap; color: #fff; }
+.ad-why__count { display: inline-block; text-align: right; }
+
+.ad-why__bottom { width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 1em; }
+.ad-why__text { flex: 1 1 0; min-width: 0; max-width: 20em; } /* 320px */
+.ad-why__card-title { margin: 0; }
+.ad-why__desc { margin: 0; padding-top: 0.6154em; color: var(--ad-text-secondary); } /* 8px */
+
+/* Arrow link (Figma "Arrow link", 60px). Its ::after covers the card so the whole card clicks. */
+.ad-why__link {
+  flex: none; display: grid; place-items: center; width: 3.75em; aspect-ratio: 1; border-radius: var(--ad-radius-full);
+  border: 1px solid var(--ad-border); background: var(--ad-action-secondary); backdrop-filter: blur(5px);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.ad-why__link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.ad-why__link img { width: 1.25em; height: 1.25em; transition: transform 0.5s var(--ad-ease-out); }
+.ad-why__card:hover .ad-why__link { background: var(--ad-action-secondary-hover); border-color: rgba(255, 255, 255, 0.6); }
+.ad-why__card:hover .ad-why__link img { transform: translateX(0.1875em); }
+.ad-why__link:focus-visible { outline-offset: 3px; }
+
+.ad-why__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- Tablet: header above, the grid fills the width ---- */
+@media (max-width: 991px) {
+  .ad-why { padding: 5em 0; }
+  .ad-why__inner { flex-direction: column; gap: 2.5em; }
+  .ad-why__head { position: static; width: 100%; }
+  .ad-why__grid { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 26em; }
+  .ad-why__number { font-size: 3.5em; }
+  .ad-why__card { padding: 1.25em 1.5em 1.5em; }
+}
+
+/* ---- Phone: one column ---- */
+@media (max-width: 599px) {
+  .ad-why__title { font-size: 2.5em; }
+  .ad-why__grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 21em; gap: 0.75em; }
+  .ad-why__number { font-size: 4em; }
+  .ad-why__link { width: 3em; }
+}
+
+/* ---- Reduced motion: hover changes without movement ---- */
+.ad-reduced .ad-why__card, .ad-reduced .ad-why__card * , .ad-reduced .ad-why__card::before { transition-duration: 0s !important; }
+.ad-reduced .ad-why__card:hover .ad-why__img, .ad-reduced .ad-why__card:hover .ad-why__link img, .ad-reduced .ad-why__card--glow:hover::before { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ad-why__card, .ad-why__card *, .ad-why__card::before { transition-duration: 0s !important; }
+  .ad-why__card:hover .ad-why__img, .ad-why__card:hover .ad-why__link img, .ad-why__card--glow:hover::before { transform: none; }
+}
