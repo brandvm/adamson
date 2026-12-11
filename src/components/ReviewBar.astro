@@ -1,0 +1,66 @@
+---
+// Review-only toolbar (not part of the site, stripped from the export).
+// Press H to hide it. Toggles reload the page with ?nosmooth / ?reduced.
+const base = import.meta.env.BASE_URL;
+---
+
+<div class="review-bar" data-review-only>
+  <a href={base}>Full page</a>
+  <a href={`${base}sections/`}>Sections</a>
+  <span class="sep"></span>
+  <button type="button" data-toggle="nosmooth">Smooth scroll</button>
+  <button type="button" data-toggle="reduced">Reduced motion</button>
+  <span class="sep"></span>
+  <span class="fps" aria-hidden="true"></span>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.review-bar')!;
+  const params = new URLSearchParams(location.search);
+  const reduced = params.has('reduced') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Button state: "Smooth scroll" is on unless ?nosmooth; "Reduced motion" is on with ?reduced
+  bar.querySelectorAll<HTMLButtonElement>('[data-toggle]').forEach((b) => {
+    const key = b.dataset.toggle!;
+    const on = key === 'nosmooth' ? !params.has('nosmooth') && !reduced : reduced;
+    b.setAttribute('aria-pressed', String(on));
+    b.addEventListener('click', () => {
+      params.has(key) ? params.delete(key) : params.set(key, '');
+      const q = params.toString().replace(/=(&|$)/g, '$1');
+      location.search = q;
+    });
+  });
+
+  addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() === 'h' && !(e.target instanceof HTMLInputElement)) bar.hidden = !bar.hidden;
+  });
+
+  // FPS meter, so motion jank shows up in reviews
+  const fps = bar.querySelector<HTMLElement>('.fps')!;
+  let frames = 0, last = performance.now();
+  const tick = (now: number) => {
+    frames++;
+    if (now - last >= 500) { fps.textContent = `${Math.round((frames * 1000) / (now - last))} fps`; frames = 0; last = now; }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+</script>
+
+<style>
+  .review-bar {
+    position: fixed; left: 16px; bottom: 16px; z-index: 9999;
+    display: flex; align-items: center; gap: 4px; padding: 4px;
+    border: 1px solid #ffffff26; border-radius: 999px;
+    background: #111111d9; backdrop-filter: blur(12px);
+    font: 500 12px/1 system-ui, sans-serif; color: #fff;
+  }
+  .review-bar[hidden] { display: none; }
+  a, button {
+    padding: 8px 12px; border: 0; border-radius: 999px; background: none;
+    color: inherit; font: inherit; text-decoration: none; cursor: pointer;
+  }
+  a:hover, button:hover { background: #ffffff1a; }
+  button[aria-pressed='true'] { background: #8a6e4b; }
+  .sep { width: 1px; height: 16px; background: #ffffff26; }
+  .fps { min-width: 48px; padding: 0 8px; color: #ffffff99; font-variant-numeric: tabular-nums; }
+</style>

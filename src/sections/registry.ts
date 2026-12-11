@@ -1,0 +1,41 @@
+// The homepage, top to bottom. Each entry is one Elementor section in the final build.
+//
+// A built section is a folder `src/sections/<id>/` holding:
+//   Section.astro  markup (and `import './section.css'`)
+//   section.css    styles, every class prefixed `ad-<name>`
+//   motion.js      optional: `export default function init(root, { gsap, ScrollTrigger, lenis, reduced })`
+//   NOTES.md       the motion spec for the developer (triggers, timing, easing, mobile, reduced motion)
+//
+// An entry without `component` renders as a placeholder until it is built.
+
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import Header from './00-header/Section.astro';
+
+export const FIGMA_FILE = 'https://www.figma.com/design/Z9vjuAohqnHDLjOBc5ZQBb/Adamson';
+export const figmaLink = (node: string) => `${FIGMA_FILE}?node-id=${node.replace(':', '-')}`;
+
+export interface SectionEntry {
+  id: string;            // folder name, also the `data-section` attribute
+  name: string;
+  figma: string;         // Figma node id
+  status: 'placeholder' | 'in-progress' | 'review' | 'approved';
+  component?: AstroComponentFactory;
+  height?: string;       // placeholder height, from the Figma frame (px at 1680 → em)
+}
+
+export const sections: SectionEntry[] = [
+  { id: '00-header', name: 'Header', figma: '486:219', status: 'in-progress', component: Header },
+  { id: '01-hero', name: 'Hero + artist strip', figma: '463:597', status: 'placeholder', height: '61.25em' },
+  { id: '02-categories', name: 'Product categories', figma: '712:7946', status: 'placeholder', height: '66.1875em' },
+  { id: '03-technology', name: 'Technology', figma: '463:894', status: 'placeholder', height: '64.125em' },
+  { id: '04-products-in-action', name: 'Products in action', figma: '463:767', status: 'placeholder', height: '58em' },
+  { id: '05-applications', name: 'Applications', figma: '463:871', status: 'placeholder', height: '63.125em' },
+  { id: '06-why-adamson', name: 'Why Adamson', figma: '463:922', status: 'placeholder', height: '71em' },
+  { id: '07-timeline', name: 'Timeline', figma: '463:969', status: 'placeholder', height: '55em' },
+  { id: '08-trusted', name: 'Trusted by top engineers', figma: '463:1002', status: 'placeholder', height: '69.6875em' },
+  { id: '09-videos', name: 'Featured videos', figma: '463:1072', status: 'placeholder', height: '64.3125em' },
+  { id: '10-news', name: 'News', figma: '463:1137', status: 'placeholder', height: '60.875em' },
+  { id: '11-global-support', name: 'Global support', figma: '463:1222', status: 'placeholder', height: '59.625em' },
+  { id: '12-connect', name: "Let's connect", figma: '505:770', status: 'placeholder', height: '62.25em' },
+  { id: '13-footer', name: 'Footer', figma: '486:399', status: 'placeholder', height: '29.8125em' },
+];

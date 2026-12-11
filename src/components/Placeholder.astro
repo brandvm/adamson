@@ -1,0 +1,26 @@
+---
+// Stand-in for a section that isn't built yet: its name, Figma link and Figma height,
+// so the full page keeps roughly its real length while we work through it.
+import { figmaLink, type SectionEntry } from '../sections/registry';
+interface Props { section: SectionEntry; index: number }
+const { section, index } = Astro.props;
+---
+
+<section class="ad-placeholder" data-section={section.id} style={`--h: ${section.height ?? '40em'}`}>
+  <div class="ad-container">
+    <p class="ad-eyebrow">{String(index).padStart(2, '0')} · Not built yet</p>
+    <h2 class="ad-h3">{section.name}</h2>
+    <a class="ad-btn ad-btn--secondary" href={figmaLink(section.figma)} target="_blank" rel="noopener">Open in Figma</a>
+  </div>
+</section>
+
+<style>
+  .ad-placeholder {
+    display: grid; align-items: center; min-height: var(--h);
+    border-top: 1px solid var(--ad-border-subtle);
+    background: repeating-linear-gradient(-45deg, transparent 0 1.5em, #ffffff05 1.5em 3em);
+  }
+  .ad-placeholder .ad-container { display: grid; justify-items: start; gap: 1.5em; }
+  .ad-placeholder p { margin: 0; color: var(--ad-text-muted); }
+  .ad-placeholder h2 { margin: 0; color: var(--ad-text-secondary); }
+</style>

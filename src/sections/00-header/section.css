@@ -1,0 +1,43 @@
+/* Header (Figma 486:219): 96px tall at 1680, content on the 68px margins. */
+.ad-header {
+  position: fixed; inset: 0 0 auto; z-index: 100;
+  transition: transform var(--ad-dur-base) var(--ad-ease-out);
+}
+.ad-header.is-hidden { transform: translateY(-100%); }
+
+.ad-header__bar {
+  position: relative; height: 6em;
+  padding-inline: max(var(--ad-margin), (100% - var(--ad-container)) / 2);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+}
+/* Glass background, faded in once the page has scrolled past the top */
+.ad-header__bar::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: var(--ad-bg-glass); backdrop-filter: blur(var(--ad-blur-m));
+  border-bottom: 1px solid var(--ad-border-subtle);
+  opacity: 0; transition: opacity var(--ad-dur-base) ease;
+}
+.ad-header.is-scrolled .ad-header__bar::before { opacity: 1; }
+
+.ad-header__logo img { width: 3.6875em; height: auto; }
+.ad-header__nav ul { display: flex; align-items: center; gap: 2em; }
+.ad-header__actions { justify-self: end; display: flex; align-items: center; gap: 0.5em; }
+
+.ad-header__link {
+  display: inline-flex; align-items: center; gap: 0.4286em; height: 2.8571em; padding: 0 1em;
+  border: 0; border-radius: var(--ad-radius-full); background: none; cursor: pointer;
+  font: 400 0.875em/1.4286 var(--ad-font); letter-spacing: -0.01em; color: var(--ad-text-primary); text-decoration: none;
+  transition: color var(--ad-dur-fast) ease;
+}
+.ad-header__link:hover { color: var(--ad-gold-light); }
+.ad-header__more::after { content: ''; width: 0.8571em; aspect-ratio: 1; background: var(--ad-header-chevron) center / contain no-repeat; }
+.ad-header__login { font-weight: 500; gap: 0.5714em; padding: 0 1.1429em; }
+.ad-header__login img { width: 1.4286em; height: auto; }
+.ad-header__search { display: grid; place-items: center; width: 2.375em; aspect-ratio: 1; border: 0; border-radius: var(--ad-radius-full); background: none; cursor: pointer; }
+.ad-header__search img { width: 1.125em; height: auto; }
+
+@media (max-width: 991px) {
+  .ad-header__bar { grid-template-columns: auto 1fr; height: 4.5em; }
+  .ad-header__nav, .ad-header__actions > .ad-header__link { display: none; }
+  .ad-header__logo img { width: 2.75em; }
+}

@@ -1,0 +1,39 @@
+---
+// Figma "Header" (486:219). Ported from adamson-poc; motion: hides on scroll down,
+// returns on scroll up, gains a glass background once the hero has scrolled past.
+import './section.css';
+const base = import.meta.env.BASE_URL;
+const m = (f: string) => `${base}media/shared/${f}`;
+const nav = [
+  { label: 'Products', dropdown: true },
+  { label: 'Technology', dropdown: false },
+  { label: 'Applications', dropdown: true },
+  { label: 'Support', dropdown: true },
+  { label: 'Company', dropdown: true },
+];
+---
+
+<header class="ad-header" data-section="00-header" style={`--ad-header-chevron: url(${m('icon-chevron.svg')})`}>
+  <div class="ad-header__bar">
+    <a class="ad-header__logo" href={base}><img src={m('logo-mark.png')} alt="Adamson" width="59" height="59" /></a>
+
+    <nav class="ad-header__nav" aria-label="Main">
+      <ul>
+        {nav.map((n) => (
+          <li><a href="#" class:list={['ad-header__link', { 'ad-header__more': n.dropdown }]}>{n.label}</a></li>
+        ))}
+        <li>
+          <button class="ad-header__search" type="button" aria-label="Search">
+            <img src={m('icon-search.svg')} alt="" width="18" height="18" />
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="ad-header__actions">
+      <button class="ad-header__link ad-header__more" type="button">EN</button>
+      <a class="ad-header__link ad-header__login" href="#"><img src={m('icon-user.svg')} alt="" width="20" height="20" />Login</a>
+      <a class="ad-btn ad-btn--contrast" href="#">Contact Us</a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,63 @@
+# Adamson · homepage motion prototype
+
+The Adamson homepage, built section by section so the team can review motion before the
+site is handed to the developer for WordPress + Elementor.
+
+- **Live:** https://brandvm.github.io/adamson/ (full page) · [sections](https://brandvm.github.io/adamson/sections/)
+- **Design:** [Figma · Home](https://www.figma.com/design/Z9vjuAohqnHDLjOBc5ZQBb/Adamson?node-id=463-596)
+- **Earlier studies:** [brandvm/adamson-poc](https://github.com/brandvm/adamson-poc) ([live](https://brandvm.github.io/adamson-poc/))
+
+## Reviewing
+
+Every push to `main` deploys in about a minute. On any page, the review bar at the bottom left:
+
+- **Full page / Sections** switch between the whole homepage and the list of sections (each can be opened on its own at `/s/<id>/`).
+- **Smooth scroll** turns Lenis off and on (`?nosmooth`).
+- **Reduced motion** shows what visitors with reduced motion get (`?reduced`).
+- The fps counter shows jank. Press **H** to hide the bar for screen recordings.
+
+## Running it locally
+
+```bash
+npm install
+npm run dev        # http://localhost:4321/adamson/
+npm run export     # builds, then writes the handoff to export/
+```
+
+## How it's built
+
+Astro is only the frame: every section is plain HTML, CSS and JS that maps onto one Elementor section.
+
+```
+src/sections/registry.ts     page order, Figma node and status of each section
+src/sections/<id>/
+  Section.astro              markup; imports ./section.css
+  section.css                styles; every class prefixed ad-
+  motion.js                  export default function init(root, { gsap, ScrollTrigger, lenis, reduced })
+  NOTES.md                   motion spec for the developer
+src/styles/tokens.css        Figma variables, type styles, buttons, em scaling
+src/scripts/motion.ts        GSAP + ScrollTrigger + Lenis, runs each section's motion.js
+src/handoff/                 the runtime and README that go into the export
+scripts/export.mjs           builds the handoff
+```
+
+### Adding a section
+
+1. Create `src/sections/<id>/` with the four files above (copy `00-header`).
+2. In `registry.ts`, import `Section.astro`, set `component`, and set `status` to `in-progress`.
+3. Open a branch and a pull request per section, so review comments stay with the section.
+
+Rules that keep sections portable to Elementor:
+
+- Plain HTML in `Section.astro`: no client frameworks, and no Astro-scoped `<style>` (use `section.css`).
+- `motion.js` imports nothing. It gets GSAP, ScrollTrigger and Lenis as arguments, because on the WordPress site they come from the CDN. The export fails if it finds an `import`.
+- Sizes in `em` (1em = 16px at the 1680px Figma frame); use the `--ad-*` tokens.
+- Respect `reduced`: give the resting state, with no scroll-driven or looping motion.
+- Media goes in `public/media/<id>/`, compressed (WebP/AVIF images, H.264 + WebM video).
+
+## Handoff export
+
+`npm run export` writes `export/adamson-handoff/` and a dated zip. The zip holds `Home.html` (the
+page running on exactly the handoff files), global tokens and runtime, a folder per built section
+(markup, CSS, motion, notes), the media, `MOTION.md` and a README for the developer. CI builds the
+same zip on every push: see the **adamson-handoff** artifact on the workflow run.

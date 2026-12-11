@@ -1,0 +1,28 @@
+---
+// One section on its own, for focused motion review: /s/<id>/
+// The header stays on top for context. Spacers above and below give scroll-triggered
+// motion room to start and finish.
+import Page from '../../layouts/Page.astro';
+import Sections from '../../components/Sections.astro';
+import { sections } from '../../sections/registry';
+
+export function getStaticPaths() {
+  return sections.map((s) => ({ params: { id: s.id } }));
+}
+const { id } = Astro.params;
+const entry = sections.find((s) => s.id === id)!;
+const header = sections[0];
+const only = entry === header ? [header] : [header, entry];
+---
+
+<Page title={`Adamson · ${entry.name}`}>
+  <main>
+    <div class="spacer" data-review-only><p>Scroll ↓ · {entry.name}</p></div>
+    <Sections only={only} />
+    <div class="spacer" data-review-only><p>End of section</p></div>
+  </main>
+</Page>
+
+<style>
+  .spacer { display: grid; place-items: center; height: 100vh; color: var(--ad-text-muted); font: 400 0.875em/1 var(--ad-font); }
+</style>

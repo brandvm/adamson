@@ -1,0 +1,30 @@
+---
+// Page shell: fonts, tokens, the motion runtime, and (with `reviewBar`) the review toolbar.
+import '../styles/tokens.css';
+import ReviewBar from '../components/ReviewBar.astro';
+
+interface Props { title: string; description?: string; reviewBar?: boolean }
+const { title, description = 'Adamson homepage motion prototype', reviewBar = true } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <slot />
+    {reviewBar && <ReviewBar />}
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

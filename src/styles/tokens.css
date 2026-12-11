@@ -1,0 +1,107 @@
+/* Adamson design tokens, from the Figma variables on the Home frame (463:596).
+   Handoff: this file becomes the site's global custom CSS in Elementor
+   (Site Settings → Custom CSS), loaded before any section CSS. */
+
+:root {
+  /* ---- Scaling --------------------------------------------------------------
+     Every size in the sections is in em. The body font-size scales with the
+     viewport, so 1em = 16px at the 1680px Figma frame, growing to 2240px and
+     holding there, shrinking to 1440px and holding there down to 992px.
+     991px and below: a fixed 16px, and sections use their own breakpoints. */
+  --ad-size-unit: 16;
+  --ad-size-ideal: 1680;
+  --ad-size-container: clamp(1440px, 100vw, 2240px);
+  --ad-size-font: calc(var(--ad-size-container) / (var(--ad-size-ideal) / var(--ad-size-unit)));
+
+  /* ---- Layout (layout/margin = 68 → 1544px content in the 1680 frame) ---- */
+  --ad-margin: 4.25em;
+  --ad-container: 96.5em;
+
+  /* ---- Colour ---- */
+  --ad-bg-page: #000;
+  --ad-bg-raised: #232323;
+  --ad-bg-glass: #0000003d;
+  --ad-text-primary: #fff;
+  --ad-text-secondary: #c0c1c2;
+  --ad-text-muted: #7e8182;
+  --ad-text-inverse: #000;
+  --ad-gold: #8a6e4b;
+  --ad-gold-light: #ab9981;
+  --ad-gold-50: #f4f2ef;
+  --ad-action-primary: #8a6e4b;
+  --ad-action-secondary: #9d896f0a;
+  --ad-action-secondary-hover: #9d896f1a;
+  --ad-action-secondary-border-hover: #9d896f66;
+  --ad-action-contrast: #fff;
+  --ad-border: #ffffff33;
+  --ad-border-subtle: #ffffff1a;
+
+  /* ---- Radius ---- */
+  --ad-radius-md: 1em;     /* 16 */
+  --ad-radius-lg: 1.25em;  /* 20 */
+  --ad-radius-full: 999px;
+
+  /* ---- Blur (Figma "Glass" effects) ---- */
+  --ad-blur-s: 10px;
+  --ad-blur-m: 32px;
+  --ad-blur-l: 64px;
+
+  /* ---- Type ---- */
+  --ad-font: 'Outfit', system-ui, sans-serif;
+
+  /* ---- Motion: shared easing and durations, also used by GSAP (see motion.ts) ---- */
+  --ad-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ad-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ad-dur-fast: 0.2s;
+  --ad-dur-base: 0.6s;
+  --ad-dur-slow: 1.2s;
+}
+
+@media screen and (max-width: 991px) {
+  :root { --ad-size-font: 1rem; --ad-margin: 1.25em; }
+}
+
+/* ---- Base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ad-bg-page); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+html, body { overflow-x: clip; } /* clip, not hidden: hidden breaks position: sticky */
+body { margin: 0; background: var(--ad-bg-page); color: var(--ad-text-primary); font-family: var(--ad-font); font-size: var(--ad-size-font); }
+img, video { display: block; max-width: 100%; }
+ul { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 2px solid var(--ad-gold-light); outline-offset: 3px; }
+
+.ad-container { width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); margin-inline: auto; }
+
+/* ---- Text styles (Figma names). Letter-spacing values in Figma are % of size. ---- */
+.ad-h1 { font: 400 6em/0.9375 var(--ad-font); letter-spacing: -0.03em; }      /* 96/90 */
+.ad-h2 { font: 400 3.5em/1.0714 var(--ad-font); letter-spacing: -0.03em; }    /* 56/60 */
+.ad-h3 { font: 400 2.5em/1.15 var(--ad-font); letter-spacing: -0.025em; }     /* 40/46 */
+.ad-h4 { font: 400 2em/1.1875 var(--ad-font); letter-spacing: -0.025em; }     /* 32/38 */
+.ad-h5 { font: 400 1.5em/1.25 var(--ad-font); letter-spacing: -0.02em; }      /* 24/30 */
+.ad-h6 { font: 400 1.25em/1.3 var(--ad-font); letter-spacing: -0.01em; }      /* 20/26 */
+.ad-body-l { font: 400 1.125em/1.4444 var(--ad-font); }                       /* 18/26 */
+.ad-body-m { font: 400 1em/1.5 var(--ad-font); }                              /* 16/24 */
+.ad-body-s { font: 400 0.875em/1.4286 var(--ad-font); }                       /* 14/20 */
+.ad-body-s-strong { font: 500 0.875em/1.4286 var(--ad-font); }
+.ad-body-xs { font: 400 0.8125em/1.3846 var(--ad-font); }                     /* 13/18 */
+.ad-quote { font: 400 1.375em/1.3636 var(--ad-font); }                        /* 22/30 */
+.ad-eyebrow { font: 500 0.75em/1.3333 var(--ad-font); letter-spacing: 0.1em; text-transform: uppercase; } /* 12/16 */
+.ad-counter { font: 300 1.75em/1.1429 var(--ad-font); }                       /* 28/32 */
+.ad-number-m { font: 400 6.25em/1.1 var(--ad-font); letter-spacing: -0.05em; } /* 100/110 */
+.ad-number-xl { font: 500 18.75em/0.7867 var(--ad-font); letter-spacing: -0.05em; } /* 300/236 */
+
+/* ---- Buttons (Figma "Button": S = 36px, L = 40px) ---- */
+.ad-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
+  min-height: 2.5714em; padding: 0 1.1429em; border-radius: var(--ad-radius-full); border: 1px solid transparent;
+  font: 500 0.875em/1.1 var(--ad-font); letter-spacing: -0.02em; color: var(--ad-text-primary);
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color var(--ad-dur-fast) ease, border-color var(--ad-dur-fast) ease, color var(--ad-dur-fast) ease;
+}
+.ad-btn--lg { font-size: 1em; min-height: 2.5em; padding: 0 1.25em; }
+.ad-btn--primary { background: var(--ad-action-primary); }
+.ad-btn--primary:hover { background: #9c7e58; }
+.ad-btn--secondary { background: var(--ad-action-secondary); border-color: var(--ad-border); backdrop-filter: blur(var(--ad-blur-s)); }
+.ad-btn--secondary:hover { background: var(--ad-action-secondary-hover); border-color: var(--ad-action-secondary-border-hover); }
+.ad-btn--contrast { background: var(--ad-action-contrast); color: var(--ad-text-inverse); }
+.ad-btn--contrast:hover { background: #e9e2d8; }
