@@ -38,7 +38,7 @@ const cards = [
 
     <div class="ad-tech__row">
       {cards.map((c, i) => (
-        <article class:list={['ad-tech__card', `ad-tech__card--${c.key}`, { 'is-open': i === 0 }]} style={`--x-open: ${c.x}%; --x-closed: ${c.xc}%`} data-reveal>
+        <article class:list={['ad-tech__card', 'ad-surface-dark', `ad-tech__card--${c.key}`, { 'is-open': i === 0 }]} style={`--x-open: ${c.x}%; --x-closed: ${c.xc}%`} data-reveal>
           <div class="ad-tech__media" aria-hidden="true">
             <img class="ad-tech__bg" src={m(`${c.key}-bg.webp`)} alt="" loading="lazy" decoding="async" />
             <div class="ad-tech__glow"></div>

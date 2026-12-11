@@ -37,7 +37,7 @@
 .ad-videos__title { margin-top: 0.2857em; width: 100%; }           /* 16px */
 .ad-videos__text { margin-top: 1.1429em; width: 23.5714em; color: var(--ad-text-secondary); } /* 16px; 330 wide */
 .ad-videos__more { margin-top: 1.7143em; }                          /* 24px */
-.ad-videos__more.ad-btn--secondary { backdrop-filter: blur(5px); }
+.ad-videos__more.ad-btn--secondary { backdrop-filter: blur(var(--ad-blur-s)); }
 
 .ad-videos__list { display: flex; flex-direction: column; gap: 1.375em; width: 47.25em; flex: none; } /* 22 gap, 756 wide */
 
@@ -59,7 +59,7 @@
   position: absolute; left: 50%; top: 50%; width: 3.25em; height: 3.25em; margin: -1.625em 0 0 -1.625em;
   display: grid; place-items: center; border-radius: var(--ad-radius-full);
   border: 1px solid var(--ad-action-secondary-border-hover); background: var(--ad-action-secondary-hover);
-  backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); color: #fff;
+  backdrop-filter: blur(var(--ad-blur-s)); -webkit-backdrop-filter: blur(var(--ad-blur-s)); color: #fff;
   transition: transform 0.6s var(--ad-ease-out), background-color 0.4s ease, border-color 0.4s ease;
 }
 .ad-videos__play svg { width: 1.125em; height: 1.125em; }

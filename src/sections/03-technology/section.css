@@ -1,10 +1,8 @@
 /* Technology (Figma 463:894): light section, 120px top and bottom, 64px heading → cards. */
-.ad-tech { position: relative; background: #fff; color: #000; padding: 7.5em 0; }
+.ad-tech { position: relative; background: var(--ad-bg-page); color: var(--ad-text-primary); padding: 7.5em 0; }
 .ad-tech__inner { width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); margin: 0 auto; display: grid; gap: 4em; }
 .ad-tech__head { display: grid; gap: 1em; justify-items: start; }
 .ad-tech__head > * { margin: 0; }
-.ad-tech__eyebrow { color: var(--ad-gold); }
-.ad-tech__title { color: #000; }
 
 /* ---- The row: flex-grow in Figma's widths (760 open / 376 closed, 16px apart), so the open card
    takes 760 / (760 + 2 × 376) of the row and the widths animate together ---- */
@@ -13,7 +11,7 @@
   --ease: cubic-bezier(0.65, 0, 0.35, 1);
   --dur: 0.7s;
   position: relative; flex: 376 1 0; min-width: 0; overflow: hidden; isolation: isolate;
-  border-radius: var(--ad-radius-md); background: #000; color: #fff;
+  border-radius: var(--ad-radius-md); background: var(--ad-bg-page);
   transition: flex-grow var(--dur) var(--ease);
 }
 .ad-tech__card.is-open { flex-grow: 760; }
@@ -41,7 +39,6 @@
 /* Copy: eyebrow and title always; the description and button open below them */
 .ad-tech__copy { position: absolute; left: 2em; right: 2em; bottom: 2em; z-index: 1; display: grid; }
 .ad-tech__copy > p, .ad-tech__card-title { margin: 0; }
-.ad-tech__card-eyebrow { color: var(--ad-gold-light); }
 /* The title keeps one width whether its card is open or closed: a closed card's text width
    (376 of the 1504px the three cards share, less the 32px padding each side). So it never
    re-wraps as the card grows or shrinks; at 1680 that's 312px, and every title fits on one line. */

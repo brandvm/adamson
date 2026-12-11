@@ -51,7 +51,7 @@
   position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 11.9375em; overflow: hidden;
   border: 1px solid var(--ad-border-subtle); border-radius: var(--ad-radius-md);
   background: radial-gradient(48% 95% at 83% 91%, rgba(139, 111, 76, 0.22), transparent 60%), var(--ad-bg-glass);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(var(--ad-blur-m));
 }
 .ad-pia__media { position: relative; display: block; height: 8.5em; overflow: hidden; }
 .ad-pia__media img {
