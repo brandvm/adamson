@@ -16,10 +16,23 @@
 .ad-hero__bottom, .ad-hero__wordmark { translate: 0 calc(var(--out, 0) * -3em); }
 .ad-hero__shade { position: absolute; inset: auto 0 0; height: 46%; background: linear-gradient(to top, #000 12%, transparent); }
 
-/* Same box as the video (16:9, covering the stage), so the wordmark keeps its place on the picture */
+/* Same box as the video (16:9, covering the stage). The driver's matte cuts the wordmark away
+   where the driver is, so it reads as behind it. The matte is a vertical sprite, one mask per
+   step of the clip's last second (scripts/driver-mask.mjs); motion.js steps through it on the
+   clip's clock. At rest it shows the last one: the face-on frame. */
 .ad-hero__cover {
   position: absolute; left: 50%; top: 50%; width: max(100cqw, 177.78cqh); aspect-ratio: 16 / 9;
   transform: translate(-50%, -50%);
+  -webkit-mask: var(--ad-hero-driver) 0 100% / 100% calc(var(--ad-hero-masks) * 100%) no-repeat;
+  mask: var(--ad-hero-driver) 0 100% / 100% calc(var(--ad-hero-masks) * 100%) no-repeat;
+}
+/* Portrait screens: the video is framed differently (see .ad-hero__layer below), so instead of a
+   mask the wordmark is sized to end above the driver. The driver's top never rises above 19.7%
+   of the video's height in the clip's last second, i.e. 40cqh − 32.4cqw on the stage; the
+   wordmark (height = 0.1686 × width) sits under the header and stops 0.5em short of that. */
+@media (max-aspect-ratio: 3/4) {
+  .ad-hero__cover { inset: 0; width: auto; aspect-ratio: auto; transform: none; -webkit-mask: none; mask: none; }
+  .ad-hero .ad-hero__wordmark { top: 5em; width: min(100cqw - 2.5em, (40cqh - 32.4cqw - 5.5em) * 5.93); }
 }
 /* Figma hero wordmark (ADAMSON outline, 1640 × 276.5 at 1680), under the header */
 .ad-hero__wordmark {
