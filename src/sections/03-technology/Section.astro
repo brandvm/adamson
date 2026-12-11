@@ -1,0 +1,62 @@
+---
+// Technology · "Audio first" (Figma 463:894). A light section: heading, then three feature cards
+// in one row. The open card is wide (760 of 1544px at the frame) and shows its description and
+// button; the other two are narrow (376px) and dimmed to 40%. Hovering or focusing a card opens
+// it; the last one opened stays open. Transducers is open to start, as in Figma.
+import './section.css';
+
+const base = import.meta.env.BASE_URL;
+const m = (f: string) => `${base}media/03-technology/${f}`;
+
+// x: where the render's centre sits across the card while it's open (Transducers from Figma:
+// the render is 140.28% of the card wide, 34.51% off the left edge). xc: the same while closed;
+// the driver sits right of centre in its render, so it's pulled left to keep it in the card.
+const cards = [
+  {
+    key: 'transducers', eyebrow: 'Transducers', title: 'M140 MF compression driver', x: 35.63, xc: -14,
+    text: 'The patent-pending M140 MF compression drivers introduce cutting edge technologies redefining the quality of the mid frequency range.',
+  },
+  {
+    key: 'amplification', eyebrow: 'Amplification', title: 'XG Integration Amplifiers', x: 62, xc: 50,
+    // Not in Figma yet: from the Electronics category copy
+    text: 'Amplification, DSP, media conversion and audio distribution, built in Port Perry, Ontario, Canada.',
+  },
+  {
+    key: 'software', eyebrow: 'Software', title: 'ArrayIntelligence', x: 62, xc: 50,
+    // Not in Figma yet: from the POC's software copy
+    text: 'Design and control your Adamson system with ease, from prediction to the show.',
+  },
+];
+---
+
+<section class="ad-tech" data-section="03-technology" data-theme="light" aria-labelledby="ad-tech-title">
+  <div class="ad-tech__inner">
+    <header class="ad-tech__head">
+      <p class="ad-eyebrow ad-tech__eyebrow" data-reveal>Technology</p>
+      <h2 id="ad-tech-title" class="ad-h1 ad-tech__title" data-reveal>Audio first</h2>
+    </header>
+
+    <div class="ad-tech__row">
+      {cards.map((c, i) => (
+        <article class:list={['ad-tech__card', `ad-tech__card--${c.key}`, { 'is-open': i === 0 }]} style={`--x-open: ${c.x}%; --x-closed: ${c.xc}%`} data-reveal>
+          <div class="ad-tech__media" aria-hidden="true">
+            <img class="ad-tech__bg" src={m(`${c.key}-bg.webp`)} alt="" loading="lazy" decoding="async" />
+            <div class="ad-tech__glow"></div>
+            <img class="ad-tech__product" src={m(`${c.key}.webp`)} alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="ad-tech__shade" aria-hidden="true"></div>
+          <div class="ad-tech__copy">
+            <p class="ad-eyebrow ad-tech__card-eyebrow">{c.eyebrow}</p>
+            <h3 class="ad-h5 ad-tech__card-title">{c.title}</h3>
+            <div class="ad-tech__more">
+              <div class="ad-tech__more-inner">
+                <p class="ad-body-s ad-tech__text">{c.text}</p>
+                <a class="ad-btn ad-btn--secondary ad-tech__btn" href="#">Learn More<span class="ad-tech__sr"> about {c.title}</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

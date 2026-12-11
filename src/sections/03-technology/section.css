@@ -1,0 +1,79 @@
+/* Technology (Figma 463:894): light section, 120px top and bottom, 64px heading → cards. */
+.ad-tech { position: relative; background: #fff; color: #000; padding: 7.5em 0; }
+.ad-tech__inner { width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); margin: 0 auto; display: grid; gap: 4em; }
+.ad-tech__head { display: grid; gap: 1em; justify-items: start; }
+.ad-tech__head > * { margin: 0; }
+.ad-tech__eyebrow { color: var(--ad-gold); }
+.ad-tech__title { color: #000; }
+
+/* ---- The row: flex-grow in Figma's widths (760 open / 376 closed, 16px apart), so the open card
+   takes 760 / (760 + 2 × 376) of the row and the widths animate together ---- */
+.ad-tech__row { display: flex; gap: 1em; height: 37.5em; }
+.ad-tech__card {
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur: 0.7s;
+  position: relative; flex: 376 1 0; min-width: 0; overflow: hidden; isolation: isolate;
+  border-radius: var(--ad-radius-md); background: #000; color: #fff;
+  transition: flex-grow var(--dur) var(--ease);
+}
+.ad-tech__card.is-open { flex-grow: 760; }
+
+/* Picture: the photo behind, Figma's glows, then the product render. Closed cards sit at 40%. */
+.ad-tech__media { position: absolute; inset: 0; opacity: 0.4; transition: opacity var(--dur) ease; }
+.ad-tech__card.is-open .ad-tech__media { opacity: 1; }
+.ad-tech__bg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center bottom; opacity: 0.9; }
+.ad-tech__glow {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(60% 90% at 3.4% 9.6%, rgba(139, 111, 76, 0.32), transparent 57%),
+    radial-gradient(66% 110% at 93% 3%, rgba(91, 90, 95, 0.6), transparent 70%),
+    rgba(0, 0, 0, 0.7);
+}
+/* The render is the card's height and keeps its proportions; only its place across the card
+   moves, so it never rescales while the card changes width */
+.ad-tech__product {
+  position: absolute; top: 0; left: var(--x-closed, 50%); height: 100%; width: auto; max-width: none;
+  translate: -50% 0; transition: left var(--dur) var(--ease);
+}
+.ad-tech__card.is-open .ad-tech__product { left: var(--x-open, 50%); }
+.ad-tech__shade { position: absolute; inset: auto 0 0; height: 16.25em; background: linear-gradient(transparent, rgba(0, 0, 0, 0.8)); pointer-events: none; }
+
+/* Copy: eyebrow and title always; the description and button open below them */
+.ad-tech__copy { position: absolute; left: 2em; right: 2em; bottom: 2em; z-index: 1; display: grid; }
+.ad-tech__copy > p, .ad-tech__card-title { margin: 0; }
+.ad-tech__card-eyebrow { color: var(--ad-gold-light); }
+.ad-tech__card-title { margin-top: 0.3333em; max-width: 10.8333em; } /* 260px closed */
+.ad-tech__card.is-open .ad-tech__card-title { max-width: none; }
+.ad-tech__more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur) var(--ease); }
+.ad-tech__card.is-open .ad-tech__more { grid-template-rows: 1fr; }
+/* Fixed width (535px) so the text never re-wraps while the card grows or shrinks */
+.ad-tech__more-inner {
+  min-height: 0; overflow: hidden; width: min(33.4375em, 100%); display: grid; gap: 1em; justify-items: start;
+  opacity: 0; translate: 0 0.75em; transition: opacity 0.25s ease, translate 0.25s ease;
+}
+.ad-tech__card.is-open .ad-tech__more-inner { opacity: 1; translate: 0 0; transition: opacity 0.5s ease 0.25s, translate 0.7s var(--ad-ease-out) 0.25s; }
+.ad-tech__text { margin: 0.5714em 0 0; color: var(--ad-text-secondary); }
+.ad-tech__card:not(.is-open) .ad-tech__more-inner { width: 33.4375em; }
+.ad-tech__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- Phones and tablets: the cards stack, all open ---- */
+@media (max-width: 991px) {
+  .ad-tech { padding: 5em 0; }
+  .ad-tech__inner { width: calc(100% - 2em); gap: 2.5em; }
+  .ad-tech__title { font-size: 3.5em; }
+  .ad-tech__row { flex-direction: column; height: auto; }
+  .ad-tech__card, .ad-tech__card.is-open { flex: none; height: 28em; }
+  .ad-tech__card .ad-tech__media { opacity: 1; }
+  .ad-tech__card .ad-tech__product, .ad-tech__card.is-open .ad-tech__product { left: 50%; height: 70%; top: 4%; }
+  .ad-tech__card--transducers .ad-tech__product, .ad-tech__card--transducers.is-open .ad-tech__product { left: 25%; }
+  .ad-tech__card .ad-tech__more { grid-template-rows: 1fr; }
+  .ad-tech__card .ad-tech__more-inner { opacity: 1; translate: none; width: 100%; }
+  .ad-tech__card-title { max-width: none; }
+  .ad-tech__copy { left: 1.5em; right: 1.5em; bottom: 1.5em; }
+}
+
+/* ---- Reduced motion: it still opens on hover, without the movement ---- */
+.ad-reduced .ad-tech__card, .ad-reduced .ad-tech__card * { transition-duration: 0s !important; transition-delay: 0s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ad-tech__card, .ad-tech__card * { transition-duration: 0s !important; transition-delay: 0s !important; }
+}
