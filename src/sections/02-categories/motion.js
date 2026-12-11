@@ -6,6 +6,9 @@ export default function init(root, { lenis, reduced }) {
   const zooms = panels.map((p) => [...p.querySelectorAll('.ad-cats__zoom')]);
   const tabs = [...root.querySelectorAll('.ad-cats__tab')];
   const wide = matchMedia('(min-width: 992px)');
+  const sentence = root.querySelector('.ad-cats__sentence');
+  const words = [...sentence.querySelectorAll('.ad-cats__word-btn')];
+  const groups = [...sentence.querySelectorAll('.ad-cats__tiles')];
   const drawn = [];
   root.classList.add('is-live');
 
@@ -23,8 +26,13 @@ export default function init(root, { lenis, reduced }) {
   function update() {
     const vh = panels[0].offsetHeight;
     const rects = slots.map((s) => s.getBoundingClientRect());
-    let active = 0;
+    let active = 0, current = -1;
     rects.forEach((r, k) => {
+      // Sentence: a category's word lights up while it's still below the fold, and holds until its
+      // picture covers the sentence (the panel's middle above 60% of the screen). The first waits
+      // until it reaches the bottom of the screen, so the sentence is first seen at rest.
+      const top = Math.max(0, Math.min(r.top, r.bottom - vh));
+      if (current === -1 && r.top < vh * (k === 0 ? 1 : 1.35) && top + vh / 2 > vh * 0.6) current = k;
       // d: 1 just below the screen, 0 landed and pinned, −1 gone off the top
       const d = r.top > 0 ? Math.min(1, r.top / vh) : -clamp((vh - r.bottom) / vh);
       if (drawn[k] !== d) {
@@ -52,6 +60,12 @@ export default function init(root, { lenis, reduced }) {
       const next = rects[k + 1], from = vh / 2, to = next ? vh / 2 - (next.top - r.top) : vh - r.height;
       tab.style.setProperty('--p', on ? clamp((from - r.top) / (from - to)).toFixed(4) : '0');
     });
+    // Only while the sentence is pinned in the middle: not while it's rising or leaving
+    const sb = sentence.getBoundingClientRect();
+    if (Math.abs((sb.top + sb.bottom) / 2 - innerHeight / 2) > 2) current = -1;
+    sentence.classList.toggle('has-current', current !== -1);
+    words.forEach((w, k) => w.classList.toggle('is-current', k === current));
+
     // They arrive with the first picture and leave with the last
     const first = rects[0], end = rects[rects.length - 1];
     root.style.setProperty('--tabs', (clamp(1 - (first.top / vh - 0.05) / 0.4) * clamp(1 - ((vh - end.bottom) / vh - 0.05) / 0.4)).toFixed(3));
@@ -76,6 +90,23 @@ export default function init(root, { lenis, reduced }) {
     if (lenis) lenis.scrollTo(top, { duration: 1.4 }); else scrollTo({ top });
   };
   tabs.forEach((t) => t.addEventListener('click', () => goTo(Number(t.dataset.go))));
+  words.forEach((w) => w.addEventListener('click', () => goTo(Number(w.dataset.go))));
+
+  // Hover / focus on a word: the rest dims, it turns gold and its product tiles gather around it
+  const focusWord = (i) => {
+    sentence.classList.toggle('has-focus', i !== null);
+    words.forEach((w, k) => w.classList.toggle('is-focus', k === i));
+    groups.forEach((g, k) => g.classList.toggle('is-shown', k === i));
+  };
+  words.forEach((w, i) => {
+    w.addEventListener('pointerenter', () => focusWord(i));
+    w.addEventListener('focus', () => focusWord(i));
+  });
+  sentence.addEventListener('pointerleave', () => focusWord(null));
+  sentence.addEventListener('focusout', (e) => { if (!sentence.contains(e.relatedTarget)) focusWord(null); });
+
+  // The sticky offset centres the sentence, so it needs its real height
+  new ResizeObserver(([entry]) => root.style.setProperty('--sentence-h', `${entry.borderBoxSize[0].blockSize}px`)).observe(sentence);
   // Keyboard: focusing something in a category that isn't showing brings it in
   slots.forEach((s, k) => s.addEventListener('focusin', () => { if (!panels[k].classList.contains('is-on')) goTo(k); }));
 

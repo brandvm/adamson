@@ -1,5 +1,46 @@
-/* Product categories (Figma 712:7946 …). --hold: how long a landed category stays pinned. */
-.ad-cats { --hold: 110vh; --side: var(--ad-margin); position: relative; background: #000; }
+/* Product categories (Figma 712:7946 …). --hold: how long a landed category stays pinned.
+   --sentence-h is measured by motion.js (fallback: the design's 196px); --centre is the sticky
+   offset that holds the sentence in the middle of the screen. */
+.ad-cats {
+  --hold: 110vh; --side: var(--ad-margin); --sentence-h: 12.25em; --centre: calc(50vh - var(--sentence-h) / 2);
+  position: relative; background: #000; padding-bottom: var(--centre);
+}
+
+/* ---- The sentence: scrolls up with the page, then sticks in the middle, behind the categories ---- */
+.ad-cats__pin { position: sticky; top: var(--centre); z-index: 1; padding-inline: var(--side); }
+/* --sentence-scale sizes the whole block (words, pills, spacing and tile positions are all em),
+   so the hover tiles stay where the Figma states put them. 0.929 = 52px words at the frame. */
+.ad-cats__sentence {
+  font-size: var(--sentence-scale, 0.929em);
+  position: relative; max-width: 47.625em; margin: 0 auto;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5em 0.875em;
+  font-weight: 400;
+}
+/* 56px words; 52px category pills (Figma Heading/H2) */
+.ad-cats__plain { font: 400 3.5em/1.0714 var(--ad-font); letter-spacing: -0.03em; color: #fff; }
+.ad-cats__word-btn {
+  position: relative; z-index: 1; height: 1.1538em; padding: 0 0.1923em; border-radius: 0.2308em;
+  border: 1px solid rgba(255, 255, 255, 0.2); background: none; cursor: pointer;
+  font: 400 3.25em/1 var(--ad-font); letter-spacing: -0.03em; color: #fff; white-space: nowrap;
+}
+.ad-cats__plain, .ad-cats__word-btn { transition: opacity 0.35s ease, color 0.35s ease, border-color 0.9s ease; }
+/* Hovered/focused word, or the word of the category coming in: the rest dims, that word turns gold */
+.ad-cats__sentence:is(.has-focus, .has-current) :is(.ad-cats__plain, .ad-cats__word-btn) { opacity: 0.24; }
+.ad-cats__sentence.has-focus .ad-cats__word-btn.is-focus,
+.ad-cats__sentence.has-current:not(.has-focus) .ad-cats__word-btn.is-current { opacity: 1; color: var(--ad-gold); }
+/* Product tiles: one group per word, in front of the words, shown while that word is hovered */
+.ad-cats__tiles { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.ad-cats__tile {
+  position: absolute; width: 5em; height: 3.25em; border-radius: 0.75em; border: 1px solid rgba(255, 255, 255, 0.24);
+  background-size: cover, 100% 100%; background-position: center, bottom;
+  opacity: 0; transform: translateY(0.75em) scale(0.85);
+  transition: opacity 0.3s ease, transform 0.5s var(--ad-ease-out);
+}
+.ad-cats__tiles.is-shown .ad-cats__tile {
+  opacity: 1; transform: none; transition-delay: calc(var(--k) * 45ms);
+  animation: ad-cats-bob 5s ease-in-out calc(0.6s + var(--k) * -1.1s) infinite;
+}
+@keyframes ad-cats-bob { 50% { translate: 0 -0.375em; } }
 
 /* ---- Tabs: pinned over every category. They drop below the site header while it shows ---- */
 .ad-cats__tabs { position: sticky; top: 0; z-index: 5; height: 0; opacity: var(--tabs, 1); }
@@ -19,9 +60,12 @@ body:has(.ad-header:not(.is-hidden)) .ad-cats__tabs ul { translate: 0 6em; }
 .ad-cats__track i { position: absolute; inset: 0; background: #fff; transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
 
 /* ---- Panels ---- */
-/* The next picture starts rising a little before this one lets go, so the black between them stays short */
-.ad-cats__slot { height: calc(100vh + var(--hold)); }
-.ad-cats__slot + .ad-cats__slot { margin-top: -10vh; }
+/* The categories scroll up in front of the sentence. The first starts just below the screen
+   when the sentence sticks, so the sentence is read on its own first; the gaps between them let
+   the sentence show through again. */
+.ad-cats__slot { position: relative; z-index: 2; height: calc(100vh + var(--hold)); }
+.ad-cats__pin + .ad-cats__slot { margin-top: var(--centre); }
+.ad-cats__slot + .ad-cats__slot { margin-top: 70vh; }
 .ad-cats__panel {
   position: sticky; top: 0; height: 100vh; min-height: 40em; overflow: hidden; container-type: inline-size; isolation: isolate; background: #000;
   will-change: transform;   /* motion.js sets the drum transform and the corners */
@@ -101,6 +145,11 @@ body:has(.ad-header:not(.is-hidden)) .ad-cats__tabs ul { translate: 0 6em; }
 @media (max-width: 991px) {
   .ad-cats { --hold: 80vh; --side: 1em; }
   body:has(.ad-header:not(.is-hidden)) .ad-cats__tabs ul { translate: 0 4.5em; }
+  .ad-cats__sentence { font-size: 1em; gap: 0.375em 0.5em; }
+  .ad-cats__plain { font-size: 1.875em; }
+  .ad-cats__word-btn { font-size: 1.75em; }
+  .ad-cats__tiles { display: none; }
+  .ad-cats__slot + .ad-cats__slot { margin-top: 60vh; }
   .ad-cats__slot { height: calc(100svh + var(--hold)); }
   .ad-cats__panel { height: 100svh; min-height: 36em; }
   .ad-cats__tabs ul { padding-top: 1.25em; gap: 0.625em; }
@@ -130,6 +179,8 @@ body:has(.ad-header:not(.is-hidden)) .ad-cats__tabs ul { translate: 0 6em; }
 .ad-reduced .ad-cats.is-live .ad-cats__word { visibility: visible; }
 .ad-reduced .ad-cats.is-live .ad-cats__shade { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
+  .ad-cats__tiles.is-shown .ad-cats__tile { animation: none; }
+  .ad-cats__tile, .ad-cats__word-btn, .ad-cats__plain { transition: none; }
   .ad-cats.is-live .ad-cats__in, .ad-cats.is-live .ad-cats__l { opacity: 1; translate: none; transition: none; }
   .ad-cats.is-live .ad-cats__word { visibility: visible; }
   .ad-cats.is-live .ad-cats__shade { opacity: 1; }
