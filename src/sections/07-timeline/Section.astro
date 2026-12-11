@@ -1,0 +1,66 @@
+---
+// Timeline (Figma 463:969). Huge stacked years on the left: the current milestone's year sits at
+// the bottom in gold, the next one above it in grey, the one after that further up, fading out
+// at the top edge. The milestone text sits on the right with "View Full Story", a counter and
+// arrows. The arrows (or a swipe, or ← → on the keyboard) step through the milestones: the year
+// column slides down one row, the colours cross-fade and the text swaps.
+import './section.css';
+
+const base = import.meta.env.BASE_URL;
+const m = (f: string) => `${base}media/07-timeline/${f}`;
+const pad = (n: number) => String(n).padStart(2, '0');
+
+// Figma shows three years and a "01 / 06" counter, with text for 1984 only.
+// 2002 and 2003 have placeholder text; the other three milestones are still to come.
+const milestones = [
+  { year: '1984', title: 'Adamson is founded', text: 'Brock Adamson starts building loudspeakers for professional audio in Vancouver.' },
+  { year: '2002', title: 'Milestone title', text: 'Placeholder: Figma shows the year only. Replace with the 2002 milestone.' },
+  { year: '2003', title: 'Milestone title', text: 'Placeholder: Figma shows the year only. Replace with the 2003 milestone.' },
+];
+
+// Row of a year in the stack, counted up from the current one: 0 now, 1 next, 2+ far, <0 past
+const depth = (d: number) => (d < 0 ? 'past' : d === 0 ? 'now' : d === 1 ? 'next' : 'far');
+---
+
+<section class="ad-tl" data-section="07-timeline" aria-roledescription="carousel" aria-labelledby="ad-tl-eyebrow">
+  <div class="ad-tl__glow" aria-hidden="true"></div>
+
+  <div class="ad-tl__stage" data-index="0">
+    <p class="ad-tl__label" data-reveal>
+      <img class="ad-tl__mark" src={m('logo-mark.svg')} alt="" width="22" height="19" />
+      <span id="ad-tl-eyebrow" class="ad-eyebrow">Timeline</span>
+    </p>
+
+    <!-- The big years are decorative: each year is also read out with its milestone -->
+    <div class="ad-tl__years" aria-hidden="true">
+      {milestones.map((ms, i) => (
+        <div class="ad-tl__year" data-depth={depth(i)} style={`--d: ${i}`}>
+          <div class="ad-tl__year-in">
+            <span class="ad-number-xl ad-tl__num ad-tl__num--now">{ms.year}</span>
+            <span class="ad-number-xl ad-tl__num ad-tl__num--next">{ms.year}</span>
+            <span class="ad-number-xl ad-tl__num ad-tl__num--far">{ms.year}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="ad-tl__texts" aria-live="polite" data-reveal>
+      {milestones.map((ms, i) => (
+        <div class:list={['ad-tl__text', { 'is-active': i === 0 }]} aria-hidden={i === 0 ? undefined : 'true'} inert={i === 0 ? undefined : true}>
+          <p class="ad-eyebrow ad-tl__eyebrow">Milestone</p>
+          <h3 class="ad-h3 ad-tl__title"><span class="ad-tl__sr">{ms.year}: </span>{ms.title}</h3>
+          <p class="ad-body-l ad-tl__body">{ms.text}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="ad-tl__controls" data-reveal>
+      <a class="ad-btn ad-btn--secondary ad-tl__btn" href="#">View Full Story</a>
+      <div class="ad-tl__nav">
+        <p class="ad-tl__counter"><span class="ad-counter ad-tl__current">01</span><span class="ad-body-xs ad-tl__total">/ {pad(milestones.length)}</span></p>
+        <button class="ad-tl__arrow" type="button" data-step="-1" aria-label="Previous milestone" disabled><img src={m('icon-prev.svg')} alt="" width="14" height="14" /></button>
+        <button class="ad-tl__arrow" type="button" data-step="1" aria-label="Next milestone"><img src={m('icon-next.svg')} alt="" width="14" height="14" /></button>
+      </div>
+    </div>
+  </div>
+</section>

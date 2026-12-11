@@ -1,0 +1,136 @@
+/* Global support (Figma 463:1222): dark, 954px tall at the 1680 frame. Everything sits on one
+   1680 × 954 stage (105em × 59.625em), positioned in Figma's px / 16. */
+.ad-global { position: relative; overflow: clip; background: var(--ad-bg-page); color: var(--ad-text-primary); }
+.ad-global__stage { position: relative; width: 105em; height: 59.625em; margin-inline: auto; }
+
+/* Ring: 980px, 36px from the top, 10% white hairline. The stroke draws in on reveal. */
+.ad-global__ring {
+  position: absolute; top: 2.25em; left: 50%; width: 61.25em; height: 61.25em; translate: -50% 0;
+  rotate: -90deg; overflow: visible; pointer-events: none;
+}
+.ad-global__ring circle {
+  fill: none; stroke: #fff; stroke-opacity: 0.1; stroke-width: 1; vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1; stroke-dashoffset: 0;
+}
+
+/* Heading: Figma "Section header · Center", 452px wide, 120px from the top */
+.ad-global__head {
+  position: absolute; z-index: 2; top: 7.5em; left: 50%; width: 28.25em; translate: -50% 0;
+  display: grid; gap: 1em; justify-items: center; text-align: center;
+}
+.ad-global__head > * { margin: 0; }
+.ad-global__eyebrow { color: var(--ad-gold-light); }
+.ad-global__title { white-space: nowrap; }
+.ad-global__desc { color: var(--ad-text-secondary); }
+.ad-global__hq { margin-right: 0.25em; } /* Figma has a double space after "Headquarters" */
+
+/* ---- Map: Figma's "World map · dots" box, 1494 × 685.7px at (74, 312.6). It is a size container:
+   the dots, pins and labels are placed in cqw (1cqw = 1% of the box's width), so they keep their
+   places at any size, including the phone layout below. ---- */
+.ad-global__map {
+  --h: 0.45897; /* box height / width (685.714 / 1494) */
+  position: absolute; z-index: 1; left: 4.625em; top: 19.54em; width: 93.375em; height: 42.857em;
+  container-type: inline-size;
+}
+.ad-global__dots {
+  /* Reveal: a soft-edged circle grows from the middle of the map (--r animated in motion.js) */
+  --r: 150%;
+  position: absolute; left: 1.5663cqw; top: 0.2396cqw; width: 97.309cqw; aspect-ratio: 1453.79 / 670.485;
+  -webkit-mask-image: radial-gradient(circle at 48% 35%, #000 var(--r), transparent calc(var(--r) + 18%));
+  mask-image: radial-gradient(circle at 48% 35%, #000 var(--r), transparent calc(var(--r) + 18%));
+}
+.ad-global__dots-img { width: 100%; height: 100%; }
+/* The same dots, lit: gold gradients shown only through the dots (the SVG is the mask; its own
+   top-to-bottom fade carries over) */
+.ad-global__lit {
+  position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask: var(--dots) center / 100% 100% no-repeat;
+  mask: var(--dots) center / 100% 100% no-repeat;
+}
+/* A glow round each pin (centres in % of the dots box), breathing slowly */
+.ad-global__lit--pins {
+  background:
+    radial-gradient(circle 9em at 16.78% 32.58%, rgba(171, 153, 129, 0.85), transparent),
+    radial-gradient(circle 9em at 47.94% 26.46%, rgba(171, 153, 129, 0.85), transparent),
+    radial-gradient(circle 9em at 78.77% 47.61%, rgba(171, 153, 129, 0.85), transparent);
+  opacity: 0.55; animation: ad-global-breathe 5s ease-in-out infinite alternate;
+}
+@keyframes ad-global-breathe { from { opacity: 0.35; } to { opacity: 0.75; } }
+/* Spotlight that follows the pointer (--mx / --my set in motion.js) */
+.ad-global__lit--cursor {
+  background: radial-gradient(circle 13em at var(--mx, -50%) var(--my, -50%), #d9bf98, rgba(171, 137, 92, 0.6) 40%, transparent 80%);
+  opacity: 0; transition: opacity 0.6s ease;
+}
+.ad-global__map.is-pointer .ad-global__lit--cursor { opacity: 1; }
+
+/* ---- Pins and labels ---- */
+.ad-global__regions { position: absolute; inset: 0; }
+.ad-global__pin {
+  position: absolute; left: calc(var(--x) * 1cqw); top: calc(var(--y) * var(--h) * 1cqw); width: 4.3507cqw; aspect-ratio: 65.333 / 56;
+}
+/* The pin itself is moved by motion.js (reveal), so hover lifts the image inside it */
+.ad-global__pin-img { position: relative; width: 100%; height: 100%; transition: translate 0.5s var(--ad-ease-out); }
+/* Pulse: two gold hairline rings spreading from the pin, out of step with each other */
+.ad-global__pulse {
+  position: absolute; left: 50%; top: 66%; width: 140%; aspect-ratio: 1; translate: -50% -50%;
+  border: 1px solid var(--ad-gold-light); border-radius: 50%; opacity: 0; pointer-events: none;
+  animation: ad-global-pulse 3.6s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+.ad-global__pulse--late { animation-delay: 1.8s; }
+.ad-global__region--emea .ad-global__pulse { animation-delay: 0.6s; }
+.ad-global__region--emea .ad-global__pulse--late { animation-delay: 2.4s; }
+.ad-global__region--apac .ad-global__pulse { animation-delay: 1.2s; }
+.ad-global__region--apac .ad-global__pulse--late { animation-delay: 3s; }
+@keyframes ad-global-pulse {
+  0% { scale: 0.3; opacity: 0; }
+  15% { opacity: 0.55; }
+  100% { scale: 1.6; opacity: 0; }
+}
+
+/* Label: Figma "Map label", black 85% glass pill */
+.ad-global__label {
+  position: absolute; left: calc(var(--lx) * 1cqw); top: calc(var(--ly) * var(--h) * 1cqw);
+  display: inline-flex; align-items: center; gap: 0.5em; padding: 0.5em 0.875em;
+  border: 1px solid var(--ad-border-subtle); border-radius: var(--ad-radius-full);
+  background: #000000d9; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+  color: inherit; text-decoration: none; white-space: nowrap;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+.ad-global__code { color: var(--ad-text-primary); }
+.ad-global__area { color: var(--ad-text-secondary); transition: color 0.3s ease; }
+.ad-global__dot { width: 0.2168em; height: 0.2168em; border-radius: 50%; background: var(--ad-gold); }
+.ad-global__label:hover, .ad-global__label:focus-visible { border-color: var(--ad-action-secondary-border-hover); background: #15120ee6; }
+.ad-global__label:hover .ad-global__area, .ad-global__label:focus-visible .ad-global__area { color: var(--ad-text-primary); }
+/* Hovering a label (or its pin) lifts the pin a little */
+.ad-global__region:hover .ad-global__pin-img, .ad-global__region:focus-within .ad-global__pin-img { translate: 0 -0.375em; }
+
+/* Bottom fade: 240px, transparent to black, over the map */
+.ad-global__fade {
+  position: absolute; z-index: 1; left: 50%; top: 44.6456em; width: 100vw; height: 15em; translate: -50% 0;
+  background: linear-gradient(#0000, #000); pointer-events: none;
+}
+
+/* ---- Phone / tablet: heading, then the map full-bleed (a little larger than the screen, clipped
+   at the sides), then the three labels as a centred list under it ---- */
+@media screen and (max-width: 991px) {
+  .ad-global__stage { width: auto; height: auto; padding: 5em var(--ad-margin) 4em; }
+  .ad-global__ring { top: 1.5em; width: min(36em, 140vw); height: min(36em, 140vw); }
+  .ad-global__head { position: relative; top: auto; left: auto; translate: none; width: auto; max-width: 28.25em; margin-inline: auto; }
+  .ad-global__title { white-space: normal; font-size: 2.5em; }
+  .ad-global__map { position: relative; left: auto; top: auto; height: auto; width: 130vw; margin: 2.5em 0 0 calc(50% - 65vw); }
+  .ad-global__regions {
+    position: relative; inset: auto; display: flex; flex-direction: column; align-items: center; gap: 0.75em;
+    padding-top: calc(var(--h) * 100cqw + 1.5em);
+  }
+  .ad-global__label { position: static; }
+  .ad-global__pin { width: 5cqw; }
+  .ad-global__fade { display: none; }
+}
+@media screen and (max-width: 479px) {
+  .ad-global__label { font-size: 0.875em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-global__lit--pins, .ad-global__pulse { animation: none; }
+  .ad-global__pulse { display: none; }
+}

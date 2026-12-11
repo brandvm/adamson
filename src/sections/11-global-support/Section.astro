@@ -1,0 +1,65 @@
+---
+// Global support · "Worldwide support" (Figma 463:1222). Dark section, 954px tall at the 1680
+// frame: a thin 980px ring behind a centred heading, then a dotted world map with three Adamson
+// pins (AMER, EMEA, APAC), each with a glass label. A gradient fades the map out at the bottom.
+//
+// The map box is Figma's "World map · dots" (1494 × 685.7px); pins, labels and the dots are placed
+// in % of it, so the whole map scales as one piece (and reflows on phones, see section.css).
+import './section.css';
+
+const base = import.meta.env.BASE_URL;
+const m = (f: string) => `${base}media/11-global-support/${f}`;
+
+// x/y: the pin's top-left in % of the map box (unitless). lx/ly: the label's top-left. side: which side of
+// the pin the label sits on (its slide-in direction).
+const regions = [
+  { key: 'amer', region: 'AMER', area: 'North and South America', x: 23.079, y: 28.289, lx: 5.7416, ly: 30.396, side: 'left' },
+  { key: 'emea', region: 'EMEA', area: 'Europe, Middle East and Africa', x: 46.044, y: 22.314, lx: 51.153, ly: 24.421, side: 'right' },
+  { key: 'apac', region: 'APAC', area: 'Asia Pacific', x: 76.041, y: 42.987, lx: 81.149, ly: 45.094, side: 'right' },
+];
+---
+
+<section class="ad-global" data-section="11-global-support" aria-labelledby="ad-global-title">
+  <div class="ad-global__stage">
+    <svg class="ad-global__ring" viewBox="0 0 980 980" aria-hidden="true">
+      <circle cx="490" cy="490" r="489.5" pathLength="1" />
+    </svg>
+
+    <header class="ad-global__head">
+      <p class="ad-eyebrow ad-global__eyebrow" data-reveal>Global company</p>
+      <h2 id="ad-global-title" class="ad-h2 ad-global__title" data-reveal>Worldwide support</h2>
+      <p class="ad-body-s ad-global__desc" data-reveal>
+        <span class="ad-global__hq">Headquarters</span> 1401 Scugog Line 6, Port Perry, Ontario, Canada
+      </p>
+    </header>
+
+    <div class="ad-global__map">
+      <!-- The dots, then the same dots lit gold: a soft glow round each pin (breathing) and a
+           spotlight that follows the pointer. Both are gradients masked by the dots SVG. -->
+      <div class="ad-global__dots" style={`--dots: url('${m('world-dots.svg')}')`} aria-hidden="true">
+        <img class="ad-global__dots-img" src={m('world-dots.svg')} alt="" width="1454" height="670" decoding="async" />
+        <div class="ad-global__lit ad-global__lit--pins"></div>
+        <div class="ad-global__lit ad-global__lit--cursor"></div>
+      </div>
+
+      <ul class="ad-global__regions">
+        {regions.map((r) => (
+          <li class:list={['ad-global__region', `ad-global__region--${r.key}`, `ad-global__region--${r.side}`]} style={`--x: ${r.x}; --y: ${r.y}; --lx: ${r.lx}; --ly: ${r.ly}`}>
+            <span class="ad-global__pin" aria-hidden="true">
+              <span class="ad-global__pulse"></span>
+              <span class="ad-global__pulse ad-global__pulse--late"></span>
+              <img class="ad-global__pin-img" src={m('pin.svg')} alt="" width="65" height="56" />
+            </span>
+            <a class="ad-global__label" href="#">
+              <span class="ad-eyebrow ad-global__code">{r.region}</span>
+              <span class="ad-global__dot" aria-hidden="true"></span>
+              <span class="ad-body-s ad-global__area">{r.area}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="ad-global__fade" aria-hidden="true"></div>
+  </div>
+</section>

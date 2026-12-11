@@ -1,0 +1,121 @@
+/* Timeline (Figma 463:969): black, 880px tall at the 1680 frame = 120px padding, a 640px stage,
+   120px padding. Positions in the stage are Figma px / 16, measured from the content's left edge
+   (68px in), so they scale and stay in the 1544px container. */
+.ad-tl {
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);   /* the year column */
+  --dur: 1s;
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: 7.5em 0; background: var(--ad-bg-page); color: var(--ad-text-primary);
+}
+
+/* Warm glow bottom right. Figma: a radial gradient centred at (1387, 804), its ellipse 900 × 1594px
+   turned 27.5°, gold 22% fading out at 60% of the radius. CSS can't turn a radial gradient, so
+   it's a turned box with the ellipse fitted to it (closest-side). */
+.ad-tl__glow {
+  position: absolute; z-index: -1; left: 82.56%; top: 91.34%;
+  width: 112.5em; height: 199.25em; translate: -50% -50%; rotate: 27.5deg;
+  background: radial-gradient(closest-side, rgba(139, 111, 76, 0.22), rgba(139, 111, 76, 0) 60%);
+  pointer-events: none;
+}
+
+.ad-tl__stage {
+  position: relative; width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); height: 40em; margin: 0 auto;
+  overflow: hidden; /* Figma clips the far year at the top edge */
+  touch-action: pan-y pinch-zoom;
+}
+
+/* ---- Label (logo mark + eyebrow): 45px down ---- */
+.ad-tl__label { position: absolute; z-index: 1; top: 2.8125em; left: 0; margin: 0; display: flex; align-items: center; gap: 0.75em; }
+.ad-tl__mark { width: 1.375em; height: auto; }
+.ad-tl__label .ad-eyebrow, .ad-tl__eyebrow { color: var(--ad-gold-light); }
+
+/* ---- Years ----
+   Every year is one absolutely placed row, its bottom on the stage's bottom when current (1984 in
+   Figma: 404 + 236 = 640). --d is its row counted up from the current one; each row is the line
+   height + 10px (246px) higher. Figma sets the far row (2003) 52px further right than the others. */
+.ad-tl__years { --step: 15.375em; --left: 8.9375em; --far-x: 3.25em; position: absolute; inset: 0; pointer-events: none; user-select: none; }
+.ad-tl__year {
+  position: absolute; left: var(--left); bottom: 0;
+  translate: 0 calc(var(--d) * var(--step) * -1);
+  transition: translate var(--dur) var(--ease);
+}
+.ad-tl__year[data-depth='far'] { translate: var(--far-x) calc(var(--d) * var(--step) * -1); }
+/* Past years leave through the bottom edge */
+.ad-tl__year[data-depth='past'] { translate: 0 calc(var(--step) * 0.6); }
+
+/* Inner wrapper: the scroll reveal moves this (GSAP transforms), the row above keeps CSS translate */
+.ad-tl__year-in { display: grid; }
+
+/* Three colourings of the same number stacked; the row's depth picks one, so moving between rows
+   cross-fades the colour. Each is a top-to-bottom gradient clipped to the glyphs. */
+.ad-tl__num {
+  grid-area: 1 / 1; display: block; white-space: nowrap;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  opacity: 0; transition: opacity 0.8s ease;
+}
+.ad-tl__num--now { background-image: linear-gradient(rgba(139, 111, 76, 0.5), #8b6f4c); }
+.ad-tl__num--next { background-image: linear-gradient(#1c1d1e, #5a5d60); }
+.ad-tl__num--far { background-image: linear-gradient(rgba(0, 0, 0, 0), #2a2b2c); }
+.ad-tl__year[data-depth='now'] .ad-tl__num--now { opacity: 1; }
+.ad-tl__year[data-depth='next'] .ad-tl__num--next { opacity: 0.5; }
+.ad-tl__year[data-depth='far'] .ad-tl__num--far { opacity: 0.4; }
+/* Leaving rows fade a little sooner so they don't linger on the way out */
+.ad-tl__year[data-depth='past'] .ad-tl__num { transition-duration: 0.5s; }
+
+/* ---- Milestone text: 949px in, 204px down, 444px wide ---- */
+.ad-tl__texts { position: absolute; top: 12.75em; left: 59.3125em; width: 27.75em; display: grid; }
+.ad-tl__text {
+  grid-area: 1 / 1; display: grid; gap: 1em; align-content: start; justify-items: start;
+  opacity: 0; translate: 0 -0.5em;
+  transition: opacity 0.35s ease, translate 0.35s ease;
+}
+.ad-tl__text.is-active {
+  opacity: 1; translate: 0 0;
+  transition: opacity 0.6s ease 0.3s, translate 0.9s var(--ad-ease-out) 0.3s;
+}
+/* An entering text rises from below; a leaving one drifts up (set above) */
+.ad-tl__text.is-entering { translate: 0 0.75em; transition: none; }
+.ad-tl__text > * { margin: 0; }
+.ad-tl__body { color: var(--ad-text-secondary); }
+.ad-tl__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- Controls: button under the text, counter + arrows on the right, all on the stage's bottom ---- */
+.ad-tl__controls { position: absolute; left: 59.3125em; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 2em; }
+.ad-tl__btn { margin-bottom: 0; }
+.ad-tl__nav { display: flex; align-items: center; gap: 1em; }
+.ad-tl__counter { display: flex; align-items: flex-end; gap: 0.25em; margin: 0; white-space: nowrap; }
+.ad-tl__current { display: inline-block; font-variant-numeric: tabular-nums; }
+.ad-tl__total { color: var(--ad-text-muted); }
+.ad-tl__arrow {
+  display: grid; place-items: center; width: 2.75em; aspect-ratio: 1; padding: 0; cursor: pointer; font-size: inherit; color: inherit;
+  border: 1px solid var(--ad-border); border-radius: var(--ad-radius-full);
+  background: var(--ad-action-secondary); backdrop-filter: blur(4.5px);
+  transition: background-color var(--ad-dur-fast) ease, border-color var(--ad-dur-fast) ease, opacity var(--ad-dur-fast) ease;
+}
+.ad-tl__arrow + .ad-tl__arrow { margin-left: -0.375em; } /* 10px apart */
+.ad-tl__arrow:hover:not(:disabled) { background: var(--ad-action-secondary-hover); border-color: var(--ad-action-secondary-border-hover); }
+.ad-tl__arrow:disabled { opacity: 0.4; cursor: default; }
+.ad-tl__arrow img { width: 0.875em; height: auto; transition: translate var(--ad-dur-fast) ease; }
+.ad-tl__arrow[data-step='-1']:hover:not(:disabled) img { translate: -0.125em 0; }
+.ad-tl__arrow[data-step='1']:hover:not(:disabled) img { translate: 0.125em 0; }
+
+/* ---- Phones and tablets: stacked. Years in a short window with the smaller number style ---- */
+@media (max-width: 991px) {
+  .ad-tl { padding: 5em 0; }
+  .ad-tl__glow { left: 90%; top: 95%; width: 50em; height: 88em; }
+  .ad-tl__stage { height: auto; display: flex; flex-direction: column; overflow: visible; }
+  .ad-tl__label { position: static; }
+  /* 96px numbers (line 75.5px): the step keeps Figma's ratio (246 / 236) */
+  .ad-tl__years { --step: 4.92em; --left: 0em; --far-x: 1em; position: relative; inset: auto; height: 11.5em; margin-top: 1.5em; overflow: hidden; }
+  .ad-tl__num { font-size: 6em; }
+  .ad-tl__texts { position: static; width: 100%; max-width: 36em; margin-top: 2em; }
+  .ad-tl__title { font-size: 2em; }
+  .ad-tl__body { font-size: 1em; }
+  .ad-tl__controls { position: static; margin-top: 2.5em; flex-wrap: wrap; align-items: center; gap: 1.5em; }
+}
+
+/* ---- Reduced motion: the arrows still step, instantly ---- */
+.ad-reduced .ad-tl__year, .ad-reduced .ad-tl__num, .ad-reduced .ad-tl__text { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ad-tl__year, .ad-tl__num, .ad-tl__text { transition: none !important; }
+}

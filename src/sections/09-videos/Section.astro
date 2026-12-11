@@ -1,0 +1,56 @@
+---
+// Featured videos · "Behind the Curtain" (Figma 463:1072). A dark section: the stacked section
+// header on the left (eyebrow, H2, description, View More Videos), a column of three video cards
+// on the right (Card / Video 489:241: thumbnail with a centred play button, then eyebrow, title,
+// credit and duration). Behind: Figma's smoky stage photo at 50% with its two shades, and the
+// "Lights" beams top right. Cards link to `#` for now: Figma asks whether each video opens in a
+// popup or goes to an article (to confirm).
+import './section.css';
+
+const base = import.meta.env.BASE_URL;
+const m = (f: string) => `${base}media/09-videos/${f}`;
+
+const videos = [
+  { img: 'linkin-park.webp', title: 'Linkin Park', credit: 'FOH engineers Ricki Cook & Bill Chase', duration: '4 m', iso: 'PT4M' },
+  { img: 'linkin-park-from-zero.webp', title: 'Linkin Park · From Zero World Tour', credit: 'FOH engineer Jim Ebdon', duration: '2 m 30 s', iso: 'PT2M30S' },
+  { img: 'imagine-dragons.webp', title: 'Imagine Dragons', credit: 'Systems Tech Liam Walker', duration: '2 m 30 s', iso: 'PT2M30S' },
+];
+---
+
+<section class="ad-videos" data-section="09-videos" aria-labelledby="ad-videos-title">
+  <div class="ad-videos__bg" aria-hidden="true">
+    <img class="ad-videos__smoke" src={m('stage-smoke.webp')} alt="" loading="lazy" decoding="async" />
+    <div class="ad-videos__shade"></div>
+  </div>
+  <img class="ad-videos__lights" src={m('lights.svg')} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+
+  <div class="ad-videos__inner">
+    <header class="ad-videos__head">
+      <p class="ad-eyebrow ad-videos__eyebrow" data-reveal>Featured videos</p>
+      <h2 id="ad-videos-title" class="ad-h2 ad-videos__title" data-reveal>Behind the Curtain</h2>
+      <p class="ad-body-s ad-videos__text" data-reveal>Real conversations with the people behind live productions, sharing their experience with Adamson Systems Engineering products.</p>
+      <a class="ad-btn ad-btn--secondary ad-videos__more" href="#" data-reveal>View More Videos</a>
+    </header>
+
+    <ul class="ad-videos__list">
+      {videos.map((v) => (
+        <li class="ad-videos__item" data-card>
+          <a class="ad-videos__card" href="#">
+            <div class="ad-videos__media">
+              <img class="ad-videos__thumb" src={m(v.img)} alt="" loading="lazy" decoding="async" />
+              <span class="ad-videos__play" aria-hidden="true">
+                <svg viewBox="0 0 18 18" width="18" height="18"><path d="M4.496 3.508v11l9-5.5-9-5.5Z" fill="currentColor" /></svg>
+              </span>
+            </div>
+            <div class="ad-videos__body">
+              <p class="ad-eyebrow ad-videos__card-eyebrow">Video</p>
+              <h3 class="ad-h5 ad-videos__card-title">{v.title}</h3>
+              <p class="ad-body-s ad-videos__credit">{v.credit}</p>
+              <p class="ad-body-s ad-videos__duration"><span class="ad-videos__sr">Duration </span><time datetime={v.iso}>{v.duration}</time></p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

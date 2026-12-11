@@ -1,0 +1,113 @@
+/* Footer (Figma 486:399): 1680 × 477. Black, 1px border/default on top; 80px top padding
+   (+36px row padding), 40px bottom; 80px between the top row and the legal row. */
+.ad-footer { position: relative; background: var(--ad-bg-page); color: var(--ad-text-primary); border-top: 1px solid var(--ad-border); padding: 5em 0 2.5em; }
+.ad-footer__inner { width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); margin: 0 auto; display: grid; gap: 5em; }
+.ad-footer p, .ad-footer address { margin: 0; font-style: normal; }
+
+/* ---- Top row: brand (340) · link columns · newsletter (344), spread with space-between ---- */
+.ad-footer__top { display: flex; justify-content: space-between; align-items: flex-start; padding-top: 2.25em; }
+.ad-footer__brand { width: 21.25em; display: grid; gap: 0.875em; justify-items: start; }
+.ad-footer__logo { display: flex; align-items: center; width: 7.0625em; aspect-ratio: 1; }  /* 113 square, as the Figma image */
+
+/* Logo "volume up" intro (from the POC's AdamsonLogo). It plays once when motion.js adds
+   .is-played; until then (and with no JS / reduced motion) the logo is simply shown.
+   1. The striped mark is revealed by a triangle anchored at its bottom-right corner that grows to
+      full size, so the stripes appear right to left like a volume ramp (1.6s).
+   2. ADAMSON slides in letter by letter inside each letter's own clip, timed so the N lands as the
+      mark finishes (0.9s per letter, 0.04s apart). Both on cubic-bezier(0.64, 0.05, 0, 1). */
+.ad-footer__logo-svg {
+  --ease: cubic-bezier(0.64, 0.05, 0, 1);
+  --mark-dur: 1.6s; --word-dur: 0.9s; --stagger: 0.04s; --slide: 0.35;
+  --word-delay: calc(var(--mark-dur) - var(--word-dur) - 6 * var(--stagger));
+  display: block; width: 100%; height: auto; overflow: visible; fill: #ac885d;
+}
+.ad-footer__logo-svg.is-waiting .ad-footer__logo-mark { clip-path: polygon(101% 101%, 101% 101%, 101% 101%); }
+.ad-footer__logo-svg.is-waiting .ad-footer__logo-letter { clip-path: inset(-2% 100% -2% 0); }
+.ad-footer__logo-svg.is-played .ad-footer__logo-mark { animation: ad-footer-volume var(--mark-dur) var(--ease) both; }
+.ad-footer__logo-svg.is-played .ad-footer__logo-letter {
+  animation: ad-footer-letter var(--word-dur) var(--ease) calc(var(--word-delay) + var(--i) * var(--stagger)) both;
+}
+@keyframes ad-footer-volume {
+  from { clip-path: polygon(101% 101%, 101% 101%, 101% 101%); }
+  to   { clip-path: polygon(50% -2%, -2% 101%, 101% 101%); }
+}
+@keyframes ad-footer-letter {
+  from { transform: translateX(calc(var(--w) * var(--slide) * -1)); clip-path: inset(-2% 100% -2% 0); }
+  to   { transform: translateX(0); clip-path: inset(-2% -2% -2% 0); }
+}
+.ad-footer__address { color: var(--ad-text-muted); }
+
+/* Column title: Figma "Label/Footer", 10/14, Medium, 40% tracking, accent gold */
+.ad-footer__label { font: 500 0.625em/1.4 var(--ad-font); letter-spacing: 0.4em; text-transform: uppercase; color: var(--ad-gold-light); }
+
+.ad-footer__nav { display: flex; gap: 4em; }
+.ad-footer__col { display: grid; gap: 0.75em; justify-items: start; }
+.ad-footer__list { display: grid; gap: 0.75em; justify-items: start; }
+.ad-footer__list .ad-footer__link { color: var(--ad-text-secondary); }
+
+/* Links: a fine underline draws in from the left and the text brightens to white */
+.ad-footer__link {
+  color: inherit; text-decoration: none; white-space: nowrap;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: color var(--ad-dur-fast) ease, background-size 0.4s var(--ad-ease-out);
+}
+.ad-footer__link:hover, .ad-footer__link:focus-visible { color: var(--ad-text-primary); background-size: 100% 1px; }
+
+/* ---- Newsletter + socials (344 wide, 40px apart) ---- */
+.ad-footer__aside { width: 21.5em; display: grid; gap: 2.5em; }
+.ad-footer__news { display: grid; gap: 1.5em; }
+.ad-footer__news-text { display: grid; gap: 0.75em; }
+.ad-footer__muted { color: var(--ad-text-muted); }
+
+/* Email field: 48px pill, 20px left / 5px right inset, the white Subscribe button (S, 36px) inside */
+.ad-footer__form {
+  display: flex; align-items: center; gap: 0.5em; height: 3em; padding: 0.3125em 0.3125em 0.3125em 1.25em;
+  border: 1px solid var(--ad-border); border-radius: var(--ad-radius-full);
+  transition: border-color var(--ad-dur-fast) ease;
+}
+.ad-footer__form:hover { border-color: #ffffff4d; }
+.ad-footer__form:focus-within { border-color: var(--ad-action-secondary-border-hover); }
+.ad-footer__input {
+  flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; outline: none;
+  color: var(--ad-text-primary); font-family: var(--ad-font);
+}
+.ad-footer__input::placeholder { color: var(--ad-text-muted); opacity: 1; }
+.ad-footer__submit { flex: none; }
+.ad-footer__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Social buttons: Figma "Social button", 44px round, action/secondary fill, border/default, 13px apart */
+.ad-footer__socials { display: flex; gap: 0.8125em; }
+.ad-footer__social {
+  display: flex; align-items: center; justify-content: center; width: 2.75em; height: 2.75em;
+  border: 1px solid var(--ad-border); border-radius: var(--ad-radius-full);
+  background: var(--ad-action-secondary); backdrop-filter: blur(var(--ad-blur-s));
+  transition: background-color var(--ad-dur-fast) ease, border-color var(--ad-dur-fast) ease;
+}
+.ad-footer__social img { width: 1.25em; height: 1.25em; transition: transform 0.4s var(--ad-ease-out); }
+.ad-footer__social:hover { background: var(--ad-action-secondary-hover); border-color: var(--ad-action-secondary-border-hover); }
+.ad-footer__social:hover img { transform: scale(1.08); }
+
+/* ---- Legal row: Body/XS, muted; the links are separated by " · " ---- */
+.ad-footer__bottom { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5em; color: var(--ad-text-muted); }
+.ad-footer__legal { display: flex; flex-wrap: wrap; }
+.ad-footer__legal li:not(:last-child)::after { content: '\00a0·\00a0'; }
+
+/* ---- Under 992px: brand, link columns (3 across), newsletter, then the legal row stacked ---- */
+@media screen and (max-width: 991px) {
+  .ad-footer { padding: 3.5em 0 2em; }
+  .ad-footer__inner { gap: 3em; }
+  .ad-footer__top { flex-direction: column; gap: 3em; padding-top: 0; }
+  .ad-footer__brand { width: auto; }
+  .ad-footer__logo { width: 5.5em; }
+  .ad-footer__nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 2.5em; width: 100%; }
+  .ad-footer__aside { width: 100%; max-width: 30em; }
+  .ad-footer__bottom { flex-direction: column; gap: 0.75em; }
+}
+@media screen and (max-width: 479px) {
+  .ad-footer__nav { grid-template-columns: repeat(3, 1fr); gap: 1.25em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-footer__logo-svg * { animation: none !important; clip-path: none !important; }
+  .ad-footer__link, .ad-footer__social, .ad-footer__social img, .ad-footer__form { transition: none; }
+}

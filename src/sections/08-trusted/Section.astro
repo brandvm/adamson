@@ -1,0 +1,91 @@
+---
+// Trusted by top engineers (Figma 463:1002). Section header (eyebrow, H2, "User Recommendations"
+// button), then one row: a tall photo testimonial on the left (648 of 1520px) and a 2 × 2 grid on
+// the right (856px): a "27 FOH" stat card with overlapping avatars and three quote cards
+// (Figma component "Card / Quote" 489:308; the last one has no Watch Video button).
+import './section.css';
+
+const base = import.meta.env.BASE_URL;
+const m = (f: string) => `${base}media/08-trusted/${f}`;
+
+const feature = {
+  quote: 'The best delivery of high-mid I hear today.',
+  name: 'Paul (PAB) Boothroyd',
+  role: 'FOH — Paul McCartney, AC/DC',
+};
+
+const quotes = [
+  { quote: 'The low end capabilities from the flown rig and flown subs were about as big as I’ve heard.', name: 'Chris Rabold', role: 'FOH — Lady Gaga', video: true },
+  { quote: 'The high end of this PA is one of the clearest and smoothest I’ve ever heard.', name: 'Demetrius Moore', role: 'FOH — Drake', video: true },
+  { quote: 'The clarity is impeccable. I rank it number one.', name: 'Kyle Hamilton', role: 'FOH — Pharrell Williams, Rihanna', video: false },
+];
+
+// Avatar order as in Figma (the 4th repeats the 2nd)
+const avatars = ['avatar-1.webp', 'avatar-2.webp', 'avatar-3.webp', 'avatar-2.webp'];
+
+// Gold quote mark (Figma vector, 26 × 31)
+const mark = '<svg viewBox="0 0 26 31" aria-hidden="true" focusable="false"><path d="M0 0H11.3121V11.107H6.33713L8.52847 31H2.96128L0 9.7717V0ZM14.6879 0H26V11.107H21.0251L23.2164 31H17.6492L14.6879 9.7717V0Z" fill="currentColor"/></svg>';
+---
+
+<section class="ad-trust" data-section="08-trusted" aria-labelledby="ad-trust-title">
+  <div class="ad-trust__inner">
+    <header class="ad-trust__head">
+      <div class="ad-trust__heading">
+        <p class="ad-eyebrow ad-trust__eyebrow" data-reveal>User recommendations</p>
+        <h2 id="ad-trust-title" class="ad-h2 ad-trust__title" data-reveal>Trusted by top engineers</h2>
+      </div>
+      <a class="ad-btn ad-btn--secondary ad-trust__action" href="#" data-reveal>User Recommendations</a>
+    </header>
+
+    <div class="ad-trust__row">
+      <!-- Feature: photo testimonial -->
+      <figure class="ad-trust__card ad-trust__feature" data-reveal>
+        <div class="ad-trust__media" aria-hidden="true">
+          <div class="ad-trust__zoom"><img class="ad-trust__photo" src={m('pab-boothroyd.webp')} alt="" width="1200" height="801" loading="lazy" decoding="async" /></div>
+        </div>
+        <div class="ad-trust__shade" aria-hidden="true"></div>
+        <div class="ad-trust__feature-body">
+          <span class="ad-trust__mark" set:html={mark} />
+          <blockquote class="ad-trust__feature-quote"><p class="ad-h4">{feature.quote}</p></blockquote>
+          <figcaption class="ad-trust__foot">
+            <span class="ad-trust__who">
+              <span class="ad-body-s-strong ad-trust__name">{feature.name}</span>
+              <span class="ad-body-s ad-trust__role">{feature.role}</span>
+            </span>
+            <a class="ad-btn ad-btn--secondary ad-trust__btn" href="#">Watch Video<span class="ad-trust__sr"> from {feature.name}</span></a>
+          </figcaption>
+        </div>
+      </figure>
+
+      <div class="ad-trust__grid">
+        <!-- Stat -->
+        <div class="ad-trust__card ad-trust__stat" data-reveal>
+          <ul class="ad-trust__avatars" aria-hidden="true">
+            {avatars.map((a) => (
+              <li class="ad-trust__avatar"><img src={m(a)} alt="" width="52" height="52" loading="lazy" decoding="async" /></li>
+            ))}
+          </ul>
+          <p class="ad-trust__stat-text">
+            <span class="ad-h4 ad-trust__stat-num"><span class="ad-trust__count" data-count="27">27</span> FOH</span>
+            <span class="ad-trust__stat-label">engineers and production managers</span>
+          </p>
+        </div>
+
+        <!-- Quotes (Card / Quote) -->
+        {quotes.map((q) => (
+          <figure class="ad-trust__card ad-trust__quote" data-reveal>
+            <span class="ad-trust__mark" set:html={mark} />
+            <blockquote class="ad-trust__quote-text"><p class="ad-quote">{q.quote}</p></blockquote>
+            <figcaption class="ad-trust__foot">
+              <span class="ad-trust__who">
+                <span class="ad-body-s-strong ad-trust__name">{q.name}</span>
+                <span class="ad-body-s ad-trust__role">{q.role}</span>
+              </span>
+              {q.video && <a class="ad-btn ad-btn--secondary ad-trust__btn" href="#">Watch Video<span class="ad-trust__sr"> from {q.name}</span></a>}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

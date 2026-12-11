@@ -1,0 +1,84 @@
+/* News · "Making Waves" (Figma 463:1137): light section, 120px top and bottom, 64px header → cards. */
+.ad-news { position: relative; background: #fff; color: #000; padding: 7.5em 0; }
+.ad-news__inner { width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); margin: 0 auto; display: grid; gap: 4em; }
+
+/* ---- Section header (Row layout): heading left, button right, bottom-aligned ---- */
+.ad-news__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2em; }
+.ad-news__heading { display: grid; gap: 1em; justify-items: start; }
+.ad-news__heading > * { margin: 0; }
+.ad-news__eyebrow { color: var(--ad-gold); }
+.ad-news__title { color: #000; }
+/* Button / Secondary, S, on a light surface: clear fill, #00000024 border, 5px glass blur */
+.ad-news__all {
+  color: #000; background: transparent; border-color: #00000024; backdrop-filter: blur(5px);
+}
+.ad-news__all:hover { background: #9d896f1a; border-color: var(--ad-action-secondary-border-hover); }
+
+/* ---- Cards: three 504px squares, 16px apart (flex so they share the content width) ---- */
+.ad-news__row { display: flex; gap: 1em; }
+.ad-news__item { flex: 1 1 0; min-width: 0; }
+.ad-news__card { display: grid; gap: 1em; color: inherit; text-decoration: none; }
+.ad-news__card:focus-visible { outline-offset: 4px; border-radius: var(--ad-radius-lg); }
+
+.ad-news__media {
+  position: relative; aspect-ratio: 1; overflow: hidden; isolation: isolate;
+  display: flex; align-items: flex-end; padding: 2em;
+  border-radius: var(--ad-radius-lg); background: #000; color: #fff;
+}
+/* Two layers so the scroll-in settle (GSAP, on .ad-news__zoom) and the hover zoom
+   (CSS, on the img) never fight over the same transform */
+.ad-news__zoom { position: absolute; inset: 0; z-index: -2; }
+.ad-news__img {
+  width: 100%; height: 100%; max-width: none; object-fit: cover;
+  transition: scale 1.2s var(--ad-ease-out);
+}
+/* Figma: transparent from 35% down to #000000d1 at the bottom */
+.ad-news__shade {
+  position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, #0000 35%, #000000d1 100%);
+  transition: opacity 0.6s ease;
+}
+/* 440px at 32px; plain wrap (not the global balance) so titles break as in Figma */
+.ad-news__card-title { position: relative; margin: 0; max-width: 13.75em; text-wrap: wrap; }
+
+/* Author (28px ringed Adamson mark + name) left, date right */
+.ad-news__meta { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+.ad-news__author { display: flex; align-items: center; gap: 0.625em; }
+.ad-news__avatar {
+  display: grid; place-items: center; width: 1.75em; height: 1.75em; flex: none;
+  border: 1px solid #00000024; border-radius: var(--ad-radius-full);
+  transition: border-color var(--ad-dur-fast) ease;
+}
+.ad-news__avatar img { width: 0.8125em; height: auto; }
+.ad-news__date { color: #686b6d; white-space: nowrap; }
+
+/* Hover / focus: the photo slowly pushes in, the shade lifts slightly, the avatar ring turns gold */
+@media (hover: hover) {
+  .ad-news__card:hover .ad-news__img { scale: 1.06; }
+  .ad-news__card:hover .ad-news__avatar { border-color: var(--ad-gold-light); }
+}
+.ad-news__card:focus-visible .ad-news__img { scale: 1.06; }
+
+/* ---- Phones and tablets: header stacks, cards become a swipeable row ---- */
+@media (max-width: 991px) {
+  .ad-news { padding: 5em 0; }
+  .ad-news__inner { gap: 2.5em; }
+  .ad-news__head { flex-direction: column; align-items: flex-start; gap: 1.5em; }
+  .ad-news__title { font-size: 3.5em; }
+  .ad-news__row {
+    /* full-bleed scroller, content still lines up with the margin */
+    margin-inline: calc(-1 * var(--ad-margin)); padding-inline: var(--ad-margin);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--ad-margin);
+    scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .ad-news__row::-webkit-scrollbar { display: none; }
+  .ad-news__item { flex: 0 0 min(82vw, 26em); scroll-snap-align: start; }
+  .ad-news__media { padding: 1.5em; }
+  .ad-news__card-title { font-size: 1.5em; } /* H5 size on small screens */
+}
+
+/* ---- Reduced motion: no zoom ---- */
+.ad-reduced .ad-news__img { transition: none; scale: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ad-news__img { transition: none; scale: none !important; }
+}

@@ -1,0 +1,57 @@
+/* Let's connect (Figma 505:770): 1680 × 996 frame. Everything is placed from the Figma coordinates
+   (px / 16 → em). Horizontal sizes are % of the section so the photo and the hang cut-out always
+   line up; vertical positions are em. */
+.ad-connect { position: relative; height: 62.25em; overflow: hidden; isolation: isolate; background: #000; color: var(--ad-text-primary); }
+
+/* ---- Photo: 1682 × 1122 at (-0.36, -49); gold hue + a fade to 70% black ---- */
+.ad-connect__photo { position: absolute; left: -0.0214%; top: -3.0625em; width: 100.1376%; aspect-ratio: 1682.32 / 1121.68; will-change: transform; }
+.ad-connect__photo img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.ad-connect__photo::before { content: ''; position: absolute; inset: 0; background: #8b6f4c; mix-blend-mode: hue; }
+.ad-connect__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.7)); }
+
+/* ---- Wordmark "ADAMSON": 1684.6 × 284 sitting on the bottom edge (bottom -6px). Figma stacks it
+   three times: white soft-light, #564E81 at 20%, white soft-light. Drawn as masks so the blend
+   modes act on the photo underneath; the three are siblings (a wrapper would isolate the blend). ---- */
+.ad-connect__word {
+  position: absolute; left: -0.2679%; bottom: -0.375em; width: 100.2679%; aspect-ratio: 1684.59 / 284.046;
+  -webkit-mask: var(--ad-connect-word) center / 100% 100% no-repeat; mask: var(--ad-connect-word) center / 100% 100% no-repeat;
+}
+.ad-connect__word--soft { background: #fff; mix-blend-mode: soft-light; }
+.ad-connect__word--tint { background: rgba(86, 78, 129, 0.2); }
+
+/* ---- Black over the top of the photo (Figma's flipped fade: black to 15%, then clear) ---- */
+.ad-connect__fade-top { position: absolute; left: 0; right: 0; top: -0.2917em; height: 58.9167em; background: linear-gradient(#000 15%, transparent); }
+
+/* ---- The hang: a second copy of the photo, masked to the line array (Figma's "Subtract", 1680 × 879
+   from the photo's top-left), so the hang stands above the top fade ---- */
+.ad-connect__photo--hang {
+  -webkit-mask: var(--ad-connect-hang) 0 0 / 99.8834% 78.3307% no-repeat; mask: var(--ad-connect-hang) 0 0 / 99.8834% 78.3307% no-repeat;
+}
+
+/* ---- Bottom fade: 513px from y 603, clear → black at 85% ---- */
+.ad-connect__fade-bottom { position: absolute; left: 0; right: 0; top: 37.7083em; height: 32.0833em; background: linear-gradient(transparent, #000 85%); }
+
+/* ---- Copy: centred stack from y 80, 28px apart ---- */
+.ad-connect__copy { position: relative; z-index: 1; padding-top: 5em; display: flex; flex-direction: column; align-items: center; gap: 1.75em; text-align: center; }
+.ad-connect__copy > * { margin: 0; }
+.ad-connect__mark { display: block; width: 4.0833em; height: 3.7917em; } /* the mark is 65 × 56 in a 61px-tall group */
+.ad-connect__mark img { width: 100%; height: auto; }
+.ad-connect__text { color: var(--ad-text-secondary); }
+
+/* ---- Phones and tablets: a shorter frame; the photo is wider than the screen, showing the
+   right-hand hang over the stage ---- */
+@media (max-width: 991px) {
+  .ad-connect { height: 46em; }
+  .ad-connect__copy { padding: 5em var(--ad-margin) 0; }
+  .ad-connect__title { font-size: 2.5em; }
+  .ad-connect__photo { top: 14em; left: min(0%, 100% - 55em); width: max(60em, 100%); } /* keeps the right-hand hang in view */
+  .ad-connect__fade-top { top: 14em; height: 30em; }
+  /* the hang's top would show as a hard edge here (on desktop it's above the frame): fade it in */
+  .ad-connect__photo--hang {
+    -webkit-mask: var(--ad-connect-hang) 0 0 / 99.8834% 78.3307% no-repeat, linear-gradient(transparent, #000 10em);
+    -webkit-mask-composite: source-in;
+    mask: var(--ad-connect-hang) 0 0 / 99.8834% 78.3307% no-repeat intersect, linear-gradient(transparent, #000 10em);
+  }
+  .ad-connect__fade-bottom { top: 31em; height: 16em; }
+  .ad-connect__word { left: 0; width: 100%; bottom: 0; }
+}

@@ -1,0 +1,52 @@
+---
+// News · "Making Waves" (Figma 463:1137). A light section: section header (eyebrow, H1 title,
+// "All News" button bottom-right), then three square news cards (Card / News 489:149) in a row.
+// Each card is one link: the photo with a dark gradient and the title over it, then the author
+// and date below. Under 992px the cards become a swipeable row (scroll-snap).
+import './section.css';
+
+const base = import.meta.env.BASE_URL;
+const m = (f: string) => `${base}media/10-news/${f}`;
+
+// Date format from the Figma component: Mon D, YYYY. `datetime` is the machine-readable date.
+const posts = [
+  { title: 'Fall 2026 Software & Firmware Updates', img: 'software-firmware.webp', author: 'Adamson', date: 'Oct 15, 2026', datetime: '2026-10-15' },
+  { title: 'Adamson Powers Historic Warsaw Theatre in Brooklyn', img: 'warsaw-theatre.webp', author: 'Adamson', date: 'Dec 8, 2025', datetime: '2025-12-08' },
+  { title: 'D-Block Europe’s PTSD2 Arena Tour', img: 'd-block-europe.webp', author: 'Adamson', date: 'Mar 25, 2026', datetime: '2026-03-25' },
+];
+---
+
+<section class="ad-news" data-section="10-news" data-theme="light" aria-labelledby="ad-news-title">
+  <div class="ad-news__inner">
+    <header class="ad-news__head">
+      <div class="ad-news__heading">
+        <p class="ad-eyebrow ad-news__eyebrow" data-reveal>News</p>
+        <h2 id="ad-news-title" class="ad-h1 ad-news__title" data-reveal>Making Waves</h2>
+      </div>
+      <a class="ad-btn ad-news__all" href="#" data-reveal>All News</a>
+    </header>
+
+    <ul class="ad-news__row">
+      {posts.map((p) => (
+        <li class="ad-news__item" data-card>
+          <a class="ad-news__card" href="#">
+            <div class="ad-news__media">
+              <div class="ad-news__zoom" aria-hidden="true">
+                <img class="ad-news__img" src={m(p.img)} alt="" width="504" height="504" loading="lazy" decoding="async" />
+              </div>
+              <div class="ad-news__shade" aria-hidden="true"></div>
+              <h3 class="ad-h4 ad-news__card-title">{p.title}</h3>
+            </div>
+            <div class="ad-news__meta">
+              <span class="ad-news__author">
+                <span class="ad-news__avatar" aria-hidden="true"><img src={m('adamson-mark.svg')} alt="" width="13" height="11" /></span>
+                <span class="ad-body-s-strong">{p.author}</span>
+              </span>
+              <time class="ad-body-xs ad-news__date" datetime={p.datetime}>{p.date}</time>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
