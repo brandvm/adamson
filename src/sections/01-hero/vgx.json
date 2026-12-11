@@ -1,0 +1,29 @@
+{
+  "source": "VGx Animation - 20260524 - Trim A.mp4",
+  "fps": 30,
+  "faceFrame": 310,
+  "introSeconds": 10.367,
+  "scrubSeconds": 4.467,
+  "width": 2560,
+  "height": 1440,
+  "sizes": [
+    {
+      "height": 2160,
+      "width": 3840,
+      "intro": "intro-2160.mp4",
+      "scrub": "scrub-2160.mp4"
+    },
+    {
+      "height": 1440,
+      "width": 2560,
+      "intro": "intro-1440.mp4",
+      "scrub": "scrub-1440.mp4"
+    },
+    {
+      "height": 1080,
+      "width": 1920,
+      "intro": "intro-1080.mp4",
+      "scrub": "scrub-1080.mp4"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+/* Hero: VGx preloader + scroll-driven video (see Section.astro for the sequence). */
+
+.ad-hero { position: relative; height: calc(var(--ad-hero-len) * 100vh); background: #000; }
+.ad-hero__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: #000; container-type: size; }
+.ad-hero__layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ad-hero__scrub { visibility: hidden; }
+.ad-hero__scrub.is-ready { visibility: visible; }
+.ad-hero__intro { display: none; }
+.ad-intro-play .ad-hero__intro { display: block; }
+.ad-intro-play .ad-hero__poster { visibility: hidden; }
+
+/* ---- Hero content over the video. Fades and lifts away over the first part of the scroll (--out 0→1) ---- */
+.ad-hero__over { position: absolute; inset: 0; opacity: calc(1 - var(--out, 0)); }
+.ad-hero__over.is-gone { visibility: hidden; }
+.ad-intro-play .ad-hero [data-in] { opacity: 0; }
+.ad-hero__bottom, .ad-hero__wordmark { translate: 0 calc(var(--out, 0) * -3em); }
+.ad-hero__shade { position: absolute; inset: auto 0 0; height: 46%; background: linear-gradient(to top, #000 12%, transparent); }
+
+/* Same box as the video (16:9, covering the stage), so the driver's outline lands on the driver */
+.ad-hero__cover {
+  position: absolute; left: 50%; top: 50%; width: max(100cqw, 177.78cqh); aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%); clip-path: var(--ad-hero-driver);
+}
+/* Figma hero wordmark (ADAMSON outline, 1640 × 276.5 at 1680), under the header */
+.ad-hero__wordmark {
+  position: absolute; left: 0; right: 0; top: calc((100% - 100cqh) / 2 + 7.25em); margin-inline: auto;
+  width: min(102.5em, 100cqw - 2.5em); aspect-ratio: 1640 / 276.527;
+  opacity: calc(1 - var(--out, 0) * 7);   /* gone early in the scroll */
+}
+.ad-hero__wordmark img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  -webkit-mask: var(--ad-hero-mask) top / 100% 100% no-repeat; mask: var(--ad-hero-mask) top / 100% 100% no-repeat;
+}
+
+.ad-hero__bottom { position: absolute; inset: auto 0 0; bottom: calc(100cqh - 100svh); }
+.ad-hero__content { width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); margin: 0 auto 3em; display: grid; justify-items: start; gap: 0.75em; }
+.ad-hero__content > * { max-width: 25em; }
+.ad-hero__title { margin: 0; font: 400 1.5em/1.32 var(--ad-font); letter-spacing: -0.024em; }
+.ad-hero__line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.ad-hero__line > span { display: block; }
+.ad-hero__text { margin: 0; font: 300 1em/1.4 var(--ad-font); color: rgba(255, 255, 255, 0.48); }
+.ad-hero__buttons { display: flex; flex-wrap: wrap; gap: 1em; margin-top: 0.75em; }
+
+/* Heard At strip (Figma 627:4925) */
+.ad-hero__proof { border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.ad-hero__proof-row { width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); margin-inline: auto; display: flex; align-items: center; gap: 2em; padding-block: 1.5em; }
+.ad-hero__proof h2 { flex: none; margin: 0; color: var(--ad-gold-light); }
+.ad-hero__track {
+  flex: 1; min-width: 0; overflow: hidden;
+  -webkit-mask: linear-gradient(to right, transparent, #000 8.9375em, #000 calc(100% - 8.9375em), transparent);
+  mask: linear-gradient(to right, transparent, #000 8.9375em, #000 calc(100% - 8.9375em), transparent);
+}
+.ad-hero__track ul { display: flex; gap: 1em; width: max-content; animation: ad-hero-marquee 48s linear infinite; }
+.ad-hero__track:hover ul { animation-play-state: paused; }
+.ad-hero__track li {
+  display: flex; align-items: center; gap: 0.7692em; padding: 0.1538em 0.1538em 0.1538em 0.9231em;
+  border-radius: 1.8462em; background: var(--ad-bg-raised); white-space: nowrap;
+  font: 400 0.8125em/1 var(--ad-font); color: rgba(255, 255, 255, 0.48);
+}
+.ad-hero__track li span { padding: 0.1538em 0.4615em; border-radius: 1.8462em; background: #000; font-weight: 300; }
+@keyframes ad-hero-marquee { to { transform: translateX(calc(-50% - 0.5em)); } }
+
+/* ---- Header: hidden during the intro; motion.js brings it in with the hero ---- */
+.ad-intro-play .ad-header__bar { opacity: 0; }
+.ad-intro-play .ad-header { pointer-events: none; }
+
+/* ---- Scroll is locked while the intro plays ---- */
+html.ad-intro-play, html.ad-intro-play body { overflow: hidden; height: 100%; overscroll-behavior: none; }
+
+/* ---- Preloader ---- */
+.ad-hero__preloader { display: none; position: fixed; inset: 0; z-index: 140; overflow: hidden; color: #fff; background: #000; }
+.ad-intro-play .ad-hero__preloader { display: block; }
+.ad-hero__preloader.is-unzipping { background: none; }
+.ad-hero__zip { position: absolute; left: 0; top: 0; height: 100%; visibility: hidden; will-change: transform; }
+.ad-hero__zip-cover, .ad-hero__zip-rim { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.ad-hero__zip-cover { background: #000; }
+.ad-hero__zip-still { position: absolute; left: 0; top: 0; height: 100%; width: 100vw; display: grid; place-items: center; will-change: transform; }
+/* Light at the point of the opening; under the cover, so it only shows through the gap */
+.ad-hero__zip-glow {
+  position: absolute; top: 50%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; opacity: 0;
+  background: radial-gradient(closest-side, #fff6e2 0, #f3d9a4 5%, rgba(206, 158, 88, 0.9) 15%, rgba(168, 122, 66, 0.7) 32%, rgba(132, 96, 54, 0.5) 52%, rgba(110, 80, 46, 0.34) 64%, transparent);
+}
+.ad-hero__zip-rim path { fill: none; stroke: url(#ad-hero-zip-rim); stroke-width: 1.5px; }
+.ad-hero__zip-rim .soft { stroke-width: 7px; opacity: 0.35; filter: blur(5px); }
+.ad-hero__zip-line {
+  position: absolute; top: calc(50% - 1px); height: 2px; border-radius: 2px; transform-origin: 0 50%;
+  background: linear-gradient(to right, #fff6e2, #e3bd7c 22%, rgba(171, 124, 66, 0.75) 60%, transparent);
+  box-shadow: 0 0 0.75em rgba(227, 189, 124, 0.55);
+}
+.ad-hero__center { position: absolute; inset: 0; display: grid; place-items: center; }
+.ad-hero .ad-hero__logo > svg { width: min(18.75em, 56vw) !important; max-width: none; }   /* 300px at the 1680 frame */
+
+/* Figma "Title": Outfit 400, 128px (8em), line-height 1, −3% tracking, uppercase */
+.ad-hero__words, .ad-hero__zip-word { font: 400 min(8em, 14.5vw)/1 var(--ad-font); letter-spacing: -0.03em; text-transform: uppercase; white-space: nowrap; }
+.ad-hero__words .ad-hero__word { grid-area: 1 / 1; will-change: transform, opacity; }
+.ad-hero__preloader .ad-hero__l { display: inline-block; will-change: transform, opacity; }
+
+/* ---- Skip / Replay ---- */
+.ad-hero__intro-btn {
+  position: fixed; right: max(var(--ad-margin), (100vw - var(--ad-container)) / 2); bottom: 6.25em; z-index: 150;
+  padding: 0; border-radius: var(--ad-radius-full); cursor: pointer;
+  border: 1px solid rgba(171, 153, 129, 0.35); background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(6px); color: var(--ad-gold-light);
+  font: 400 0.6875em/1 var(--ad-font); letter-spacing: 0.24em; text-transform: uppercase;
+  transition: opacity var(--ad-dur-base) ease;
+}
+.ad-hero__intro-btn span { display: block; padding: 0.9em 1.4em 0.9em 1.64em; }
+.ad-hero__intro-btn:hover { border-color: var(--ad-gold-light); }
+.ad-hero__intro-btn.is-away { opacity: 0; pointer-events: none; }
+.ad-hero__when-play, .ad-intro-play .ad-hero__when-done { display: none !important; }
+.ad-intro-play .ad-hero__when-play { display: block !important; }
+
+/* ---- Portrait phones: show more of the frame's width, fade top and bottom into black ---- */
+@media (max-aspect-ratio: 3/4) {
+  .ad-hero__layer {
+    inset: 40% auto auto 50%; width: 190vw; height: auto; aspect-ratio: 16 / 9; transform: translate(-50%, -50%);
+    -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  }
+}
+/* the video is no longer a full cover here, so the outline doesn't apply */
+@media (max-aspect-ratio: 3/4) { .ad-hero__cover { clip-path: none; } }
+@media (max-width: 991px) {
+  .ad-hero__wordmark { top: calc((100% - 100cqh) / 2 + 5.5em); }
+  .ad-hero__content { margin-bottom: 1.5em; }
+  .ad-hero__proof-row { flex-direction: column; align-items: stretch; gap: 0.75em; padding-block: 1.25em; }
+  .ad-hero__track {
+    -webkit-mask: linear-gradient(to right, transparent, #000 3em, #000 calc(100% - 3em), transparent);
+    mask: linear-gradient(to right, transparent, #000 3em, #000 calc(100% - 3em), transparent);
+  }
+  .ad-hero__intro-btn { right: auto; left: 50%; transform: translateX(-50%); bottom: auto; top: 5.25em; }
+}
+
+/* ---- Reduced motion: the face-on still and the hero, no scrubbing ---- */
+.ad-reduced .ad-hero { height: 100vh; }
+.ad-reduced .ad-hero__scrub, .ad-reduced .ad-hero__intro-btn { display: none; }
+.ad-reduced .ad-hero__track ul { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ad-hero { height: 100vh; }
+  .ad-hero__scrub, .ad-hero__intro-btn { display: none; }
+  .ad-hero__track ul { animation: none; }
+}
+
+/* ---- Adamson logo intro (component: src/components/AdamsonLogo.astro) ---- */
+.adamson-logo {
+  --ease: cubic-bezier(0.64, 0.05, 0, 1);
+  --mark-dur: 1.6s;
+  --word-dur: 0.9s;       /* each letter */
+  --stagger: 0.04s;       /* gap between letters, left to right */
+  /* start the name so its last letter (N, index 6) lands exactly as the mark finishes */
+  --word-delay: calc(var(--mark-dur) - var(--word-dur) - 6 * var(--stagger));
+  --slide: 0.35;          /* how far each letter travels, as a fraction of its width */
+  display: block; height: auto; max-width: 100%; overflow: visible;
+  fill: var(--logo-color);
+}
+
+/* 1 ── volume up: a triangle the same shape as the mark, anchored at its bottom-right
+   corner, grows from nothing to full size. Percentages are of the mark's own box. */
+.adamson-logo.is-animated .mark {
+  animation: adamson-volume var(--mark-dur) var(--ease) both;
+}
+@keyframes adamson-volume {
+  from { clip-path: polygon(101% 101%, 101% 101%, 101% 101%); }
+  to   { clip-path: polygon(50% -2%, -2% 101%, 101% 101%); }
+}
+
+/* 2 ── the name: each letter slides in from the left inside its own mask, left to right */
+.adamson-logo.is-animated .letter {
+  animation: adamson-letter var(--word-dur) var(--ease) calc(var(--word-delay) + var(--i) * var(--stagger)) both;
+}
+/* short slide + a left-to-right wipe on the letter itself, so it still starts fully hidden */
+@keyframes adamson-letter {
+  from { transform: translateX(calc(var(--w) * var(--slide) * -1)); clip-path: inset(-2% 100% -2% 0); }
+  to   { transform: translateX(0);                                   clip-path: inset(-2% -2% -2% 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adamson-logo.is-animated .mark, .adamson-logo.is-animated .letter { animation: none; }
+}
