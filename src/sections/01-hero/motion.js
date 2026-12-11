@@ -118,19 +118,12 @@ export default function init(root, { ScrollTrigger, lenis, reduced }) {
       a.pause();
       return a;
     });
-    // The wordmark's cut-out steps through the driver's masks, one per step of the last second
-    const cover = $('.ad-hero__cover');
-    if (getComputedStyle(cover).maskImage !== 'none' || getComputedStyle(cover).webkitMaskImage !== 'none') {
-      const { count, startsMs, clipMs } = JSON.parse(cover.dataset.masks);
-      const scale = end / clipMs, from = startsMs[0] * scale, span = end - from;
-      const frames = startsMs.map((t, k) => {
-        const pos = `0 ${((k / (count - 1)) * 100).toFixed(4)}%`;
-        return { maskPosition: pos, webkitMaskPosition: pos, offset: (t * scale - from) / span, easing: 'steps(1, end)' };
-      });
-      frames.push({ ...frames.at(-1), offset: 1 });
-      const steps = cover.animate(frames, { duration: span, delay: from, fill: 'both' });
-      steps.pause();
-      parts.push(steps);
+    // The wordmark's cut-out follows the driver as it settles
+    const cover = $('.ad-hero__cover'), cutMs = Number(cover.dataset.cutsMs);
+    if (getComputedStyle(cover).clipPath !== 'none') {
+      const follow = cover.animate({ clipPath: JSON.parse(cover.dataset.cuts) }, { duration: cutMs, delay: end - cutMs, fill: 'both' });
+      follow.pause();
+      parts.push(follow);
     }
     const now = () => introV.currentTime * 1000;
     introV.addEventListener('playing', () => parts.forEach((p) => { p.currentTime = now(); p.play(); }));
