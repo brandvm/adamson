@@ -3,8 +3,8 @@
 //   node scripts/encode-vgx.mjs "/path/to/VGx Animation - 20260524 - Trim A.mp4"
 //
 // Output in public/media/01-hero/vgx/, one set per size (2160 = 4K, 1440, 1080):
-//   intro-<size>.mp4   frames 0 → FACE, played once by the preloader at normal speed.
-//                      2160 is the master's own frames, copied without re-encoding.
+//   intro-<size>.mp4   frames 0 → FACE with a speed ramp baked in (RAMP below), at 60fps. Played
+//                      once by the preloader: it bursts in and winds down as the driver settles.
 //   scrub-<size>.mp4   FACE → the end, driven by scroll. A keyframe every GOP frames and
 //                      no B-frames, so any frame can be shown at once while scrolling.
 //   poster.jpg         the FACE frame: the last of the intro and the first of the scrub.
@@ -13,7 +13,8 @@
 // The page picks the smallest size at least as wide as the video is drawn on screen,
 // in device pixels. Needs ffmpeg.
 
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
 import { mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,8 +31,17 @@ mkdirSync(out, { recursive: true });
 const FACE = 310;
 const GOP = 4;          // scrub keyframe spacing: lower seeks faster, higher is smaller
 
+// ── The ramp ──────────────────────────────────────────────────────────────────────────────
+// `ease` maps intro progress (0..1) to how far through frames 0 → FACE we are. It bursts in at
+// about 4× and winds down to under half speed, so the driver settles just as scrolling takes over.
+// Same curve as adamson-poc.
+const RAMP_SECONDS = 4.8;
+const OUT_FPS = 60;
+const TAIL = 0.2;       // 0 = stops dead at the end, 1 = constant speed (no ramp)
+const ease = (u) => TAIL * u + (1 - TAIL) * (1 - (1 - u) ** 2);
+
 const SIZES = [
-  { h: 2160, crf: 18 },  // intro: copied from the master
+  { h: 2160, crf: 17 },
   { h: 1440, crf: 18 },
   { h: 1080, crf: 19 },
 ];
@@ -52,21 +62,72 @@ const [num, den] = info.r_frame_rate.split('/').map(Number);
 const fps = num / den, frames = Number(info.nb_frames);
 console.log(`master ${info.width}×${info.height} ${fps}fps ${frames} frames; face-on at ${FACE} (${(FACE / fps).toFixed(2)}s)`);
 
+// ── Intro: ramped once at full resolution, then fed to one encoder per size ───────────────
+// Each output frame blends the stretch of source frames it stands for: that smooths the uneven
+// steps and adds a touch of motion blur where it moves fast. The last frame is FACE untouched,
+// so it matches the scrub's first frame exactly.
+async function intro() {
+  const W = info.width, H = info.height, size = (W * H * 3) / 2;   // yuv420p
+  const dec = spawn('ffmpeg', ['-v', 'error', '-nostdin', '-i', src, '-map', '0:v:0', '-fps_mode', 'passthrough',
+    '-frames:v', String(FACE + 1), '-pix_fmt', 'yuv420p', '-f', 'rawvideo', '-'], { stdio: ['ignore', 'pipe', 'inherit'] });
+  const encs = SIZES.map(({ h, crf }) => {
+    const w = Math.round((h * 16) / 9);
+    const p = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-s', `${W}x${H}`, '-r', String(OUT_FPS),
+      '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-i', '-',
+      ...(h === H ? [] : ['-vf', `scale=${w}:${h}:flags=lanczos`]), ...x264(crf), join(out, `intro-${h}.mp4`)], { stdio: ['pipe', 'inherit', 'inherit'] });
+    return p;
+  });
+
+  const frames = new Map();
+  let have = 0, left = Buffer.alloc(0), done = false;
+  const it = dec.stdout[Symbol.asyncIterator]();
+  const need = async (i) => {
+    while (have <= i && !done) {
+      const r = await it.next();
+      if (r.done) { done = true; break; }
+      left = left.length ? Buffer.concat([left, r.value]) : r.value;
+      while (left.length >= size) { frames.set(have++, Buffer.from(left.subarray(0, size))); left = left.subarray(size); }
+    }
+  };
+
+  const span = FACE, total = Math.round(RAMP_SECONDS * OUT_FPS);
+  const at = (k) => span * ease(Math.min(1, Math.max(0, k / (total - 1))));
+  const acc = new Float32Array(size);
+  for (let k = 0; k < total; k++) {
+    const pos = at(k);
+    const radius = k === total - 1 ? 1e-6 : Math.max(1, (at(k + 1) - at(k - 1)) / 2);
+    const lo = Math.max(0, Math.ceil(pos - radius)), hi = Math.min(span, Math.floor(pos + radius));
+    await need(hi);
+    const parts = [];
+    let sum = 0;
+    for (let i = lo; i <= hi; i++) { const wgt = 1 - Math.abs(i - pos) / radius; if (wgt > 1e-3 && frames.has(i)) { parts.push([frames.get(i), wgt]); sum += wgt; } }
+    if (!parts.length) { const i = Math.round(pos); await need(i); parts.push([frames.get(i), 1]); sum = 1; }
+    let buf;
+    if (parts.length === 1) buf = parts[0][0];
+    else {
+      acc.fill(0.5);
+      for (const [f, wgt] of parts) { const g = wgt / sum; for (let j = 0; j < size; j++) acc[j] += f[j] * g; }
+      buf = Buffer.allocUnsafe(size);
+      for (let j = 0; j < size; j++) buf[j] = acc[j];
+    }
+    await Promise.all(encs.map((e) => (e.stdin.write(buf) ? null : once(e.stdin, 'drain'))));
+    for (const i of frames.keys()) if (i < lo - 2) frames.delete(i);
+    if (k % 30 === 0) process.stdout.write(`\rintro frame ${k + 1}/${total}`);
+  }
+  encs.forEach((e) => e.stdin.end());
+  await Promise.all(encs.map((e) => once(e, 'exit')));
+  dec.kill();
+  process.stdout.write('\n');
+  return total;
+}
+
+const introFrames = await intro();
+
 const files = [];
 for (const { h, crf } of SIZES) {
   const w = Math.round((h * 16) / 9);
   const scale = `scale=${w}:${h}:flags=lanczos,format=yuv420p`;
   const intro = `intro-${h}.mp4`, scrub = `scrub-${h}.mp4`;
-
-  if (h === info.height) {
-    // The master's own frames, cut after FACE, tagged BT.709 like the scrub files so the
-    // two never render with different colours at the hand-over
-    ff(['-i', src, '-map', '0:v:0', '-frames:v', String(FACE + 1), '-c:v', 'copy',
-      '-bsf:v', 'h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0',
-      '-movflags', '+faststart', '-an', join(out, intro)]);
-  } else {
-    ff(['-i', src, '-map', '0:v:0', '-vf', scale, '-frames:v', String(FACE + 1), ...x264(crf), join(out, intro)]);
-  }
 
   ff(['-i', src, '-map', '0:v:0', '-vf', `select='gte(n,${FACE})',setpts=PTS-STARTPTS,${scale}`, '-r', `${num}/${den}`,
     ...x264(crf), '-g', String(GOP), '-keyint_min', String(GOP), '-sc_threshold', '0', '-bf', '0', join(out, scrub)]);
@@ -83,7 +144,9 @@ const meta = {
   source: src.split('/').pop(),
   fps,
   faceFrame: FACE,
-  introSeconds: +((FACE + 1) / fps).toFixed(3),
+  introFps: OUT_FPS,
+  introSeconds: +(introFrames / OUT_FPS).toFixed(3),
+  rampSourceSeconds: +(FACE / fps).toFixed(3),
   scrubSeconds: +((frames - FACE) / fps).toFixed(3),
   width: 2560, height: 1440,   // poster
   sizes: files,

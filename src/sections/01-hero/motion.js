@@ -5,7 +5,6 @@ export default function init(root, { ScrollTrigger, lenis, reduced }) {
   const $ = (s) => root.querySelector(s);
   const pre = $('.ad-hero__preloader'), over = $('.ad-hero__over');
   const introV = $('.ad-hero__intro'), scrubV = $('.ad-hero__scrub'), poster = $('.ad-hero__poster');
-  const btn = $('.ad-hero__intro-btn');
   const headerBar = document.querySelector('.ad-header__bar');
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -119,13 +118,6 @@ export default function init(root, { ScrollTrigger, lenis, reduced }) {
       a.pause();
       return a;
     });
-    // The wordmark's cut-out follows the driver as it settles
-    const cover = $('.ad-hero__cover'), cutMs = Number(cover.dataset.cutsMs);
-    if (getComputedStyle(cover).clipPath !== 'none') {
-      const follow = cover.animate({ clipPath: JSON.parse(cover.dataset.cuts) }, { duration: cutMs, delay: end - cutMs, fill: 'both' });
-      follow.pause();
-      parts.push(follow);
-    }
     const now = () => introV.currentTime * 1000;
     introV.addEventListener('playing', () => parts.forEach((p) => { p.currentTime = now(); p.play(); }));
     introV.addEventListener('waiting', () => parts.forEach((p) => p.pause()));
@@ -160,8 +152,6 @@ export default function init(root, { ScrollTrigger, lenis, reduced }) {
   ScrollTrigger.create({
     trigger: root, start: 'top top', end: 'bottom bottom',
     onUpdate(self) { progress = self.progress; scrolled = self.scroll() - self.start; update(); },
-    onLeave() { btn.classList.add('is-away'); },
-    onEnterBack() { btn.classList.remove('is-away'); },
   });
 
   async function startScrub() {
@@ -250,12 +240,6 @@ export default function init(root, { ScrollTrigger, lenis, reduced }) {
     requestAnimationFrame(() => requestAnimationFrame(unlock));
   }
 
-  btn.addEventListener('click', () => {
-    if (!unlocked) return skip();
-    const q = new URLSearchParams(location.search);
-    q.set('intro', '');
-    location.search = q.toString().replace(/=(&|$)/g, '$1');
-  });
 
   if (html.classList.contains('ad-intro-play')) intro();
   else { unlocked = true; pre.remove(); scrollTo(0, 0); startScrub(); }
