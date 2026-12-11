@@ -1,0 +1,113 @@
+---
+// Hero: VGx preloader into the scroll-driven VGx video, with the home hero over it.
+// Ported from adamson-poc "Homepage preloader" (Figma Exploration › Home Preloader Sequence 783:7248).
+//
+//   1. Logo intro, then three words: PRECISION, IMPACT, ENGINEERED.
+//   2. ENGINEERED unzips left to right and the VGx clip plays inside the opening, up to the
+//      moment the driver is face on. Scroll is locked until then.
+//   3. Header, wordmark, headline and Heard At come in over the end of the clip, on its clock.
+//   4. From there, scrolling plays the rest of the video, frame by frame.
+//
+// Steps 1–3 play once per tab; after that the page opens on the face-on frame.
+// The video files come from scripts/encode-vgx.mjs (see its header for the cut).
+import './section.css';
+import AdamsonLogo from '../../components/AdamsonLogo.astro';
+import vgx from './vgx.json';
+import driver from './driver-outline.json';
+
+const base = import.meta.env.BASE_URL;
+const v = (f: string) => `${base}media/01-hero/vgx/${f}`;
+const m = (f: string) => `${base}media/01-hero/${f}`;
+
+// Screens of scroll for the scrubbed part: about one screen per 3.5s of video
+const LENGTH = Math.max(4, Math.round(vgx.scrubSeconds / 3.5));
+
+// The wordmark is cut away inside the driver's outline, so it reads as being behind it.
+// The outline follows the driver over the end of the clip (scripts/trace-driver.mjs).
+const cut = (o: string) => `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${o}, ${o.split(', ')[0]}, 0 0)`;
+const cuts = driver.outlines.map(cut);
+
+const heardAt = [
+  { name: 'Linkin Park', context: 'From Zero World Tour' },
+  { name: 'D-Block Europe', context: 'PTSD2 Arena Tour' },
+  { name: 'Imagine Dragons', context: 'Loom World Tour' },
+  { name: 'Warsaw Theatre', context: 'Brooklyn, NY' },
+  { name: 'L’Auditorium de la Maison', context: 'Montréal' },
+  { name: 'Paul McCartney', context: 'FOH Paul (PAB) Boothroyd' },
+  { name: 'Lady Gaga', context: 'FOH Chris Rabold' },
+];
+---
+
+<section class="ad-hero" data-section="01-hero" aria-label="Adamson Systems Engineering" style={`--ad-hero-len: ${LENGTH}`}
+  data-video-base={v('')} data-sizes={JSON.stringify(vgx.sizes)}>
+
+  <script is:inline>
+    // Runs before the page paints, so a visit that skips the intro never flashes it
+    (function () {
+      var html = document.documentElement, seen = false;
+      try { seen = sessionStorage.getItem('adamson-intro') === '1'; } catch (e) {}
+      var skip = seen || /[?&]reduced\b/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (/[?&]intro\b/.test(location.search) && !/[?&]reduced\b/.test(location.search)) skip = false;
+      if (!skip) try { sessionStorage.setItem('adamson-intro', '1'); } catch (e) {}
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      html.classList.add(skip ? 'ad-intro-skip' : 'ad-intro-play');
+    })();
+  </script>
+
+  <div class="ad-hero__stage">
+    <img class="ad-hero__layer ad-hero__poster" src={v('poster.jpg')} alt="VGx compression driver, face on" width={vgx.width} height={vgx.height} />
+    <video class="ad-hero__layer ad-hero__scrub" muted playsinline preload="auto" aria-label="The VGx loudspeaker coming together part by part"></video>
+    <video class="ad-hero__layer ad-hero__intro" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+
+    <!-- data-in: how the part comes in; data-ms: how long before the clip ends it starts -->
+    <div class="ad-hero__over">
+      <div class="ad-hero__shade" data-in="fade" data-ms="1700"></div>
+      <div class="ad-hero__cover" aria-hidden="true" style={`--ad-hero-driver: ${cuts.at(-1)}`} data-cuts={JSON.stringify(cuts)} data-cuts-ms={driver.ms}>
+        <div class="ad-hero__wordmark" data-in="word" data-ms="1050" style={`--ad-hero-mask: url(${m('hero-wordmark-mask.svg')})`}>
+          <img src={m('hero-wordmark-2.svg')} alt="" /><img src={m('hero-wordmark-2.svg')} alt="" />
+        </div>
+      </div>
+      <div class="ad-hero__bottom">
+        <div class="ad-hero__content">
+          <h1 class="ad-hero__title">
+            <span class="ad-hero__line"><span data-in="line" data-ms="1500">Adamson Systems Engineering:</span></span>
+            <span class="ad-hero__line"><span data-in="line" data-ms="1400">Professional Loudspeaker Systems</span></span>
+          </h1>
+          <p class="ad-hero__text" data-in="up" data-ms="1250">Loudspeaker systems designed and built in Canada since 1984, from the world's biggest tours to theatres, stadiums and houses of worship.</p>
+          <div class="ad-hero__buttons">
+            <a class="ad-btn ad-btn--primary" href="#" data-in="up" data-ms="1120">Explore Systems</a>
+            <a class="ad-btn ad-btn--secondary" href="#" data-in="up" data-ms="1000">Find Your Local Team</a>
+          </div>
+        </div>
+        <div class="ad-hero__proof" data-in="up" data-ms="1000">
+          <div class="ad-hero__proof-row">
+            <h2 class="ad-eyebrow">Heard At</h2>
+            <div class="ad-hero__track">
+              <ul>
+                {[0, 1].map((copy) => heardAt.map((item) => (
+                  <li aria-hidden={copy ? 'true' : undefined}>{item.name} <span>{item.context}</span></li>
+                )))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ad-hero__preloader" aria-hidden="true">
+    <!-- Moves left to right as one rigid piece; the word inside moves the other way, so it stays put -->
+    <div class="ad-hero__zip">
+      <div class="ad-hero__zip-glow"></div>
+      <div class="ad-hero__zip-cover"><div class="ad-hero__zip-still"><div class="ad-hero__zip-word"></div></div></div>
+      <svg class="ad-hero__zip-rim"><defs>
+        <linearGradient id="ad-hero-zip-rim" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c39a5f" stop-opacity="0.85" /><stop offset="0.45" stop-color="#d2a765" stop-opacity="0.9" /><stop offset="1" stop-color="#fff3da" /></linearGradient>
+      </defs><path class="soft" /><path /></svg>
+      <div class="ad-hero__zip-line"></div>
+    </div>
+    <div class="ad-hero__center ad-hero__logo"><AdamsonLogo width="100%" color="#8A6E4B" /></div>
+    <div class="ad-hero__center ad-hero__words"></div>
+  </div>
+
+  <button type="button" class="ad-hero__intro-btn"><span class="ad-hero__when-play">Skip</span><span class="ad-hero__when-done">Replay intro</span></button>
+</section>
