@@ -15,8 +15,9 @@ Video master: `VGx Animation - 20260524 - Trim A.mp4` (3840×2160, 30fps, 444 fr
 | 5 | Over the end of the clip, on the clip's own clock: shade (1.7s), header (1.5s, down), headline lines (1.5s / 1.4s, rise from their masks), text (1.25s), buttons (1.12s / 1s), Heard At (1s), ADAMSON wordmark (1.05s, fade + scale 1.06 → 1). All end on the last frame, ease `cubic-bezier(0.22, 0.61, 0.36, 1)` | last 1.7s |
 | 6 | Scroll unlocks. Scrolling plays frames 310 → 443 (4.47s) across the section's height (4 screens, sticky). The hero fades and lifts 3em over the first 55% of a screen; the wordmark is gone within the first 8% | scroll |
 
-- The ADAMSON wordmark is shown whole, over the video.
-- Steps 1–5 play once per browser tab (sessionStorage `adamson-intro`). After that the page opens on the face-on frame with the hero in place. Esc skips to it. `?intro` in the URL forces the intro (for reviewing).
+- The ADAMSON wordmark sits **behind the driver**. `media/01-hero/driver-mask.png` is a vertical sprite of 22 alpha masks (1280×720 each), one for every 3rd frame of the clip's last 1.05s (the wordmark's entrance), made by `scripts/driver-mask.mjs` from the intro clip. Each mask covers the driver on all the frames it is shown for (checked on every frame: no wordmark pixel lands on the driver). `.ad-hero__cover` uses it as a CSS mask; motion.js steps `mask-position` through the sprite on the clip's clock with a Web Animation (`steps(1, end)`), ending on the face-on mask, which stays for the scrolled hero.
+- Portrait screens (`max-aspect-ratio: 3/4`) use no mask: the wordmark is sized so it ends 0.5em above the highest point the driver reaches.
+- Steps 1–5 play on every page load in the prototype. Esc skips to the end; `?skip` opens straight on the face-on frame. (For the live site, decide with the client whether to play it once per visit instead: one sessionStorage check in the inline script.)
 - Never leaves the page locked: if the clip hasn't loaded 12s after ENGINEERED, or nothing has played after 25s, it skips.
 
 ## Video files (`media/01-hero/vgx/`)

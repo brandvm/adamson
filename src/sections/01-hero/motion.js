@@ -118,9 +118,26 @@ export default function init(root, { ScrollTrigger, lenis, reduced }) {
       a.pause();
       return a;
     });
+    // The wordmark's cut-out steps through the driver's masks, one per step of the last second
+    const cover = $('.ad-hero__cover');
+    if (getComputedStyle(cover).maskImage !== 'none' || getComputedStyle(cover).webkitMaskImage !== 'none') {
+      const { count, startsMs, clipMs } = JSON.parse(cover.dataset.masks);
+      const scale = end / clipMs, from = startsMs[0] * scale, span = end - from;
+      const frames = startsMs.map((t, k) => {
+        const pos = `0 ${((k / (count - 1)) * 100).toFixed(4)}%`;
+        return { maskPosition: pos, webkitMaskPosition: pos, offset: (t * scale - from) / span, easing: 'steps(1, end)' };
+      });
+      frames.push({ ...frames.at(-1), offset: 1 });
+      const steps = cover.animate(frames, { duration: span, delay: from, fill: 'both' });
+      steps.pause();
+      parts.push(steps);
+    }
     const now = () => introV.currentTime * 1000;
     introV.addEventListener('playing', () => parts.forEach((p) => { p.currentTime = now(); p.play(); }));
-    introV.addEventListener('waiting', () => parts.forEach((p) => p.pause()));
+    const hold = () => parts.forEach((p) => { p.pause(); p.currentTime = now(); });
+    introV.addEventListener('waiting', hold);
+    introV.addEventListener('pause', hold);
+    introV.addEventListener('seeked', () => { if (introV.paused) hold(); });
     introV.addEventListener('timeupdate', () => parts.forEach((p) => { if (Math.abs(Number(p.currentTime) - now()) > 50) p.currentTime = now(); }));
     introV.addEventListener('ended', () => parts.forEach((p) => p.finish()), { once: true });
   }
