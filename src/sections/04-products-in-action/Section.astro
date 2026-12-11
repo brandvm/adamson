@@ -1,0 +1,82 @@
+---
+// Products in action (Figma 463:767, slides 470:779 · 1209 · 1327 · 1445 · 1563). Six venue
+// photos in a row that the page scrolls sideways: the section pins and vertical scroll moves the
+// photos (and their titles) left, one screen each. The product cards, counter, arrows and
+// progress lines stay put; the cards are the same on every slide in Figma.
+import './section.css';
+
+const base = import.meta.env.BASE_URL;
+const m = (f: string) => `${base}media/04-products-in-action/${f}`;
+
+// pos: where the photo sits in its frame (Figma crops slide 2 a little from the top; 4–6 sit on their bottom edge)
+const slides = [
+  { title: "L'auditorium de la Maison", pos: 'center' },
+  { title: 'Cardi B Concert in 2026 de la Maison', pos: 'center 40%' },
+  { title: 'Cardi B Concert in 2026 de la Maison', pos: 'center' },
+  { title: 'Title for event', pos: 'center bottom' },
+  { title: 'David Guetta Concert', pos: 'center bottom' },
+  { title: '2025 FM Systems Oxford Stomp', pos: 'center bottom' },
+];
+
+// logo: how each product-line wordmark is drawn (Figma "Product logo" variants)
+const products = [
+  { key: 'vgx', name: 'VGx', logo: 'svg' },
+  { key: 'vgt', name: 'VGt', logo: 'mark' },
+  { key: 'vgd', name: 'VGd', logo: 'img' },
+  { key: 'vgo', name: 'VGo', logo: 'img' },
+  { key: 'xg', name: 'XG', logo: 'img' },
+  { key: 'm-series', name: 'M Series', logo: 'mark' },
+];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="ad-pia" data-section="04-products-in-action" aria-roledescription="carousel" aria-labelledby="ad-pia-eyebrow">
+  <div class="ad-pia__stage">
+    <div class="ad-pia__track" aria-hidden="true">
+      {slides.map((s, i) => (
+        <div class="ad-pia__slide">
+          <img class="ad-pia__photo" src={m(`slide-${i + 1}.webp`)} alt="" style={`object-position: ${s.pos}`} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+        </div>
+      ))}
+    </div>
+    <div class="ad-pia__shade" aria-hidden="true"></div>
+
+    <div class="ad-pia__ui">
+      <div class="ad-pia__head">
+        <div class="ad-pia__heading">
+          <p id="ad-pia-eyebrow" class="ad-eyebrow ad-pia__eyebrow">Adamson products in action</p>
+          <div class="ad-pia__titles">
+            <div class="ad-pia__titles-track">
+              {slides.map((s, i) => (
+                <h3 class="ad-h3 ad-pia__title" aria-hidden={i === 0 ? undefined : 'true'}>{s.title}</h3>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div class="ad-pia__nav">
+          <p class="ad-pia__counter" aria-live="polite"><span class="ad-pia__current">01</span><span class="ad-pia__total">/ {pad(slides.length)}</span></p>
+          <button class="ad-pia__arrow" type="button" data-step="-1" aria-label="Previous venue"><img src={m('icon-prev.svg')} alt="" width="14" height="14" /></button>
+          <button class="ad-pia__arrow" type="button" data-step="1" aria-label="Next venue"><img src={m('icon-next.svg')} alt="" width="14" height="14" /></button>
+        </div>
+      </div>
+
+      <ul class="ad-pia__cards">
+        {products.map((p) => (
+          <li class={`ad-pia__card ad-pia__card--${p.key}`}>
+            <span class={`ad-pia__logo ad-pia__logo--${p.key}`}>
+              {p.logo === 'svg' && <img src={m(`logo-${p.key}.svg`)} alt={p.name} />}
+              {p.logo === 'img' && <img src={m(`logo-${p.key}.webp`)} alt={p.name} />}
+              {p.logo === 'mark' && <><img class="ad-pia__mark" src={m('logo-mark.svg')} alt="" />{p.name}</>}
+            </span>
+            <span class="ad-pia__media"><img src={m(`product-${p.key}.webp`)} alt="" loading="lazy" decoding="async" /></span>
+            <a class="ad-btn ad-btn--secondary ad-pia__btn" href="#">Explore Product<span class="ad-pia__sr"> {p.name}</span></a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="ad-pia__progress" aria-hidden="true">
+        {slides.map(() => <span class="ad-pia__bar"></span>)}
+      </div>
+    </div>
+  </div>
+</section>
