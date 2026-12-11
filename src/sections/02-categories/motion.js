@@ -9,6 +9,8 @@ export default function init(root, { lenis, reduced }) {
   const sentence = root.querySelector('.ad-cats__sentence');
   const words = [...sentence.querySelectorAll('.ad-cats__word-btn')];
   const groups = [...sentence.querySelectorAll('.ad-cats__tiles')];
+  const pin = root.querySelector('.ad-cats__pin');
+  let hoverable = true;
   const drawn = [];
   root.classList.add('is-live');
 
@@ -66,6 +68,21 @@ export default function init(root, { lenis, reduced }) {
     sentence.classList.toggle('has-current', current !== -1);
     words.forEach((w, k) => w.classList.toggle('is-current', k === current));
 
+    // Hover only while the sentence is on its own, before the first category comes up
+    const canHover = rects[0].top >= vh;
+    if (canHover !== hoverable) {
+      hoverable = canHover;
+      sentence.classList.toggle('is-locked', !hoverable);
+      words.forEach((w) => { w.tabIndex = hoverable ? 0 : -1; });
+      if (!hoverable) focusWord(null);
+    }
+    // After the last category the sentence is gone: it fades out as the last picture starts to
+    // leave (bottom edge from 98% to 75% of the screen), so it's never uncovered again
+    const lastBottom = panels[panels.length - 1].getBoundingClientRect().bottom;
+    const fade = rects[rects.length - 1].top > vh ? 1 : clamp((lastBottom - vh * 0.75) / (vh * 0.23));
+    pin.style.opacity = fade.toFixed(3);
+    pin.style.visibility = fade > 0 ? '' : 'hidden';
+
     // They arrive with the first picture and leave with the last
     const first = rects[0], end = rects[rects.length - 1];
     root.style.setProperty('--tabs', (clamp(1 - (first.top / vh - 0.05) / 0.4) * clamp(1 - ((vh - end.bottom) / vh - 0.05) / 0.4)).toFixed(3));
@@ -93,14 +110,14 @@ export default function init(root, { lenis, reduced }) {
   words.forEach((w) => w.addEventListener('click', () => goTo(Number(w.dataset.go))));
 
   // Hover / focus on a word: the rest dims, it turns gold and its product tiles gather around it
-  const focusWord = (i) => {
+  function focusWord(i) {
     sentence.classList.toggle('has-focus', i !== null);
     words.forEach((w, k) => w.classList.toggle('is-focus', k === i));
     groups.forEach((g, k) => g.classList.toggle('is-shown', k === i));
-  };
+  }
   words.forEach((w, i) => {
-    w.addEventListener('pointerenter', () => focusWord(i));
-    w.addEventListener('focus', () => focusWord(i));
+    w.addEventListener('pointerenter', () => { if (hoverable) focusWord(i); });
+    w.addEventListener('focus', () => { if (hoverable) focusWord(i); });
   });
   sentence.addEventListener('pointerleave', () => focusWord(null));
   sentence.addEventListener('focusout', (e) => { if (!sentence.contains(e.relatedTarget)) focusWord(null); });

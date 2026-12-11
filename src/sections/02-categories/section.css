@@ -3,11 +3,12 @@
    offset that holds the sentence in the middle of the screen. */
 .ad-cats {
   --hold: 110vh; --side: var(--ad-margin); --sentence-h: 12.25em; --centre: calc(50vh - var(--sentence-h) / 2);
-  position: relative; background: #000; padding-bottom: var(--centre);
+  position: relative; background: #000;
 }
 
 /* ---- The sentence: scrolls up with the page, then sticks in the middle, behind the categories ---- */
 .ad-cats__pin { position: sticky; top: var(--centre); z-index: 1; padding-inline: var(--side); }
+/* (motion.js fades it out after the last category, so the section ends on the last picture) */
 /* --sentence-scale sizes the whole block (words, pills, spacing and tile positions are all em),
    so the hover tiles stay where the Figma states put them. 0.929 = 52px words at the frame. */
 .ad-cats__sentence {
@@ -23,6 +24,8 @@
   border: 1px solid rgba(255, 255, 255, 0.2); background: none; cursor: pointer;
   font: 400 3.25em/1 var(--ad-font); letter-spacing: -0.03em; color: #fff; white-space: nowrap;
 }
+/* Once the categories have started, the words are no longer hoverable or clickable */
+.ad-cats__sentence.is-locked .ad-cats__word-btn { pointer-events: none; cursor: default; }
 .ad-cats__plain, .ad-cats__word-btn { transition: opacity 0.35s ease, color 0.35s ease, border-color 0.9s ease; }
 /* Hovered/focused word, or the word of the category coming in: the rest dims, that word turns gold */
 .ad-cats__sentence:is(.has-focus, .has-current) :is(.ad-cats__plain, .ad-cats__word-btn) { opacity: 0.24; }
