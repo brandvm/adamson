@@ -36,7 +36,9 @@ export default function init(root, { lenis, reduced }) {
       const top = Math.max(0, Math.min(r.top, r.bottom - vh));
       if (current === -1 && r.top < vh * (k === 0 ? 1 : 1.35) && top + vh / 2 > vh * 0.6) current = k;
       // d: 1 just below the screen, 0 landed and pinned, −1 gone off the top
-      const d = r.top > 0 ? Math.min(1, r.top / vh) : -clamp((vh - r.bottom) / vh);
+      // The last one has nothing after it to hide its exit, so it leaves flat with the page
+      // (no lag, shrink or corners) and never overlaps the next section
+      const d = r.top > 0 ? Math.min(1, r.top / vh) : k === rects.length - 1 ? 0 : -clamp((vh - r.bottom) / vh);
       if (drawn[k] !== d) {
         drawn[k] = d;
         // Everything is at rest (no speed) when it lands, so nothing stops suddenly
