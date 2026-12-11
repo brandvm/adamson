@@ -32,3 +32,4 @@ front of a pinned sentence (Figma 632:5193, as in the POC's home-stack study):
 From the Figma frames' source images, re-encoded as WebP (`cwebp -q 82–86 -sharp_yuv`, alpha kept): backgrounds and product cut-outs up to 2560px wide, card pictures up to 1200px. The Electronics product (1400px) and some card pictures are as large as Figma has them.
 
 - The last category stays pinned longer than the others (`--hold` 180vh, 130vh on phones, vs 110vh / 80vh), so it has room before it leaves and the sentence fades.
+- The last category leaves flat with the page (no lag, shrink, tilt or corners), since nothing comes after it to cover the exit; it never overlaps the next section.
