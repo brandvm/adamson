@@ -1,0 +1,101 @@
+/* Products in action (Figma 463:767). --per: scroll distance for one slide. The section is one
+   pinned screen plus --per for each slide after the first; the stage stays put while motion.js
+   slides the photos and titles. */
+.ad-pia { --per: 90vh; --n: 6; position: relative; height: calc(100vh + (var(--n) - 1) * var(--per)); background: #000; color: #fff; }
+.ad-pia__stage { position: sticky; top: 0; height: 100vh; min-height: 40em; overflow: hidden; }
+
+/* Photos side by side, one screen each; each photo drifts a little inside its frame (parallax) */
+.ad-pia__track { position: absolute; inset: 0; display: flex; will-change: transform; }
+.ad-pia__slide { position: relative; flex: 0 0 100%; height: 100%; overflow: hidden; }
+.ad-pia__photo { position: absolute; top: 0; left: -10%; width: 120%; height: 100%; max-width: none; object-fit: cover; will-change: transform; }
+/* Figma's shade: clear above 29%, black 80% at 91%, and a soft dark corner bottom right */
+.ad-pia__shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(10% 18% at 93% 91%, rgba(0, 0, 0, 0.4), transparent),
+    linear-gradient(180deg, transparent 28.7%, rgba(0, 0, 0, 0.8) 90.8%);
+}
+
+/* ---- UI: 50px off the bottom, on the 68px margins; 32px between rows ---- */
+.ad-pia__ui {
+  position: absolute; left: 0; right: 0; bottom: 3.125em; margin: 0 auto;
+  width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); display: grid; gap: 2em;
+}
+.ad-pia__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2em; }
+.ad-pia__heading { display: grid; gap: 1em; min-width: 0; width: 47.5em; }
+.ad-pia__eyebrow { margin: 0; color: var(--ad-gold-light); }
+/* The titles share one spot: the outgoing one slides left and fades as the next comes in */
+.ad-pia__titles-track { display: grid; }
+.ad-pia__title { grid-area: 1 / 1; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; will-change: transform, opacity; }
+
+.ad-pia__nav { display: flex; align-items: center; gap: 1em; flex: none; }
+.ad-pia__counter { display: flex; align-items: flex-end; gap: 0.25em; margin: 0 0 0 0; white-space: nowrap; }
+.ad-pia__current { font: 300 1.75em/1.1429 var(--ad-font); font-variant-numeric: tabular-nums; }
+.ad-pia__total { font: 400 0.8125em/1.3846 var(--ad-font); color: var(--ad-text-muted); }
+.ad-pia__arrow {
+  display: grid; place-items: center; width: 2.75em; aspect-ratio: 1; padding: 0; cursor: pointer;
+  border: 1px solid var(--ad-border); border-radius: var(--ad-radius-full);
+  background: var(--ad-action-secondary); backdrop-filter: blur(4.5px);
+  transition: background-color var(--ad-dur-fast) ease, border-color var(--ad-dur-fast) ease, opacity var(--ad-dur-fast) ease;
+}
+.ad-pia__counter + .ad-pia__arrow { margin-left: 0; }
+.ad-pia__arrow + .ad-pia__arrow { margin-left: -0.375em; } /* 10px apart */
+.ad-pia__arrow:hover { background: var(--ad-action-secondary-hover); border-color: var(--ad-action-secondary-border-hover); }
+.ad-pia__arrow:disabled { opacity: 0.4; cursor: default; }
+.ad-pia__arrow img { width: 0.875em; height: auto; }
+
+/* ---- Product cards (Figma "Card / Product (glass)"): 6 across, 191px tall ---- */
+.ad-pia__cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1em; margin: 0; padding: 0; list-style: none; }
+.ad-pia__card {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 11.9375em; overflow: hidden;
+  border: 1px solid var(--ad-border-subtle); border-radius: var(--ad-radius-md);
+  background: radial-gradient(48% 95% at 83% 91%, rgba(139, 111, 76, 0.22), transparent 60%), var(--ad-bg-glass);
+  backdrop-filter: blur(16px);
+}
+.ad-pia__media { position: relative; display: block; height: 8.5em; overflow: hidden; }
+.ad-pia__media img {
+  position: absolute; left: -1px; top: 0.625em; width: 100%; height: 10.1875em; max-width: none; object-fit: cover;
+  transition: transform 0.6s var(--ad-ease-out);
+}
+.ad-pia__card--m-series .ad-pia__media img { left: 14.4%; top: calc(0.625em + 1.5188em); width: 71%; height: 7.2188em; object-fit: contain; }
+.ad-pia__card:hover .ad-pia__media img { transform: scale(1.05); }
+.ad-pia__btn { align-self: center; margin: 0.5em; font-size: 0.875em; min-height: 2.5714em; padding: 0 1.1429em; }
+.ad-pia__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Logos, 16px in from the top left; crops as in Figma */
+.ad-pia__logo {
+  position: absolute; left: 1em; top: 1em; z-index: 1; display: flex; align-items: center; gap: 0.3125em; height: 1.5em; overflow: hidden;
+  font: 500 1.125em/1 var(--ad-font); font-size: 1em; letter-spacing: -0.01em; color: #fff;
+}
+.ad-pia__logo--vgx img { width: 4.4375em; height: 1.5em; }
+.ad-pia__mark { width: 1.3857em; height: auto; }
+.ad-pia__logo--vgt, .ad-pia__logo--m-series { font-size: 1.125em; height: 1.3333em; }
+.ad-pia__logo--vgd, .ad-pia__logo--vgo, .ad-pia__logo--xg { width: 4.4375em; }
+.ad-pia__logo--vgd img { position: absolute; left: -0.8125em; top: -0.8125em; width: 5.8125em; height: 3.0625em; max-width: none; object-fit: cover; }
+.ad-pia__logo--vgo img { position: absolute; left: 0; top: 0.0344em; width: 4.3125em; height: auto; max-width: none; }
+.ad-pia__logo--xg img { position: absolute; left: -0.1244em; top: -0.1781em; width: 4.5931em; height: auto; max-width: none; }
+
+/* Progress: six 1px lines 8px apart; the gold one is the slide in view, cross-fading as it moves */
+.ad-pia__progress { display: flex; gap: 0.5em; }
+.ad-pia__bar { position: relative; flex: 1; height: 1px; background: var(--ad-border); }
+.ad-pia__bar::after { content: ''; position: absolute; inset: 0; background: var(--ad-gold); opacity: var(--on, 0); }
+
+/* ---- Phones and tablets ---- */
+@media (max-width: 991px) {
+  .ad-pia { --per: 75vh; }
+  .ad-pia__stage { height: 100svh; min-height: 36em; }
+  .ad-pia__ui { width: 100%; bottom: 1.5em; gap: 1.25em; }
+  .ad-pia__head { padding-inline: 1em; flex-direction: column; align-items: stretch; gap: 1em; }
+  .ad-pia__heading { width: auto; gap: 0.5em; }
+  .ad-pia__title { font-size: 1.75em; white-space: normal; text-wrap: balance; }
+  .ad-pia__nav { justify-content: space-between; }
+  .ad-pia__counter { margin-right: auto; }
+  .ad-pia__cards { display: flex; overflow-x: auto; padding-inline: 1em; scroll-padding-inline: 1em; scroll-snap-type: x proximity; scrollbar-width: none; gap: 0.75em; }
+  .ad-pia__cards::-webkit-scrollbar { display: none; }
+  .ad-pia__card { flex: 0 0 13em; scroll-snap-align: start; }
+  .ad-pia__progress { padding-inline: 1em; }
+}
+
+/* ---- Reduced motion: no pinning; the arrows switch venues ---- */
+.ad-pia.is-static { height: auto; }
+.ad-pia.is-static .ad-pia__stage { position: relative; }
