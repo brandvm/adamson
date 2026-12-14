@@ -4,7 +4,7 @@
 //
 // Output in public/media/01-hero/vgx/, one set per size (2160 = 4K, 1440, 1080):
 //   intro-<size>.mp4   frames 0 → FACE with a speed ramp baked in (RAMP below), at 60fps. Played
-//                      once by the preloader: it bursts in and winds down as the driver settles.
+//                      once by the preloader: it rushes in and winds down as the driver settles.
 //   scrub-<size>.mp4   FACE → the end, driven by scroll. A keyframe every GOP frames and
 //                      no B-frames, so any frame can be shown at once while scrolling.
 //   poster.jpg         the FACE frame: the last of the intro and the first of the scrub.
@@ -32,13 +32,25 @@ const FACE = 310;
 const GOP = 4;          // scrub keyframe spacing: lower seeks faster, higher is smaller
 
 // ── The ramp ──────────────────────────────────────────────────────────────────────────────
-// `ease` maps intro progress (0..1) to how far through frames 0 → FACE we are. It bursts in at
-// about 4× and winds down to under half speed, so the driver settles just as scrolling takes over.
-// Same curve as adamson-poc.
-const RAMP_SECONDS = 4.8;
+// `ease` maps intro progress (0..1) to how far through frames 0 → FACE we are, in two parts:
+//   rush    the first 1.2s runs through the first 84% of the frames (about 7× speed on average),
+//           so visitors reach the hero, and can scroll, sooner;
+//   settle  the last 1.6s is the end of the original 4.8s ramp (adamson-poc), unchanged, winding
+//           down to under half speed. The hero text and the driver outline are timed to it.
+// The rush leaves at exactly the settle's starting speed, so the join doesn't show.
+const RUSH = 1.2, SETTLE = 1.6;      // seconds
+const RAMP_SECONDS = RUSH + SETTLE;
 const OUT_FPS = 60;
-const TAIL = 0.2;       // 0 = stops dead at the end, 1 = constant speed (no ramp)
-const ease = (u) => TAIL * u + (1 - TAIL) * (1 - (1 - u) ** 2);
+const FULL = 4.8, TAIL = 0.2;        // the original ramp: its length, and speed at the end (0 = stops dead)
+const slow = (u) => TAIL * u + (1 - TAIL) * (1 - (1 - u) ** 2);
+const JOIN = 1 - SETTLE / FULL, P = slow(JOIN);
+const M1 = ((TAIL + 2 * (1 - TAIL) * (1 - JOIN)) / FULL) * RUSH, M0 = 2 * P;   // speed at the join / at the start
+const ease = (x) => {
+  const t = x * RAMP_SECONDS;
+  if (t >= RUSH) return slow(JOIN + (t - RUSH) / FULL);
+  const u = t / RUSH;                // cubic from 0 to P with those two speeds
+  return M0 * (u ** 3 - 2 * u ** 2 + u) + P * (3 * u ** 2 - 2 * u ** 3) + M1 * (u ** 3 - u ** 2);
+};
 
 const SIZES = [
   { h: 2160, crf: 17 },

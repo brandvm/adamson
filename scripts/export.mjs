@@ -1,7 +1,7 @@
 // Builds the developer handoff from the built site (run `npm run export`, which builds first).
 //
 // export/adamson-handoff/
-//   Home.html                 the homepage, self-contained apart from media/ (open it offline)
+//   Home-1.html, Home-2.html  the homepage with each preloader, self-contained apart from media/ (open offline)
 //   global/tokens.css         global CSS: tokens, type, buttons
 //   global/motion-runtime.js  starts Lenis + ScrollTrigger and runs the section inits
 //   sections/<id>/            markup.html, section.css, motion.js, NOTES.md  (built sections only)
@@ -45,6 +45,7 @@ const built = ids.filter((id) => existsSync(join(root, 'src/sections', id, 'Sect
 
 const motionWrapped = {};
 const notes = [];
+const hero2 = parse(await readFile(join(dist, '2/index.html'), 'utf8')).querySelector('[data-section="01-hero"]');
 for (const id of built) {
   const src = join(root, 'src/sections', id);
   const dest = join(out, 'sections', id);
@@ -53,6 +54,8 @@ for (const id of built) {
   const page = parse(await readFile(join(dist, 's', id, 'index.html'), 'utf8'));
   const el = page.querySelector(`[data-section="${id}"]`);
   await writeFile(join(dest, 'markup.html'), relMedia(el.outerHTML) + '\n');
+  // The hero's second version (three words preloader); CSS and motion are shared
+  if (id === '01-hero') await writeFile(join(dest, 'markup-2.html'), relMedia(hero2.outerHTML) + '\n');
 
   await writeFile(join(dest, 'section.css'), relMedia(await readFile(join(src, 'section.css'), 'utf8')));
 
@@ -81,36 +84,38 @@ const runtime = await readFile(join(root, 'src/handoff/motion-runtime.js'), 'utf
 await writeFile(join(out, 'global/motion-runtime.js'), runtime);
 await cp(join(root, 'public/media'), join(out, 'media'), { recursive: true });
 
-// ---- Home.html: the built page, rewired to run on the handoff files ----
+// ---- Home-1.html / Home-2.html: the built pages, rewired to run on the handoff files ----
 // Astro's bundles are replaced by exactly what the WordPress site will load (CDN libraries,
 // the wrapped section motion and the runtime), so this file also tests the handoff code.
-const doc = parse(homeHtml);
-doc.querySelectorAll('[data-review-only], .ad-placeholder').forEach((n) => n.remove());
-doc.querySelectorAll('script[type="module"], link[rel="modulepreload"]').forEach((n) => n.remove());
-
-let css = '';
-for (const link of doc.querySelectorAll('link[rel="stylesheet"]')) {
-  const href = link.getAttribute('href');
-  if (href.startsWith(BASE)) {
-    css += await readFile(join(dist, href.slice(BASE.length)), 'utf8');
-    link.remove();
-  }
-}
-doc.querySelector('head').insertAdjacentHTML('beforeend', `<style>\n${css}\n</style>`);
-doc.querySelector('link[rel="icon"]')?.remove();
-
-const scripts =
-  CDN.map((u) => `<script src="${u}"></script>`).join('\n') +
-  Object.values(motionWrapped).map((c) => `\n<script>\n${c}</script>`).join('') +
-  `\n<script>\n${runtime}</script>\n`;
-doc.querySelector('body').insertAdjacentHTML('beforeend', scripts);
-
 const stamp = new Date().toISOString().slice(0, 10);
-const html = relMedia(doc.toString()).replace(
-  /<!DOCTYPE html>/i,
-  `<!DOCTYPE html>\n<!-- Adamson homepage prototype · handoff export ${stamp} · source: https://github.com/brandvm/adamson -->`,
-);
-await writeFile(join(out, 'Home.html'), html);
+for (const version of [1, 2]) {
+  const doc = parse(await readFile(join(dist, String(version), 'index.html'), 'utf8'));
+  doc.querySelectorAll('[data-review-only], .ad-placeholder').forEach((n) => n.remove());
+  doc.querySelectorAll('script[type="module"], link[rel="modulepreload"]').forEach((n) => n.remove());
+
+  let css = '';
+  for (const link of doc.querySelectorAll('link[rel="stylesheet"]')) {
+    const href = link.getAttribute('href');
+    if (href.startsWith(BASE)) {
+      css += await readFile(join(dist, href.slice(BASE.length)), 'utf8');
+      link.remove();
+    }
+  }
+  doc.querySelector('head').insertAdjacentHTML('beforeend', `<style>\n${css}\n</style>`);
+  doc.querySelector('link[rel="icon"]')?.remove();
+
+  const scripts =
+    CDN.map((u) => `<script src="${u}"></script>`).join('\n') +
+    Object.values(motionWrapped).map((c) => `\n<script>\n${c}</script>`).join('') +
+    `\n<script>\n${runtime}</script>\n`;
+  doc.querySelector('body').insertAdjacentHTML('beforeend', scripts);
+
+  const html = relMedia(doc.toString()).replace(
+    /<!DOCTYPE html>/i,
+    `<!DOCTYPE html>\n<!-- Adamson homepage prototype · handoff export ${stamp} · source: https://github.com/brandvm/adamson -->`,
+  );
+  await writeFile(join(out, `Home-${version}.html`), html);
+}
 
 // ---- MOTION.md + README.md ----
 await writeFile(join(out, 'MOTION.md'), `# Adamson homepage · motion spec\n\nExported ${stamp}. One part per section, in page order.\n\n---\n\n${notes.join('\n\n---\n\n')}\n`);

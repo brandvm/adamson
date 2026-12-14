@@ -8,17 +8,19 @@ Video master: `VGx Animation - 20260524 - Trim A.mp4` (3840×2160, 30fps, 444 fr
 
 | # | What | Timing |
 |---|---|---|
-| 1 | Logo intro (mark revealed bottom-right → top, then ADAMSON letter by letter) | 1.95s |
-| 2 | Words **PRECISION → IMPACT → ENGINEERED**. Each lands at 1.7× size with letters spread 0.3em, snapping to size in 350ms `cubic-bezier(0.16, 1, 0.3, 1)`; the previous word fades and shrinks to 0.94 in 150ms | 420ms apart; ENGINEERED holds 1s |
-| 3 | A gold line draws out from the left (260ms), then ENGINEERED unzips left → right: a horn-shaped opening with a gold rim and glow travels across, the clip playing inside it | 1.5s `cubic-bezier(0.55, 0.05, 0.3, 1)` |
-| 4 | Intro clip plays **frames 0 → 310 with a speed ramp**: bursts in at about 4×, winds down to about 0.4× as the driver settles face on (curve `0.2·u + 0.8·(1 − (1 − u)²)`, 10.33s of animation in 4.8s at 60fps, frames blended where it runs fast). Scroll is locked | 4.8s |
+| 1 | **Version 1** (`data-preloader="logo"`): the Adamson logo draws itself (mark revealed bottom-right → top, then ADAMSON letter by letter), then holds | 1.6s + 0.35s |
+| 2 | **Version 2** (`data-preloader="words"`): **PRECISION → IMPACT → ENGINEERED**, one at a time, a straight cut from each to the next. No scaling, no logo | 0.5s, 0.5s, 0.65s |
+| 3 | The black panel slides up and off the screen, carrying the logo or word with it and uncovering the clip. It runs on the clip's own clock | 0.9s `cubic-bezier(0.76, 0, 0.24, 1)` |
+| 4 | The clip starts with the slide and plays **frames 0 → 310 with a speed ramp** (baked into the file, 60fps, frames blended where it runs fast): the first 84% rushes by in 1.2s, then it winds down over 1.6s to about 0.4× as the driver settles face on. Scroll is locked | 2.8s |
 | 5 | Over the end of the clip, on the clip's own clock: shade (1.7s), header (1.5s, down), headline lines (1.5s / 1.4s, rise from their masks), text (1.25s), buttons (1.12s / 1s), Heard At (1s), ADAMSON wordmark (1.05s, fade + scale 1.06 → 1). All end on the last frame, ease `cubic-bezier(0.22, 0.61, 0.36, 1)` | last 1.7s |
 | 6 | Scroll unlocks. Scrolling plays frames 310 → 443 (4.47s) across the section's height (4 screens, sticky). The hero fades and lifts 3em over the first 55% of a screen; the wordmark is gone within the first 8% | scroll |
 
 - The ADAMSON wordmark sits **behind the driver**: `.ad-hero__cover` is clipped by the driver's traced outline (a 48-point polygon, `driver-outline.json` from `scripts/trace-driver.mjs`), which motion.js animates over the clip's last 1.47s as the driver settles, ending on the face-on outline.
 - Portrait screens (`max-aspect-ratio: 3/4`) use no clip: the wordmark is sized so it ends 0.5em above the highest point the driver reaches.
+- The two versions share all CSS and motion: only `data-preloader` and the markup inside `.ad-hero__preloader` differ.
+- From page load to scrolling: about 4.8s in version 1 and 4.5s in version 2, once the clip has loaded (it was 8.9s).
 - Steps 1–5 play **on every page load**, reloads included. Esc skips to the end. For review: `?skip` opens on the face-on frame with the hero in place.
-- Never leaves the page locked: if the clip hasn't loaded 12s after ENGINEERED, or nothing has played after 25s, it skips.
+- Never leaves the page locked: if the clip hasn't loaded 12s after the logo or last word, or nothing has played after 25s, it skips.
 
 ## Video files (`media/01-hero/vgx/`)
 
