@@ -1,48 +1,5 @@
-/* Product categories (Figma 712:7946 …). --rest: how long the sentence is on its own before the
-   slider rises. --sentence-h is measured by motion.js (fallback: the design's 196px); --centre is
-   the sticky offset that holds the sentence in the middle of the screen. */
-.ad-cats {
-  --rest: 50vh; --side: var(--ad-margin); --sentence-h: 12.25em; --centre: calc(50vh - var(--sentence-h) / 2);
-  --lead: calc(100vh - var(--centre) + var(--rest));
-  position: relative; background: #000;
-}
-
-/* ---- The sentence: scrolls up with the page, sticks in the middle until the slider has covered it.
-   The intro runs one screen on behind the slider, so the sentence never lets go in view ---- */
-.ad-cats__intro { height: calc(var(--lead) + 100vh); }
-.ad-cats__pin { position: sticky; top: var(--centre); z-index: 1; padding-inline: var(--side); }
-/* --sentence-scale sizes the whole block (words, pills, spacing and tile positions are all em),
-   so the hover tiles stay where the Figma states put them. 0.929 = 52px words at the frame. */
-.ad-cats__sentence {
-  font-size: var(--sentence-scale, 0.929em);
-  position: relative; max-width: 47.625em; margin: 0 auto;
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5em 0.875em;
-  font-weight: 400;
-}
-/* 56px words; 52px category pills (Figma Heading/H2) */
-.ad-cats__plain { font: 400 3.5em/1.0714 var(--ad-font); letter-spacing: -0.03em; color: #fff; }
-.ad-cats__word-btn {
-  position: relative; z-index: 1; height: 1.1538em; padding: 0 0.1923em; border-radius: 0.2308em;
-  border: 1px solid rgba(255, 255, 255, 0.2); background: none; cursor: pointer;
-  font: 400 3.25em/1 var(--ad-font); letter-spacing: -0.03em; color: #fff; white-space: nowrap;
-}
-.ad-cats__plain, .ad-cats__word-btn { transition: opacity 0.35s ease, color 0.35s ease, border-color 0.35s ease; }
-/* Hovered or focused word: the rest dims, that word turns gold */
-.ad-cats__sentence.has-focus :is(.ad-cats__plain, .ad-cats__word-btn) { opacity: 0.24; }
-.ad-cats__sentence.has-focus .ad-cats__word-btn.is-focus { opacity: 1; color: var(--ad-gold); }
-/* Product tiles: one group per word, in front of the words, shown while that word is hovered */
-.ad-cats__tiles { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.ad-cats__tile {
-  position: absolute; width: 5em; height: 3.25em; border-radius: 0.75em; border: 1px solid rgba(255, 255, 255, 0.24);
-  background-size: cover, 100% 100%; background-position: center, bottom;
-  opacity: 0; transform: translateY(0.75em) scale(0.85);
-  transition: opacity 0.3s ease, transform 0.5s var(--ad-ease-out);
-}
-.ad-cats__tiles.is-shown .ad-cats__tile {
-  opacity: 1; transform: none; transition-delay: calc(var(--k) * 45ms);
-  animation: ad-cats-bob 5s ease-in-out calc(0.6s + var(--k) * -1.1s) infinite;
-}
-@keyframes ad-cats-bob { 50% { translate: 0 -0.375em; } }
+/* Product categories (Figma 712:7946 …) */
+.ad-cats { --side: var(--ad-margin); position: relative; background: #000; }
 
 /* ---- Tabs: over every slide. They drop below the site header while it shows ---- */
 .ad-cats__tabs { position: absolute; inset: 0 0 auto; z-index: 5; }
@@ -61,10 +18,10 @@ body:has(.ad-header:not(.is-hidden)) .ad-cats__tabs ul { translate: 0 6em; }
 .ad-cats__track { position: relative; height: 2px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
 .ad-cats__track i { position: absolute; inset: 0; background: #fff; transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
 
-/* ---- Slider: rises over the sentence, then its stage pins for four screens of scroll (about 90vh
+/* ---- Slider: rises after the hero, then its stage pins for four screens of scroll (about 90vh
    a slide, the last one longer: ROOM in motion.js) ---- */
-.ad-cats__slider { position: relative; z-index: 2; height: 500vh; margin-top: -100vh; pointer-events: none; }
-.ad-cats__stage { position: sticky; top: 0; height: 100vh; min-height: 40em; overflow: hidden; pointer-events: auto; background: #000; will-change: transform; }
+.ad-cats__slider { position: relative; z-index: 2; height: 500vh; }
+.ad-cats__stage { position: sticky; top: 0; height: 100vh; min-height: 40em; overflow: hidden; background: #000; will-change: transform; }
 .ad-cats__panel { position: absolute; inset: 0; overflow: hidden; container-type: inline-size; isolation: isolate; background: #000; visibility: hidden; }
 .ad-cats__panel.is-shown { visibility: visible; will-change: transform; }
 .ad-cats__zoom { position: absolute; inset: 0; }
@@ -153,14 +110,9 @@ body:has(.ad-header:not(.is-hidden)) .ad-cats__tabs ul { translate: 0 6em; }
 
 /* ---- Phones and tablets: no pinning. Cards under each other: picture, copy, product strip ---- */
 @media (max-width: 991px) {
-  .ad-cats { --side: 1.25em; padding: 5em 0; }
-  .ad-cats__intro { height: auto; }
-  .ad-cats__pin { position: static; }
-  .ad-cats__sentence { font-size: 1em; gap: 0.375em 0.5em; }
-  .ad-cats__plain { font-size: 1.875em; }
-  .ad-cats__word-btn { font-size: 1.75em; }
-  .ad-cats__tiles, .ad-cats__tabs { display: none; }
-  .ad-cats__slider { height: auto; margin-top: 3em; }
+  .ad-cats { --side: 1.25em; padding: 1em 0 5em; }
+  .ad-cats__tabs { display: none; }
+  .ad-cats__slider { height: auto; }
   .ad-cats__stage { position: static; height: auto; min-height: 0; overflow: visible; display: grid; gap: 1em; padding-inline: 0.5em; background: none; }
   .ad-cats__panel {
     --pic-h: clamp(17em, 78vw, 34em);
@@ -192,8 +144,6 @@ body:has(.ad-header:not(.is-hidden)) .ad-cats__tabs ul { translate: 0 6em; }
 .ad-reduced .ad-cats.is-live .ad-cats__word { visibility: visible; }
 .ad-reduced .ad-cats.is-live .ad-cats__shade { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .ad-cats__tiles.is-shown .ad-cats__tile { animation: none; }
-  .ad-cats__tile, .ad-cats__word-btn, .ad-cats__plain { transition: none; }
   .ad-cats.is-live .ad-cats__in, .ad-cats.is-live .ad-cats__l { opacity: 1; translate: none; transition: none; }
   .ad-cats.is-live .ad-cats__word { visibility: visible; }
   .ad-cats.is-live .ad-cats__shade { opacity: 1; }

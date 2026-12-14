@@ -2,11 +2,8 @@
 // Product categories (Figma 712:7946, 712:8109, 712:8165, 712:8200), ported from the POC study
 // brandvm.github.io/adamson-poc/category-scroll.
 //
-// First the sentence "Adamson designs and builds loudspeakers, electronics, software and immersive
-// audio." (Figma 632:5193), held in the middle of the screen. Hovering a category word dims the
-// rest, turns the word gold and gathers product tiles around it.
-// Then the slider: the first category rises over the sentence on a drum curve (it zooms in and
-// tilts level), pins, and scrolling goes through the four categories. The tabs jump to one.
+// A slider right after the hero: the first category rises on a drum curve (it zooms in and tilts
+// level), pins, and scrolling goes through the four categories. The tabs jump to one.
 // Phones: no pinning. The categories are cards under each other: picture, copy, product strip.
 import './section.css';
 
@@ -66,38 +63,9 @@ const categories: Category[] = [
   },
 ];
 
-// The sentence's category words, one per category, and the product tiles that gather around each
-// on hover (Figma "Home - Section - Product Group" states): px relative to the 762px-wide sentence.
-const words = ['loudspeakers,', 'electronics,', 'software', 'immersive audio.'];
-const tiles: [number, number, number][][] = [
-  [[200, -18, 4], [430, 8, 1], [19, 25, 5], [390, 117, 2], [107, 159, 3]],
-  [[493, -17, 4], [722, 8, 1], [313, 25, 5], [682, 117, 2], [400, 159, 3]],
-  [[38, 55, 4], [-62, 122, 5], [231, 106, 1], [112, 203, 3]],
-  [[396, 55, 4], [297, 123, 5], [705, 107, 1], [470, 203, 3]],
-];
-const em = (px: number) => `${px / 16}em`;
 ---
 
 <section class="ad-cats" data-section="02-categories" aria-label="Product categories">
-  <div class="ad-cats__intro"><div class="ad-cats__pin">
-    <h2 class="ad-cats__sentence">
-      <span class="ad-cats__plain">Adamson designs and builds</span>
-      {words.map((w, i) => (
-        <>
-          {i === words.length - 1 && <span class="ad-cats__plain">and</span>}
-          <button class="ad-cats__word-btn" type="button" data-go={i} aria-label={`${w.replace(/[,.]$/, '')}: go to ${categories[i].title}`}>{w}</button>
-        </>
-      ))}
-      {tiles.map((group) => (
-        <span class="ad-cats__tiles" aria-hidden="true">
-          {group.map(([x, y, img], k) => (
-            <span class="ad-cats__tile" style={`left:${em(x)}; top:${em(y)}; --k:${k}; background-image:url(${m(`tile-${img}.webp`)}), url(${m('tile-base.webp')})`}></span>
-          ))}
-        </span>
-      ))}
-    </h2>
-  </div></div>
-
   <div class="ad-cats__slider" id="products">
     <div class="ad-cats__stage">
       <nav class="ad-cats__tabs" aria-label="Product categories">

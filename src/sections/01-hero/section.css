@@ -64,7 +64,7 @@
 .ad-hero__line > span { display: block; }
 .ad-hero__buttons { display: flex; flex-wrap: wrap; gap: 1em; }
 
-/* Heard At strip (Figma 627:4925) */
+/* Heard At strip (Figma 627:4925, but plain text instead of pills, as the client asked). Fades at both sides */
 .ad-hero__proof { border-top: 1px solid var(--ad-border-subtle); }
 .ad-hero__proof-row { width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); margin-inline: auto; display: flex; align-items: center; gap: 2em; padding-block: 1.5em; }
 .ad-hero__proof h2 { flex: none; margin: 0; color: var(--ad-gold-light); }
@@ -73,15 +73,11 @@
   -webkit-mask: linear-gradient(to right, transparent, #000 8.9375em, #000 calc(100% - 8.9375em), transparent);
   mask: linear-gradient(to right, transparent, #000 8.9375em, #000 calc(100% - 8.9375em), transparent);
 }
-.ad-hero__track ul { display: flex; gap: 1em; width: max-content; animation: ad-hero-marquee 48s linear infinite; }
+.ad-hero__track ul { display: flex; gap: 3em; width: max-content; animation: ad-hero-marquee 48s linear infinite; }
 .ad-hero__track:hover ul { animation-play-state: paused; }
-.ad-hero__track li {
-  display: flex; align-items: center; gap: 0.7692em; padding: 0.1538em 0.1538em 0.1538em 0.9231em;
-  border-radius: 1.8462em; background: var(--ad-bg-raised); white-space: nowrap;
-  font: 400 0.8125em/1 var(--ad-font); color: rgba(255, 255, 255, 0.48);
-}
-.ad-hero__track li span { padding: 0.1538em 0.4615em; border-radius: 1.8462em; background: #000; font-weight: 300; }
-@keyframes ad-hero-marquee { to { transform: translateX(calc(-50% - 0.5em)); } }
+.ad-hero__track li { white-space: nowrap; font: 400 0.8125em/1.6154 var(--ad-font); color: rgba(255, 255, 255, 0.8); }
+.ad-hero__track li span { margin-left: 0.3846em; font-weight: 300; color: rgba(255, 255, 255, 0.48); }
+@keyframes ad-hero-marquee { to { transform: translateX(calc(-50% - 1.5em)); } }   /* half the gap, so the loop is seamless */
 
 /* ---- Header: hidden during the intro; motion.js brings it in with the hero ---- */
 .ad-intro-play .ad-header__bar { opacity: 0; }

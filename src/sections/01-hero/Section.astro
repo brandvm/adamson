@@ -24,8 +24,7 @@ const base = import.meta.env.BASE_URL;
 const v = (f: string) => `${base}media/01-hero/vgx/${f}`;
 const m = (f: string) => `${base}media/01-hero/${f}`;
 
-// Screens of scroll for the scrubbed part: about one screen per 3.5s of video
-const LENGTH = Math.max(4, Math.round(vgx.scrubSeconds / 3.5));
+const LENGTH = 2.2;   // screens tall: the video plays over 1.2 of them, about two swipes
 
 // The wordmark is cut away inside the driver's outline, so it reads as being behind it.
 // The outline follows the driver over the end of the clip (scripts/trace-driver.mjs).
