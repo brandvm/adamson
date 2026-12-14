@@ -2,17 +2,12 @@
 // Product categories (Figma 712:7946, 712:8109, 712:8165, 712:8200), ported from the POC study
 // brandvm.github.io/adamson-poc/category-scroll.
 //
-// Four full-screen categories. Each one's picture rides up on a drum curve (it zooms in and tilts
-// level as it rises, and tilts away as it leaves). When it lands it pins for a while and the rest
-// comes in: the big word behind the product, the copy, the buttons and the series cards. It all
-// clears again as the picture leaves. The tabs on top follow the scroll: the line under each one
-// fills as you scroll through its category; clicking a tab scrolls there.
-//
-// Behind it all, the sentence "Adamson designs and builds loudspeakers, electronics, software and
-// immersive audio." (Figma 632:5193) is pinned in the middle of the screen, as on the POC's
-// home-stack study: the categories scroll up in front of it and it shows again between them.
-// Hovering a category word dims the rest, turns the word gold and gathers product tiles around
-// it; while scrolling, the word of the category that's coming in lights up the same way.
+// First the sentence "Adamson designs and builds loudspeakers, electronics, software and immersive
+// audio." (Figma 632:5193), held in the middle of the screen. Hovering a category word dims the
+// rest, turns the word gold and gathers product tiles around it.
+// Then the slider: the first category rises over the sentence on a drum curve (it zooms in and
+// tilts level), pins, and scrolling goes through the four categories. The tabs jump to one.
+// Phones: no pinning. The categories are cards under each other: picture, copy, product strip.
 import './section.css';
 
 const base = import.meta.env.BASE_URL;
@@ -84,20 +79,7 @@ const em = (px: number) => `${px / 16}em`;
 ---
 
 <section class="ad-cats" data-section="02-categories" aria-label="Product categories">
-  <nav class="ad-cats__tabs" aria-label="Product categories">
-    <ul>
-      {categories.map((k, i) => (
-        <li>
-          <button class="ad-cats__tab" type="button" data-go={i}>
-            <span class="ad-cats__tab-row"><span class="ad-cats__tab-name">{k.tab}</span><span class="ad-cats__tab-count">{k.count}</span></span>
-            <span class="ad-cats__track" aria-hidden="true"><i></i></span>
-          </button>
-        </li>
-      ))}
-    </ul>
-  </nav>
-
-  <div class="ad-cats__pin">
+  <div class="ad-cats__intro"><div class="ad-cats__pin">
     <h2 class="ad-cats__sentence">
       <span class="ad-cats__plain">Adamson designs and builds</span>
       {words.map((w, i) => (
@@ -114,10 +96,24 @@ const em = (px: number) => `${px / 16}em`;
         </span>
       ))}
     </h2>
-  </div>
+  </div></div>
 
-  {categories.map((k, i) => (
-    <div class="ad-cats__slot" id={i === 0 ? 'products' : undefined}>
+  <div class="ad-cats__slider" id="products">
+    <div class="ad-cats__stage">
+      <nav class="ad-cats__tabs" aria-label="Product categories">
+        <ul>
+          {categories.map((k, i) => (
+            <li>
+              <button class="ad-cats__tab" type="button" data-go={i}>
+                <span class="ad-cats__tab-row"><span class="ad-cats__tab-name">{k.tab}</span><span class="ad-cats__tab-count">{k.count}</span></span>
+                <span class="ad-cats__track" aria-hidden="true"><i></i></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {categories.map((k) => (
       <article class={`ad-cats__panel ad-cats__panel--${k.key}`} aria-labelledby={`ad-cat-${k.key}`}
         style={`--w: ${k.box.w}%; --h: ${k.box.h}%; --y: ${k.box.y}%; --word-size: ${k.wordSize}cqw; --word-top: calc(${k.wordTop} * var(--ad-layout))`}>
         <div class="ad-cats__zoom ad-cats__back"><img class="ad-cats__pic" src={c(`${k.key}-bg`)} alt={k.alt} decoding="async" /></div>
@@ -156,6 +152,7 @@ const em = (px: number) => `${px / 16}em`;
           </ul>
         </div>
       </article>
+      ))}
     </div>
-  ))}
+  </div>
 </section>

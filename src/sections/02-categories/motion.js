@@ -1,97 +1,113 @@
-// Product categories: the drum, the pin and the tabs, all driven by the scroll position.
-// No GSAP timeline: each frame, every panel's place is worked out from where its slot is.
-export default function init(root, { lenis, reduced }) {
-  const slots = [...root.querySelectorAll('.ad-cats__slot')];
-  const panels = slots.map((s) => s.querySelector('.ad-cats__panel'));
-  const zooms = panels.map((p) => [...p.querySelectorAll('.ad-cats__zoom')]);
-  const tabs = [...root.querySelectorAll('.ad-cats__tab')];
-  const wide = matchMedia('(min-width: 992px)');
+// Product categories. Desktop: the first category rises over the sentence, pins, and the scroll
+// goes through the four as a slider. Phones and tablets: plain cards that reveal as they come in.
+export default function init(root, { gsap, lenis, reduced }) {
+  const $$ = (s) => [...root.querySelectorAll(s)];
   const sentence = root.querySelector('.ad-cats__sentence');
-  const words = [...sentence.querySelectorAll('.ad-cats__word-btn')];
-  const groups = [...sentence.querySelectorAll('.ad-cats__tiles')];
-  const pin = root.querySelector('.ad-cats__pin');
-  let hoverable = true;
-  const drawn = [];
+  const words = $$('.ad-cats__word-btn'), groups = $$('.ad-cats__tiles');
+  const slider = root.querySelector('.ad-cats__slider'), stage = root.querySelector('.ad-cats__stage');
+  const panels = $$('.ad-cats__panel'), tabs = $$('.ad-cats__tab');
+  const zooms = panels.map((p) => [...p.querySelectorAll('.ad-cats__zoom')]);
+  const wide = matchMedia('(min-width: 992px)');
+  const n = panels.length;
   root.classList.add('is-live');
 
-  const MIN = 0.72;    // zoom at the edges of the screen
-  const TILT = 14;     // degrees of tilt at the edges
-  const DEPTH = 6;     // em it recedes at the edges
-  const LAND = 0.06;   // "landed" = within this much of a screen from sitting still
+  // The way in (the "drum")
+  const MIN = 0.72;    // zoom at the bottom of the screen
+  const TILT = 14;     // degrees of tilt there
+  const DEPTH = 6;     // em it recedes there
+  const LAND = 0.06;   // "landed" = within this much of a screen from pinned
   const SOFT = 0.6;    // the last part of the way, in screens, where it slows down to land
+  // The slider
+  const MOVE = 1.1;    // s for one slide to wipe in over the last
+  const HOLD = 0.7;    // how much of the wipe the picture itself sits out, so it looks fixed
+  const ROOM = 0.45;   // the last slide stays this much longer (of a slide's scroll) before the page moves on
   const ease = (t) => t * t * (3 - 2 * t);
-  // Position on the way in: follows the scroll, then eases to a stop instead of stopping dead
-  const soft = (d) => { const u = Math.abs(d) / SOFT; return u >= 1 ? d : Math.sign(d) * SOFT * (2 * u * u - u * u * u); };
+  const soft = (d) => { const u = Math.abs(d) / SOFT; return u >= 1 ? d : SOFT * (2 * u * u - u * u * u); };
   const clamp = (x) => Math.min(1, Math.max(0, x));
 
-  // Measured on the slots, which never move on their own, so the effect can't feed back into itself
-  function update() {
-    const vh = panels[0].offsetHeight;
-    const rects = slots.map((s) => s.getBoundingClientRect());
-    let active = 0, current = -1;
-    rects.forEach((r, k) => {
-      // Sentence: a category's word lights up while it's still below the fold, and holds until its
-      // picture covers the sentence (the panel's middle above 60% of the screen). The first waits
-      // until it reaches the bottom of the screen, so the sentence is first seen at rest.
-      const top = Math.max(0, Math.min(r.top, r.bottom - vh));
-      if (current === -1 && r.top < vh * (k === 0 ? 1 : 1.35) && top + vh / 2 > vh * 0.6) current = k;
-      // d: 1 just below the screen, 0 landed and pinned, −1 gone off the top
-      // The last one has nothing after it to hide its exit, so it leaves flat with the page
-      // (no lag, shrink or corners) and never overlaps the next section
-      const d = r.top > 0 ? Math.min(1, r.top / vh) : k === rects.length - 1 ? 0 : -clamp((vh - r.bottom) / vh);
-      if (drawn[k] !== d) {
-        drawn[k] = d;
-        // Everything is at rest (no speed) when it lands, so nothing stops suddenly
-        const n = Math.abs(d), t = ease(n), m = reduced ? 0 : wide.matches ? 1 : 0.6;
-        const scale = 1 - (1 - MIN) * t * m, tilt = Math.sign(d) * TILT * t * m, depth = -DEPTH * t * m;
-        const y = reduced ? 0 : (soft(d) - d) * vh;
-        panels[k].style.transform = d === 0 ? '' : `translate3d(0, ${y.toFixed(2)}px, 0) perspective(150em) translateZ(${depth.toFixed(3)}em) rotateX(${tilt.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
-        panels[k].style.borderRadius = d === 0 ? '' : `${(1.25 * clamp(n * 4) * Math.min(1, m * 2)).toFixed(2)}em`;
-        zooms[k].forEach((z) => { z.style.transform = d === 0 ? '' : `scale(${(1 + (1 - scale) * 0.3).toFixed(4)})`; });
-      }
-      // On while landed, and off as soon as the next picture is on its way up
-      const next = rects[k + 1];
-      panels[k].classList.toggle('is-on', Math.abs(d) < LAND && (!next || next.top > vh * 0.97));
-      if (r.top < vh / 2) active = k;
+  // ---- Slides ----
+  let shown = 0, wanted = 0, moving = null, landed = false, forced = null, drawn = null;
+
+  const place = (k, x, z) => {
+    panels[k].style.transform = x ? `translate3d(${x.toFixed(3)}%, 0, 0)` : '';
+    zooms[k].forEach((el) => { el.style.transform = z ? `translate3d(${z.toFixed(3)}%, 0, 0)` : ''; });
+  };
+  function settle() {
+    panels.forEach((p, k) => {
+      p.classList.toggle('is-shown', k === shown);
+      p.style.zIndex = '';
+      place(k, 0, 0);
     });
+  }
+  // Its copy, word and cards come in once it's in place
+  const content = () => panels.forEach((p, k) => p.classList.toggle('is-on', landed && k === shown && (!moving || moving.late)));
 
-    // Tabs: a category's line fills from when it takes over the middle of the screen until the next
-    // one does. The last one ends when it stops being pinned.
-    tabs.forEach((tab, k) => {
-      const on = k === active, r = rects[k];
-      tab.classList.toggle('is-active', on);
-      if (on) tab.setAttribute('aria-current', 'true'); else tab.removeAttribute('aria-current');
-      const next = rects[k + 1], from = vh / 2, to = next ? vh / 2 - (next.top - r.top) : vh - r.height;
-      tab.style.setProperty('--p', on ? clamp((from - r.top) / (from - to)).toFixed(4) : '0');
-    });
-    // Only while the sentence is pinned in the middle: not while it's rising or leaving
-    const sb = sentence.getBoundingClientRect();
-    if (Math.abs((sb.top + sb.bottom) / 2 - innerHeight / 2) > 2) current = -1;
-    sentence.classList.toggle('has-current', current !== -1);
-    words.forEach((w, k) => w.classList.toggle('is-current', k === current));
-
-    // Hover only while the sentence is on its own, before the first category comes up
-    const canHover = rects[0].top >= vh;
-    if (canHover !== hoverable) {
-      hoverable = canHover;
-      sentence.classList.toggle('is-locked', !hoverable);
-      words.forEach((w) => { w.tabIndex = hoverable ? 0 : -1; });
-      if (!hoverable) focusWord(null);
-    }
-    // After the last category the sentence is gone: it fades out as the last picture starts to
-    // leave (bottom edge from 98% to 75% of the screen), so it's never uncovered again
-    const lastBottom = panels[panels.length - 1].getBoundingClientRect().bottom;
-    const fade = rects[rects.length - 1].top > vh ? 1 : clamp((lastBottom - vh * 0.75) / (vh * 0.23));
-    pin.style.opacity = fade.toFixed(3);
-    pin.style.visibility = fade > 0 ? '' : 'hidden';
-
-    // They arrive with the first picture and leave with the last
-    const first = rects[0], end = rects[rects.length - 1];
-    root.style.setProperty('--tabs', (clamp(1 - (first.top / vh - 0.05) / 0.4) * clamp(1 - ((vh - end.bottom) / vh - 0.05) / 0.4)).toFixed(3));
+  function show(k, instantly) {
+    wanted = k;
+    if (instantly || reduced) { moving?.tween.kill(); moving = null; shown = k; settle(); content(); return; }
+    if (moving || k === shown) return;   // a slide on its way finishes first, then goes straight to the latest
+    const from = shown, dir = k > from ? 1 : -1, t = { v: 0 };
+    shown = k;
+    moving = { late: false };
+    content();
+    panels[k].classList.add('is-shown');
+    panels[k].style.zIndex = 2;
+    const draw = () => {
+      const left = 1 - t.v;
+      place(k, 100 * dir * left, -100 * HOLD * dir * left);
+      place(from, -14 * dir * t.v, 0);
+      if (!moving.late && t.v > 0.93) { moving.late = true; content(); }
+    };
+    draw();
+    moving.tween = gsap.to(t, { v: 1, duration: MOVE, ease: 'power3.inOut', onUpdate: draw, onComplete() {
+      moving = null;
+      settle();
+      content();
+      if (wanted !== shown) show(wanted);
+    } });
   }
 
-  // With Lenis, redraw in the same frame Lenis moves the page; without it, on scroll
-  if (lenis) lenis.on('scroll', update);
+  // ---- Scroll ----
+  // Measured on the slider, which never moves on its own, so the effect can't feed back into itself
+  const sizes = () => { const vh = stage.offsetHeight, total = slider.offsetHeight - vh; return { vh, total, step: total / (n + ROOM) }; };
+  function update() {
+    if (!wide.matches) return;
+    const { vh, total, step } = sizes(), s = -slider.getBoundingClientRect().top;
+
+    // d: 1 just below the screen, 0 pinned. It leaves flat with the page
+    const d = clamp(-s / vh);
+    if (d !== drawn) {
+      drawn = d;
+      const t = ease(d), scale = 1 - (1 - MIN) * t;
+      stage.style.transform = d === 0 || reduced ? '' : `translate3d(0, ${((soft(d) - d) * vh).toFixed(2)}px, 0) perspective(150em) translateZ(${(-DEPTH * t).toFixed(3)}em) rotateX(${(TILT * t).toFixed(3)}deg) scale(${scale.toFixed(4)})`;
+      stage.style.borderRadius = d === 0 || reduced ? '' : `${(1.25 * clamp(d * 4)).toFixed(2)}em`;
+    }
+    const now = d < LAND;
+    if (now !== landed) { landed = now; content(); }
+
+    // Which slide: a little slack at the borders, so a tiny scroll back doesn't flip it
+    const raw = s / step;
+    let k = forced ?? Math.min(n - 1, Math.max(0, Math.floor(raw)));
+    if (forced === null && Math.abs(k - wanted) === 1 && raw > wanted - 0.05 && raw < wanted + 1.05) k = wanted;
+    if (k !== wanted) show(k, !landed);
+
+    tabs.forEach((tab, i) => {
+      const on = i === wanted;
+      tab.classList.toggle('is-active', on);
+      if (on) tab.setAttribute('aria-current', 'true'); else tab.removeAttribute('aria-current');
+      tab.style.setProperty('--p', on ? clamp((raw - i) / (i === n - 1 ? 1 + ROOM : 1)).toFixed(4) : '0');
+    });
+
+    // The sentence can be hovered and tabbed to until the slider has covered it
+    const covered = d === 0;
+    if (covered !== sentence.classList.contains('is-covered')) {
+      sentence.classList.toggle('is-covered', covered);
+      words.forEach((w) => { w.tabIndex = covered ? -1 : 0; });
+      if (covered) focusWord(null);
+    }
+  }
+
+  if (lenis) lenis.on('scroll', update);   // the same frame Lenis moves the page
   let ticking = false;
   addEventListener('scroll', () => {
     if (ticking) return;
@@ -99,35 +115,61 @@ export default function init(root, { lenis, reduced }) {
     requestAnimationFrame(() => { update(); ticking = false; });
   }, { passive: true });
   addEventListener('resize', update);
-  wide.addEventListener('change', update);
 
-  // Pictures are unpacked ahead of time, so none of them hitches as it comes in
-  addEventListener('load', () => root.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; i.decode().catch(() => {}); }));
-
-  const goTo = (k) => {
-    const top = slots[k].getBoundingClientRect().top + scrollY + 2;
-    if (lenis) lenis.scrollTo(top, { duration: 1.4 }); else scrollTo({ top });
-  };
+  // ---- Tabs and the sentence's words: straight to a category ----
+  const release = () => { forced = null; };
+  ['wheel', 'touchstart'].forEach((e) => addEventListener(e, release, { passive: true }));
+  function goTo(k) {
+    if (!wide.matches) {
+      if (lenis) lenis.scrollTo(panels[k], { duration: 1.4, offset: -16 }); else panels[k].scrollIntoView();
+      return;
+    }
+    const { total, step } = sizes(), top = slider.getBoundingClientRect().top, y = top + scrollY + k * step + 2;
+    forced = k;
+    show(k, !landed);
+    // Pinned: nothing on screen moves with the scroll, so it jumps and only the slide changes
+    if (top <= 0 && top >= -total) {
+      if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo({ top: y });
+      requestAnimationFrame(() => requestAnimationFrame(() => { release(); update(); }));
+    } else if (lenis) lenis.scrollTo(y, { duration: 1.4, onComplete: release });
+    else { scrollTo({ top: y }); requestAnimationFrame(release); }
+  }
   tabs.forEach((t) => t.addEventListener('click', () => goTo(Number(t.dataset.go))));
   words.forEach((w) => w.addEventListener('click', () => goTo(Number(w.dataset.go))));
+  // Keyboard: focusing something in the slider before it's pinned brings it in
+  stage.addEventListener('focusin', (e) => { if (wide.matches && !landed && e.target.matches(':focus-visible')) goTo(wanted); });
 
-  // Hover / focus on a word: the rest dims, it turns gold and its product tiles gather around it
+  // ---- The sentence: hover or focus a word: the rest dims, it turns gold, its product tiles gather round ----
   function focusWord(i) {
     sentence.classList.toggle('has-focus', i !== null);
     words.forEach((w, k) => w.classList.toggle('is-focus', k === i));
     groups.forEach((g, k) => g.classList.toggle('is-shown', k === i));
   }
   words.forEach((w, i) => {
-    w.addEventListener('pointerenter', () => { if (hoverable) focusWord(i); });
-    w.addEventListener('focus', () => { if (hoverable) focusWord(i); });
+    w.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') focusWord(i); });
+    w.addEventListener('focus', () => { if (w.matches(':focus-visible')) focusWord(i); });
   });
   sentence.addEventListener('pointerleave', () => focusWord(null));
   sentence.addEventListener('focusout', (e) => { if (!sentence.contains(e.relatedTarget)) focusWord(null); });
-
   // The sticky offset centres the sentence, so it needs its real height
   new ResizeObserver(([entry]) => root.style.setProperty('--sentence-h', `${entry.borderBoxSize[0].blockSize}px`)).observe(sentence);
-  // Keyboard: focusing something in a category that isn't showing brings it in
-  slots.forEach((s, k) => s.addEventListener('focusin', () => { if (!panels[k].classList.contains('is-on')) goTo(k); }));
 
-  update();
+  // ---- Phones and tablets: each card's parts come in once, as it scrolls into view ----
+  const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting && !wide.matches) { e.target.classList.add('is-on'); seen.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -25% 0px' });
+
+  function mode() {
+    moving?.tween.kill(); moving = null; forced = null; drawn = null; landed = false;
+    stage.style.transform = stage.style.borderRadius = '';
+    settle();
+    panels.forEach((p) => { p.classList.remove('is-on'); if (wide.matches) seen.unobserve(p); else seen.observe(p); });
+    if (!wide.matches) { sentence.classList.remove('is-covered'); words.forEach((w) => { w.tabIndex = 0; }); }
+    update();
+  }
+  wide.addEventListener('change', mode);
+
+  // Pictures are unpacked ahead of time, so none of them hitches as it comes in
+  addEventListener('load', () => $$('img').forEach((i) => { i.loading = 'eager'; i.decode().catch(() => {}); }));
+  mode();
 }
