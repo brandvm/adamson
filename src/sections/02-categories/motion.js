@@ -1,9 +1,7 @@
-// Product categories. Desktop: the first category rises over the sentence, pins, and the scroll
+// Product categories. Desktop: the first category rises after the hero, pins, and the scroll
 // goes through the four as a slider. Phones and tablets: plain cards that reveal as they come in.
 export default function init(root, { gsap, lenis, reduced }) {
   const $$ = (s) => [...root.querySelectorAll(s)];
-  const sentence = root.querySelector('.ad-cats__sentence');
-  const words = $$('.ad-cats__word-btn'), groups = $$('.ad-cats__tiles');
   const slider = root.querySelector('.ad-cats__slider'), stage = root.querySelector('.ad-cats__stage');
   const panels = $$('.ad-cats__panel'), tabs = $$('.ad-cats__tab');
   const zooms = panels.map((p) => [...p.querySelectorAll('.ad-cats__zoom')]);
@@ -97,14 +95,6 @@ export default function init(root, { gsap, lenis, reduced }) {
       if (on) tab.setAttribute('aria-current', 'true'); else tab.removeAttribute('aria-current');
       tab.style.setProperty('--p', on ? clamp((raw - i) / (i === n - 1 ? 1 + ROOM : 1)).toFixed(4) : '0');
     });
-
-    // The sentence can be hovered and tabbed to until the slider has covered it
-    const covered = d === 0;
-    if (covered !== sentence.classList.contains('is-covered')) {
-      sentence.classList.toggle('is-covered', covered);
-      words.forEach((w) => { w.tabIndex = covered ? -1 : 0; });
-      if (covered) focusWord(null);
-    }
   }
 
   if (lenis) lenis.on('scroll', update);   // the same frame Lenis moves the page
@@ -116,7 +106,7 @@ export default function init(root, { gsap, lenis, reduced }) {
   }, { passive: true });
   addEventListener('resize', update);
 
-  // ---- Tabs and the sentence's words: straight to a category ----
+  // ---- Tabs: straight to a category ----
   const release = () => { forced = null; };
   ['wheel', 'touchstart'].forEach((e) => addEventListener(e, release, { passive: true }));
   function goTo(k) {
@@ -135,24 +125,8 @@ export default function init(root, { gsap, lenis, reduced }) {
     else { scrollTo({ top: y }); requestAnimationFrame(release); }
   }
   tabs.forEach((t) => t.addEventListener('click', () => goTo(Number(t.dataset.go))));
-  words.forEach((w) => w.addEventListener('click', () => goTo(Number(w.dataset.go))));
   // Keyboard: focusing something in the slider before it's pinned brings it in
   stage.addEventListener('focusin', (e) => { if (wide.matches && !landed && e.target.matches(':focus-visible')) goTo(wanted); });
-
-  // ---- The sentence: hover or focus a word: the rest dims, it turns gold, its product tiles gather round ----
-  function focusWord(i) {
-    sentence.classList.toggle('has-focus', i !== null);
-    words.forEach((w, k) => w.classList.toggle('is-focus', k === i));
-    groups.forEach((g, k) => g.classList.toggle('is-shown', k === i));
-  }
-  words.forEach((w, i) => {
-    w.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') focusWord(i); });
-    w.addEventListener('focus', () => { if (w.matches(':focus-visible')) focusWord(i); });
-  });
-  sentence.addEventListener('pointerleave', () => focusWord(null));
-  sentence.addEventListener('focusout', (e) => { if (!sentence.contains(e.relatedTarget)) focusWord(null); });
-  // The sticky offset centres the sentence, so it needs its real height
-  new ResizeObserver(([entry]) => root.style.setProperty('--sentence-h', `${entry.borderBoxSize[0].blockSize}px`)).observe(sentence);
 
   // ---- Phones and tablets: each card's parts come in once, as it scrolls into view ----
   const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
@@ -164,7 +138,6 @@ export default function init(root, { gsap, lenis, reduced }) {
     stage.style.transform = stage.style.borderRadius = '';
     settle();
     panels.forEach((p) => { p.classList.remove('is-on'); if (wide.matches) seen.unobserve(p); else seen.observe(p); });
-    if (!wide.matches) { sentence.classList.remove('is-covered'); words.forEach((w) => { w.tabIndex = 0; }); }
     update();
   }
   wide.addEventListener('change', mode);

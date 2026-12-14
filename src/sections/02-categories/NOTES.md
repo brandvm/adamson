@@ -3,25 +3,23 @@
 Figma: 712:7946 (Loudspeakers), 712:8109 (Electronics), 712:8165 (Software), 712:8200 (Immersive).
 The first category's way in is ported from the POC study brandvm.github.io/adamson-poc/category-scroll.
 
-1. The sentence (Figma 632:5193): "Adamson designs and builds loudspeakers, electronics, software and immersive audio."
-2. The slider: four full-screen categories. It rises over the sentence, pins, and the scroll goes through the slides. After the last one the page moves on.
+A slider of four full-screen categories, straight after the hero: it rises, pins, and the scroll goes through the slides. After the last one the page moves on.
+(An intro sentence with hoverable words came before it until 2026-12-14; it is in the git history, PR #28.)
 
 ## Motion (desktop, 992px and up)
 
 | # | What | Trigger / timing |
 |---|---|---|
-| 1 | **Sentence** scrolls up with the page, then sticks in the middle of the screen (`top: 50vh − its height / 2`, measured) until the slider has covered it. It has 50vh of scroll on its own (`--rest`) | scroll |
-| 2 | **Sentence, hover/focus**: the other words dim to 24%, the word turns gold (`--ad-gold`, 0.35s) and its product tiles (80 × 52, 12px corners) rise 0.75em and scale up from 0.85 (0.5s, 45ms apart) around it, bobbing 6px on a 5s loop. Works until the slider covers the sentence | hover / focus |
-| 3 | **Way in**: the slider rises on a drum curve. With `d` = 1 just below the screen, 0 pinned and `t = smoothstep(d)`: scale `1 − 0.28·t`, `rotateX(14°·t)`, `translateZ(−6em·t)` under `perspective(150em)`, corners `1.25em`. Over the last 0.6 screen it eases to a stop (`2u² − u³`) | scroll |
-| 4 | **Pinned**: the stage is sticky inside `.ad-cats__slider` (500vh: four screens of scroll). Each slide takes 1/4.45 of that, about 90vh; the last stays 45% longer (`ROOM`) | scroll |
-| 5 | **Slide change**: when the scroll reaches the next slide's part, it wipes in from the right (from the left going back) over 1.1s, `power3.inOut`. Its picture moves 70% against the wipe so it looks fixed, and the old slide drifts 14% the other way. A wipe always finishes; after fast scrolling or clicking it then goes straight to the latest slide | scroll, timed |
-| 6 | **Copy**: once a slide is in place, shades fade in (0.8s); the big word fades in letter by letter (0.9s each, 55ms apart, from 0.3s); title, text, meta, buttons and cards rise 1.25em and fade in (0.7s fade, 0.9s rise `--ad-ease-out`, 70ms apart, from 0.1s). It clears in 0.25s when the slide leaves | slide in place |
-| 7 | **Tabs**: the active tab's 2px line fills with the scroll through its slide. While the site header shows (scrolling up), they slide down under it | scroll |
-| 8 | Clicking a **tab** goes straight to that slide, past the ones between (the scroll position jumps along, unseen while pinned). Clicking a **word** in the sentence scrolls to the slider (1.4s) with that slide ready | click |
+| 1 | **Way in**: the slider rises on a drum curve. With `d` = 1 just below the screen, 0 pinned and `t = smoothstep(d)`: scale `1 − 0.28·t`, `rotateX(14°·t)`, `translateZ(−6em·t)` under `perspective(150em)`, corners `1.25em`. Over the last 0.6 screen it eases to a stop (`2u² − u³`) | scroll |
+| 2 | **Pinned**: the stage is sticky inside `.ad-cats__slider` (500vh: four screens of scroll). Each slide takes 1/4.45 of that, about 90vh; the last stays 45% longer (`ROOM`) | scroll |
+| 3 | **Slide change**: when the scroll reaches the next slide's part, it wipes in from the right (from the left going back) over 1.1s, `power3.inOut`. Its picture moves 70% against the wipe so it looks fixed, and the old slide drifts 14% the other way. A wipe always finishes; after fast scrolling or clicking it then goes straight to the latest slide | scroll, timed |
+| 4 | **Copy**: once a slide is in place, shades fade in (0.8s); the big word fades in letter by letter (0.9s each, 55ms apart, from 0.3s); title, text, meta, buttons and cards rise 1.25em and fade in (0.7s fade, 0.9s rise `--ad-ease-out`, 70ms apart, from 0.1s). It clears in 0.25s when the slide leaves | slide in place |
+| 5 | **Tabs**: the active tab's 2px line fills with the scroll through its slide. While the site header shows (scrolling up), they slide down under it | scroll |
+| 6 | Clicking a **tab** goes straight to that slide, past the ones between (the scroll position jumps along, unseen while pinned). | click |
 
 ## Phones and tablets (under 992px)
 
-No pinning, tabs or hover tiles; the page scrolls normally. The sentence, then four cards under each other: picture (background, word and product), copy and buttons, and a strip of small product cards that swipes sideways (12em cards, scroll snap). Each card's copy comes in once, when its top passes 75% of the screen. Tapping a word in the sentence scrolls to its card.
+No pinning or tabs; the page scrolls normally. Four cards under each other: picture (background, word and product), copy and buttons, and a strip of small product cards that swipes sideways (12em cards, scroll snap). Each card's copy comes in once, when its top passes 75% of the screen.
 
 ## Notes
 
