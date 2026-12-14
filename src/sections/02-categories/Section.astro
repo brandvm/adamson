@@ -116,8 +116,8 @@ const em = (px: number) => `${px / 16}em`;
     </h2>
   </div>
 
-  {categories.map((k) => (
-    <div class="ad-cats__slot">
+  {categories.map((k, i) => (
+    <div class="ad-cats__slot" id={i === 0 ? 'products' : undefined}>
       <article class={`ad-cats__panel ad-cats__panel--${k.key}`} aria-labelledby={`ad-cat-${k.key}`}
         style={`--w: ${k.box.w}%; --h: ${k.box.h}%; --y: ${k.box.y}%; --word-size: ${k.wordSize}cqw; --word-top: calc(${k.wordTop} * var(--ad-layout))`}>
         <div class="ad-cats__zoom ad-cats__back"><img class="ad-cats__pic" src={c(`${k.key}-bg`)} alt={k.alt} decoding="async" /></div>
