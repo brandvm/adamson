@@ -9,7 +9,7 @@ Video master: `VGx Animation - 20260524 - Trim A.mp4` (3840×2160, 30fps, 444 fr
 | # | What | Timing |
 |---|---|---|
 | 1 | **Version 1** (`data-preloader="logo"`): the Adamson logo draws itself (mark revealed bottom-right → top, then ADAMSON letter by letter), then holds | 1.6s + 0.35s |
-| 2 | **Version 2** (`data-preloader="words"`): **PRECISION → IMPACT → ENGINEERED**. Each word lands at 1.7× its size with its letters spread 0.3em apart, then snaps to size as they pull together (0.35s `cubic-bezier(0.16, 1, 0.3, 1)`); the one before fades and shrinks to 94% underneath (0.15s). No logo | 0.42s, 0.42s, 0.65s |
+| 2 | **Version 2** (`data-preloader="words"`): **POWER → CONTROL → PRECISION → IMPACT → ENGINEERED** in straight cuts, one every 0.15s: the tempo of elunify.com, the client's reference. They go round twice, and on while the clip is still loading, and always end on ENGINEERED, which holds 0.45s. No scaling, no logo | 1.8s |
 | 3 | The black panel slides up and off the screen, carrying the logo or word with it and uncovering the clip. It runs on the clip's own clock | 0.9s `cubic-bezier(0.76, 0, 0.24, 1)` |
 | 4 | The clip starts with the slide and plays **frames 0 → 310 with a speed ramp** (baked into the file, 60fps, frames blended where it runs fast): the first 84% rushes by in 1.2s, then it winds down over 1.6s to about 0.4× as the driver settles face on. Scroll is locked | 2.8s |
 | 5 | Over the end of the clip, on the clip's own clock: shade (1.7s), header (1.5s, down), headline lines (1.5s / 1.4s, rise from their masks), buttons (1.12s / 1s), artist strip (1s), ADAMSON wordmark (1.05s, fade + scale 1.06 → 1). All end on the last frame, ease `cubic-bezier(0.22, 0.61, 0.36, 1)` | last 1.7s |
@@ -19,7 +19,7 @@ Video master: `VGx Animation - 20260524 - Trim A.mp4` (3840×2160, 30fps, 444 fr
 - The ADAMSON wordmark sits at the **bottom**, just above the artist strip, and **behind the driver**: `.ad-hero__cover` is clipped by the driver's traced outline (a 96-point polygon, its lower half mirrored from the well-lit upper half, `driver-outline.json` from `scripts/trace-driver.mjs`), which motion.js animates over the clip's last 1.2s as the driver settles. Portrait screens need no clip: the wordmark is below the driver. Headline and the two buttons (Products → `#products`, the category slider pinned on Loudspeakers; Technology → `#technology`, the section; a 1.8s glide. Keep both ids: on `.ad-cats__slider` and on the Technology section) sit above it on the left. `--proof-h` in section.css is the artist strip's height: update it if that strip changes.
 - **Panel** (`.ad-hero__frame`): rounded 20px corners under the header, 20px in from the sides (8px on phones), gold glow top left and grey top right. It fades in with the shade and fades out with the hero on scroll, leaving the video full screen.
 - The two versions share all CSS and motion: only `data-preloader` and the markup inside `.ad-hero__preloader` differ.
-- From page load to scrolling: about 4.8s in version 1 and 4.5s in version 2, once the clip has loaded (it was 8.9s).
+- From page load to scrolling: about 4.8s in version 1 and 4.6s in version 2, once the clip has loaded (it was 8.9s).
 - Steps 1–5 play **on every page load**, reloads included. Esc skips to the end. For review: `?skip` opens on the face-on frame with the hero in place.
 - Never leaves the page locked: if the clip hasn't loaded 12s after the logo or last word, or nothing has played after 25s, it skips.
 

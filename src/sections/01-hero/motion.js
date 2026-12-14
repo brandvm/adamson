@@ -20,50 +20,31 @@ export default function init(root, { ScrollTrigger, lenis, reduced }) {
 
   // ── Preloader ──────────────────────────────────────────────────────────────────────────
   // Two versions, set by data-preloader on the section: "logo" (the Adamson logo draws itself)
-  // or "words" (three words, one after the other). Both leave the same way: the black panel
+  // or "words" (five words in quick cuts). Both leave the same way: the black panel
   // slides up and off the screen, uncovering the clip as it starts.
   const LOGO_MS = 1950;        // logo: 1.6s to draw (CSS), then a short hold
-  const BEAT = 420;            // words: ms from one word to the next
-  const HOLD = 650;            // words: ms the last one shows
-  const SPREAD = 0.3;          // words: extra space between letters at the start, in em
-  const FROM = 1.7;            // words: size at the start
-  const LAND = 350;            // words: ms to land
-  const OUT = { ms: 150, scale: 0.94 };
-  const SNAP = 'cubic-bezier(0.16, 1, 0.3, 1)';
+  const BEAT = 150;            // words: ms each word shows (the tempo of elunify.com, the client's reference)
+  const ROUNDS = 2;            // words: times through the five at least; it goes on while the clip loads
+  const HOLD = 450;            // words: ms the very last one shows
   const SLIDE = { duration: 900, easing: 'cubic-bezier(0.76, 0, 0.24, 1)', fill: 'both' };
 
-  // Letters get their own boxes, which drops kerning: measure it first and put it back
-  function letters(host) {
-    const text = host.textContent, node = host.firstChild, fs = parseFloat(getComputedStyle(host).fontSize), r = document.createRange();
-    const left = (i) => { r.setStart(node, i); r.setEnd(node, i + 1); return r.getBoundingClientRect().left; };
-    const want = [...text].map((_, i) => left(i) - left(0));
-    host.replaceChildren(...[...text].map((c) => {
-      const o = document.createElement('span');
-      o.className = 'ad-hero__l'; o.textContent = c; return o;
-    }));
-    const els = [...host.children];
-    let fix = 0;
-    els.map((e) => e.getBoundingClientRect().left).map((x, i, all) => x - all[0] - want[i]).forEach((d, i) => {
-      if (Math.abs(d - fix) > 0.2) { els[i].style.marginLeft = `${((fix - d) / fs).toFixed(4)}em`; fix = d; }
-    });
-    return els;
-  }
-
-  // Each word lands oversized with its letters spread, then snaps to size as they pull together;
-  // the one before it fades and shrinks slightly underneath
-  async function words() {
+  // Straight cuts from word to word, round and round until the clip is ready, always ending on the last
+  async function words(ready) {
     await Promise.race([document.fonts.load('400 1em Outfit', 'PRECISION').catch(() => {}), sleep(4000)]);
-    const all = [...pre.querySelectorAll('.ad-hero__word')], split = all.map(letters);
-    for (const [i, w] of all.entries()) {
-      if (unlocked) return;
-      all[i - 1]?.animate({ opacity: [1, 0], scale: [1, OUT.scale] }, { duration: OUT.ms, easing: 'ease-out', fill: 'forwards' });
-      w.classList.add('is-on');
-      const mid = (split[i].length - 1) / 2;
-      split[i].forEach((e, k) => e.animate({ translate: [`${((k - mid) * SPREAD).toFixed(4)}em 0`, '0 0'] }, { duration: LAND, easing: SNAP }));
-      w.animate({ scale: [FROM, 1] }, { duration: LAND, easing: SNAP });
-      w.animate({ opacity: [0, 1] }, { duration: 70 });
-      await sleep(i === all.length - 1 ? HOLD : BEAT);
-    }
+    const all = [...pre.querySelectorAll('.ad-hero__word')], n = all.length;
+    let loaded = false, at = -1;
+    ready.then(() => { loaded = true; });
+    const start = performance.now();
+    await new Promise((done) => {
+      const frame = (now) => {
+        const k = Math.max(0, Math.floor((now - start) / BEAT));   // counted on the clock, so the tempo holds
+        if (k !== at) { at = k; all.forEach((w, i) => w.classList.toggle('is-on', i === k % n)); }
+        if (unlocked || (loaded && k % n === n - 1 && k >= ROUNDS * n - 1)) done();
+        else requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    });
+    await sleep(HOLD);
   }
 
   // ── Hero over the end of the clip ──────────────────────────────────────────────────────
@@ -205,9 +186,11 @@ export default function init(root, { ScrollTrigger, lenis, reduced }) {
       introV.load();
     })).catch(() => false);
 
-    await (root.dataset.preloader === 'words' ? words() : sleep(LOGO_MS));
-    // The panel holds here while the clip finishes loading
-    const ok = await Promise.race([ready, sleep(12000).then(() => false)]);
+    // At most 12s for the clip: the words keep going meanwhile, the logo holds
+    const loaded = () => Promise.race([ready, sleep(12000).then(() => false)]);
+    let ok;
+    if (root.dataset.preloader === 'words') { const l = loaded(); await words(l); ok = await l; }
+    else { await sleep(LOGO_MS); ok = await loaded(); }
     if (unlocked) return;
     if (!ok) return skip();
 
