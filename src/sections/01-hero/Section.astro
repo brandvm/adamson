@@ -65,6 +65,7 @@ const heardAt = [
 
     <!-- data-in: how the part comes in; data-ms: how long before the clip ends it starts -->
     <div class="ad-hero__over">
+      <div class="ad-hero__frame" aria-hidden="true" data-in="fade" data-ms="1700"></div>
       <div class="ad-hero__shade" data-in="fade" data-ms="1700"></div>
       <div class="ad-hero__cover" aria-hidden="true" style={`--ad-hero-driver: ${cuts.at(-1)}`} data-cuts={JSON.stringify(cuts)} data-cuts-ms={driver.ms}>
         <div class="ad-hero__wordmark" data-in="word" data-ms="1050" style={`--ad-hero-mask: url(${m('hero-wordmark-mask.svg')})`}>
@@ -77,10 +78,9 @@ const heardAt = [
             <span class="ad-hero__line"><span data-in="line" data-ms="1500">Adamson Systems Engineering:</span></span>
             <span class="ad-hero__line"><span data-in="line" data-ms="1400">Professional Loudspeaker Systems</span></span>
           </h1>
-          <p class="ad-hero__text" data-in="up" data-ms="1250">Loudspeaker systems designed and built in Canada since 1984, from the world's biggest tours to theatres, stadiums and houses of worship.</p>
           <div class="ad-hero__buttons">
-            <a class="ad-btn ad-btn--primary" href="#" data-in="up" data-ms="1120">Explore Systems</a>
-            <a class="ad-btn ad-btn--secondary" href="#" data-in="up" data-ms="1000">Find Your Local Team</a>
+            <a class="ad-btn ad-btn--primary" href="#" data-in="up" data-ms="1120">Products</a>
+            <a class="ad-btn ad-btn--secondary" href="#" data-in="up" data-ms="1000">Technology</a>
           </div>
         </div>
         <div class="ad-hero__proof" data-in="up" data-ms="1000">

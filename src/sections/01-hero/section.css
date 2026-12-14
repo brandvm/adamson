@@ -10,10 +10,26 @@
 .ad-intro-play .ad-hero__poster { visibility: hidden; }
 
 /* ---- Hero content over the video. Fades and lifts away over the first part of the scroll (--out 0→1) ---- */
-.ad-hero__over { position: absolute; inset: 0; opacity: calc(1 - var(--out, 0)); }
+/* From the bottom up (Figma 463:597): Heard At strip, 34px, the ADAMSON wordmark, 83px, headline and buttons.
+   --proof-h is the strip's height; the wordmark's box is 1640 × 276.527. */
+.ad-hero__over {
+  --header-h: 6em; --proof-h: 4.375em; --word-w: min(102.5 * var(--ad-layout), 100cqw - 2.5em); --word-h: calc(var(--word-w) * 0.16861); --word-gap: 2.125em;
+  position: absolute; inset: 0; opacity: calc(1 - var(--out, 0));
+}
 .ad-hero__over.is-gone { visibility: hidden; }
 .ad-intro-play .ad-hero [data-in] { opacity: 0; }
 .ad-hero__bottom, .ad-hero__wordmark { translate: 0 calc(var(--out, 0) * -3em); }
+/* The rounded panel under the header (Figma 463:628): 20px in from the sides, as wide as the wordmark.
+   Gold glow top left, grey top right, both gone before the bottom. The shadow paints everything
+   outside it black, so the video shows only inside. It fades with the rest of the hero on scroll,
+   and the video is full screen again. */
+.ad-hero__frame {
+  position: absolute; inset: var(--header-h) calc(1.25 * var(--ad-layout)) -2em; border-radius: var(--ad-radius-lg);
+  background:
+    radial-gradient(45% 95% at 3% 8%, rgba(139, 111, 76, 0.32), transparent),
+    radial-gradient(52% 110% at 93% 4%, rgba(91, 90, 95, 0.38), transparent);
+  box-shadow: 0 0 0 100vmax #000;
+}
 .ad-hero__shade { position: absolute; inset: auto 0 0; height: 46%; background: linear-gradient(to top, #000 12%, transparent); }
 
 /* Same box as the video (16:9, covering the stage), so the driver's outline lands on the driver.
@@ -23,18 +39,16 @@
   position: absolute; left: 50%; top: 50%; width: max(100cqw, 177.78cqh); aspect-ratio: 16 / 9;
   transform: translate(-50%, -50%); clip-path: var(--ad-hero-driver);
 }
-/* Portrait screens: the video is framed differently (see .ad-hero__layer below), so instead of
-   the outline the wordmark is sized to end above the driver. The driver's top never rises above 19.7%
-   of the video's height in the clip's last second, i.e. 40cqh − 32.4cqw on the stage; the
-   wordmark (height = 0.1686 × width) sits under the header and stops 0.5em short of that. */
+/* Portrait screens: the video is framed differently (see .ad-hero__layer below) and the wordmark
+   sits below the driver, so there is no outline to cut */
 @media (max-aspect-ratio: 3/4) {
   .ad-hero__cover { inset: 0; width: auto; aspect-ratio: auto; transform: none; clip-path: none; }
-  .ad-hero .ad-hero__wordmark { top: 5em; width: min(100cqw - 2.5em, (40cqh - 32.4cqw - 5.5em) * 5.93); }
 }
-/* Figma hero wordmark (ADAMSON outline, 1640 × 276.5 at 1680), under the header */
+/* Figma hero wordmark (ADAMSON outline, 1640 × 276.5 at 1680), above the Heard At strip. The first
+   part of `bottom` takes off what the cover box hangs below the stage */
 .ad-hero__wordmark {
-  position: absolute; left: 0; right: 0; top: calc((100% - 100cqh) / 2 + 7.25em); margin-inline: auto;
-  width: min(calc(102.5 * var(--ad-layout)), 100cqw - 2.5em); aspect-ratio: 1640 / 276.527;
+  position: absolute; left: 0; right: 0; bottom: calc((100% - 100cqh) / 2 + 100cqh - 100svh + var(--proof-h) + var(--word-gap)); margin-inline: auto;
+  width: var(--word-w); height: var(--word-h);
   opacity: calc(1 - var(--out, 0) * 7);   /* gone early in the scroll */
 }
 .ad-hero__wordmark img {
@@ -43,13 +57,12 @@
 }
 
 .ad-hero__bottom { position: absolute; inset: auto 0 0; bottom: calc(100cqh - 100svh); }
-.ad-hero__content { width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); margin: 0 auto 3em; display: grid; justify-items: start; gap: 0.75em; }
+.ad-hero__content { width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); margin: 0 auto calc(var(--word-gap) + var(--word-h) + 5.1875em); display: grid; justify-items: start; gap: 2.125em; }
 .ad-hero__content > * { max-width: 25em; }
 .ad-hero__title { margin: 0; font: 400 1.5em/1.25 var(--ad-font); letter-spacing: -0.02em; } /* Heading/H5 */
 .ad-hero__line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
 .ad-hero__line > span { display: block; }
-.ad-hero__text { margin: 0; font: 300 1em/1.4 var(--ad-font); color: rgba(255, 255, 255, 0.48); }
-.ad-hero__buttons { display: flex; flex-wrap: wrap; gap: 1em; margin-top: 0.75em; }
+.ad-hero__buttons { display: flex; flex-wrap: wrap; gap: 1em; }
 
 /* Heard At strip (Figma 627:4925) */
 .ad-hero__proof { border-top: 1px solid var(--ad-border-subtle); }
@@ -96,8 +109,10 @@ html.ad-intro-play, html.ad-intro-play body { overflow: hidden; height: 100%; ov
   }
 }
 @media (max-width: 991px) {
-  .ad-hero__wordmark { top: calc((100% - 100cqh) / 2 + 5.5em); }
-  .ad-hero__content { margin-bottom: 1.5em; }
+  .ad-hero__over { --header-h: 4.5em; --proof-h: 5.625em; --word-gap: 1.5em; }
+  .ad-hero__frame { inset-inline: 0.5em; }
+  .ad-hero__content { margin-bottom: calc(var(--word-gap) + var(--word-h) + 2em); gap: 1.5em; }
+  .ad-hero__title { font-size: 1.375em; }   /* each line fits on a phone without breaking */
   .ad-hero__proof-row { flex-direction: column; align-items: stretch; gap: 0.75em; padding-block: 1.25em; }
   .ad-hero__track {
     -webkit-mask: linear-gradient(to right, transparent, #000 3em, #000 calc(100% - 3em), transparent);
