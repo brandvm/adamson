@@ -1,9 +1,8 @@
 ---
-// Timeline (Figma 463:969). Huge stacked years on the left: the current milestone's year sits at
-// the bottom in gold, the next one above it in grey, the one after that further up, fading out
-// at the top edge. The milestone text sits on the right with "View Full Story", a counter and
-// arrows. The arrows (or a swipe, or ← → on the keyboard) step through the milestones: the year
-// column slides down one row, the colours cross-fade and the text swaps.
+// Timeline (Figma 463:969). Huge stacked years on the left: the current milestone's year sits in
+// the middle in gold (Figma had it at the bottom), the next one above it and the last one below, in grey. The milestone text sits on the right with "View Full Story", a counter and
+// arrows. The section pins and scrolling steps through the milestones: the year column slides down
+// one row, the colours cross-fade and the text swaps. The arrows, a swipe or ← → do the same.
 import './section.css';
 
 const base = import.meta.env.BASE_URL;
@@ -19,14 +18,17 @@ const milestones = [
 ];
 
 // The year column goes round: the milestones are repeated so there are always at least six rows
-// (now, next, far, one waiting above, one leaving below, and one between)
+// (last, now, next, one waiting above, one leaving below, and one between)
 const rows = Array.from({ length: Math.ceil(6 / milestones.length) }, () => milestones).flat();
 
-// Row of a year in the stack, counted up from the current one: 0 now, 1 next, 2+ far, <0 past
-const depth = (d: number) => (d === rows.length - 1 ? 'past' : d === 0 ? 'now' : d === 1 ? 'next' : d === 2 ? 'far' : 'off');
+// A year's place, counted up from the current one, and its row from the bottom (motion.js has the same)
+const places: Record<number, [string, number]> = { 0: ['now', 1], 1: ['next', 2], [rows.length - 1]: ['past', 0], [rows.length - 2]: ['gone', -1] };
+const place = (d: number) => places[d] ?? ['off', 3];
 ---
 
-<section class="ad-tl" data-section="07-timeline" aria-roledescription="carousel" aria-labelledby="ad-tl-eyebrow">
+<section class="ad-tl" data-section="07-timeline" aria-roledescription="carousel" aria-labelledby="ad-tl-eyebrow" style={`--count: ${milestones.length}`}>
+  <!-- Stays on screen while the section, one stretch of scroll per milestone taller, goes past -->
+  <div class="ad-tl__pin">
   <div class="ad-tl__glow" aria-hidden="true"></div>
 
   <div class="ad-tl__stage" data-index="0">
@@ -38,11 +40,10 @@ const depth = (d: number) => (d === rows.length - 1 ? 'past' : d === 0 ? 'now' :
     <!-- The big years are decorative: each year is also read out with its milestone -->
     <div class="ad-tl__years" aria-hidden="true">
       {rows.map((ms, i) => (
-        <div class="ad-tl__year" data-depth={depth(i)} style={`--d: ${Math.min(i, 3)}`}>
+        <div class="ad-tl__year" data-depth={place(i)[0]} style={`--d: ${place(i)[1]}`}>
           <div class="ad-tl__year-in">
             <span class="ad-number-xl ad-tl__num ad-tl__num--now">{ms.year}</span>
-            <span class="ad-number-xl ad-tl__num ad-tl__num--next">{ms.year}</span>
-            <span class="ad-number-xl ad-tl__num ad-tl__num--far">{ms.year}</span>
+            <span class="ad-number-xl ad-tl__num ad-tl__num--grey">{ms.year}</span>
           </div>
         </div>
       ))}
@@ -66,5 +67,6 @@ const depth = (d: number) => (d === rows.length - 1 ? 'past' : d === 0 ? 'now' :
         <button class="ad-tl__arrow" type="button" data-step="1" aria-label="Next milestone"><img src={m('icon-next.svg')} alt="" width="14" height="14" /></button>
       </div>
     </div>
+  </div>
   </div>
 </section>

@@ -3,7 +3,7 @@
 // Ported from adamson-poc "Homepage preloader" (Figma Exploration › Home Preloader Sequence 783:7248).
 //
 //   1. Preloader, one of two versions (`preloader` prop → data-preloader): "logo", the Adamson
-//      logo drawing itself, or "words": PRECISION, IMPACT, ENGINEERED, one at a time.
+//      logo drawing itself, or "words": PRECISION, IMPACT, ENGINEERED, each slamming in.
 //   2. The black panel slides up and the VGx clip plays underneath, up to the moment the driver
 //      is face on: the first part rushes by, then it settles. Scroll is locked until then.
 //   3. Header, ADAMSON wordmark (behind the driver), headline and artist names come in over the end of the clip.
@@ -89,6 +89,11 @@ const REPEAT = 8;   // times the names are listed, so the loop always fills the 
   <div class="ad-hero__preloader" aria-hidden="true">
     {preloader === 'logo'
       ? <div class="ad-hero__center ad-hero__logo"><AdamsonLogo width="100%" color="#8A6E4B" /></div>
-      : <div class="ad-hero__center ad-hero__words">{words.map((w) => <span class="ad-hero__word">{w}</span>)}</div>}
+      : <div class="ad-hero__words">
+          <div class="ad-hero__flash"></div>
+          {words.map((w) => (
+            <div class={`ad-hero__center ad-hero__hit ad-hero__hit--${w.toLowerCase()}`}><i class="ad-hero__echo">{w}</i><i class="ad-hero__echo">{w}</i><span class="ad-hero__word">{w}</span></div>
+          ))}
+        </div>}
   </div>
 </section>
