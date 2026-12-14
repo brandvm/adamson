@@ -6,7 +6,7 @@
 //      logo drawing itself, or "words": PRECISION, IMPACT, ENGINEERED, one at a time.
 //   2. The black panel slides up and the VGx clip plays underneath, up to the moment the driver
 //      is face on: the first part rushes by, then it settles. Scroll is locked until then.
-//   3. Header, ADAMSON wordmark (behind the driver), headline and Heard At come in over the end of the clip.
+//   3. Header, ADAMSON wordmark (behind the driver), headline and artist names come in over the end of the clip.
 //   4. From there, scrolling plays the rest of the video, frame by frame.
 //
 // Steps 1–3 play on every page load. `?skip` (and reduced motion) opens on the face-on frame.
@@ -31,15 +31,8 @@ const LENGTH = 2.2;   // screens tall: the video plays over 1.2 of them, about t
 const cut = (o: string) => `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${o}, ${o.split(', ')[0]}, 0 0)`;
 const cuts = driver.outlines.map(cut);
 
-const heardAt = [
-  { name: 'Linkin Park', context: 'From Zero World Tour' },
-  { name: 'D-Block Europe', context: 'PTSD2 Arena Tour' },
-  { name: 'Imagine Dragons', context: 'Loom World Tour' },
-  { name: 'Warsaw Theatre', context: 'Brooklyn, NY' },
-  { name: 'L’Auditorium de la Maison', context: 'Montréal' },
-  { name: 'Paul McCartney', context: 'FOH Paul (PAB) Boothroyd' },
-  { name: 'Lady Gaga', context: 'FOH Chris Rabold' },
-];
+const artists = ['Linkin Park', 'D-Block Europe', 'Imagine Dragons', 'Paul McCartney', 'Lady Gaga'];
+const REPEAT = 8;   // times the names are listed, so the loop always fills the screen (keep it even)
 ---
 
 <section class="ad-hero" data-section="01-hero" data-preloader={preloader} aria-label="Adamson Systems Engineering" style={`--ad-hero-len: ${LENGTH}`}
@@ -83,15 +76,10 @@ const heardAt = [
           </div>
         </div>
         <div class="ad-hero__proof" data-in="up" data-ms="1000">
-          <div class="ad-hero__proof-row">
-            <h2 class="ad-eyebrow">Heard At</h2>
-            <div class="ad-hero__track">
-              <ul>
-                {[0, 1].map((copy) => heardAt.map((item) => (
-                  <li aria-hidden={copy ? 'true' : undefined}>{item.name} <span>{item.context}</span></li>
-                )))}
-              </ul>
-            </div>
+          <div class="ad-hero__track">
+            <ul aria-label="Artists on Adamson systems">
+              {Array.from({ length: REPEAT }, (_, copy) => artists.map((name) => <li aria-hidden={copy ? 'true' : undefined}>{name}</li>))}
+            </ul>
           </div>
         </div>
       </div>

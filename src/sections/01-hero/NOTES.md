@@ -12,11 +12,11 @@ Video master: `VGx Animation - 20260524 - Trim A.mp4` (3840×2160, 30fps, 444 fr
 | 2 | **Version 2** (`data-preloader="words"`): **PRECISION → IMPACT → ENGINEERED**, one at a time, a straight cut from each to the next. No scaling, no logo | 0.5s, 0.5s, 0.65s |
 | 3 | The black panel slides up and off the screen, carrying the logo or word with it and uncovering the clip. It runs on the clip's own clock | 0.9s `cubic-bezier(0.76, 0, 0.24, 1)` |
 | 4 | The clip starts with the slide and plays **frames 0 → 310 with a speed ramp** (baked into the file, 60fps, frames blended where it runs fast): the first 84% rushes by in 1.2s, then it winds down over 1.6s to about 0.4× as the driver settles face on. Scroll is locked | 2.8s |
-| 5 | Over the end of the clip, on the clip's own clock: shade (1.7s), header (1.5s, down), headline lines (1.5s / 1.4s, rise from their masks), buttons (1.12s / 1s), Heard At (1s), ADAMSON wordmark (1.05s, fade + scale 1.06 → 1). All end on the last frame, ease `cubic-bezier(0.22, 0.61, 0.36, 1)` | last 1.7s |
+| 5 | Over the end of the clip, on the clip's own clock: shade (1.7s), header (1.5s, down), headline lines (1.5s / 1.4s, rise from their masks), buttons (1.12s / 1s), artist strip (1s), ADAMSON wordmark (1.05s, fade + scale 1.06 → 1). All end on the last frame, ease `cubic-bezier(0.22, 0.61, 0.36, 1)` | last 1.7s |
 | 6 | Scroll unlocks. Scrolling plays frames 310 → 443 (4.47s) over 1.2 screens of scroll, about two swipes (the section is 2.2 screens tall, sticky: `LENGTH` in Section.astro). The hero fades and lifts 3em over the first 55% of a screen; the wordmark is gone within the first 8% | scroll |
 
-- Heard At is plain scrolling text (no pills), name at 80% white and event at 48%, fading out at both sides; one loop is 48s, hover pauses it.
-- The ADAMSON wordmark sits at the **bottom**, just above the Heard At strip, and **behind the driver**: `.ad-hero__cover` is clipped by the driver's traced outline (a 96-point polygon, its lower half mirrored from the well-lit upper half, `driver-outline.json` from `scripts/trace-driver.mjs`), which motion.js animates over the clip's last 1.2s as the driver settles. Portrait screens need no clip: the wordmark is below the driver. Headline and the two buttons (Products → `#products`, the category slider pinned on Loudspeakers; Technology → `#technology`, the section; a 1.8s glide. Keep both ids: on `.ad-cats__slider` and on the Technology section) sit above it on the left. `--proof-h` in section.css is the Heard At strip's height: update it if that strip changes.
+- The artist strip (Figma's Heard At) shows only artist names, as plain scrolling text fading out at both sides: no label, tours or venues, on request. One loop is 90s; hover pauses it.
+- The ADAMSON wordmark sits at the **bottom**, just above the artist strip, and **behind the driver**: `.ad-hero__cover` is clipped by the driver's traced outline (a 96-point polygon, its lower half mirrored from the well-lit upper half, `driver-outline.json` from `scripts/trace-driver.mjs`), which motion.js animates over the clip's last 1.2s as the driver settles. Portrait screens need no clip: the wordmark is below the driver. Headline and the two buttons (Products → `#products`, the category slider pinned on Loudspeakers; Technology → `#technology`, the section; a 1.8s glide. Keep both ids: on `.ad-cats__slider` and on the Technology section) sit above it on the left. `--proof-h` in section.css is the artist strip's height: update it if that strip changes.
 - **Panel** (`.ad-hero__frame`): rounded 20px corners under the header, 20px in from the sides (8px on phones), gold glow top left and grey top right. It fades in with the shade and fades out with the hero on scroll, leaving the video full screen.
 - The two versions share all CSS and motion: only `data-preloader` and the markup inside `.ad-hero__preloader` differ.
 - From page load to scrolling: about 4.8s in version 1 and 4.5s in version 2, once the clip has loaded (it was 8.9s).
@@ -39,7 +39,7 @@ Video master: `VGx Animation - 20260524 - Trim A.mp4` (3840×2160, 30fps, 444 fr
 The video time eases toward the scroll position (`1 − e^(−14·dt)` per frame) on top of Lenis smooth scroll, so fast scrolls don't jump frames.
 
 ## Reduced motion
-No preloader and no scrubbing: the face-on poster with the hero, one screen tall. The Heard At marquee stops.
+No preloader and no scrubbing: the face-on poster with the hero, one screen tall. The artist strip stops.
 
 ## Elementor notes
 - Keep the inline `<script>` at the top of the section: it runs before paint and decides between playing and skipping the intro (adds `ad-intro-play` / `ad-intro-skip` to `<html>`).
