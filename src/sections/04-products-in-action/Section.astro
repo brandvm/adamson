@@ -18,13 +18,15 @@ const slides = [
 ];
 
 // logo: how each product-line wordmark is drawn (Figma "Product logo" variants)
+// slide: the venue its card shows (1–6); href: where Explore Product goes (placeholders that go nowhere
+// until the product pages exist)
 const products = [
-  { key: 'vgx', name: 'VGx', logo: 'svg' },
-  { key: 'vgt', name: 'VGt', logo: 'mark' },
-  { key: 'vgd', name: 'VGd', logo: 'img' },
-  { key: 'vgo', name: 'VGo', logo: 'img' },
-  { key: 'xg', name: 'XG', logo: 'img' },
-  { key: 'm-series', name: 'M Series', logo: 'mark' },
+  { key: 'vgx', name: 'VGx', logo: 'svg', slide: 1, href: '#product-page-vgx' },
+  { key: 'vgt', name: 'VGt', logo: 'mark', slide: 2, href: '#product-page-vgt' },
+  { key: 'vgd', name: 'VGd', logo: 'img', slide: 3, href: '#product-page-vgd' },
+  { key: 'vgo', name: 'VGo', logo: 'img', slide: 4, href: '#product-page-vgo' },
+  { key: 'xg', name: 'XG', logo: 'img', slide: 5, href: '#product-page-xg' },
+  { key: 'm-series', name: 'M Series', logo: 'mark', slide: 6, href: '#product-page-m-series' },
 ];
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
@@ -73,7 +75,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
               {p.logo === 'mark' && <><img class="ad-pia__mark" src={m('logo-mark.svg')} alt="" />{p.name}</>}
             </span>
             <span class="ad-pia__media"><img src={m(`product-${p.key}.webp`)} alt="" loading="lazy" decoding="async" /></span>
-            <a class="ad-btn ad-btn--secondary ad-pia__btn" href="#">Explore Product<span class="ad-pia__sr"> {p.name}</span></a>
+            <!-- Covers the card (under the link): shows this product's slide -->
+            <button class="ad-pia__pick" type="button" data-slide={p.slide - 1} aria-pressed={p.slide === 1 ? 'true' : 'false'} aria-label={`Show ${p.name} in action: ${slides[p.slide - 1].title}`}></button>
+            <a class="ad-btn ad-btn--secondary ad-pia__btn" href={p.href}>Explore Product<span class="ad-pia__sr"> {p.name}</span></a>
           </li>
         ))}
       </ul>
