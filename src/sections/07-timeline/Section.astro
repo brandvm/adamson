@@ -17,13 +17,8 @@ const milestones = [
   { year: '2003', title: 'Milestone title', text: 'Placeholder: Figma shows the year only. Replace with the 2003 milestone.' },
 ];
 
-// The year column goes round: the milestones are repeated so there are always at least six rows
-// (last, now, next, one waiting above, one leaving below, and one between)
-const rows = Array.from({ length: Math.ceil(6 / milestones.length) }, () => milestones).flat();
-
 // A year's place, counted up from the current one, and its row from the bottom (motion.js has the same)
-const places: Record<number, [string, number]> = { 0: ['now', 1], 1: ['next', 2], [rows.length - 1]: ['past', 0], [rows.length - 2]: ['gone', -1] };
-const place = (d: number) => places[d] ?? ['off', 3];
+const place = (d: number) => (d === 0 ? ['now', 1] : d === 1 ? ['next', 2] : ['off', 3]);
 ---
 
 <section class="ad-tl" data-section="07-timeline" aria-roledescription="carousel" aria-labelledby="ad-tl-eyebrow" style={`--count: ${milestones.length}`}>
@@ -39,7 +34,7 @@ const place = (d: number) => places[d] ?? ['off', 3];
 
     <!-- The big years are decorative: each year is also read out with its milestone -->
     <div class="ad-tl__years" aria-hidden="true">
-      {rows.map((ms, i) => (
+      {milestones.map((ms, i) => (
         <div class="ad-tl__year" data-depth={place(i)[0]} style={`--d: ${place(i)[1]}`}>
           <div class="ad-tl__year-in">
             <span class="ad-number-xl ad-tl__num ad-tl__num--now">{ms.year}</span>
@@ -63,7 +58,7 @@ const place = (d: number) => places[d] ?? ['off', 3];
       <a class="ad-btn ad-btn--secondary ad-tl__btn" href="#">View Full Story</a>
       <div class="ad-tl__nav">
         <p class="ad-tl__counter"><span class="ad-counter ad-tl__current">01</span><span class="ad-body-xs ad-tl__total">/ {pad(milestones.length)}</span></p>
-        <button class="ad-tl__arrow" type="button" data-step="-1" aria-label="Previous milestone"><img src={m('icon-prev.svg')} alt="" width="14" height="14" /></button>
+        <button class="ad-tl__arrow" type="button" data-step="-1" aria-disabled="true" aria-label="Previous milestone"><img src={m('icon-prev.svg')} alt="" width="14" height="14" /></button>
         <button class="ad-tl__arrow" type="button" data-step="1" aria-label="Next milestone"><img src={m('icon-next.svg')} alt="" width="14" height="14" /></button>
       </div>
     </div>
