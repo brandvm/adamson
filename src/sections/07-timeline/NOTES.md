@@ -9,14 +9,14 @@ Layout: a 736px stage in the 1544px container, centred on the screen while pinne
 | # | What | Trigger | Timing / easing |
 |---|---|---|---|
 | 1 | **Scroll through milestones**: the section pins (`.ad-tl__pin`, sticky) and each milestone takes 70vh of scroll (`--per`); after the last one the page moves on. The section's height follows the number of milestones (`--count`). After a fast scroll the rows follow one by one, 0.35s apart | scroll | stepped |
-| 1b | **By hand**: arrows, a horizontal swipe (touch / pen, ≥ 40px and mostly sideways), or ← → while focus is in the section. They go round: after the last comes the first. The scroll position moves along, unseen | click / swipe / key | — |
+| 1b | **By hand**: arrows, a horizontal swipe (touch / pen, ≥ 40px and mostly sideways), or ← → while focus is in the section. They stop at the first and last milestone, where that arrow dims. The scroll position moves along, unseen | click / swipe / key | — |
 | 2 | Year column: every year moves down one row (246px): the next comes into the middle and turns gold, the last one goes to the bottom row and turns grey, and the one there leaves through the bottom edge | step | translate 1s `cubic-bezier(0.65, 0, 0.35, 1)`; colour 0.8s ease (leaving year 0.5s) |
 | 3 | Text: the old milestone fades and drifts up 8px; the new one rises 12px and fades in after it | step | out 0.35s ease; in 0.6s opacity / 0.9s `--ad-ease-out`, after 0.3s |
 | 4 | Counter: the old number slides out 40% and fades, the new one slides in from the other side, in the direction of travel | step | 0.2s `power2.in` then 0.45s `power3.out` |
 | 5 | Arrow hover: secondary-button hover (fill + border), the chevron nudges 2px in its direction | hover | 0.2s ease |
 | 6 | Reveal: the years rise 80px and fade in one after another (bottom first), then label, text and controls rise 24px | once, section top at 60% of the screen | 1.4s `power3.out`, 0.12s stagger; parts 1s `power3.out`, 0.1s stagger, from 0.35s |
 
-The milestones are repeated in the markup so there are always at least six rows; that is what lets it loop without a jump.
+It doesn't loop: on the first milestone the row below is empty, on the last the row above is.
 
 Implementation: `motion.js` sets `data-depth` (`now` / `next` / `past`, or `off` / `gone` while out of sight) and `--d` (row) on each `.ad-tl__year`; CSS does the movement and colour (`translate` + opacity transitions). The scroll reveal moves the inner `.ad-tl__year-in` with GSAP so it doesn't fight the CSS `translate`. Without JS the first milestone shows as in Figma.
 

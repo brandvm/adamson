@@ -1,6 +1,5 @@
 // Timeline: the section pins and the scroll steps through the milestones; after the last one the page
-// moves on. The arrows (or a horizontal swipe, or ← → while focus is in the section) step too, and
-// go round. Stepping sets each year's row (data-depth + --d), and CSS slides the column and
+// moves on. The arrows (or a horizontal swipe, or ← → while focus is in the section) step too. Stepping sets each year's row (data-depth + --d), and CSS slides the column and
 // cross-fades the colours; the text swaps and the counter rolls. On first view the parts rise in.
 export default function init(root, { gsap, ScrollTrigger, lenis, reduced }) {
   const years = [...root.querySelectorAll('.ad-tl__year')];
@@ -9,19 +8,16 @@ export default function init(root, { gsap, ScrollTrigger, lenis, reduced }) {
   const current = root.querySelector('.ad-tl__current');
   const stage = root.querySelector('.ad-tl__stage'), pin = root.querySelector('.ad-tl__pin');
   const total = texts.length;
-  const places = years.length;
-  let at = 0;      // the place in the column, without limit either way: it goes round
-  let index = 0;   // the milestone there
-  const wrap = (x, n) => ((x % n) + n) % n;
+  let index = 0;   // the milestone on show
   // A year's place, counted up from the current one, and its row from the bottom: the current one is
   // in the middle, the next above, the last below; the others wait unseen above and below
-  const depths = { 0: ['now', 1], 1: ['next', 2], [places - 1]: ['past', 0], [places - 2]: ['gone', -1] };
+  const place = (d) => (d === 0 ? ['now', 1] : d === 1 ? ['next', 2] : d === -1 ? ['past', 0] : d > 1 ? ['off', 3] : ['gone', -1]);
 
   let roll = null;
   const render = (dir) => {
     stage.dataset.index = String(index);
     years.forEach((y, k) => {
-      const [depth, row] = depths[wrap(k - at, places)] ?? ['off', 3];
+      const [depth, row] = place(k - index);
       y.dataset.depth = depth;
       y.style.setProperty('--d', String(row));
     });
@@ -37,6 +33,8 @@ export default function init(root, { gsap, ScrollTrigger, lenis, reduced }) {
       t.inert = !on;
       if (on) t.removeAttribute('aria-hidden'); else t.setAttribute('aria-hidden', 'true');
     });
+    prev.setAttribute('aria-disabled', String(index === 0));
+    next.setAttribute('aria-disabled', String(index === total - 1));
     const label = String(index + 1).padStart(2, '0');
     if (reduced || !dir) current.textContent = label;
     else {
@@ -53,12 +51,11 @@ export default function init(root, { gsap, ScrollTrigger, lenis, reduced }) {
   const BEAT = 0.35;   // s
   let goal = 0, busy = false;
   const move = () => {
-    if (busy || at === goal) return;
-    const dir = Math.sign(goal - at);
-    at += dir;
-    index = wrap(at, total);
+    if (busy || index === goal) return;
+    const dir = Math.sign(goal - index);
+    index += dir;
     render(dir);
-    if (at === goal) return;
+    if (index === goal) return;
     busy = true;
     setTimeout(() => { busy = false; move(); }, reduced ? 0 : BEAT * 1000);
   };
@@ -69,10 +66,10 @@ export default function init(root, { gsap, ScrollTrigger, lenis, reduced }) {
   const update = () => {
     const { length, each, s } = sizes();
     if (held || length < 10) return;
-    const raw = s / each, now = wrap(goal, total);
+    const raw = s / each;
     // A little slack at the borders, so a tiny scroll back doesn't flip it
-    if (raw > now - 0.05 && raw < now + 1.05) return;
-    goal += Math.min(total - 1, Math.max(0, Math.floor(raw))) - now;
+    if (raw > goal - 0.05 && raw < goal + 1.05) return;
+    goal = Math.min(total - 1, Math.max(0, Math.floor(raw)));
     move();
   };
   if (lenis) lenis.on('scroll', update);
@@ -83,11 +80,12 @@ export default function init(root, { gsap, ScrollTrigger, lenis, reduced }) {
   const release = () => { held = false; };
   ['wheel', 'touchstart'].forEach((e) => addEventListener(e, release, { passive: true }));
   const step = (dir) => {
+    if (goal + dir < 0 || goal + dir >= total) return;
     goal += dir;
     move();
     const { length, each, s } = sizes();
     if (length < 10) return;
-    const y = scrollY - s + (wrap(goal, total) + 0.5) * each, pinned = s >= 0 && s <= length;
+    const y = scrollY - s + (goal + 0.5) * each, pinned = s >= 0 && s <= length;
     held = true;
     if (lenis) lenis.scrollTo(y, pinned ? { immediate: true, force: true } : { duration: 1.2, onComplete: release });
     else scrollTo({ top: y, behavior: 'instant' });

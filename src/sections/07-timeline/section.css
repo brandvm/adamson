@@ -100,6 +100,7 @@
 }
 .ad-tl__arrow + .ad-tl__arrow { margin-left: -0.375em; } /* 10px apart */
 .ad-tl__arrow:hover { background: var(--ad-action-secondary-hover); border-color: var(--ad-action-secondary-border-hover); }
+.ad-tl__arrow[aria-disabled='true'] { opacity: 0.35; cursor: default; pointer-events: none; }
 .ad-tl__arrow img { width: 0.875em; height: auto; transition: translate var(--ad-dur-fast) ease; }
 .ad-tl__arrow[data-step='-1']:hover img { translate: -0.125em 0; }
 .ad-tl__arrow[data-step='1']:hover img { translate: 0.125em 0; }
