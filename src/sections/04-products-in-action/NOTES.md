@@ -19,7 +19,8 @@ The section is one screen tall and scrolls with the page: nothing pins.
 - `STAY`, `MOVE` and `FIX` at the top of `motion.js` set the pace.
 - Phones (under 992px): the same; the title wraps, the cards become a swipeable row (208px cards).
 - Reduced motion: no autoplay; the arrows switch the venue in place.
-- Pause / play button, left of the arrows (**not in Figma**; WCAG 2.2.2 asks for a visible way to stop content that moves on its own). Paused stays paused until play is pressed; the arrows still work, and the current line shows whole. Hidden with reduced motion, where nothing autoplays.
+- Product cards: lighter glass than Figma, at Brand Vision's request (white 7% tint, the blurred photo behind at 1.6× brightness, and the bottom shade at 70% black instead of 80%).
+- Pause / play button, between the arrows (**not in Figma**; WCAG 2.2.2 asks for a visible way to stop content that moves on its own). Paused stays paused until play is pressed; the arrows still work, and the current line shows whole. Hidden with reduced motion, where nothing autoplays.
 
 ## To confirm
 
