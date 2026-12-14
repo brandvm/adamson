@@ -2,7 +2,7 @@
 
 Exported {{DATE}} from the motion prototype (live: https://brandvm.github.io/adamson/ · source: https://github.com/brandvm/adamson).
 
-**Open `Home-1.html` and `Home-2.html` first.** They are the homepage running on exactly the files in this folder, so what you see there is what the Elementor build should match, including motion and scroll feel. They differ only in the preloader: 1 is the Adamson logo, 2 is three words. Confirm with Brand Vision which one to build (`sections/01-hero/markup.html` is 1, `markup-2.html` is 2; the CSS and motion are shared).
+**Open `Home-1.html` and `Home-2.html` first.** They are the homepage running on exactly the files in this folder, so what you see there is what the Elementor build should match, including motion and scroll feel. They differ only in the preloader: 1 is the Adamson logo, 2 is five words. Confirm with Brand Vision which one to build (`sections/01-hero/markup.html` is 1, `markup-2.html` is 2; the CSS and motion are shared).
 
 ## What's here
 

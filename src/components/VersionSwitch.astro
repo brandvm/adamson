@@ -4,7 +4,7 @@
 interface Props { version: 1 | 2 }
 const { version } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const names = { 1: 'Version 1: logo preloader', 2: 'Version 2: three words preloader' };
+const names = { 1: 'Version 1: logo preloader', 2: 'Version 2: five words preloader' };
 ---
 
 <nav class="version-switch" data-review-only aria-label="Homepage version">

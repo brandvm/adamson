@@ -3,7 +3,7 @@
 // Ported from adamson-poc "Homepage preloader" (Figma Exploration › Home Preloader Sequence 783:7248).
 //
 //   1. Preloader, one of two versions (`preloader` prop → data-preloader): "logo", the Adamson
-//      logo drawing itself, or "words": PRECISION, IMPACT, ENGINEERED, one at a time.
+//      logo drawing itself, or "words": POWER, CONTROL, PRECISION, IMPACT, ENGINEERED, in quick cuts.
 //   2. The black panel slides up and the VGx clip plays underneath, up to the moment the driver
 //      is face on: the first part rushes by, then it settles. Scroll is locked until then.
 //   3. Header, ADAMSON wordmark (behind the driver), headline and artist names come in over the end of the clip.
@@ -18,7 +18,7 @@ import driver from './driver-outline.json';
 
 interface Props { preloader?: 'logo' | 'words' }
 const { preloader = 'logo' } = Astro.props;
-const words = ['Precision', 'Impact', 'Engineered'];
+const words = ['Power', 'Control', 'Precision', 'Impact', 'Engineered'];
 
 const base = import.meta.env.BASE_URL;
 const v = (f: string) => `${base}media/01-hero/vgx/${f}`;
