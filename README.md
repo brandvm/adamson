@@ -3,13 +3,13 @@
 The Adamson homepage, built section by section so the team can review motion before the
 site is handed to the developer for WordPress + Elementor.
 
-- **Live:** https://brandvm.github.io/adamson/ (full page) · [sections](https://brandvm.github.io/adamson/sections/)
+- **Live:** [version 1](https://brandvm.github.io/adamson/1/) (logo preloader) · [version 2](https://brandvm.github.io/adamson/2/) (three words preloader); the root shows version 1 · [sections](https://brandvm.github.io/adamson/sections/)
 - **Design:** [Figma · Home](https://www.figma.com/design/Z9vjuAohqnHDLjOBc5ZQBb/Adamson?node-id=463-596)
 - **Earlier studies:** [brandvm/adamson-poc](https://github.com/brandvm/adamson-poc) ([live](https://brandvm.github.io/adamson-poc/))
 
 ## Reviewing
 
-Every push to `main` deploys in about a minute.
+Every push to `main` deploys in about a minute. The **1 | 2** switch (right edge, **H** hides it) swaps homepage versions.
 
 - Add `?review` to any URL to show the review bar (it is hidden by default so pages look final). The preloader plays on every page load; `?skip` opens straight on the hero.
 - **Full page / Sections** switch between the whole homepage and the list of sections (each can be opened on its own at `/s/<id>/`).
@@ -58,7 +58,7 @@ Rules that keep sections portable to Elementor:
 
 ## Handoff export
 
-`npm run export` writes `export/adamson-handoff/` and a dated zip. The zip holds `Home.html` (the
-page running on exactly the handoff files), global tokens and runtime, a folder per built section
+`npm run export` writes `export/adamson-handoff/` and a dated zip. The zip holds `Home-1.html` and `Home-2.html` (the
+two versions running on exactly the handoff files), global tokens and runtime, a folder per built section
 (markup, CSS, motion, notes), the media, `MOTION.md` and a README for the developer. CI builds the
 same zip on every push: see the **adamson-handoff** artifact on the workflow run.

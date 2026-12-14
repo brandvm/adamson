@@ -1,0 +1,8 @@
+---
+// The two homepage versions: /1/ and /2/
+import Homepage from '../components/Homepage.astro';
+export const getStaticPaths = () => [1, 2].map((v) => ({ params: { version: String(v) }, props: { version: v } }));
+const { version } = Astro.props;
+---
+
+<Homepage version={version} />

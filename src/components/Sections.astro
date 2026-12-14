@@ -2,11 +2,11 @@
 // Renders registry entries in order: the built component, or a placeholder.
 import Placeholder from './Placeholder.astro';
 import { sections, type SectionEntry } from '../sections/registry';
-interface Props { only?: SectionEntry[] }
-const list = Astro.props.only ?? sections;
+interface Props { only?: SectionEntry[]; preloader?: 'logo' | 'words' }
+const { only: list = sections, preloader } = Astro.props;
 ---
 
 {list.map((s) => {
   const Comp = s.component;
-  return Comp ? <Comp /> : <Placeholder section={s} index={sections.indexOf(s)} />;
+  return Comp ? <Comp {...(s.id === '01-hero' ? { preloader } : {})} /> : <Placeholder section={s} index={sections.indexOf(s)} />;
 })}

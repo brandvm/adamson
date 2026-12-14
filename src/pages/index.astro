@@ -1,11 +1,6 @@
 ---
-// The full homepage, in registry order.
-import Page from '../layouts/Page.astro';
-import Sections from '../components/Sections.astro';
+// The root shows version 1.
+import Homepage from '../components/Homepage.astro';
 ---
 
-<Page title="Adamson · Homepage prototype">
-  <main>
-    <Sections />
-  </main>
-</Page>
+<Homepage version={1} />
