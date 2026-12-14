@@ -15,6 +15,8 @@ The section is one screen tall and scrolls with the page: nothing pins.
 | 5 | Arrows (they loop, so never disabled), ← → keys when the section has focus, and a sideways swipe on phones change the venue and restart the 6s | by hand |
 | 6 | Autoplay waits while the section is less than 40% in view, the tab is in the background, the visitor has pressed pause, a card or button has keyboard focus, or a finger is on the card row. Mouse hover does not pause it. It carries on from where it stopped | |
 | 7 | Product cards, eyebrow, counter and arrows stay put: the six cards are the same on every slide in Figma. Product picture scales 1.05 on card hover | hover |
+| 8 | Clicking a product card wipes straight to its slide (one wipe, whatever the distance; from the right for a later slide, from the left for an earlier one) and restarts the 6s. The card of the slide on show has a gold border and lighter glass. On phones the card row scrolls to it, until the visitor swipes the row | click |
+| 9 | **Explore Product** is a separate link above the card's button: it goes to the product page and doesn't move the slider | click |
 
 - `STAY`, `MOVE` and `FIX` at the top of `motion.js` set the pace.
 - Phones (under 992px): the same; the title wraps, the cards become a swipeable row (208px cards).
@@ -25,8 +27,10 @@ The section is one screen tall and scrolls with the page: nothing pins.
 ## To confirm
 
 - The look of the pause / play button, which is not in Figma: it reuses the arrow button's style.
+- Which product belongs to which venue. For now they pair up in order (VGx → slide 1 … M Series → slide 6): `slide` in the `products` list in Section.astro, `data-slide` (from 0) in the markup.
+- The product page addresses for Explore Product (`href` in the same list).
 
-Slide titles are as in Figma, including the placeholders: slides 2 and 3 both say "Cardi B Concert in 2026 de la Maison" and slide 4 says "Title for event". "Explore Product" links go to the product template page (`#` for now).
+Slide titles are as in Figma, including the placeholders: slides 2 and 3 both say "Cardi B Concert in 2026 de la Maison" and slide 4 says "Title for event". "Explore Product" links go to the product pages (`#product-page-…` placeholders for now).
 
 ## Media (`media/04-products-in-action/`)
 
