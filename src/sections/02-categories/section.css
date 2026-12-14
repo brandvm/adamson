@@ -16,21 +16,46 @@ body:has(.ad-header:not(.is-hidden)) .ad-cats__tabs ul { translate: 0 6em; }
 .ad-cats__tab.is-active .ad-cats__tab-name, .ad-cats__tab:hover .ad-cats__tab-name { color: #fff; }
 .ad-cats__tab.is-active .ad-cats__tab-count { opacity: 1; }
 .ad-cats__track { position: relative; height: 1px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
-.ad-cats__track i { position: absolute; inset: 0; background: #fff; transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
+.ad-cats__track i { position: absolute; inset: 0; background: #fff; transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }   /* --p: the scroll through its slide */
 
-/* ---- Slider: rises after the hero, then its stage pins for four screens of scroll (about 90vh
-   a slide, the last one longer: ROOM in motion.js) ---- */
-.ad-cats__slider { position: relative; z-index: 2; height: 500vh; }
+/* ---- Slider: rises after the hero, then its stage pins for three screens of scroll: about
+   70vh a slide, so a normal scroll is one slide, and the last one longer (ROOM in motion.js) ---- */
+.ad-cats__slider { position: relative; z-index: 2; height: 412vh; }
 .ad-cats__stage { position: sticky; top: 0; height: 100vh; min-height: 40em; overflow: hidden; background: #000; will-change: transform; }
 .ad-cats__panel { position: absolute; inset: 0; overflow: hidden; container-type: inline-size; isolation: isolate; background: #000; visibility: hidden; }
-.ad-cats__panel.is-shown { visibility: visible; will-change: transform; }
+.ad-cats__panel.is-shown { visibility: visible; }
 .ad-cats__zoom { position: absolute; inset: 0; }
-.ad-cats__pic { position: absolute; left: 50%; top: var(--y); width: var(--w); height: var(--h); max-width: none; object-fit: cover; transform: translate(-50%, -50%); }
+/* ---- Word, then product, then copy: how they share the height ----
+   The product is measured to its visible edges (--x0 … --y1 in Section.astro), not the picture's.
+   Its top sits on the word, covering only --cover of the letters; its bottom stays --low above the
+   screen's bottom, where the copy is. It takes the largest size that fits there, up to --max wide.
+   Everything behind it (glow, shadow, reflection) is in the picture, so it scales along. */
+.ad-cats__panel {
+  --screen: max(100vh, 40em);
+  --word-top: 6.75em;                             /* below the tabs */
+  --fs: min(var(--word-size), 24vh);              /* the word gives way on short screens */
+  --low: 18em;
+  --top: calc(var(--word-top) + var(--fs) * (0.8 - 0.7 * var(--cover)));   /* capitals: 10% to 80% of --fs */
+  --tall: calc((var(--screen) - var(--low) - var(--top)) / (var(--y1) - var(--y0)));   /* picture height that fits */
+  --pw: min(var(--tall) * var(--a), var(--max) / (var(--x1) - var(--x0)));
+  --ph: calc(var(--pw) / var(--a));
+  --left: calc(50% - var(--pw) * (var(--x0) + var(--x1)) / 2);
+}
+.ad-cats__panel--sw { --low: 15.5em; }
+.ad-cats__pic { position: absolute; left: var(--left); top: calc(var(--top) - var(--y0) * var(--ph)); width: var(--pw); height: var(--ph); max-width: none; }
+/* The photos behind are extended: 30% more on each side, 15% above and below */
+.ad-cats__panel:not(.ad-cats__panel--ls) .ad-cats__back .ad-cats__pic { left: calc(var(--left) - 0.3 * var(--pw)); top: calc(var(--top) - (var(--y0) + 0.15) * var(--ph)); width: calc(1.6 * var(--pw)); height: calc(1.3 * var(--ph)); }
+/* On short, wide screens they can end inside the screen, so their sides and top fade out */
+.ad-cats__panel:not(.ad-cats__panel--ls) .ad-cats__back .ad-cats__pic {
+  -webkit-mask: linear-gradient(transparent, #000 12%), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); -webkit-mask-composite: source-in;
+  mask: linear-gradient(transparent, #000 12%) intersect, linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
 .ad-cats__front { z-index: 2; }
-/* Loudspeakers: the Figma glows on black, then the render and a fade to the floor */
-.ad-cats__panel--ls .ad-cats__pic { object-position: center bottom; -webkit-mask-image: linear-gradient(#000 62%, transparent 80%); mask-image: linear-gradient(#000 62%, transparent 80%); }
-/* Short, wide screens: lower it so the word stays readable */
-@media (min-width: 992px) and (min-aspect-ratio: 17/10) { .ad-cats__panel--ls .ad-cats__pic { top: 46%; } }
+/* Loudspeakers: the Figma glows on black, then the render, its lit floor fading at the edges */
+.ad-cats__panel--ls .ad-cats__pic {
+  -webkit-mask: linear-gradient(#000 76%, transparent 92%), linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); -webkit-mask-composite: source-in;
+  mask: linear-gradient(#000 76%, transparent 92%) intersect, linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
 .ad-cats__panel--ls .ad-cats__back {
   background:
     radial-gradient(92% 298% at 3% 10%, rgba(139, 111, 76, 0.42), transparent 57%),
@@ -42,8 +67,8 @@ body:has(.ad-header:not(.is-hidden)) .ad-cats__tabs ul { translate: 0 6em; }
 
 /* Category word between the photo and the product. Soft light needs the photo as its sibling:
    the blend goes on the word itself, and nothing around it may be a group of its own. */
-.ad-cats__word { position: absolute; left: 0; right: 0; top: var(--word-top); z-index: 1; margin: 0; text-align: center; white-space: nowrap; color: #f4f2ef; mix-blend-mode: soft-light; opacity: 0.7; }
-.ad-cats__word > span { display: block; font: 400 var(--word-size)/0.86 var(--ad-font); }
+.ad-cats__word { position: absolute; left: 0; right: 0; top: var(--word-top); z-index: 1; margin: 0; text-align: center; white-space: nowrap; color: #f4f2ef; mix-blend-mode: soft-light; opacity: 0.95; }
+.ad-cats__word > span { display: block; font: 400 var(--fs)/0.86 var(--ad-font); }
 
 .ad-cats__shade { position: absolute; inset-inline: 0; z-index: 3; pointer-events: none; }
 .ad-cats__shade--top { top: 0; height: 26.25em; background: linear-gradient(rgba(0, 0, 0, 0.72), transparent); }
@@ -93,8 +118,8 @@ body:has(.ad-header:not(.is-hidden)) .ad-cats__tabs ul { translate: 0 6em; }
 .ad-cats.is-live .is-on .ad-cats__content { pointer-events: auto; }
 .ad-cats.is-live .ad-cats__word { visibility: hidden; transition: visibility 0s linear 0.25s; }
 .ad-cats.is-live .is-on .ad-cats__word { visibility: visible; transition-delay: 0s; }
-.ad-cats.is-live .ad-cats__l { opacity: 0; transition: opacity 0.2s ease; }
-.ad-cats.is-live .is-on .ad-cats__l { opacity: 1; transition: opacity 0.9s ease calc(0.3s + var(--n) * 0.055s); }
+.ad-cats.is-live .ad-cats__l { opacity: 0; filter: blur(0.12em); transition: opacity 0.2s ease, filter 0s 0.2s; }
+.ad-cats.is-live .is-on .ad-cats__l { opacity: 1; filter: none; transition: opacity 0.9s ease calc(0.25s + var(--n) * 0.055s), filter 0.9s ease calc(0.25s + var(--n) * 0.055s); }
 
 /* Product cards at 82.5% of the Figma size (client: "make cards smaller 15–20%"). --card is the one
    number to change; the text shrinks less, so it stays readable */
@@ -115,13 +140,14 @@ body:has(.ad-header:not(.is-hidden)) .ad-cats__tabs ul { translate: 0 6em; }
   .ad-cats__slider { height: auto; }
   .ad-cats__stage { position: static; height: auto; min-height: 0; overflow: visible; display: grid; gap: 1em; padding-inline: 0.5em; background: none; }
   .ad-cats__panel {
-    --pic-h: clamp(17em, 78vw, 34em);
+    --pic-h: clamp(15em, 66vw, 30em);
+    --screen: var(--pic-h); --low: 1em; --word-top: 1.25em; --fs: var(--word-size);
     position: relative; inset: auto; visibility: visible; padding-top: var(--pic-h);
     border: 1px solid var(--ad-border-subtle); border-radius: var(--ad-radius-lg);
   }
   .ad-cats__zoom { inset: 0 0 auto; height: var(--pic-h); overflow: hidden; }
-  .ad-cats__pic, .ad-cats__panel--ls .ad-cats__pic { width: 132%; height: 100%; top: 50%; }
-  .ad-cats__word { top: 1.25em; }
+  .ad-cats__panel:not(.ad-cats__panel--ls) { --max: 84cqw; }
+  .ad-cats__panel--sw { --max: 68cqw; --low: 1em; }
   .ad-cats__shade--top { display: none; }
   .ad-cats__shade--bottom { top: calc(var(--pic-h) * 0.6); bottom: auto; height: calc(var(--pic-h) * 0.4 + 1px); background: linear-gradient(transparent, #000); }
   .ad-cats__content { position: relative; inset: auto; transform: none; width: auto; padding: 0.5em 1.25em 1.25em; gap: 1.5em; }
@@ -140,11 +166,11 @@ body:has(.ad-header:not(.is-hidden)) .ad-cats__tabs ul { translate: 0 6em; }
 }
 
 /* ---- Reduced motion: slides switch at once, everything shown ---- */
-.ad-reduced .ad-cats.is-live .ad-cats__in, .ad-reduced .ad-cats.is-live .ad-cats__l { opacity: 1; translate: none; transition: none; }
-.ad-reduced .ad-cats.is-live .ad-cats__word { visibility: visible; }
+.ad-reduced .ad-cats.is-live .ad-cats__in, .ad-reduced .ad-cats.is-live .ad-cats__l { opacity: 1; translate: none; filter: none; transition: none; }
+.ad-reduced .ad-cats.is-live .ad-cats__word { visibility: inherit; }
 .ad-reduced .ad-cats.is-live .ad-cats__shade { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .ad-cats.is-live .ad-cats__in, .ad-cats.is-live .ad-cats__l { opacity: 1; translate: none; transition: none; }
-  .ad-cats.is-live .ad-cats__word { visibility: visible; }
+  .ad-cats.is-live .ad-cats__in, .ad-cats.is-live .ad-cats__l { opacity: 1; translate: none; filter: none; transition: none; }
+  .ad-cats.is-live .ad-cats__word { visibility: inherit; }
   .ad-cats.is-live .ad-cats__shade { opacity: 1; }
 }

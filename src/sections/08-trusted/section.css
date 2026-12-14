@@ -2,6 +2,12 @@
 .ad-trust { position: relative; background: var(--ad-bg-page); color: var(--ad-text-primary); padding: 7.5em 0; }
 .ad-trust__inner { width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); margin: 0 auto; display: grid; gap: 3.75em; }
 
+/* ---- Desktop: the section fits one screen. It is 69.7em tall (54.7em of content + 7.5em above and
+   below): the size follows the screen height, down to 14px, then the space around gives ---- */
+@media (min-width: 992px) {
+  .ad-trust { font-size: min(1em, max(14px, 100vh / 72)); padding-block: clamp(4em, (100vh - 54.7em) / 2, 7.5em); }
+}
+
 /* ---- Header: title left, button right, bottom-aligned ---- */
 .ad-trust__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2em; }
 .ad-trust__heading { display: grid; gap: 1em; justify-items: start; }

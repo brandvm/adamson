@@ -2,6 +2,8 @@
 
 Figma: 463:1072 (1680×1029). Cards: Card / Video 489:241. Section header: Stacked, H2 (491:1246). Dark section.
 
+On desktop the header stays in view (sticky, 120px from the top) while the cards scroll past.
+
 Layout at 1680: 120px top, 79px bottom (makes the frame's 1029). Header 440px wide on the left; a 756px column of three cards on the right, 22px apart. Each card is a 351×260 thumbnail with a centred 52px play button, then the details (28px padding: eyebrow, H5 title, credit, hairline, duration). Behind: the smoky stage photo at 50% under Figma's two gradients, and the mirrored "Lights" beams top right. Both are placed against the centred 1680 frame (105em), so they hold their place at any width; the section clips them (`overflow: clip`).
 
 ## Motion

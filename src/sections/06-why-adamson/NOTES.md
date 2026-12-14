@@ -2,6 +2,8 @@
 
 Figma: 463:922 (1680 × 1136). Cards: Card / Stat 488:505 (Image, Raised and Glow backgrounds); arrows: Arrow link 463:1514. Dark section with a gold radial glow from the bottom-left corner.
 
+Fits one screen on desktop: text and cards scale with the screen's height (`font-size: min(1em, max(14px, 100vh / 72))`) and the padding takes up what is left, up to 120px.
+
 Layout at 1680: 120px top and bottom; header (eyebrow, H2, 330px body, secondary button) 440px wide on the left; 2 × 2 grid of 500 × 440 cards, 16px gaps, on the right.
 
 ## Motion

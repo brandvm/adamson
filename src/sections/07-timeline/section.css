@@ -5,7 +5,7 @@
   --ease: cubic-bezier(0.65, 0, 0.35, 1);   /* the year column */
   --dur: 1s;
   position: relative; overflow: hidden; isolation: isolate;
-  padding: 7.5em 0; background: var(--ad-bg-page); color: var(--ad-text-primary);
+  padding: 3em 0 6em; background: var(--ad-bg-page); color: var(--ad-text-primary);
 }
 
 /* Warm glow bottom right. Figma: a radial gradient centred at (1387, 804), its ellipse 900 × 1594px
@@ -19,13 +19,14 @@
 }
 
 .ad-tl__stage {
-  position: relative; width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); height: 40em; margin: 0 auto;
-  overflow: hidden; /* Figma clips the far year at the top edge */
+  position: relative; width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); height: 46em; margin: 0 auto;
+  /* Tall enough for three whole years. Only the bottom is cut: past years leave through it */
+  clip-path: inset(-6em -100vw 0);
   touch-action: pan-y pinch-zoom;
 }
 
-/* ---- Label (logo mark + eyebrow): 45px down ---- */
-.ad-tl__label { position: absolute; z-index: 1; top: 2.8125em; left: 0; margin: 0; display: flex; align-items: center; gap: 0.75em; }
+/* ---- Label (logo mark + eyebrow): 141px down ---- */
+.ad-tl__label { position: absolute; z-index: 1; top: 8.8125em; left: 0; margin: 0; display: flex; align-items: center; gap: 0.75em; }
 .ad-tl__mark { width: 1.375em; height: auto; }
 .ad-tl__label .ad-eyebrow, .ad-tl__eyebrow { color: var(--ad-gold-light); }
 
@@ -39,7 +40,7 @@
   translate: 0 calc(var(--d) * var(--step) * -1);
   transition: translate var(--dur) var(--ease);
 }
-.ad-tl__year[data-depth='far'] { translate: var(--far-x) calc(var(--d) * var(--step) * -1); }
+.ad-tl__year:is([data-depth='far'], [data-depth='off']) { translate: var(--far-x) calc(var(--d) * var(--step) * -1); }
 /* Past years leave through the bottom edge */
 .ad-tl__year[data-depth='past'] { translate: 0 calc(var(--step) * 0.6); }
 
@@ -52,18 +53,20 @@
   grid-area: 1 / 1; display: block; white-space: nowrap;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   opacity: 0; transition: opacity 0.8s ease;
+  /* Room for the last digit: the tight letter-spacing would cut its right side off */
+  padding-right: 0.08em; margin-right: -0.08em;
 }
 .ad-tl__num--now { background-image: linear-gradient(rgba(139, 111, 76, 0.5), var(--ad-gold)); }
 .ad-tl__num--next { background-image: linear-gradient(#1c1d1e, #5a5d60); }
-.ad-tl__num--far { background-image: linear-gradient(rgba(0, 0, 0, 0), #2a2b2c); }
+.ad-tl__num--far { background-image: linear-gradient(#141516, #3a3c3e); }
 .ad-tl__year[data-depth='now'] .ad-tl__num--now { opacity: 1; }
 .ad-tl__year[data-depth='next'] .ad-tl__num--next { opacity: 0.5; }
-.ad-tl__year[data-depth='far'] .ad-tl__num--far { opacity: 0.4; }
+.ad-tl__year[data-depth='far'] .ad-tl__num--far { opacity: 0.5; }
 /* Leaving rows fade a little sooner so they don't linger on the way out */
 .ad-tl__year[data-depth='past'] .ad-tl__num { transition-duration: 0.5s; }
 
-/* ---- Milestone text: 949px in, 204px down, 444px wide ---- */
-.ad-tl__texts { position: absolute; top: 12.75em; left: calc(59.3125 * var(--ad-layout)); width: 27.75em; display: grid; }
+/* ---- Milestone text: 949px in, 300px down, 444px wide ---- */
+.ad-tl__texts { position: absolute; top: 18.75em; left: calc(59.3125 * var(--ad-layout)); width: 27.75em; display: grid; }
 .ad-tl__text {
   grid-area: 1 / 1; display: grid; gap: 1em; align-content: start; justify-items: start;
   opacity: 0; translate: 0 -0.5em;
@@ -93,20 +96,19 @@
   transition: background-color var(--ad-dur-fast) ease, border-color var(--ad-dur-fast) ease, opacity var(--ad-dur-fast) ease;
 }
 .ad-tl__arrow + .ad-tl__arrow { margin-left: -0.375em; } /* 10px apart */
-.ad-tl__arrow:hover:not(:disabled) { background: var(--ad-action-secondary-hover); border-color: var(--ad-action-secondary-border-hover); }
-.ad-tl__arrow:disabled { opacity: 0.4; cursor: default; }
+.ad-tl__arrow:hover { background: var(--ad-action-secondary-hover); border-color: var(--ad-action-secondary-border-hover); }
 .ad-tl__arrow img { width: 0.875em; height: auto; transition: translate var(--ad-dur-fast) ease; }
-.ad-tl__arrow[data-step='-1']:hover:not(:disabled) img { translate: -0.125em 0; }
-.ad-tl__arrow[data-step='1']:hover:not(:disabled) img { translate: 0.125em 0; }
+.ad-tl__arrow[data-step='-1']:hover img { translate: -0.125em 0; }
+.ad-tl__arrow[data-step='1']:hover img { translate: 0.125em 0; }
 
 /* ---- Phones and tablets: stacked. Years in a short window with the smaller number style ---- */
 @media (max-width: 991px) {
   .ad-tl { padding: 5em 0; }
   .ad-tl__glow { left: 90%; top: 95%; width: 50em; height: 88em; }
-  .ad-tl__stage { height: auto; display: flex; flex-direction: column; overflow: visible; }
+  .ad-tl__stage { height: auto; display: flex; flex-direction: column; clip-path: none; }
   .ad-tl__label { position: static; }
   /* 96px numbers (line 75.5px): the step keeps Figma's ratio (246 / 236) */
-  .ad-tl__years { --step: 4.92em; --left: 0em; --far-x: 1em; position: relative; inset: auto; height: 11.5em; margin-top: 1.5em; overflow: hidden; }
+  .ad-tl__years { --step: 4.92em; --left: 0em; --far-x: 1em; position: relative; inset: auto; height: 14.5em; margin-top: 1.5em; overflow: hidden; }
   .ad-tl__num { font-size: 6em; }
   .ad-tl__texts { position: static; width: 100%; max-width: 36em; margin-top: 2em; }
   .ad-tl__title { font-size: 2em; }

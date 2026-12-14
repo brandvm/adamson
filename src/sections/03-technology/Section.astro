@@ -8,21 +8,21 @@ import './section.css';
 const base = import.meta.env.BASE_URL;
 const m = (f: string) => `${base}media/03-technology/${f}`;
 
-// x: where the render's centre sits across the card while it's open (Transducers from Figma:
-// the render is 140.28% of the card wide, 34.51% off the left edge). xc: the same while closed;
-// the driver sits right of centre in its render, so it's pulled left to keep it in the card.
+// x: where the picture's centre sits across the card while it's open (Figma review 1342:1406, 1421,
+// 1429). xc: the same while closed; the driver sits right of centre in its picture, so it's pulled
+// left to keep it in the card (its centre is at 62% of the open card, less when that would cut it off). The photo behind and the cut-out share both, so they stay lined up.
 const cards = [
   {
-    key: 'transducers', eyebrow: 'Transducers', title: 'M140 MF compression driver', x: 35.63, xc: -14,
+    key: 'transducers', eyebrow: 'Transducers', title: 'M140 MF compression driver', x: 'calc(min(62%, 100% - 13em) - 15.2em)', xc: '-14%',
     text: 'The patent-pending M140 MF compression drivers introduce cutting edge technologies redefining the quality of the mid frequency range.',
   },
   {
-    key: 'amplification', eyebrow: 'Amplification', title: 'XG Integration Amplifiers', x: 62, xc: 50,
+    key: 'amplification', eyebrow: 'Amplification', title: 'XG Integration Amplifiers', x: '52.6%', xc: '50%',
     // Not in Figma yet: from the Electronics category copy
     text: 'Amplification, DSP, media conversion and audio distribution, built in Port Perry, Ontario, Canada.',
   },
   {
-    key: 'software', eyebrow: 'Software', title: 'ArrayIntelligence', x: 62, xc: 50,
+    key: 'software', eyebrow: 'Software', title: 'ArrayIntelligence', x: '50%', xc: '42%',
     // Not in Figma yet: from the POC's software copy
     text: 'Design and control your Adamson system with ease, from prediction to the show.',
   },
@@ -38,7 +38,7 @@ const cards = [
 
     <div class="ad-tech__row">
       {cards.map((c, i) => (
-        <article class:list={['ad-tech__card', 'ad-surface-dark', `ad-tech__card--${c.key}`, { 'is-open': i === 0 }]} style={`--x-open: ${c.x}%; --x-closed: ${c.xc}%`} data-reveal>
+        <article class:list={['ad-tech__card', 'ad-surface-dark', `ad-tech__card--${c.key}`, { 'is-open': i === 0 }]} style={`--x-open: ${c.x}; --x-closed: ${c.xc}`} data-reveal>
           <div class="ad-tech__media" aria-hidden="true">
             <img class="ad-tech__bg" src={m(`${c.key}-bg.webp`)} alt="" loading="lazy" decoding="async" />
             <div class="ad-tech__glow"></div>

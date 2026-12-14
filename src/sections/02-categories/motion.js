@@ -1,5 +1,6 @@
 // Product categories. Desktop: the first category rises after the hero, pins, and the scroll
-// goes through the four as a slider. Phones and tablets: plain cards that reveal as they come in.
+// goes through the four as a slider. Each tab's line is the scroll progress through its slide. Phones and tablets: plain
+// cards that reveal as they come in.
 export default function init(root, { gsap, lenis, reduced }) {
   const $$ = (s) => [...root.querySelectorAll(s)];
   const slider = root.querySelector('.ad-cats__slider'), stage = root.querySelector('.ad-cats__stage');
@@ -16,61 +17,61 @@ export default function init(root, { gsap, lenis, reduced }) {
   const LAND = 0.06;   // "landed" = within this much of a screen from pinned
   const SOFT = 0.6;    // the last part of the way, in screens, where it slows down to land
   // The slider
-  const MOVE = 1.1;    // s for one slide to wipe in over the last
-  const HOLD = 0.7;    // how much of the wipe the picture itself sits out, so it looks fixed
+  const OUT = 0.55;    // s the old picture takes to go dark
+  const IN = 0.9;      // s the new one takes to come up, from 0.2s in
+  const GROW = 0.05;   // how much the new picture grows as it comes up
   const ROOM = 0.45;   // the last slide stays this much longer (of a slide's scroll) before the page moves on
   const ease = (t) => t * t * (3 - 2 * t);
   const soft = (d) => { const u = Math.abs(d) / SOFT; return u >= 1 ? d : SOFT * (2 * u * u - u * u * u); };
   const clamp = (x) => Math.min(1, Math.max(0, x));
 
-  // ---- Slides ----
+  // ---- Slides: the old one goes dark while the new one comes up and grows a little ----
   let shown = 0, wanted = 0, moving = null, landed = false, forced = null, drawn = null;
 
-  const place = (k, x, z) => {
-    panels[k].style.transform = x ? `translate3d(${x.toFixed(3)}%, 0, 0)` : '';
-    zooms[k].forEach((el) => { el.style.transform = z ? `translate3d(${z.toFixed(3)}%, 0, 0)` : ''; });
-  };
   function settle() {
     panels.forEach((p, k) => {
       p.classList.toggle('is-shown', k === shown);
-      p.style.zIndex = '';
-      place(k, 0, 0);
+      p.style.zIndex = p.style.opacity = '';
+      zooms[k].forEach((z) => { z.style.transform = ''; });
     });
   }
-  // Its copy, word and cards come in once it's in place
+  // Its copy, word and cards come in as its picture does
   const content = () => panels.forEach((p, k) => p.classList.toggle('is-on', landed && k === shown && (!moving || moving.late)));
 
   function show(k, instantly) {
     wanted = k;
-    if (instantly || reduced) { moving?.tween.kill(); moving = null; shown = k; settle(); content(); return; }
-    if (moving || k === shown) return;   // a slide on its way finishes first, then goes straight to the latest
-    const from = shown, dir = k > from ? 1 : -1, t = { v: 0 };
+    if (instantly || reduced) { moving?.tl.kill(); moving = null; shown = k; settle(); content(); return; }
+    if (moving || k === shown) return;   // a change under way finishes first, then goes straight to the latest
+    const from = panels[shown], to = panels[k];
     shown = k;
     moving = { late: false };
     content();
-    panels[k].classList.add('is-shown');
-    panels[k].style.zIndex = 2;
-    const draw = () => {
-      const left = 1 - t.v;
-      place(k, 100 * dir * left, -100 * HOLD * dir * left);
-      place(from, -14 * dir * t.v, 0);
-      if (!moving.late && t.v > 0.93) { moving.late = true; content(); }
-    };
-    draw();
-    moving.tween = gsap.to(t, { v: 1, duration: MOVE, ease: 'power3.inOut', onUpdate: draw, onComplete() {
+    to.classList.add('is-shown');
+    to.style.zIndex = 2;
+    moving.tl = gsap.timeline({ onComplete() {
       moving = null;
       settle();
       content();
       if (wanted !== shown) show(wanted);
-    } });
+    } })
+      .to(from, { opacity: 0, duration: OUT, ease: 'power1.inOut' }, 0)
+      .fromTo(to, { opacity: 0 }, { opacity: 1, duration: IN, ease: 'power1.inOut' }, 0.2)
+      .fromTo(zooms[k], { scale: 1 - GROW }, { scale: 1, duration: IN + 0.3, ease: 'power2.out' }, 0.2)
+      .call(() => { moving.late = true; content(); }, null, 0.5);
   }
 
   // ---- Scroll ----
   // Measured on the slider, which never moves on its own, so the effect can't feed back into itself
   const sizes = () => { const vh = stage.offsetHeight, total = slider.offsetHeight - vh; return { vh, total, step: total / (n + ROOM) }; };
+  const from = () => -slider.getBoundingClientRect().top;   // how far it's scrolled into, px
+  function jump(s) {
+    const y = scrollY - from() + s;
+    if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo({ top: y, behavior: 'instant' });
+  }
+
   function update() {
     if (!wide.matches) return;
-    const { vh, total, step } = sizes(), s = -slider.getBoundingClientRect().top;
+    const { vh, total, step } = sizes(), s = from();
 
     // d: 1 just below the screen, 0 pinned. It leaves flat with the page
     const d = clamp(-s / vh);
@@ -97,6 +98,16 @@ export default function init(root, { gsap, lenis, reduced }) {
     });
   }
 
+  // To slide k with the page pinned: nothing on screen moves with the scroll, so it jumps along unseen
+  function turn(k) {
+    const { step } = sizes();
+    forced = k;
+    show(k);
+    jump(k * step + 2);
+    update();
+    requestAnimationFrame(() => requestAnimationFrame(release));
+  }
+
   if (lenis) lenis.on('scroll', update);   // the same frame Lenis moves the page
   let ticking = false;
   addEventListener('scroll', () => {
@@ -106,7 +117,7 @@ export default function init(root, { gsap, lenis, reduced }) {
   }, { passive: true });
   addEventListener('resize', update);
 
-  // ---- Tabs: straight to a category ----
+  // ---- Tabs: straight to a category. The wheel or a finger takes over again at once ----
   const release = () => { forced = null; };
   ['wheel', 'touchstart'].forEach((e) => addEventListener(e, release, { passive: true }));
   function goTo(k) {
@@ -114,19 +125,19 @@ export default function init(root, { gsap, lenis, reduced }) {
       if (lenis) lenis.scrollTo(panels[k], { duration: 1.4, offset: -16 }); else panels[k].scrollIntoView();
       return;
     }
-    const { total, step } = sizes(), top = slider.getBoundingClientRect().top, y = top + scrollY + k * step + 2;
+    const { total, step } = sizes(), s = from();
+    if (s >= 0 && s <= total) { turn(k); return; }
     forced = k;
     show(k, !landed);
-    // Pinned: nothing on screen moves with the scroll, so it jumps and only the slide changes
-    if (top <= 0 && top >= -total) {
-      if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo({ top: y });
-      requestAnimationFrame(() => requestAnimationFrame(() => { release(); update(); }));
-    } else if (lenis) lenis.scrollTo(y, { duration: 1.4, onComplete: release });
+    const y = scrollY - s + k * step + 2;
+    if (lenis) lenis.scrollTo(y, { duration: 1.4, onComplete: release });
     else { scrollTo({ top: y }); requestAnimationFrame(release); }
   }
   tabs.forEach((t) => t.addEventListener('click', () => goTo(Number(t.dataset.go))));
   // Keyboard: focusing something in the slider before it's pinned brings it in
-  stage.addEventListener('focusin', (e) => { if (wide.matches && !landed && e.target.matches(':focus-visible')) goTo(wanted); });
+  stage.addEventListener('focusin', (e) => {
+    if (wide.matches && !landed && e.target.matches(':focus-visible')) goTo(wanted);
+  });
 
   // ---- Phones and tablets: each card's parts come in once, as it scrolls into view ----
   const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
@@ -134,7 +145,7 @@ export default function init(root, { gsap, lenis, reduced }) {
   }), { rootMargin: '0px 0px -25% 0px' });
 
   function mode() {
-    moving?.tween.kill(); moving = null; forced = null; drawn = null; landed = false;
+    moving?.tl.kill(); moving = null; forced = null; drawn = null; landed = false;
     stage.style.transform = stage.style.borderRadius = '';
     settle();
     panels.forEach((p) => { p.classList.remove('is-on'); if (wide.matches) seen.unobserve(p); else seen.observe(p); });

@@ -19,7 +19,12 @@
 /* Picture: the photo behind, Figma's glows, then the product render. Closed cards sit at 40%. */
 .ad-tech__media { position: absolute; inset: 0; opacity: 0.4; transition: opacity var(--dur) ease; }
 .ad-tech__card.is-open .ad-tech__media { opacity: 1; }
-.ad-tech__bg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center bottom; opacity: 0.9; }
+/* The photo has the product in it too, so it moves exactly with the cut-out above it. Its sides
+   fade out, since on wide cards they can end inside the card */
+.ad-tech__bg {
+  opacity: 0.9;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+}
 .ad-tech__glow {
   position: absolute; inset: 0;
   background:
@@ -29,11 +34,11 @@
 }
 /* The render is the card's height and keeps its proportions; only its place across the card
    moves, so it never rescales while the card changes width */
-.ad-tech__product {
+.ad-tech__bg, .ad-tech__product {
   position: absolute; top: 0; left: var(--x-closed, 50%); height: 100%; width: auto; max-width: none;
   translate: -50% 0; transition: left var(--dur) var(--ease);
 }
-.ad-tech__card.is-open .ad-tech__product { left: var(--x-open, 50%); }
+.ad-tech__card.is-open :is(.ad-tech__bg, .ad-tech__product) { left: var(--x-open, 50%); }
 .ad-tech__shade { position: absolute; inset: auto 0 0; height: 16.25em; background: linear-gradient(transparent, rgba(0, 0, 0, 0.8)); pointer-events: none; }
 
 /* Copy: eyebrow and title always; the description and button open below them */
@@ -63,10 +68,10 @@
   .ad-tech__row { flex-direction: column; height: auto; }
   .ad-tech__card, .ad-tech__card.is-open { flex: none; height: 28em; }
   .ad-tech__card .ad-tech__media { opacity: 1; }
-  .ad-tech__card .ad-tech__product, .ad-tech__card.is-open .ad-tech__product { left: 50%; height: 70%; top: 4%; }
-  .ad-tech__card--transducers .ad-tech__product, .ad-tech__card--transducers.is-open .ad-tech__product { left: 25%; }
+  .ad-tech__card :is(.ad-tech__bg, .ad-tech__product), .ad-tech__card.is-open :is(.ad-tech__bg, .ad-tech__product) { left: 50%; height: 70%; top: 4%; }
+  .ad-tech__card--transducers :is(.ad-tech__bg, .ad-tech__product), .ad-tech__card--transducers.is-open :is(.ad-tech__bg, .ad-tech__product) { left: 25%; }
   .ad-tech__card .ad-tech__more { grid-template-rows: 1fr; }
-  .ad-tech__card .ad-tech__more-inner { opacity: 1; translate: none; width: 100%; }
+  .ad-tech__card .ad-tech__more-inner, .ad-tech__card:not(.is-open) .ad-tech__more-inner { opacity: 1; translate: none; width: 100%; }
   .ad-tech__card-title { width: auto; }
   .ad-tech__copy { left: 1.5em; right: 1.5em; bottom: 1.5em; }
 }
