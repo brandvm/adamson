@@ -68,7 +68,7 @@ export default function init(root, { gsap, reduced }) {
     if (held.has('user')) bars[wrap(target)].style.setProperty('--fill', '1');
   }
 
-  // ---- When it plays: in view, tab open, and nobody using the cards or controls ----
+  // ---- When it plays: in view, tab open, not paused, and no keyboard focus or finger on the cards ----
   const held = new Set(['away']);
   function sync() { if (clock) clock.paused(held.size > 0); }
   const hold = (why, on) => { on ? held.add(why) : held.delete(why); sync(); };
@@ -76,10 +76,6 @@ export default function init(root, { gsap, reduced }) {
   if (!reduced) {
     new IntersectionObserver(([e]) => hold('away', !e.isIntersecting), { threshold: 0.4 }).observe(root);
     document.addEventListener('visibilitychange', () => hold('tab', document.hidden));
-    $$('.ad-pia__cards, .ad-pia__nav').forEach((el) => {
-      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold('hover', true); });
-      el.addEventListener('pointerleave', () => hold('hover', false));
-    });
     root.addEventListener('focusin', (e) => hold('focus', e.target.matches(':focus-visible')));
     root.addEventListener('focusout', () => hold('focus', false));
   }
@@ -96,8 +92,8 @@ export default function init(root, { gsap, reduced }) {
     const b = e.target.closest('.ad-pia__arrow');
     if (b === toggle) {
       const pause = !held.has('user');
-      // Play means play, even with the mouse or keyboard still on the button
-      if (!pause) { held.delete('hover'); held.delete('focus'); }
+      // Play means play, even with keyboard focus still on the button
+      if (!pause) held.delete('focus');
       hold('user', pause);
       root.classList.toggle('is-paused', pause);
       toggle.setAttribute('aria-label', pause ? 'Play slideshow' : 'Pause slideshow');

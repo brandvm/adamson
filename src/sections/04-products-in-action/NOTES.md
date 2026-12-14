@@ -13,7 +13,7 @@ The section is one screen tall and scrolls with the page: nothing pins.
 | 3 | Title: the outgoing title slides 3em left and fades, gone before the next is fully in (in within 0.15 of a slide, out by 0.45) | with the wipe |
 | 4 | Progress lines: the current line fills with gold over the 6s; the one before it fades out (0.5s). The counter (`01 / 06`) changes as the wipe starts | with the clock |
 | 5 | Arrows (they loop, so never disabled), ← → keys when the section has focus, and a sideways swipe on phones change the venue and restart the 6s | by hand |
-| 6 | Autoplay waits while the section is less than 40% in view, the tab is in the background, the mouse is over the cards or arrows, or a card or arrow has keyboard focus. It carries on from where it stopped | |
+| 6 | Autoplay waits while the section is less than 40% in view, the tab is in the background, the visitor has pressed pause, a card or button has keyboard focus, or a finger is on the card row. Mouse hover does not pause it. It carries on from where it stopped | |
 | 7 | Product cards, eyebrow, counter and arrows stay put: the six cards are the same on every slide in Figma. Product picture scales 1.05 on card hover | hover |
 
 - `STAY`, `MOVE` and `FIX` at the top of `motion.js` set the pace.
