@@ -23,17 +23,44 @@ export default function init(root, { ScrollTrigger, lenis, reduced }) {
   // or "words" (three words, one after the other). Both leave the same way: the black panel
   // slides up and off the screen, uncovering the clip as it starts.
   const LOGO_MS = 1950;        // logo: 1.6s to draw (CSS), then a short hold
-  const BEAT = 500;            // words: ms each word shows
-  const HOLD = 650;            // words: ms the last one shows
+  const BEATS = [620, 640, 900];   // words: ms from each word's start to the next (the last: to the slide)
+  const FALL = 170;                // words: ms a word takes to come down; it lands at the end of it
   const SLIDE = { duration: 900, easing: 'cubic-bezier(0.76, 0, 0.24, 1)', fill: 'both' };
 
+  // One hit: the word comes down from far too large, faster and faster, and stops dead. The landing
+  // squashes it, shakes the screen, throws light and sends two gold copies of it outwards, like sound
+  // leaving a speaker. Then it keeps creeping closer until the next one knocks it away.
+  // force: 1 is a normal hit, higher shakes and flashes more.
+  function hit(box, old, force) {
+    const [far, near, word] = box.children, echoes = [near, far];
+    const run = (el, frames, o) => el.animate(frames, { fill: 'both', ...o });
+    box.style.visibility = 'visible';
+    run(word, { transform: [`scale(${2.4 + force})`, 'scale(1)'], opacity: [0, 1], filter: ['blur(14px)', 'blur(0)'] }, { duration: FALL, easing: 'cubic-bezier(0.7, 0, 1, 0.7)' });
+    if (old) {
+      run(old, { transform: ['scale(1)', 'scale(0.7)'], opacity: [1, 0] }, { duration: FALL, easing: 'ease-in' }).finished.then(() => { old.style.visibility = 'hidden'; }, () => {});
+    }
+    // From the landing on
+    word.animate([
+      { transform: 'scale(1)', easing: 'ease-out' },
+      { transform: `scale(${1 + 0.02 * force}, ${1 - 0.09 * force})`, offset: 0.07, easing: 'ease-out' },
+      { transform: `scale(${1 - 0.012 * force}, ${1 + 0.035 * force})`, offset: 0.2, easing: 'ease-in-out' },
+      { transform: 'scale(1)', offset: 0.36, easing: 'linear' },
+      { transform: 'scale(1.03)' },
+    ], { duration: 760, delay: FALL, fill: 'forwards' });
+    echoes.forEach((e, i) => run(e, { transform: ['scale(1)', `scale(${1.3 + 0.35 * i + 0.15 * force})`], opacity: [0.6 - 0.25 * i, 0] }, { duration: 520 + 120 * i, delay: FALL + 50 * i, easing: 'cubic-bezier(0.1, 0.7, 0.3, 1)', fill: 'forwards' }));
+    run(pre.querySelector('.ad-hero__flash'), { opacity: [Math.min(1, 0.6 * force), 0], transform: ['scale(0.7)', 'scale(1.15)'] }, { duration: 420, delay: FALL, easing: 'cubic-bezier(0.2, 0.6, 0.3, 1)', fill: 'none' });
+    // The shake: a few quick knocks that die away
+    const px = Math.min(innerWidth, innerHeight) * 0.022 * force;
+    const knocks = [[0, 0], [-0.5, 1], [0.6, -0.7], [-0.45, 0.45], [0.3, -0.3], [-0.12, 0.15], [0, 0]];
+    pre.querySelector('.ad-hero__words').animate({ transform: knocks.map(([x, y]) => `translate(${(x * px).toFixed(1)}px, ${(y * px).toFixed(1)}px) rotate(${(x * 0.5 * force).toFixed(2)}deg)`) }, { duration: 330, delay: FALL, easing: 'linear' });
+  }
   async function words() {
-    await Promise.race([document.fonts.load('400 1em Outfit', 'PRECISION').catch(() => {}), sleep(4000)]);
-    const all = [...pre.querySelectorAll('.ad-hero__word')];
+    await Promise.race([document.fonts.load('700 1em Outfit', 'PRECISION').catch(() => {}), sleep(4000)]);
+    const all = [...pre.querySelectorAll('.ad-hero__hit')], force = [1, 1.7, 1.25];
     for (const [i, w] of all.entries()) {
       if (unlocked) return;
-      all.forEach((o) => o.classList.toggle('is-on', o === w));
-      await sleep(i === all.length - 1 ? HOLD : BEAT);
+      hit(w, all[i - 1], force[i]);
+      await sleep(BEATS[i]);
     }
   }
 

@@ -1,28 +1,29 @@
-// Timeline: the arrows (or a horizontal swipe, or ← → while focus is in the section) step through
-// the milestones. Stepping sets each year's row (data-depth + --d), and CSS slides the column and
-// cross-fades the colours; the text swaps and the counter rolls. On first view the parts rise in,
-// and the year column drifts a little with the scroll.
-export default function init(root, { gsap, ScrollTrigger, reduced }) {
+// Timeline: the section pins and the scroll steps through the milestones; after the last one the page
+// moves on. The arrows (or a horizontal swipe, or ← → while focus is in the section) step too, and
+// go round. Stepping sets each year's row (data-depth + --d), and CSS slides the column and
+// cross-fades the colours; the text swaps and the counter rolls. On first view the parts rise in.
+export default function init(root, { gsap, ScrollTrigger, lenis, reduced }) {
   const years = [...root.querySelectorAll('.ad-tl__year')];
   const texts = [...root.querySelectorAll('.ad-tl__text')];
   const [prev, next] = root.querySelectorAll('.ad-tl__arrow');
   const current = root.querySelector('.ad-tl__current');
-  const stage = root.querySelector('.ad-tl__stage');
+  const stage = root.querySelector('.ad-tl__stage'), pin = root.querySelector('.ad-tl__pin');
   const total = texts.length;
   const places = years.length;
   let at = 0;      // the place in the column, without limit either way: it goes round
   let index = 0;   // the milestone there
   const wrap = (x, n) => ((x % n) + n) % n;
-  // A row's place counted up from the current one; the last of them waits just below, unseen
-  const depth = (d) => (d === places - 1 ? 'past' : d === 0 ? 'now' : d === 1 ? 'next' : d === 2 ? 'far' : 'off');
+  // A year's place, counted up from the current one, and its row from the bottom: the current one is
+  // in the middle, the next above, the last below; the others wait unseen above and below
+  const depths = { 0: ['now', 1], 1: ['next', 2], [places - 1]: ['past', 0], [places - 2]: ['gone', -1] };
 
   let roll = null;
   const render = (dir) => {
     stage.dataset.index = String(index);
     years.forEach((y, k) => {
-      const d = wrap(k - at, places);
-      y.dataset.depth = depth(d);
-      y.style.setProperty('--d', String(Math.min(d, 3)));
+      const [depth, row] = depths[wrap(k - at, places)] ?? ['off', 3];
+      y.dataset.depth = depth;
+      y.style.setProperty('--d', String(row));
     });
     texts.forEach((t, k) => {
       const on = k === index;
@@ -48,10 +49,49 @@ export default function init(root, { gsap, ScrollTrigger, reduced }) {
     }
   };
 
-  const step = (dir) => {
+  // One row at a time: if the scroll has run on further, the next row follows shortly after
+  const BEAT = 0.35;   // s
+  let goal = 0, busy = false;
+  const move = () => {
+    if (busy || at === goal) return;
+    const dir = Math.sign(goal - at);
     at += dir;
     index = wrap(at, total);
     render(dir);
+    if (at === goal) return;
+    busy = true;
+    setTimeout(() => { busy = false; move(); }, reduced ? 0 : BEAT * 1000);
+  };
+
+  // ---- Scroll: each milestone has an equal stretch of it while the section is pinned ----
+  let held = false;   // a step by hand is gliding to its place: the scroll doesn't choose meanwhile
+  const sizes = () => { const length = root.offsetHeight - pin.offsetHeight; return { length, each: length / total, s: -root.getBoundingClientRect().top }; };
+  const update = () => {
+    const { length, each, s } = sizes();
+    if (held || length < 10) return;
+    const raw = s / each, now = wrap(goal, total);
+    // A little slack at the borders, so a tiny scroll back doesn't flip it
+    if (raw > now - 0.05 && raw < now + 1.05) return;
+    goal += Math.min(total - 1, Math.max(0, Math.floor(raw))) - now;
+    move();
+  };
+  if (lenis) lenis.on('scroll', update);
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+
+  // ---- By hand: the page's scroll goes along to that milestone's stretch, unseen while pinned ----
+  const release = () => { held = false; };
+  ['wheel', 'touchstart'].forEach((e) => addEventListener(e, release, { passive: true }));
+  const step = (dir) => {
+    goal += dir;
+    move();
+    const { length, each, s } = sizes();
+    if (length < 10) return;
+    const y = scrollY - s + (wrap(goal, total) + 0.5) * each, pinned = s >= 0 && s <= length;
+    held = true;
+    if (lenis) lenis.scrollTo(y, pinned ? { immediate: true, force: true } : { duration: 1.2, onComplete: release });
+    else scrollTo({ top: y, behavior: 'instant' });
+    if (pinned || !lenis) requestAnimationFrame(() => requestAnimationFrame(release));
   };
   prev.addEventListener('click', () => step(-1));
   next.addEventListener('click', () => step(1));
@@ -73,29 +113,22 @@ export default function init(root, { gsap, ScrollTrigger, reduced }) {
   stage.addEventListener('pointercancel', () => { swipe = null; });
 
   render(0);
+  update();
   if (reduced) return;
 
   // ---- Reveal on first view: years rise from the bottom one after another, then label, text, controls
-  const yearsWrap = root.querySelector('.ad-tl__years');
   const rows = root.querySelectorAll('.ad-tl__year-in');
   const parts = root.querySelectorAll('[data-reveal]');
   gsap.set(rows, { y: 80, opacity: 0 });
   gsap.set(parts, { y: 24, opacity: 0 });
   ScrollTrigger.create({
-    trigger: stage,
-    start: 'top 75%',
+    trigger: root,
+    start: 'top 60%',
     once: true,
     onEnter: () => {
       gsap.timeline()
         .to(rows, { y: 0, opacity: 1, duration: 1.4, ease: 'power3.out', stagger: 0.12 })
         .to(parts, { y: 0, opacity: 1, duration: 1, ease: 'power3.out', stagger: 0.1 }, 0.35);
     },
-  });
-
-  // ---- Small parallax: once the section is centred on screen (where it matches Figma) the year
-  // column drifts up 32px as it scrolls away. Only up: moving down would clip the year at the bottom.
-  gsap.fromTo(yearsWrap, { y: 0 }, {
-    y: '-2em', ease: 'none', immediateRender: false,
-    scrollTrigger: { trigger: root, start: 'center center', end: 'bottom top', scrub: true },
   });
 }
