@@ -119,7 +119,7 @@ const em = (px: number) => `${px / 16}em`;
   {categories.map((k) => (
     <div class="ad-cats__slot">
       <article class={`ad-cats__panel ad-cats__panel--${k.key}`} aria-labelledby={`ad-cat-${k.key}`}
-        style={`--w: ${k.box.w}%; --h: ${k.box.h}%; --y: ${k.box.y}%; --word-size: ${k.wordSize}cqw; --word-top: ${k.wordTop}em`}>
+        style={`--w: ${k.box.w}%; --h: ${k.box.h}%; --y: ${k.box.y}%; --word-size: ${k.wordSize}cqw; --word-top: calc(${k.wordTop} * var(--ad-layout))`}>
         <div class="ad-cats__zoom ad-cats__back"><img class="ad-cats__pic" src={c(`${k.key}-bg`)} alt={k.alt} decoding="async" /></div>
         <p class="ad-cats__word" aria-hidden="true"><span>{[...k.word].map((l, n) => <span class="ad-cats__l" style={`--n: ${n}`}>{l}</span>)}</span></p>
         <div class="ad-cats__zoom ad-cats__front"><img class="ad-cats__pic" src={c(k.key === 'ls' ? 'ls-bg' : `${k.key}-product`)} alt="" decoding="async" /></div>

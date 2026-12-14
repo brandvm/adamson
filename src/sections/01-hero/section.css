@@ -34,7 +34,7 @@
 /* Figma hero wordmark (ADAMSON outline, 1640 × 276.5 at 1680), under the header */
 .ad-hero__wordmark {
   position: absolute; left: 0; right: 0; top: calc((100% - 100cqh) / 2 + 7.25em); margin-inline: auto;
-  width: min(102.5em, 100cqw - 2.5em); aspect-ratio: 1640 / 276.527;
+  width: min(calc(102.5 * var(--ad-layout)), 100cqw - 2.5em); aspect-ratio: 1640 / 276.527;
   opacity: calc(1 - var(--out, 0) * 7);   /* gone early in the scroll */
 }
 .ad-hero__wordmark img {

@@ -33,7 +33,7 @@
    Every year is one absolutely placed row, its bottom on the stage's bottom when current (1984 in
    Figma: 404 + 236 = 640). --d is its row counted up from the current one; each row is the line
    height + 10px (246px) higher. Figma sets the far row (2003) 52px further right than the others. */
-.ad-tl__years { --step: 15.375em; --left: 8.9375em; --far-x: 3.25em; position: absolute; inset: 0; pointer-events: none; user-select: none; }
+.ad-tl__years { --step: 15.375em; --left: calc(8.9375 * var(--ad-layout)); --far-x: 3.25em; position: absolute; inset: 0; pointer-events: none; user-select: none; }
 .ad-tl__year {
   position: absolute; left: var(--left); bottom: 0;
   translate: 0 calc(var(--d) * var(--step) * -1);
@@ -63,7 +63,7 @@
 .ad-tl__year[data-depth='past'] .ad-tl__num { transition-duration: 0.5s; }
 
 /* ---- Milestone text: 949px in, 204px down, 444px wide ---- */
-.ad-tl__texts { position: absolute; top: 12.75em; left: 59.3125em; width: 27.75em; display: grid; }
+.ad-tl__texts { position: absolute; top: 12.75em; left: calc(59.3125 * var(--ad-layout)); width: 27.75em; display: grid; }
 .ad-tl__text {
   grid-area: 1 / 1; display: grid; gap: 1em; align-content: start; justify-items: start;
   opacity: 0; translate: 0 -0.5em;
@@ -80,7 +80,7 @@
 .ad-tl__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---- Controls: button under the text, counter + arrows on the right, all on the stage's bottom ---- */
-.ad-tl__controls { position: absolute; left: 59.3125em; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 2em; }
+.ad-tl__controls { position: absolute; left: calc(59.3125 * var(--ad-layout)); right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 2em; }
 .ad-tl__btn { margin-bottom: 0; }
 .ad-tl__nav { display: flex; align-items: center; gap: 1em; }
 .ad-tl__counter { display: flex; align-items: flex-end; gap: 0.25em; margin: 0; white-space: nowrap; }

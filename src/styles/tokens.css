@@ -4,18 +4,24 @@
 
 :root {
   /* ---- Scaling --------------------------------------------------------------
-     Every size in the sections is in em. The body font-size scales with the
-     viewport, so 1em = 16px at the 1680px Figma frame, growing to 2240px and
-     holding there, shrinking to 1440px and holding there down to 992px.
-     991px and below: a fixed 16px, and sections use their own breakpoints. */
+     Two scales, the same up to the 1680px Figma frame (16px there; shrinking to
+     1440px and holding down to 992px), different on larger screens such as iMacs:
+     - Interface (em, from the body font-size): text, buttons, icons, spacing. Above
+       1680px it grows slowly, to 17.6px at 2240px, 17.5% smaller than the layout.
+     - Layout (--ad-layout = 16 Figma px): content width, side margins, column
+       positions, the map. Grows with the screen to 2240px and holds there.
+     For bigger or smaller interface on iMacs, change only --ad-size-large.
+     991px and below: both a fixed 16px, and sections use their own breakpoints. */
   --ad-size-unit: 16;
   --ad-size-ideal: 1680;
   --ad-size-container: clamp(1440px, 100vw, 2240px);
-  --ad-size-font: calc(var(--ad-size-container) / (var(--ad-size-ideal) / var(--ad-size-unit)));
+  --ad-layout: calc(var(--ad-size-container) / (var(--ad-size-ideal) / var(--ad-size-unit)));
+  --ad-size-large: 17.6;       /* interface size, px, at 2240px and up (the layout is 21.33 there) */
+  --ad-size-font: min(var(--ad-layout), 16px + (var(--ad-size-container) - 1680px) * (var(--ad-size-large) - 16) / 560);
 
   /* ---- Layout (layout/margin = 68 → 1544px content in the 1680 frame) ---- */
-  --ad-margin: 4.25em;
-  --ad-container: 96.5em;
+  --ad-margin: calc(4.25 * var(--ad-layout));
+  --ad-container: calc(96.5 * var(--ad-layout));
 
   /* ---- Colour: primitives (Figma Design System › 01 Color) ---- */
   --ad-gold: #8a6e4b;          /* Premium Gold, brand/gold */
@@ -90,7 +96,7 @@
 [data-theme="light"], .ad-surface-dark { color: var(--ad-text-primary); }
 
 @media screen and (max-width: 991px) {
-  :root { --ad-size-font: 1rem; --ad-margin: 1.25em; }
+  :root { --ad-layout: 1rem; --ad-size-font: 1rem; --ad-margin: 1.25em; }
 }
 
 /* ---- Base ---- */
