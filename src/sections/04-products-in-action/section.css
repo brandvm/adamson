@@ -43,6 +43,9 @@
 .ad-pia__arrow + .ad-pia__arrow { margin-left: -0.375em; } /* 10px apart */
 .ad-pia__arrow:hover { background: var(--ad-action-secondary-hover); border-color: var(--ad-action-secondary-border-hover); }
 .ad-pia__arrow img { width: 0.875em; height: auto; }
+.ad-pia__toggle svg { grid-area: 1 / 1; width: 0.875em; height: 0.875em; fill: none; stroke: #fff; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.ad-pia__icon-play, .ad-pia.is-paused .ad-pia__icon-pause { visibility: hidden; }
+.ad-pia.is-paused .ad-pia__icon-play { visibility: visible; }
 
 /* ---- Product cards (Figma "Card / Product (glass)"): 6 across, 191px tall ---- */
 .ad-pia__cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1em; margin: 0; padding: 0; list-style: none; }
@@ -101,4 +104,8 @@
 
 /* ---- Reduced motion: no autoplay; the arrows switch venues and the current line is simply gold ---- */
 .ad-reduced .ad-pia__bar::after { transform: none; }
-@media (prefers-reduced-motion: reduce) { .ad-pia__bar::after { transform: none; } }
+.ad-reduced .ad-pia__toggle { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ad-pia__bar::after { transform: none; }
+  .ad-pia__toggle { display: none; }
+}

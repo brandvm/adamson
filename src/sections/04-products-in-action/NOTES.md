@@ -19,11 +19,11 @@ The section is one screen tall and scrolls with the page: nothing pins.
 - `STAY`, `MOVE` and `FIX` at the top of `motion.js` set the pace.
 - Phones (under 992px): the same; the title wraps, the cards become a swipeable row (208px cards).
 - Reduced motion: no autoplay; the arrows switch the venue in place.
-- Accessibility: WCAG 2.2.2 asks for a visible way to pause content that moves on its own. The pauses in row 6 help but there is no pause button in the design; see below.
+- Pause / play button, left of the arrows (**not in Figma**; WCAG 2.2.2 asks for a visible way to stop content that moves on its own). Paused stays paused until play is pressed; the arrows still work, and the current line shows whole. Hidden with reduced motion, where nothing autoplays.
 
 ## To confirm
 
-- A small pause / play button next to the arrows (not in Figma), for WCAG 2.2.2.
+- The look of the pause / play button, which is not in Figma: it reuses the arrow button's style.
 
 Slide titles are as in Figma, including the placeholders: slides 2 and 3 both say "Cardi B Concert in 2026 de la Maison" and slide 4 says "Title for event". "Explore Product" links go to the product template page (`#` for now).
 

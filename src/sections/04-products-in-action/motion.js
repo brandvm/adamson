@@ -1,6 +1,6 @@
 // Products in action: an autoplaying slider, one screen tall, that scrolls with the page like any
 // other section. Every few seconds the next venue wipes in from the right and the gold line under
-// the cards fills up to the next change. It loops. Arrows, ← → keys and a swipe move it by hand.
+// the cards fills up to the next change. It loops. Arrows, ← → keys and a swipe move it by hand; the pause button stops it.
 export default function init(root, { gsap, reduced }) {
   const STAY = 6;      // s from one change to the next
   const MOVE = 1.4;    // s for the wipe itself
@@ -10,6 +10,7 @@ export default function init(root, { gsap, reduced }) {
   const slides = $$('.ad-pia__slide'), photos = $$('.ad-pia__photo');
   const titles = $$('.ad-pia__title'), bars = $$('.ad-pia__bar');
   const current = root.querySelector('.ad-pia__current'), counter = root.querySelector('.ad-pia__counter');
+  const toggle = root.querySelector('.ad-pia__toggle');
   const n = slides.length;
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const wrap = (i) => ((i % n) + n) % n;
@@ -63,6 +64,8 @@ export default function init(root, { gsap, reduced }) {
     gsap.to(pos, { p: target, duration: MOVE, ease: 'power3.inOut', overwrite: true, onUpdate: draw });
     clock.restart();
     sync();
+    // Paused by the visitor: no countdown, so show the new line whole
+    if (held.has('user')) bars[wrap(target)].style.setProperty('--fill', '1');
   }
 
   // ---- When it plays: in view, tab open, and nobody using the cards or controls ----
@@ -91,7 +94,14 @@ export default function init(root, { gsap, reduced }) {
   // ---- By hand ----
   root.addEventListener('click', (e) => {
     const b = e.target.closest('.ad-pia__arrow');
-    if (b) go(Number(b.dataset.step), true);
+    if (b === toggle) {
+      const pause = !held.has('user');
+      // Play means play, even with the mouse or keyboard still on the button
+      if (!pause) { held.delete('hover'); held.delete('focus'); }
+      hold('user', pause);
+      root.classList.toggle('is-paused', pause);
+      toggle.setAttribute('aria-label', pause ? 'Play slideshow' : 'Pause slideshow');
+    } else if (b) go(Number(b.dataset.step), true);
   });
   root.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') go(1, true);
