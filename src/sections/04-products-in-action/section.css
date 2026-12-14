@@ -65,10 +65,10 @@
 .ad-pia__card.is-active { border-color: var(--ad-gold-light); box-shadow: inset 0 0 0 1px var(--ad-gold-light); background-color: rgba(255, 255, 255, 0.14); }
 .ad-pia__media { position: relative; display: block; height: 8.5em; overflow: hidden; }
 .ad-pia__media img {
-  position: absolute; left: -1px; top: 0.625em; width: 100%; height: 10.1875em; max-width: none; object-fit: cover;
+  position: absolute; left: max(-1px, 50% - 7.625em); top: 0.625em; width: min(100%, 15.25em); height: 10.1875em; max-width: none; object-fit: cover;
   transition: transform 0.6s var(--ad-ease-out);
 }
-.ad-pia__card--m-series .ad-pia__media img { left: 14.4%; top: calc(0.625em + 1.5188em); width: 71%; height: 7.2188em; object-fit: contain; }
+.ad-pia__card--m-series .ad-pia__media img { left: max(14.4%, 50% - 5.43em); top: calc(0.625em + 1.5188em); width: min(71%, 10.83em); height: 7.2188em; object-fit: contain; }
 .ad-pia__card:hover .ad-pia__media img { transform: scale(1.05); }
 .ad-pia__btn { position: relative; z-index: 3; align-self: center; margin: 0.5em; font-size: 0.875em; min-height: 2.5714em; padding: 0 1.1429em; }
 .ad-pia__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

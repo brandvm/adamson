@@ -36,6 +36,7 @@ GSAP and all its plugins are free for commercial use. Lenis provides the smooth 
 - Keep the `data-section="<id>"` attribute on each section's outer element: the runtime finds sections by it.
 - Keep the class names: the motion scripts select by them.
 - Sizes are in `em` and scale with the viewport through the body font-size (`tokens.css` → Scaling). Set Elementor's widget font sizes to `em`, or leave them to the classes.
+- Large screens (iMac): the client asked for a 15–20% smaller interface, so above 1680px `em` grows more slowly than the content width, reaching 17.5% smaller at 2240px. To adjust it, change only `--ad-size-large` in `tokens.css`. Sizes written as `calc(n * var(--ad-layout))` follow the content width instead: keep them that way.
 - Don't turn on Elementor's own entrance animations or sticky options on these sections: motion is handled by the scripts.
 
 ## Line breaks

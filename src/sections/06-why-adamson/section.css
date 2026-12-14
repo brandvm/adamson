@@ -23,7 +23,7 @@
 .ad-why__btn { margin-top: 0.5714em; backdrop-filter: blur(var(--ad-blur-s)); } /* 24px below the copy (16 gap + 8) */
 
 /* ---- Grid ---- */
-.ad-why__grid { flex: none; display: grid; grid-template-columns: repeat(2, 31.25em); grid-auto-rows: 27.5em; gap: 1em; }
+.ad-why__grid { flex: none; display: grid; grid-template-columns: repeat(2, calc(31.25 * var(--ad-layout))); grid-auto-rows: 27.5em; gap: 1em; }
 
 /* ---- Card ---- */
 .ad-why__card {

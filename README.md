@@ -53,6 +53,7 @@ Rules that keep sections portable to Elementor:
 - Plain HTML in `Section.astro`: no client frameworks, and no Astro-scoped `<style>` (use `section.css`).
 - `motion.js` imports nothing. It gets GSAP, ScrollTrigger and Lenis as arguments, because on the WordPress site they come from the CDN. The export fails if it finds an `import`.
 - Sizes in `em` (1em = 16px at the 1680px Figma frame); use the `--ad-*` tokens.
+- Column positions, and anything that must line up with a full-width picture, in `calc(n * var(--ad-layout))` (n = Figma px / 16). Above 1680px `em` grows more slowly than the layout, so the interface is 17.5% smaller on iMacs (client request) while the content width stays the same. See `tokens.css` → Scaling.
 - Respect `reduced`: give the resting state, with no scroll-driven or looping motion.
 - Media goes in `public/media/<id>/`, compressed (WebP/AVIF images, H.264 + WebM video).
 

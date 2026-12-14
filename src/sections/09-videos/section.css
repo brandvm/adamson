@@ -2,7 +2,7 @@
    card column (756px) right, on the 68px margins. Backgrounds are placed against the 1680 frame
    (105em) centred in the section, so they hold their place at any width. */
 .ad-videos {
-  --frame-left: calc(50% - 52.5em); /* left edge of the 1680px Figma frame */
+  --frame-left: calc(50% - 52.5 * var(--ad-layout)); /* left edge of the 1680px Figma frame */
   position: relative; overflow: clip; isolation: isolate;
   background: var(--ad-bg-page); color: var(--ad-text-primary);
   padding: 7.5em 0 4.9375em; /* 120 top; 79 bottom makes the frame's 1029 */
@@ -10,8 +10,8 @@
 
 /* ---- Background: the stage photo at 50% (1986×1151 at -508, -96), under Figma's two shades ---- */
 .ad-videos__bg {
-  position: absolute; z-index: -2; left: calc(var(--frame-left) - 31.75em); top: -6em;
-  width: 124.125em; height: 71.9375em; overflow: hidden; pointer-events: none; will-change: transform;
+  position: absolute; z-index: -2; left: calc(var(--frame-left) - 31.75 * var(--ad-layout)); top: calc(-6 * var(--ad-layout));
+  width: calc(124.125 * var(--ad-layout)); height: calc(71.9375 * var(--ad-layout)); overflow: hidden; pointer-events: none; will-change: transform;
 }
 .ad-videos__smoke { position: absolute; top: 0; left: 0; width: 100%; height: 102%; max-width: none; object-fit: cover; opacity: 0.5; }
 .ad-videos__shade {
@@ -22,8 +22,8 @@
 }
 /* "Lights": three blurred beams, mirrored as in Figma (895.67×1020.22 incl. blur, at 1127, -189) */
 .ad-videos__lights {
-  position: absolute; z-index: -1; left: calc(var(--frame-left) + 70.4625em); top: -11.7875em;
-  width: 55.98em; height: 63.76em; max-width: none; pointer-events: none; scale: -1 1;
+  position: absolute; z-index: -1; left: calc(var(--frame-left) + 70.4625 * var(--ad-layout)); top: calc(-11.7875 * var(--ad-layout));
+  width: calc(55.98 * var(--ad-layout)); height: calc(63.76 * var(--ad-layout)); max-width: none; pointer-events: none; scale: -1 1;
 }
 
 /* ---- Layout ---- */
@@ -39,7 +39,7 @@
 .ad-videos__more { margin-top: 1.7143em; }                          /* 24px */
 .ad-videos__more.ad-btn--secondary { backdrop-filter: blur(var(--ad-blur-s)); }
 
-.ad-videos__list { display: flex; flex-direction: column; gap: 1.375em; width: 47.25em; flex: none; } /* 22 gap, 756 wide */
+.ad-videos__list { display: flex; flex-direction: column; gap: 1.375em; width: calc(47.25 * var(--ad-layout)); flex: none; } /* 22 gap, 756 wide */
 
 /* ---- Card / Video: 351×260 thumbnail, details beside it ---- */
 .ad-videos__card {
