@@ -1,8 +1,7 @@
 ---
 // Products in action (Figma 463:767, slides 470:779 · 1209 · 1327 · 1445 · 1563). Six venue
-// photos in a row that the page scrolls sideways: the section pins and vertical scroll moves the
-// photos (and their titles) left, one screen each. The product cards, counter, arrows and
-// progress lines stay put; the cards are the same on every slide in Figma.
+// photos that play on their own, one every 6s, while the page scrolls past as normal. The product
+// cards, counter, arrows and progress lines stay put; the cards are the same on every slide in Figma.
 import './section.css';
 
 const base = import.meta.env.BASE_URL;
@@ -54,7 +53,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           </div>
         </div>
         <div class="ad-pia__nav">
-          <p class="ad-pia__counter" aria-live="polite"><span class="ad-pia__current">01</span><span class="ad-pia__total">/ {pad(slides.length)}</span></p>
+          <p class="ad-pia__counter" aria-live="off"><span class="ad-pia__current">01</span><span class="ad-pia__total">/ {pad(slides.length)}</span></p>
           <button class="ad-pia__arrow" type="button" data-step="-1" aria-label="Previous venue"><img src={m('icon-prev.svg')} alt="" width="14" height="14" /></button>
           <button class="ad-pia__arrow" type="button" data-step="1" aria-label="Next venue"><img src={m('icon-next.svg')} alt="" width="14" height="14" /></button>
         </div>

@@ -2,22 +2,28 @@
 
 Figma: 463:767 (slide 1) and the slide frames 470:779 · 470:1209 · 470:1327 · 470:1445 · 470:1563 (slides 2–6). Dark, full-screen.
 
-## Motion: horizontal scroll
+## Motion: autoplay slider
+
+The section is one screen tall and scrolls with the page: nothing pins.
 
 | # | What | Trigger / timing |
 |---|---|---|
-| 1 | The section pins for one screen plus 90vh per slide (75vh on phones). Vertical scroll moves the six venue photos sideways, one screen each | scroll |
-| 2 | Each slide **settles**: the first and last 12% of its stretch hold still, the move between is eased (smoothstep), so every venue rests in full view | scroll |
-| 3 | Fixed-background look with parallax: each photo is counter-moved by 82% of its frame's offset, so it barely moves (18% of the frame's travel) while the frame edge wipes across it, revealing the next venue over the last | scroll |
-| 4 | Title: the venue title fades and slides 3em with the photos; the outgoing one is gone before the next is fully in (in within 0.15 of a slide, out by 0.45) | scroll |
-| 5 | Counter (`01 / 06`) and progress lines: the gold line cross-fades from segment to segment with the scroll; the counter changes at the half-way point | scroll |
-| 6 | Arrows scroll the page to the previous / next venue (1.2s Lenis), landing in the middle of its hold. Disabled (40%) on the first / last | click |
+| 1 | The next venue wipes in from the right, and after the sixth comes the first again, still moving forward | every 6s; the wipe takes 1.4s `power3.inOut` |
+| 2 | Fixed-background look with parallax: each photo is counter-moved by 82% of its frame's offset, so it barely moves (18% of the frame's travel) while the frame edge wipes across it, revealing the next venue over the last | with the wipe |
+| 3 | Title: the outgoing title slides 3em left and fades, gone before the next is fully in (in within 0.15 of a slide, out by 0.45) | with the wipe |
+| 4 | Progress lines: the current line fills with gold over the 6s; the one before it fades out (0.5s). The counter (`01 / 06`) changes as the wipe starts | with the clock |
+| 5 | Arrows (they loop, so never disabled), ← → keys when the section has focus, and a sideways swipe on phones change the venue and restart the 6s | by hand |
+| 6 | Autoplay waits while the section is less than 40% in view, the tab is in the background, the mouse is over the cards or arrows, or a card or arrow has keyboard focus. It carries on from where it stopped | |
 | 7 | Product cards, eyebrow, counter and arrows stay put: the six cards are the same on every slide in Figma. Product picture scales 1.05 on card hover | hover |
 
-- Phones (under 992px): same horizontal scroll; the title wraps, the cards become a swipeable row (208px cards).
-- Reduced motion: no pinning; the arrows switch the venue in place.
+- `STAY`, `MOVE` and `FIX` at the top of `motion.js` set the pace.
+- Phones (under 992px): the same; the title wraps, the cards become a swipeable row (208px cards).
+- Reduced motion: no autoplay; the arrows switch the venue in place.
+- Accessibility: WCAG 2.2.2 asks for a visible way to pause content that moves on its own. The pauses in row 6 help but there is no pause button in the design; see below.
 
-## Content to confirm
+## To confirm
+
+- A small pause / play button next to the arrows (not in Figma), for WCAG 2.2.2.
 
 Slide titles are as in Figma, including the placeholders: slides 2 and 3 both say "Cardi B Concert in 2026 de la Maison" and slide 4 says "Title for event". "Explore Product" links go to the product template page (`#` for now).
 
