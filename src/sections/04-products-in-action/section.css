@@ -1,13 +1,13 @@
-/* Products in action (Figma 463:767). --per: scroll distance for one slide. The section is one
-   pinned screen plus --per for each slide after the first; the stage stays put while motion.js
-   slides the photos and titles. */
-.ad-pia { --per: 90vh; --n: 6; position: relative; height: calc(100vh + (var(--n) - 1) * var(--per)); background: #000; color: #fff; }
-.ad-pia__stage { position: sticky; top: 0; height: 100vh; min-height: 40em; overflow: hidden; }
+/* Products in action (Figma 463:767): one screen tall, scrolls with the page. motion.js plays the
+   slides on their own. */
+.ad-pia { position: relative; background: #000; color: #fff; }
+.ad-pia__stage { position: relative; height: 100vh; min-height: 40em; overflow: hidden; }
 
-/* Photos side by side, one screen each. Each photo is held still on screen while its frame
-   moves, like a fixed background: the next venue wipes in over the last */
-.ad-pia__track { position: absolute; inset: 0; display: flex; will-change: transform; }
-.ad-pia__slide { position: relative; flex: 0 0 100%; height: 100%; overflow: hidden; }
+/* Photos stacked; motion.js places each frame. Each photo is held almost still on screen while
+   its frame moves, like a fixed background: the next venue wipes in over the last */
+.ad-pia__track { position: absolute; inset: 0; }
+.ad-pia__slide { position: absolute; inset: 0; overflow: hidden; visibility: hidden; will-change: transform; }
+.ad-pia__slide:first-child { visibility: visible; }
 .ad-pia__photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; will-change: transform; }
 /* Figma's shade: clear above 29%, black 80% at 91%, and a soft dark corner bottom right */
 .ad-pia__shade {
@@ -42,7 +42,6 @@
 .ad-pia__counter + .ad-pia__arrow { margin-left: 0; }
 .ad-pia__arrow + .ad-pia__arrow { margin-left: -0.375em; } /* 10px apart */
 .ad-pia__arrow:hover { background: var(--ad-action-secondary-hover); border-color: var(--ad-action-secondary-border-hover); }
-.ad-pia__arrow:disabled { opacity: 0.4; cursor: default; }
 .ad-pia__arrow img { width: 0.875em; height: auto; }
 
 /* ---- Product cards (Figma "Card / Product (glass)"): 6 across, 191px tall ---- */
@@ -76,14 +75,17 @@
 .ad-pia__logo--vgo img { position: absolute; left: 0; top: 0.0344em; width: 4.3125em; height: auto; max-width: none; }
 .ad-pia__logo--xg img { position: absolute; left: -0.1244em; top: -0.1781em; width: 4.5931em; height: auto; max-width: none; }
 
-/* Progress: six 1px lines 8px apart; the gold one is the slide in view, cross-fading as it moves */
+/* Progress: six 1px lines 8px apart; the current one fills with gold until the next change */
 .ad-pia__progress { display: flex; gap: 0.5em; }
 .ad-pia__bar { position: relative; flex: 1; height: 1px; background: var(--ad-border); }
-.ad-pia__bar::after { content: ''; position: absolute; inset: 0; background: var(--ad-gold); opacity: var(--on, 0); }
+.ad-pia__bar::after {
+  content: ''; position: absolute; inset: 0; background: var(--ad-gold); opacity: 0;
+  transform: scaleX(var(--fill, 0)); transform-origin: 0 50%; transition: opacity 0.5s ease;
+}
+.ad-pia__bar.is-on::after { opacity: 1; transition: none; }
 
 /* ---- Phones and tablets ---- */
 @media (max-width: 991px) {
-  .ad-pia { --per: 75vh; }
   .ad-pia__stage { height: 100svh; min-height: 36em; }
   .ad-pia__ui { width: 100%; bottom: 1.5em; gap: 1.25em; }
   .ad-pia__head { padding-inline: 1em; flex-direction: column; align-items: stretch; gap: 1em; }
@@ -97,6 +99,6 @@
   .ad-pia__progress { padding-inline: 1em; }
 }
 
-/* ---- Reduced motion: no pinning; the arrows switch venues ---- */
-.ad-pia.is-static { height: auto; }
-.ad-pia.is-static .ad-pia__stage { position: relative; }
+/* ---- Reduced motion: no autoplay; the arrows switch venues and the current line is simply gold ---- */
+.ad-reduced .ad-pia__bar::after { transform: none; }
+@media (prefers-reduced-motion: reduce) { .ad-pia__bar::after { transform: none; } }
