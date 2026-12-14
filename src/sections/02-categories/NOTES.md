@@ -26,6 +26,7 @@ No pinning, tabs or hover tiles; the page scrolls normally. The sentence, then f
 ## Notes
 
 - The category word sits between the background photo and the product cut-out with `mix-blend-mode: soft-light` at 70% opacity. The blend needs the photo as a sibling: don't wrap the word or the pictures in anything that makes a new stacking group.
+- Product cards are 82.5% of their Figma size on desktop (client comment: 15–20% smaller). `--card` in section.css is the one number to change.
 - Keep the id `products` on `.ad-cats__slider`: the hero's Products button goes there.
 - No parent of the section may have `overflow: hidden`, or the sticky parts stop pinning.
 - Reduced motion: no drum or wipe, slides switch at once and all content shows.
