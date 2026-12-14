@@ -2,6 +2,8 @@
 
 Figma: 505:770 (instance of the component "Section / Let's connect" 505:756, the closing CTA used at the foot of every page). 1680 × 996, dark.
 
+At most 996px tall on large screens; the photo moves up with its width so the bottom of the hang stays in view.
+
 ## Layers (bottom to top, as in Figma)
 
 1. Photo (1682 × 1122 at -49px): gold hue overlay (`#8b6f4c`, `mix-blend-mode: hue`) and a clear → 70% black fade.

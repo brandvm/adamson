@@ -14,6 +14,12 @@
   display: flex; justify-content: space-between; align-items: flex-start; gap: 2em;
 }
 
+/* ---- Desktop: the section fits one screen. It is 71em tall (56em of cards + 7.5em above and below):
+   the size follows the screen height, down to 14px, then the space above and below gives ---- */
+@media (min-width: 992px) {
+  .ad-why { font-size: min(1em, max(14px, 100vh / 72)); padding-block: clamp(4em, (100vh - 56em) / 2, 7.5em); }
+}
+
 /* ---- Header: eyebrow, H2, body, button (Figma "Section header", Stacked) ---- */
 /* Sticky: holds under the site header while the taller card grid scrolls past */
 .ad-why__head { position: sticky; top: 7.5em; flex: none; width: 27.5em; display: grid; justify-items: start; gap: 1em; }

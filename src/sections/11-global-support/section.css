@@ -1,11 +1,17 @@
 /* Global support (Figma 463:1222): dark, 954px tall at the 1680 frame. Everything sits on one
    1680 × 954 stage (105em × 59.625em), positioned in Figma's px / 16. */
+.ad-global {
+  /* Two sizes, both the layout size up to 1680px. Above that the section stays 954px tall (--g) and
+     the map grows only to 1661px wide (--m), as in the review frame 1342:21957 */
+  --g: min(var(--ad-layout), 16px);
+  --m: min(var(--ad-layout), 17.79px);
+}
 .ad-global { position: relative; overflow: clip; background: var(--ad-bg-page); color: var(--ad-text-primary); }
-.ad-global__stage { position: relative; width: calc(105 * var(--ad-layout)); height: calc(59.625 * var(--ad-layout)); margin-inline: auto; }
+.ad-global__stage { position: relative; width: min(100%, calc(105 * var(--ad-layout))); height: calc(59.625 * var(--g)); margin-inline: auto; }
 
 /* Ring: 980px, 36px from the top, 10% white hairline. The stroke draws in on reveal. */
 .ad-global__ring {
-  position: absolute; top: calc(2.25 * var(--ad-layout)); left: 50%; width: calc(61.25 * var(--ad-layout)); height: calc(61.25 * var(--ad-layout)); translate: -50% 0;
+  position: absolute; top: calc(2.25 * var(--g)); left: 50%; width: calc(61.25 * var(--g)); height: calc(61.25 * var(--g)); translate: -50% 0;
   rotate: -90deg; overflow: visible; pointer-events: none;
 }
 .ad-global__ring circle {
@@ -15,7 +21,7 @@
 
 /* Heading: Figma "Section header · Center", 452px wide, 120px from the top */
 .ad-global__head {
-  position: absolute; z-index: 2; top: calc(7.5 * var(--ad-layout)); left: 50%; width: 28.25em; translate: -50% 0;
+  position: absolute; z-index: 2; top: calc(7.5 * var(--g)); left: 50%; width: 28.25em; translate: -50% 0;
   display: grid; gap: 1em; justify-items: center; text-align: center;
 }
 .ad-global__head > * { margin: 0; }
@@ -29,7 +35,7 @@
    places at any size, including the phone layout below. ---- */
 .ad-global__map {
   --h: 0.45897; /* box height / width (685.714 / 1494) */
-  position: absolute; z-index: 1; left: calc(4.625 * var(--ad-layout)); top: calc(19.54 * var(--ad-layout)); width: calc(93.375 * var(--ad-layout)); height: calc(42.857 * var(--ad-layout));
+  position: absolute; z-index: 1; left: calc(50% - 47.875 * var(--m)); top: calc(19.54 * var(--g)); width: calc(93.375 * var(--m)); height: calc(42.857 * var(--m));
   container-type: inline-size;
 }
 .ad-global__dots {
@@ -99,7 +105,7 @@
 /* The label left of its pin keeps its right end by the pin when the interface is smaller than the
    layout (iMacs): it moves right by what its 15.27em width lost. Zero up to 1680px. */
 @media screen and (min-width: 992px) {
-  .ad-global__region--left .ad-global__label { left: calc(var(--lx) * 1cqw + 15.27 * (var(--ad-layout) - 1em)); }
+  .ad-global__region--left .ad-global__label { left: calc(var(--lx) * 1cqw + 15.27 * (var(--m) - 1em)); }
 }
 .ad-global__code { color: var(--ad-text-primary); }
 .ad-global__area { color: var(--ad-text-secondary); transition: color 0.3s ease; }
@@ -111,7 +117,7 @@
 
 /* Bottom fade: 240px, transparent to black, over the map */
 .ad-global__fade {
-  position: absolute; z-index: 1; left: 50%; top: calc(44.6456 * var(--ad-layout)); width: 100vw; height: calc(15 * var(--ad-layout)); translate: -50% 0;
+  position: absolute; z-index: 1; left: 50%; top: calc(44.6456 * var(--g)); width: 100vw; height: calc(15 * var(--g)); translate: -50% 0;
   background: linear-gradient(#0000, #000); pointer-events: none;
 }
 

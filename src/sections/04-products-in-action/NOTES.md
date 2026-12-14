@@ -1,6 +1,6 @@
 # 04 · Products in action
 
-Figma: 463:767 (slide 1) and the slide frames 470:779 · 470:1209 · 470:1327 · 470:1445 · 470:1563 (slides 2–6). Dark, full-screen.
+Figma, review page: 1342:1441 · 1342:20491 · 1342:20608 · 1342:21216 · 1342:21338 · 1342:21651 (slides 1–6). Dark, full-screen.
 
 ## Motion: autoplay slider
 
@@ -8,31 +8,28 @@ The section is one screen tall and scrolls with the page: nothing pins.
 
 | # | What | Trigger / timing |
 |---|---|---|
-| 1 | The next venue wipes in from the right, and after the sixth comes the first again, still moving forward | every 6s; the wipe takes 1.4s `power3.inOut` |
-| 2 | Fixed-background look with parallax: each photo is counter-moved by 82% of its frame's offset, so it barely moves (18% of the frame's travel) while the frame edge wipes across it, revealing the next venue over the last | with the wipe |
-| 3 | Title: the outgoing title slides 3em left and fades, gone before the next is fully in (in within 0.15 of a slide, out by 0.45) | with the wipe |
-| 4 | Progress lines: the current line fills with gold over the 6s; the one before it fades out (0.5s). The counter (`01 / 06`) changes as the wipe starts | with the clock |
+| 1 | The next venue's photo comes up over the last (0.9s) and grows from 100% to 108% (1.8s `power2.out`), where it rests. After the sixth comes the first again | every 6s |
+| 2 | Title and product cards: the old ones clear in 0.25s; the new title rises in from 0.5s, then that venue's cards one after another (0.7s fade, 0.9s rise, 70ms apart, from 0.55s) | with 1 |
+| 3 | Counter: the old number slides out 40% and fades (0.2s `power2.in`), the new one slides in from the other side (0.45s `power3.out`), the same as the Timeline | with 1 |
+| 4 | Progress lines: the current line fills with gold over the 6s; the one before it fades out (0.5s) | with the clock |
 | 5 | Arrows (they loop, so never disabled), ← → keys when the section has focus, and a sideways swipe on phones change the venue and restart the 6s | by hand |
-| 6 | Autoplay waits while the section is less than 40% in view, the tab is in the background, the visitor has pressed pause, a card or button has keyboard focus, or a finger is on the card row. Mouse hover does not pause it. It carries on from where it stopped | |
-| 7 | Product cards, eyebrow, counter and arrows stay put: the six cards are the same on every slide in Figma. Product picture scales 1.05 on card hover | hover |
-| 8 | Clicking a product card wipes straight to its slide (one wipe, whatever the distance; from the right for a later slide, from the left for an earlier one) and restarts the 6s. The card of the slide on show has a gold border and lighter glass. On phones the card row scrolls to it, until the visitor swipes the row | click |
-| 9 | **Explore Product** is a separate link above the card's button: it goes to the product page and doesn't move the slider | click |
+| 6 | Autoplay waits while the section is less than 40% in view, the tab is in the background, a link or button has keyboard focus, or a finger is on the card row. Mouse hover does not pause it | |
+| 7 | Product picture scales 1.05 on card hover | hover |
 
-- `STAY`, `MOVE` and `FIX` at the top of `motion.js` set the pace.
-- Phones (under 992px): the same; the title wraps, the cards become a swipeable row (208px cards).
+- **Each venue has its own products** (`slides` in Section.astro). The cards only link: **Explore Product** goes to the product page (`#product-page-…` placeholders for now).
+- `STAY`, `FADE`, `GROW` and `REST` at the top of `motion.js` set the pace.
+- Cards are 244 × 191px and never larger, so on iMacs they are 20% smaller than the rest of the layout. Glass as in Figma: black 4%, gold glow bottom right, background blur.
+- Don't fade the card row as a whole, only the cards: an opacity on their parent switches off their background blur.
+- Phones (under 992px): the same; the title wraps and each card row swipes sideways (208px cards).
 - Reduced motion: no autoplay; the arrows switch the venue in place.
-- Product cards: lighter glass than Figma, at Brand Vision's request (white 7% tint, the blurred photo behind at 1.6× brightness, and the bottom shade at 70% black instead of 80%).
-- Pause / play button, between the arrows (**not in Figma**; WCAG 2.2.2 asks for a visible way to stop content that moves on its own). Paused stays paused until play is pressed; the arrows still work, and the current line shows whole. Hidden with reduced motion, where nothing autoplays.
+- There is no pause button, as requested. WCAG 2.2.2 asks for a way to stop content that moves on its own; the arrows and keyboard focus only hold it for a while.
 
 ## To confirm
 
-- The look of the pause / play button, which is not in Figma: it reuses the arrow button's style.
-- Which product belongs to which venue. For now they pair up in order (VGx → slide 1 … M Series → slide 6): `slide` in the `products` list in Section.astro, `data-slide` (from 0) in the markup.
-- The product page addresses for Explore Product (`href` in the same list).
-
-Slide titles are as in Figma, including the placeholders: slides 2 and 3 both say "Cardi B Concert in 2026 de la Maison" and slide 4 says "Title for event". "Explore Product" links go to the product pages (`#product-page-…` placeholders for now).
+- Slide titles: slides 3 and 4 say "Title for event". The review page repeats "David Guetta Concert" on slide 6, whose photo shows another show; it keeps "2025 FM Systems Oxford Stomp".
+- The product page addresses (`href` in the `products` list).
 
 ## Media (`media/04-products-in-action/`)
 
-- `slide-1…6.webp`: venue photos. Slides 1–2 are 2240px wide; **slides 3–6 are only 1024px in Figma** and look soft on large screens. Ask for full-size originals.
+- `slide-1…6.webp`: venue photos, up to 2560px wide, with Figma's exposure baked in.
 - `product-*.webp` (cut-outs), `logo-*.webp|svg`, `logo-mark.svg` (the gold triangle for VGt / M Series), `icon-prev|next.svg`.

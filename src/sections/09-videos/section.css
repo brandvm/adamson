@@ -32,6 +32,8 @@
   display: flex; align-items: flex-start; justify-content: space-between; gap: 2em;
 }
 .ad-videos__head { display: flex; flex-direction: column; align-items: flex-start; width: 27.5em; flex: none; }
+/* Sticky: holds while the taller list of videos scrolls past */
+@media (min-width: 992px) { .ad-videos__head { position: sticky; top: 7.5em; } }
 .ad-videos__head > p, .ad-videos__title { margin: 0; }
 .ad-videos__eyebrow { color: var(--ad-gold-light); }
 .ad-videos__title { margin-top: 0.2857em; width: 100%; }           /* 16px */

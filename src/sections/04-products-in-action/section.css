@@ -3,18 +3,18 @@
 .ad-pia { position: relative; background: #000; color: #fff; }
 .ad-pia__stage { position: relative; height: 100vh; min-height: 40em; overflow: hidden; }
 
-/* Photos stacked; motion.js places each frame. Each photo is held almost still on screen while
-   its frame moves, like a fixed background: the next venue wipes in over the last */
-.ad-pia__track { position: absolute; inset: 0; }
-.ad-pia__slide { position: absolute; inset: 0; overflow: hidden; visibility: hidden; will-change: transform; }
-.ad-pia__slide:first-child { visibility: visible; }
-.ad-pia__photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; will-change: transform; }
-/* Figma's shade: clear above 29%, black at 91% (70%, Figma has 80%: it made the cards too dark), and a soft dark corner bottom right */
+/* Photos stacked: on a change the new one comes up over the old and grows a little (motion.js).
+   It rests at that size, so the next change starts from a still picture. */
+.ad-pia__track { position: absolute; inset: 0; z-index: 0; }   /* keeps the photos' stacking order under the text */
+.ad-pia__slide { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.ad-pia__slide.is-shown { visibility: visible; }
+.ad-pia__photo { width: 100%; height: 100%; max-width: none; object-fit: cover; transform: scale(1.08); }
+/* Figma's fade at the bottom: clear above 29%, 80% black from 91% down, and a soft dark corner bottom right */
 .ad-pia__shade {
   position: absolute; inset: 0; pointer-events: none;
   background:
-    radial-gradient(10% 18% at 93% 91%, rgba(0, 0, 0, 0.4), transparent),
-    linear-gradient(180deg, transparent 28.7%, rgba(0, 0, 0, 0.7) 90.8%);
+    radial-gradient(45% 60% at 100% 100%, rgba(0, 0, 0, 0.5), transparent),
+    linear-gradient(180deg, transparent 28.7%, rgba(0, 0, 0, 0.8) 90.8%);
 }
 
 /* ---- UI: 50px off the bottom, on the 68px margins; 32px between rows ---- */
@@ -25,13 +25,15 @@
 .ad-pia__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2em; }
 .ad-pia__heading { display: grid; gap: 1em; min-width: 0; width: 47.5em; }
 .ad-pia__eyebrow { margin: 0; color: var(--ad-gold-light); }
-/* The titles share one spot: the outgoing one slides left and fades as the next comes in */
-.ad-pia__titles-track { display: grid; }
-.ad-pia__title { grid-area: 1 / 1; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; will-change: transform, opacity; }
+/* The titles share one spot: the old one clears at once, the new one rises in after its photo */
+.ad-pia__titles { display: grid; }
+.ad-pia__title { grid-area: 1 / 1; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; translate: 0 0.5em; transition: opacity 0.25s ease, translate 0s 0.25s; }
+.ad-pia__title.is-on { opacity: 1; translate: 0 0; transition: opacity 0.7s ease 0.5s, translate 0.9s var(--ad-ease-out) 0.5s; }
 
 .ad-pia__nav { display: flex; align-items: center; gap: 1em; flex: none; }
 .ad-pia__counter { display: flex; align-items: flex-end; gap: 0.25em; margin: 0 0 0 0; white-space: nowrap; }
-.ad-pia__current { font: 300 1.75em/1.1429 var(--ad-font); font-variant-numeric: tabular-nums; }
+.ad-pia__counter { overflow: hidden; }
+.ad-pia__current { display: inline-block; font: 300 1.75em/1.1429 var(--ad-font); font-variant-numeric: tabular-nums; }
 .ad-pia__total { font: 400 0.8125em/1.3846 var(--ad-font); color: var(--ad-text-muted); }
 .ad-pia__arrow {
   display: grid; place-items: center; width: 2.75em; aspect-ratio: 1; padding: 0; cursor: pointer; font-size: inherit;
@@ -43,26 +45,23 @@
 .ad-pia__arrow + .ad-pia__arrow { margin-left: -0.375em; } /* 10px apart */
 .ad-pia__arrow:hover { background: var(--ad-action-secondary-hover); border-color: var(--ad-action-secondary-border-hover); }
 .ad-pia__arrow img { width: 0.875em; height: auto; }
-.ad-pia__toggle svg { grid-area: 1 / 1; width: 0.875em; height: 0.875em; fill: none; stroke: #fff; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
-.ad-pia__icon-play, .ad-pia.is-paused .ad-pia__icon-pause { visibility: hidden; }
-.ad-pia.is-paused .ad-pia__icon-play { visibility: visible; }
 
-/* ---- Product cards (Figma "Card / Product (glass)"): 6 across, 191px tall ---- */
-.ad-pia__cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1em; margin: 0; padding: 0; list-style: none; }
+/* ---- Product cards (Figma "Card / Product (glass)"): 244 × 191px, from the left, as many as the
+   venue has. They never grow past that size, so on iMacs they stay 20% smaller than the layout ---- */
+.ad-pia__rows { display: grid; font-size: min(1em, 16px); }
+.ad-pia__cards { grid-area: 1 / 1; min-width: 0; display: flex; gap: 1em; margin: 0; padding: 0; list-style: none; }
+.ad-pia__cards:not(.is-on) { pointer-events: none; }
 .ad-pia__card {
-  position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 11.9375em; overflow: hidden;
+  position: relative; flex: 0 1 15.25em; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; height: 11.9375em; overflow: hidden;
   border: 1px solid var(--ad-border-subtle); border-radius: var(--ad-radius-md);
-  /* Lighter than Figma's black 24% glass, which went almost black over the shade: a white tint, and
-     the blurred photo behind is brightened back up so its colour comes through */
-  background: radial-gradient(48% 95% at 83% 91%, rgba(139, 111, 76, 0.22), transparent 60%), rgba(255, 255, 255, 0.07);
-  -webkit-backdrop-filter: blur(var(--ad-blur-m)) brightness(1.6) saturate(1.2); backdrop-filter: blur(var(--ad-blur-m)) brightness(1.6) saturate(1.2);
-  transition: border-color 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
+  /* Figma: black 4%, a gold glow bottom right, background blur 9 */
+  background: radial-gradient(48% 95% at 83% 91%, rgba(139, 111, 76, 0.22), transparent 60%), rgba(0, 0, 0, 0.04);
+  -webkit-backdrop-filter: blur(4.5px); backdrop-filter: blur(4.5px);
+  opacity: 0; translate: 0 1.25em; transition: opacity 0.25s ease, translate 0s 0.25s, border-color 0.4s ease;
 }
-/* The whole card is a button for its slide; Explore Product sits above it as its own link */
-.ad-pia__pick { position: absolute; inset: 0; z-index: 2; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; }
-.ad-pia__pick:focus-visible { outline-offset: -3px; }
+/* They rise in one after another once their photo is up */
+.is-on > .ad-pia__card { opacity: 1; translate: 0 0; transition: opacity 0.7s ease calc(0.55s + var(--n) * 0.07s), translate 0.9s var(--ad-ease-out) calc(0.55s + var(--n) * 0.07s), border-color 0.4s ease; }
 .ad-pia__card:hover { border-color: var(--ad-border); }
-.ad-pia__card.is-active { border-color: var(--ad-gold-light); box-shadow: inset 0 0 0 1px var(--ad-gold-light); background-color: rgba(255, 255, 255, 0.14); }
 .ad-pia__media { position: relative; display: block; height: 8.5em; overflow: hidden; }
 .ad-pia__media img {
   position: absolute; left: max(-1px, 50% - 7.625em); top: 0.625em; width: min(100%, 15.25em); height: 10.1875em; max-width: none; object-fit: cover;
@@ -70,7 +69,7 @@
 }
 .ad-pia__card--m-series .ad-pia__media img { left: max(14.4%, 50% - 5.43em); top: calc(0.625em + 1.5188em); width: min(71%, 10.83em); height: 7.2188em; object-fit: contain; }
 .ad-pia__card:hover .ad-pia__media img { transform: scale(1.05); }
-.ad-pia__btn { position: relative; z-index: 3; align-self: center; margin: 0.5em; font-size: 0.875em; min-height: 2.5714em; padding: 0 1.1429em; }
+.ad-pia__btn { position: relative; align-self: center; margin: 0.5em; font-size: 0.875em; min-height: 2.5714em; padding: 0 1.1429em; }
 .ad-pia__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Logos, 16px in from the top left; crops as in Figma */
@@ -104,16 +103,16 @@
   .ad-pia__title { font-size: 1.75em; white-space: normal; text-wrap: balance; }
   .ad-pia__nav { justify-content: space-between; }
   .ad-pia__counter { margin-right: auto; }
-  .ad-pia__cards { display: flex; overflow-x: auto; padding-inline: 1em; scroll-padding-inline: 1em; scroll-snap-type: x proximity; scrollbar-width: none; gap: 0.75em; }
+  .ad-pia__cards { overflow-x: auto; padding-inline: 1em; scroll-padding-inline: 1em; scroll-snap-type: x proximity; scrollbar-width: none; gap: 0.75em; }
   .ad-pia__cards::-webkit-scrollbar { display: none; }
   .ad-pia__card { flex: 0 0 13em; scroll-snap-align: start; }
   .ad-pia__progress { padding-inline: 1em; }
 }
 
-/* ---- Reduced motion: no autoplay; the arrows switch venues and the current line is simply gold ---- */
+/* ---- Reduced motion: no autoplay; the arrows switch venues at once and the current line is simply gold ---- */
 .ad-reduced .ad-pia__bar::after { transform: none; }
-.ad-reduced .ad-pia__toggle { display: none; }
+.ad-reduced .ad-pia__title, .ad-reduced .ad-pia__card { transition: none !important; translate: none; }
 @media (prefers-reduced-motion: reduce) {
   .ad-pia__bar::after { transform: none; }
-  .ad-pia__toggle { display: none; }
+  .ad-pia__title, .ad-pia__card { transition: none !important; translate: none; }
 }

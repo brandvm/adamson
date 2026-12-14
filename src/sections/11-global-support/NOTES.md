@@ -2,6 +2,8 @@
 
 Figma: 463:1222 (1680 × 954, dark). Components: Section header · Center (491:1185), Map pin (489:368), Map label (489:353).
 
+At most 954px tall on large screens, with the map up to 1661px wide, centred.
+
 Layout: one 105 × 59.625 `--ad-layout` stage (the Figma frame) with everything placed in Figma px / 16. The map box ("World map · dots", 1494 × 685.7 at 74, 312.6) is a size container: dots, pins and labels are placed in `cqw` of it (`--x/--y/--lx/--ly` on each region, in % of the box), so the map scales as one piece.
 
 ## Motion

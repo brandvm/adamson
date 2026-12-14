@@ -1,20 +1,22 @@
 # 07 · Timeline
 
-Figma: 463:969 ("08 Timeline", 1680 × 880). Dark section: black with a warm gold glow bottom right. Huge stacked years on the left (Display / Number XL, 300/236): the current milestone's year at the bottom in gold, the next year above it in grey (50%), the one after that above again, darker (40%), clipped by the stage's top edge and set 52px further right as in Figma. Milestone text, **View Full Story**, counter and arrows on the right.
+Figma: 463:969 ("08 Timeline", 1680 × 880). Dark section: black with a warm gold glow bottom right. Huge stacked years on the left (Display / Number XL, 300/236): the current milestone's year at the bottom in gold, the next year above it in grey (50%), the one after that above again, darker (40%), whole, and set 52px further right as in Figma. Milestone text, **View Full Story**, counter and arrows on the right.
 
-Layout: 120px padding, a 640px stage in the 1544px container, positions taken from Figma (px / 16 → em).
+Layout (tightened from Figma's 120px padding on the review page): 48px top and 96px bottom, a 736px stage in the 1544px container, positions taken from Figma (px / 16 → em).
 
 ## Motion
 
 | # | What | Trigger | Timing / easing |
 |---|---|---|---|
-| 1 | **Step through milestones**: the arrows, a horizontal swipe (touch / pen, ≥ 40px and mostly sideways), or ← → while focus is in the section. Arrows disable at the ends | click / swipe / key | — |
+| 1 | **Step through milestones**: the arrows, a horizontal swipe (touch / pen, ≥ 40px and mostly sideways), or ← → while focus is in the section. It loops: after the last milestone comes the first. The arrows never disable | click / swipe / key | — |
 | 2 | Year column: every year moves down one row (246px); the leaving year slides out through the bottom edge, the next comes down from the top. Each row's colour (gold / grey / dark) cross-fades as it changes row | step | translate 1s `cubic-bezier(0.65, 0, 0.35, 1)`; colour 0.8s ease (leaving year 0.5s) |
 | 3 | Text: the old milestone fades and drifts up 8px; the new one rises 12px and fades in after it | step | out 0.35s ease; in 0.6s opacity / 0.9s `--ad-ease-out`, after 0.3s |
 | 4 | Counter: the old number slides out 40% and fades, the new one slides in from the other side, in the direction of travel | step | 0.2s `power2.in` then 0.45s `power3.out` |
 | 5 | Arrow hover: secondary-button hover (fill + border), the chevron nudges 2px in its direction | hover | 0.2s ease |
 | 6 | Reveal: the years rise 80px and fade in one after another (bottom first), then label, text and controls rise 24px | once, stage top at 75% of the screen | 1.4s `power3.out`, 0.12s stagger; parts 1s `power3.out`, 0.1s stagger, from 0.35s |
 | 7 | Parallax: from the point the section is centred (where it matches Figma) the year column drifts up 32px as it scrolls away. Up only, so 1984 is never clipped at the bottom | scroll, scrubbed | linear |
+
+The milestones are repeated in the markup so there are always at least six rows; that is what lets it loop without a jump.
 
 Implementation: `motion.js` sets `data-depth` (`now` / `next` / `far` / `past`) and `--d` (row) on each `.ad-tl__year`; CSS does the movement and colour (`translate` + opacity transitions). The scroll reveal moves the inner `.ad-tl__year-in` with GSAP so it doesn't fight the CSS `translate`. Without JS the first milestone shows as in Figma.
 

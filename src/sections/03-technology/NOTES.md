@@ -1,6 +1,6 @@
 # 03 · Technology · "Audio first"
 
-Figma: 463:894 (cards: Card / Feature 486:568). Light section (`data-theme="light"`, white, black heading).
+Figma: 463:894 (cards: Card / Feature 486:568); open cards from the review page: 1342:1406, 1342:1421, 1342:1429. Light section (`data-theme="light"`, white, black heading).
 
 ## Motion
 
@@ -23,4 +23,4 @@ Figma only has the open-state text for Transducers. The Amplification and Softwa
 
 ## Media (`media/03-technology/`)
 
-From Figma (WebP, alpha kept): `<card>-bg.webp` is the photo (1024px wide; that's all Figma has), `<card>.webp` the product render (1672px wide).
+From Figma (WebP, alpha kept): `<card>-bg.webp` is the photo, `<card>.webp` the product render, both 1672px wide. The photo has the product in it too, so the pair must come from the same Figma crop: they sit exactly on top of each other (`--x-open` / `--x-closed`).

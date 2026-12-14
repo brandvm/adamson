@@ -2,6 +2,8 @@
 
 Figma: 463:1002 (1680 × 1115). Quote cards are the Figma component "Card / Quote" 489:308 (Quote / Name / Role text, "Video button" toggle). Dark section.
 
+Fits one screen on desktop: text and cards scale with the screen's height (`font-size: min(1em, max(14px, 100vh / 72))`) and the padding takes up what is left, up to 120px.
+
 Layout: 120px top and bottom, section header (eyebrow, H2, secondary "User Recommendations" button, bottom-aligned), 60px, then one 723px row: a photo testimonial card + a 2 × 2 grid (stat card, three quote cards), 16px gaps, 20px radius, 1px `--ad-border-subtle`.
 
 ## Motion

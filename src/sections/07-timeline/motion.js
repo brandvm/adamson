@@ -9,15 +9,20 @@ export default function init(root, { gsap, ScrollTrigger, reduced }) {
   const current = root.querySelector('.ad-tl__current');
   const stage = root.querySelector('.ad-tl__stage');
   const total = texts.length;
-  let index = 0;
+  const places = years.length;
+  let at = 0;      // the place in the column, without limit either way: it goes round
+  let index = 0;   // the milestone there
+  const wrap = (x, n) => ((x % n) + n) % n;
+  // A row's place counted up from the current one; the last of them waits just below, unseen
+  const depth = (d) => (d === places - 1 ? 'past' : d === 0 ? 'now' : d === 1 ? 'next' : d === 2 ? 'far' : 'off');
 
-  const depth = (d) => (d < 0 ? 'past' : d === 0 ? 'now' : d === 1 ? 'next' : 'far');
-
+  let roll = null;
   const render = (dir) => {
     stage.dataset.index = String(index);
     years.forEach((y, k) => {
-      y.dataset.depth = depth(k - index);
-      y.style.setProperty('--d', String(Math.max(k - index, 0)));
+      const d = wrap(k - at, places);
+      y.dataset.depth = depth(d);
+      y.style.setProperty('--d', String(Math.min(d, 3)));
     });
     texts.forEach((t, k) => {
       const on = k === index;
@@ -35,19 +40,17 @@ export default function init(root, { gsap, ScrollTrigger, reduced }) {
     if (reduced || !dir) current.textContent = label;
     else {
       // Counter: the old number slides out and the new one in, in the direction of travel
-      gsap.timeline()
+      roll?.kill();
+      roll = gsap.timeline()
         .to(current, { yPercent: -40 * dir, opacity: 0, duration: 0.2, ease: 'power2.in' })
         .call(() => { current.textContent = label; })
         .fromTo(current, { yPercent: 40 * dir, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: 'power3.out' });
     }
-    prev.disabled = index === 0;
-    next.disabled = index === total - 1;
   };
 
   const step = (dir) => {
-    const to = Math.min(total - 1, Math.max(0, index + dir));
-    if (to === index) return;
-    index = to;
+    at += dir;
+    index = wrap(at, total);
     render(dir);
   };
   prev.addEventListener('click', () => step(-1));
@@ -90,7 +93,7 @@ export default function init(root, { gsap, ScrollTrigger, reduced }) {
   });
 
   // ---- Small parallax: once the section is centred on screen (where it matches Figma) the year
-  // column drifts up 32px as it scrolls away. Only up: moving down would clip 1984 at the bottom.
+  // column drifts up 32px as it scrolls away. Only up: moving down would clip the year at the bottom.
   gsap.fromTo(yearsWrap, { y: 0 }, {
     y: '-2em', ease: 'none', immediateRender: false,
     scrollTrigger: { trigger: root, start: 'center center', end: 'bottom top', scrub: true },

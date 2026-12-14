@@ -1,32 +1,34 @@
 ---
-// Products in action (Figma 463:767, slides 470:779 · 1209 · 1327 · 1445 · 1563). Six venue
-// photos that play on their own, one every 6s, while the page scrolls past as normal. The product
-// cards, counter, arrows and progress lines stay put; the cards are the same on every slide in Figma.
+// Products in action (Figma review page 1342:1441, 20491, 20608, 21216, 21338, 21651). Six venue
+// photos that play on their own, one every 6s, while the page scrolls past as normal. Each venue
+// has its own title and its own set of products; the counter, arrows and progress lines stay put.
 import './section.css';
 
 const base = import.meta.env.BASE_URL;
 const m = (f: string) => `${base}media/04-products-in-action/${f}`;
 
-// pos: where the photo sits in its frame (Figma crops slide 2 a little from the top; 4–6 sit on their bottom edge)
-const slides = [
-  { title: "L'auditorium de la Maison", pos: 'center' },
-  { title: 'Cardi B Concert in 2026 de la Maison', pos: 'center 40%' },
-  { title: 'Cardi B Concert in 2026 de la Maison', pos: 'center' },
-  { title: 'Title for event', pos: 'center bottom' },
-  { title: 'David Guetta Concert', pos: 'center bottom' },
-  { title: '2025 FM Systems Oxford Stomp', pos: 'center bottom' },
-];
-
 // logo: how each product-line wordmark is drawn (Figma "Product logo" variants)
-// slide: the venue its card shows (1–6); href: where Explore Product goes (placeholders that go nowhere
-// until the product pages exist)
-const products = [
-  { key: 'vgx', name: 'VGx', logo: 'svg', slide: 1, href: '#product-page-vgx' },
-  { key: 'vgt', name: 'VGt', logo: 'mark', slide: 2, href: '#product-page-vgt' },
-  { key: 'vgd', name: 'VGd', logo: 'img', slide: 3, href: '#product-page-vgd' },
-  { key: 'vgo', name: 'VGo', logo: 'img', slide: 4, href: '#product-page-vgo' },
-  { key: 'xg', name: 'XG', logo: 'img', slide: 5, href: '#product-page-xg' },
-  { key: 'm-series', name: 'M Series', logo: 'mark', slide: 6, href: '#product-page-m-series' },
+// href: where Explore Product goes (placeholders that go nowhere until the product pages exist)
+const products = {
+  vgx: { key: 'vgx', name: 'VGx', logo: 'svg', href: '#product-page-vgx' },
+  vgt: { key: 'vgt', name: 'VGt', logo: 'mark', href: '#product-page-vgt' },
+  vgd: { key: 'vgd', name: 'VGd', logo: 'img', href: '#product-page-vgd' },
+  vgo: { key: 'vgo', name: 'VGo', logo: 'img', href: '#product-page-vgo' },
+  xg: { key: 'xg', name: 'XG', logo: 'img', href: '#product-page-xg' },
+  m: { key: 'm-series', name: 'M Series', logo: 'mark', href: '#product-page-m-series' },
+};
+const all = Object.values(products);
+const { vgx, vgt, vgd, vgo, xg, m: ms } = products;
+
+// pos: which part of the photo shows when the screen is wider than it (Figma's crops)
+const slides = [
+  { title: "L'auditorium de la Maison", pos: 'center', products: all },
+  { title: 'Cardi B Concert in 2026 de la Maison', pos: 'center 59%', products: [vgx, vgt, vgd, vgo, xg] },
+  { title: 'Title for event', pos: 'center 72%', products: [vgx, vgo, xg, ms] },
+  { title: 'Title for event', pos: 'center', products: [vgo, ms] },
+  { title: 'David Guetta Concert', pos: 'center 85%', products: all },
+  // The review page repeats "David Guetta Concert" on this photo; this is the title it had before
+  { title: '2025 FM Systems Oxford Stomp', pos: 'center bottom', products: all },
 ];
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
@@ -35,7 +37,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <div class="ad-pia__stage">
     <div class="ad-pia__track" aria-hidden="true">
       {slides.map((s, i) => (
-        <div class="ad-pia__slide">
+        <div class:list={['ad-pia__slide', { 'is-shown': i === 0 }]}>
           <img class="ad-pia__photo" src={m(`slide-${i + 1}.webp`)} alt="" style={`object-position: ${s.pos}`} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
         </div>
       ))}
@@ -47,40 +49,36 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <div class="ad-pia__heading">
           <p id="ad-pia-eyebrow" class="ad-eyebrow ad-pia__eyebrow">Adamson products in action</p>
           <div class="ad-pia__titles">
-            <div class="ad-pia__titles-track">
-              {slides.map((s, i) => (
-                <h3 class="ad-h3 ad-pia__title" aria-hidden={i === 0 ? undefined : 'true'}>{s.title}</h3>
-              ))}
-            </div>
+            {slides.map((s, i) => (
+              <h3 class:list={['ad-h3', 'ad-pia__title', { 'is-on': i === 0 }]} aria-hidden={i === 0 ? undefined : 'true'}>{s.title}</h3>
+            ))}
           </div>
         </div>
         <div class="ad-pia__nav">
           <p class="ad-pia__counter" aria-live="off"><span class="ad-pia__current">01</span><span class="ad-pia__total">/ {pad(slides.length)}</span></p>
           <button class="ad-pia__arrow" type="button" data-step="-1" aria-label="Previous venue"><img src={m('icon-prev.svg')} alt="" width="14" height="14" /></button>
-          <!-- Not in Figma: lets visitors stop the autoplay (WCAG 2.2.2) -->
-          <button class="ad-pia__arrow ad-pia__toggle" type="button" aria-label="Pause slideshow">
-            <svg class="ad-pia__icon-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M4.75 2.5v9M9.25 2.5v9" /></svg>
-            <svg class="ad-pia__icon-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M4.25 2.5v9l7-4.5z" /></svg>
-          </button>
           <button class="ad-pia__arrow" type="button" data-step="1" aria-label="Next venue"><img src={m('icon-next.svg')} alt="" width="14" height="14" /></button>
         </div>
       </div>
 
-      <ul class="ad-pia__cards">
-        {products.map((p) => (
-          <li class={`ad-pia__card ad-pia__card--${p.key}`}>
-            <span class={`ad-pia__logo ad-pia__logo--${p.key}`}>
-              {p.logo === 'svg' && <img src={m(`logo-${p.key}.svg`)} alt={p.name} />}
-              {p.logo === 'img' && <img src={m(`logo-${p.key}.webp`)} alt={p.name} />}
-              {p.logo === 'mark' && <><img class="ad-pia__mark" src={m('logo-mark.svg')} alt="" />{p.name}</>}
-            </span>
-            <span class="ad-pia__media"><img src={m(`product-${p.key}.webp`)} alt="" loading="lazy" decoding="async" /></span>
-            <!-- Covers the card (under the link): shows this product's slide -->
-            <button class="ad-pia__pick" type="button" data-slide={p.slide - 1} aria-pressed={p.slide === 1 ? 'true' : 'false'} aria-label={`Show ${p.name} in action: ${slides[p.slide - 1].title}`}></button>
-            <a class="ad-btn ad-btn--secondary ad-pia__btn" href={p.href}>Explore Product<span class="ad-pia__sr"> {p.name}</span></a>
-          </li>
+      <!-- One row of products per venue, in the same place -->
+      <div class="ad-pia__rows">
+        {slides.map((s, i) => (
+          <ul class:list={['ad-pia__cards', { 'is-on': i === 0 }]} aria-label={`Products at ${s.title}`} inert={i === 0 ? undefined : true}>
+            {s.products.map((p, n) => (
+              <li class={`ad-pia__card ad-pia__card--${p.key}`} style={`--n: ${n}`}>
+                <span class={`ad-pia__logo ad-pia__logo--${p.key}`}>
+                  {p.logo === 'svg' && <img src={m(`logo-${p.key}.svg`)} alt={p.name} />}
+                  {p.logo === 'img' && <img src={m(`logo-${p.key}.webp`)} alt={p.name} />}
+                  {p.logo === 'mark' && <><img class="ad-pia__mark" src={m('logo-mark.svg')} alt="" />{p.name}</>}
+                </span>
+                <span class="ad-pia__media"><img src={m(`product-${p.key}.webp`)} alt="" loading="lazy" decoding="async" /></span>
+                <a class="ad-btn ad-btn--secondary ad-pia__btn" href={p.href}>Explore Product<span class="ad-pia__sr"> {p.name}</span></a>
+              </li>
+            ))}
+          </ul>
         ))}
-      </ul>
+      </div>
 
       <div class="ad-pia__progress" aria-hidden="true">
         {slides.map(() => <span class="ad-pia__bar"></span>)}

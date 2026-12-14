@@ -42,6 +42,7 @@ GSAP animates only the layer wrappers (`.ad-apps__bg`, `.ad-apps__fg`); the hove
 ## Media (`media/05-applications/`)
 
 - `touring-bg.webp`, `install-bg.webp`: Figma renders of the photo layers as they show in the card, 2× (1530 / 1526 × 1540), crop and exposure baked in.
+- `touring-bg.webp` has no singer in it (Figma review page): she is only in the cut-out, so she doesn't show twice when the layers move apart.
 - `touring-fg.webp`: cut-out from the full-res source (3036 × 3872), Figma's crop (rows 22.35%–97.6%) at 1606 × 1540, exposure −0.29 baked in (× 0.58).
 - `install-fg.webp`: cut-out from the full-res source (2876 × 3872, no exposure filter), cropped below what can show, 1606px wide.
 - `touring-frost.webp`, `install-frost.webp`: 192px blurred copies of the photos for the word's frost layer.
