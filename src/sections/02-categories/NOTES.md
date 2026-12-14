@@ -14,7 +14,7 @@ A slider of four full-screen categories, straight after the hero: it rises, pins
 | 2 | **Pinned**: the stage is sticky inside `.ad-cats__slider` (500vh: four screens of scroll). Each slide takes 1/4.45 of that, about 90vh; the last stays 45% longer (`ROOM`) | scroll |
 | 3 | **Slide change**: when the scroll reaches the next slide's part, it wipes in from the right (from the left going back) over 1.1s, `power3.inOut`. Its picture moves 70% against the wipe so it looks fixed, and the old slide drifts 14% the other way. A wipe always finishes; after fast scrolling or clicking it then goes straight to the latest slide | scroll, timed |
 | 4 | **Copy**: once a slide is in place, shades fade in (0.8s); the big word fades in letter by letter (0.9s each, 55ms apart, from 0.3s); title, text, meta, buttons and cards rise 1.25em and fade in (0.7s fade, 0.9s rise `--ad-ease-out`, 70ms apart, from 0.1s). It clears in 0.25s when the slide leaves | slide in place |
-| 5 | **Tabs**: the active tab's 2px line fills with the scroll through its slide. While the site header shows (scrolling up), they slide down under it | scroll |
+| 5 | **Tabs**: the active tab's 1px line fills with the scroll through its slide. While the site header shows (scrolling up), they slide down under it | scroll |
 | 6 | Clicking a **tab** goes straight to that slide, past the ones between (the scroll position jumps along, unseen while pinned). | click |
 
 ## Phones and tablets (under 992px)

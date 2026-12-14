@@ -15,7 +15,7 @@ body:has(.ad-header:not(.is-hidden)) .ad-cats__tabs ul { translate: 0 6em; }
 .ad-cats__tab-count { font: 400 0.8125em/1.3846 var(--ad-font); opacity: 0.4; transition: opacity 0.3s ease; }
 .ad-cats__tab.is-active .ad-cats__tab-name, .ad-cats__tab:hover .ad-cats__tab-name { color: #fff; }
 .ad-cats__tab.is-active .ad-cats__tab-count { opacity: 1; }
-.ad-cats__track { position: relative; height: 2px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
+.ad-cats__track { position: relative; height: 1px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
 .ad-cats__track i { position: absolute; inset: 0; background: #fff; transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
 
 /* ---- Slider: rises after the hero, then its stage pins for four screens of scroll (about 90vh

@@ -10,7 +10,7 @@
 .ad-intro-play .ad-hero__poster { visibility: hidden; }
 
 /* ---- Hero content over the video. Fades and lifts away over the first part of the scroll (--out 0→1) ---- */
-/* From the bottom up (Figma 463:597): Heard At strip, 34px, the ADAMSON wordmark, 83px, headline and buttons.
+/* From the bottom up (Figma 463:597): artist strip, 34px, the ADAMSON wordmark, 83px, headline and buttons.
    --proof-h is the strip's height; the wordmark's box is 1640 × 276.527. */
 .ad-hero__over {
   --header-h: 6em; --proof-h: 4.375em; --word-w: min(102.5 * var(--ad-layout), 100cqw - 2.5em); --word-h: calc(var(--word-w) * 0.16861); --word-gap: 2.125em;
@@ -44,7 +44,7 @@
 @media (max-aspect-ratio: 3/4) {
   .ad-hero__cover { inset: 0; width: auto; aspect-ratio: auto; transform: none; clip-path: none; }
 }
-/* Figma hero wordmark (ADAMSON outline, 1640 × 276.5 at 1680), above the Heard At strip. The first
+/* Figma hero wordmark (ADAMSON outline, 1640 × 276.5 at 1680), above the artist strip. The first
    part of `bottom` takes off what the cover box hangs below the stage */
 .ad-hero__wordmark {
   position: absolute; left: 0; right: 0; bottom: calc((100% - 100cqh) / 2 + 100cqh - 100svh + var(--proof-h) + var(--word-gap)); margin-inline: auto;
@@ -64,20 +64,17 @@
 .ad-hero__line > span { display: block; }
 .ad-hero__buttons { display: flex; flex-wrap: wrap; gap: 1em; }
 
-/* Heard At strip (Figma 627:4925, but plain text instead of pills, as the client asked). Fades at both sides */
+/* Artist strip (Figma 627:4925, but only the artists' names, as plain text). Fades at both sides */
 .ad-hero__proof { border-top: 1px solid var(--ad-border-subtle); }
-.ad-hero__proof-row { width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); margin-inline: auto; display: flex; align-items: center; gap: 2em; padding-block: 1.5em; }
-.ad-hero__proof h2 { flex: none; margin: 0; color: var(--ad-gold-light); }
 .ad-hero__track {
-  flex: 1; min-width: 0; overflow: hidden;
-  -webkit-mask: linear-gradient(to right, transparent, #000 8.9375em, #000 calc(100% - 8.9375em), transparent);
-  mask: linear-gradient(to right, transparent, #000 8.9375em, #000 calc(100% - 8.9375em), transparent);
+  --fade: 8.9375em; width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); margin-inline: auto; padding-block: 1.5em; overflow: hidden;
+  -webkit-mask: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  mask: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
 }
-.ad-hero__track ul { display: flex; gap: 3em; width: max-content; animation: ad-hero-marquee 48s linear infinite; }
+.ad-hero__track ul { display: flex; gap: 4em; width: max-content; animation: ad-hero-marquee 90s linear infinite; }
 .ad-hero__track:hover ul { animation-play-state: paused; }
-.ad-hero__track li { white-space: nowrap; font: 400 0.8125em/1.6154 var(--ad-font); color: rgba(255, 255, 255, 0.8); }
-.ad-hero__track li span { margin-left: 0.3846em; font-weight: 300; color: rgba(255, 255, 255, 0.48); }
-@keyframes ad-hero-marquee { to { transform: translateX(calc(-50% - 1.5em)); } }   /* half the gap, so the loop is seamless */
+.ad-hero__track li { white-space: nowrap; font: 400 0.8125em/1.6154 var(--ad-font); color: rgba(255, 255, 255, 0.72); }
+@keyframes ad-hero-marquee { to { transform: translateX(calc(-50% - 2em)); } }   /* half the gap, so the loop is seamless */
 
 /* ---- Header: hidden during the intro; motion.js brings it in with the hero ---- */
 .ad-intro-play .ad-header__bar { opacity: 0; }
@@ -105,15 +102,11 @@ html.ad-intro-play, html.ad-intro-play body { overflow: hidden; height: 100%; ov
   }
 }
 @media (max-width: 991px) {
-  .ad-hero__over { --header-h: 4.5em; --proof-h: 5.625em; --word-gap: 1.5em; }
+  .ad-hero__over { --header-h: 4.5em; --proof-h: 3.8125em; --word-gap: 1.5em; }
   .ad-hero__frame { inset-inline: 0.5em; }
   .ad-hero__content { margin-bottom: calc(var(--word-gap) + var(--word-h) + 2em); gap: 1.5em; }
   .ad-hero__title { font-size: 1.375em; }   /* each line fits on a phone without breaking */
-  .ad-hero__proof-row { flex-direction: column; align-items: stretch; gap: 0.75em; padding-block: 1.25em; }
-  .ad-hero__track {
-    -webkit-mask: linear-gradient(to right, transparent, #000 3em, #000 calc(100% - 3em), transparent);
-    mask: linear-gradient(to right, transparent, #000 3em, #000 calc(100% - 3em), transparent);
-  }
+  .ad-hero__track { --fade: 3em; padding-block: 1.25em; }
 }
 
 /* ---- Reduced motion: the face-on still and the hero, no scrubbing ---- */
