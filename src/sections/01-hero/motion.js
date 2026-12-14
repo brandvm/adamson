@@ -121,6 +121,20 @@ export default function init(root, { ScrollTrigger, lenis, reduced }) {
     if (navigator.maxTouchPoints) { prime(); addEventListener('touchstart', prime, { once: true, passive: true }); }
   }
 
+  // ── Buttons ────────────────────────────────────────────────────────────────────────────
+  // Products and Technology glide to their sections on the page (plain #links without this script)
+  $('.ad-hero__buttons').addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    const section = link && link.hash.length > 1 && document.getElementById(link.hash.slice(1));
+    if (!section || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    if (lenis) lenis.scrollTo(section, { duration: 1.8, offset: 2 }); else section.scrollIntoView();
+    // Keyboard and screen reader users carry on from there
+    section.tabIndex = -1;
+    section.style.outline = 'none';
+    section.focus({ preventScroll: true });
+  });
+
   // ── Sequence ───────────────────────────────────────────────────────────────────────────
   const block = (e) => e.preventDefault();
   const onKey = (e) => { if (e.key === 'Escape') skip(); };
