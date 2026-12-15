@@ -34,3 +34,7 @@ No reveal and no logo intro (everything visible at once); hover transitions are 
 
 - Logo: inline SVG in Section.astro (viewBox 600×580; mark + 7 letter paths from the POC's `AdamsonLogo.astro`), fill `#ac885d` sampled from the Figma logo image (the same PNG as `media/shared/logo-mark.png`). 113px wide in a 113px square box, as the Figma image. The POC used a darker gold (#816d4d); confirm which is the brand value.
 - `media/13-footer/icon-linkedin.svg`, `icon-instagram.svg`, `icon-facebook.svg`, `icon-youtube.svg` (20px, white, from Figma).
+
+## Site credit
+
+"Website by: Brand Vision" sits after the copyright in the legal row (under it on phones). Brand Vision links to https://www.brandvm.com in a new tab (`target="_blank" rel="noopener"`; screen readers hear "opens in a new tab"). Not in Figma.

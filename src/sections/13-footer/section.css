@@ -89,6 +89,10 @@
 
 /* ---- Legal row: Body/XS, muted; the links are separated by " · " ---- */
 .ad-footer__bottom { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5em; color: var(--ad-text-muted); }
+/* Copyright, then the site credit after a dot (stacked on phones) */
+.ad-footer__credits { display: flex; flex-wrap: wrap; }
+.ad-footer__credits > p { margin: 0; }
+.ad-footer__by::before { content: '\00a0·\00a0'; }
 .ad-footer__legal { display: flex; flex-wrap: wrap; }
 .ad-footer__legal li:not(:last-child)::after { content: '\00a0·\00a0'; }
 
@@ -102,6 +106,8 @@
   .ad-footer__nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 2.5em; width: 100%; }
   .ad-footer__aside { width: 100%; max-width: 30em; }
   .ad-footer__bottom { flex-direction: column; gap: 0.75em; }
+  .ad-footer__credits { flex-direction: column; gap: 0.25em; }
+  .ad-footer__by::before { content: none; }
 }
 @media screen and (max-width: 479px) {
   .ad-footer__nav { grid-template-columns: repeat(3, 1fr); gap: 1.25em; }

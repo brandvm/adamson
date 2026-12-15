@@ -102,7 +102,10 @@ const legal = ['Privacy', 'English', 'Français', 'Instagram', 'LinkedIn', 'Face
     </div>
 
     <div class="ad-footer__bottom ad-body-xs" data-reveal>
-      <p class="ad-footer__copy">© 2026 Adamson Systems. All Rights Reserved.</p>
+      <div class="ad-footer__credits">
+        <p class="ad-footer__copy">© 2026 Adamson Systems. All Rights Reserved.</p>
+        <p class="ad-footer__by">Website by: <a class="ad-footer__link" href="https://www.brandvm.com" target="_blank" rel="noopener">Brand Vision<span class="ad-footer__sr"> (opens in a new tab)</span></a></p>
+      </div>
       <ul class="ad-footer__legal">
         {legal.map((l) => <li><a class="ad-footer__link" href="#">{l}</a></li>)}
       </ul>
