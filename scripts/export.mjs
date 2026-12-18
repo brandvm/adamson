@@ -16,6 +16,7 @@ import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'node-html-parser';
+import { exportElementor } from './export-elementor.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -124,6 +125,11 @@ const readme = (await readFile(join(root, 'src/handoff/README.md'), 'utf8'))
   .replaceAll('{{CDN}}', CDN.map((u) => `<script src="${u}"></script>`).join('\n'))
   .replaceAll('{{SECTIONS}}', built.map((id) => `- \`${id}\``).join('\n'));
 await writeFile(join(out, 'README.md'), readme);
+
+// ---- Elementor templates (JSON) ----
+const MEDIA_BASE = 'https://brandvm.github.io/adamson/media/';
+const el = await exportElementor({ root, out, motion: motionWrapped, runtime, cdn: CDN, built, stamp, mediaBase: MEDIA_BASE });
+console.log(`Elementor templates:\n  ${el.summary}`);
 
 // ---- Zip ----
 const zip = join(root, 'export', `adamson-handoff-${stamp}.zip`);

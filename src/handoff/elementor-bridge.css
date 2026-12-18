@@ -1,0 +1,91 @@
+/* ===== Elementor bridge =====
+ * Loads last. Elementor wraps every widget in extra divs and gives containers padding, gap and
+ * width of their own. These rules switch that off for anything carrying an ad- class, so the
+ * section CSS above renders exactly as in the prototype. Do not edit sizes here: edit the section CSS.
+ */
+
+/* Containers: no default padding, gap or margins; the section CSS decides layout */
+.e-con[class*="ad-"] {
+  --padding-top: 0px !important;
+  --padding-right: 0px !important;
+  --padding-bottom: 0px !important;
+  --padding-left: 0px !important;
+  --margin-top: 0px;
+  --margin-right: 0px;
+  --margin-bottom: 0px;
+  --margin-left: 0px;
+  --gap: 0px !important;
+  --row-gap: 0px !important;
+  --column-gap: 0px !important;
+  --border-radius: 0;
+  /* The section CSS assumes plain HTML defaults: block unless it says flex/grid, and rows when it says flex */
+  --display: block !important; /* Elementor writes --display: flex on every container, in a rule one class stronger */
+  --flex-direction: row;
+  --flex-wrap: nowrap;
+  --width: auto;
+  --align-items: normal;
+  --align-content: normal;
+  --justify-content: normal;
+}
+
+/* Widgets: the widget-container wrapper does not exist for layout (Elementor already removes the space between widgets) */
+.elementor-widget[class*="ad-"] {
+  min-width: auto; /* Elementor sets 0, which lets text shrink and wrap where a plain <p> would not */
+}
+.elementor-widget[class*="ad-"] > .elementor-widget-container { display: contents; }
+
+/* HTML widgets are transparent wrappers: the markup inside is the real flex / grid item (flex: 648 1 0, grid-area,
+   margin: auto …) and the real positioning parent for absolutely placed layers (hero video, glows, wordmarks).
+   In the editor they keep a box so they can still be selected. */
+body:not(.elementor-editor-active) .e-con[class*="ad-"] > .elementor-widget-html { display: contents; }
+/* ...and text inside them inherits from the section, not from the wrapper's kit typography */
+.e-con[class*="ad-"] > .elementor-widget-html {
+  font-family: inherit; font-size: inherit; font-weight: inherit; font-style: inherit; line-height: inherit;
+  letter-spacing: inherit; text-transform: inherit; color: inherit;
+}
+
+/* Text widgets keep the section's own typography instead of the Site Kit's. :where() keeps this weaker than any
+   section class (which sets its own font), so it only fills in what the section leaves to inheritance */
+:where(.elementor-widget)[class*="ad-"] {
+  font-family: inherit; font-size: inherit; font-weight: inherit; font-style: inherit; line-height: inherit;
+  letter-spacing: inherit; text-transform: inherit; text-decoration: inherit; word-spacing: inherit; color: inherit;
+}
+.elementor-widget[class*="ad-"] .elementor-heading-title,
+.elementor-widget[class*="ad-"] .elementor-text-editor,
+.elementor-widget[class*="ad-"] p {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-wrap: inherit;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+/* The prototype's baseline. Themes often set body { line-height: 1.5 }, which would change every unstyled line */
+[data-section] { line-height: normal; }
+
+/* Themes restyle bare tags (Hello: figcaption is 16px italic grey, p and headings get margins, buttons and fields get
+   borders, padding and a pink background, links turn pink). Go back to the browser defaults the prototype was built on.
+   One class less than a section class (specificity 0,1,1), so every section rule still wins. */
+[data-section] a, [data-section] address, [data-section] blockquote, [data-section] button, [data-section] figcaption,
+[data-section] figure, [data-section] form, [data-section] h1, [data-section] h2, [data-section] h3, [data-section] i,
+[data-section] input, [data-section] label, [data-section] p, [data-section] select, [data-section] textarea,
+[data-section] time { all: revert; box-sizing: border-box; }
+
+/* Image widgets */
+.elementor-widget-image[class*="ad-"] img { display: block; max-width: 100%; height: auto; border-radius: inherit; }
+
+/* The page itself: no theme padding, smooth scroll is handled by Lenis */
+body.elementor-page .site-main,
+body.elementor-page .page-content { margin: 0; padding: 0; max-width: none; }
+.elementor-element.ad-reset { margin: 0; padding: 0; }
+
+/* In the Elementor editor the motion does not run (see motion-runtime.js), so show every section at rest */
+body.elementor-editor-active [class*="ad-hero__preloader"] { display: none !important; }
+
+/* GSAP takes over `translate` on this layer; with a percentage it lost the x part on the Elementor page (mobile), so
+   say the same thing with a margin. Same position as `translate: -60% 0`. */
+@media (max-width: 991px) {
+  .e-con.ad-videos__bg { translate: none; margin-left: calc(-0.6 * 124.125 * var(--ad-layout)); }
+}
