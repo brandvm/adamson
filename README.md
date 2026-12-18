@@ -59,7 +59,12 @@ Rules that keep sections portable to Elementor:
 
 ## Handoff export
 
-`npm run export` writes `export/adamson-handoff/` and a dated zip. The zip holds `Home-1.html` and `Home-2.html` (the
-two versions running on exactly the handoff files), global tokens and runtime, a folder per built section
-(markup, CSS, motion, notes), the media, `MOTION.md` and a README for the developer. CI builds the
-same zip on every push: see the **adamson-handoff** artifact on the workflow run.
+`npm run export` writes `export/adamson-handoff/` and a dated zip, in two folders plus a README for the developer:
+`elementor/` (importable Elementor Pro templates, and each page as a single HTML file) and `other/` (`Home-1.html` /
+`Home-2.html` running on the handoff files, global tokens and runtime, a folder per built section with markup, CSS, motion
+and notes, the media, `MOTION.md`). CI builds the same zip on every push: see the **adamson-handoff** artifact on the workflow run.
+
+The export also writes `elementor/` (importable Elementor Pro templates: both homepages, header, footer, one per
+section, and the site CSS). `scripts/export-elementor.mjs` converts each section's markup to flexbox containers,
+Heading / Text Editor and HTML widgets; `src/handoff/elementor-bridge.css` is the CSS that neutralises Elementor and theme
+defaults. When a section's markup changes, just re-run the export. Developer instructions are in `src/handoff/README.md`.

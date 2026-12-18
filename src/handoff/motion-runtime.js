@@ -11,6 +11,8 @@
  */
 (function () {
   function start() {
+    // The Elementor editor preview shows every section at rest
+    if (document.body.classList.contains('elementor-editor-active')) return;
     var gsap = window.gsap;
     var ScrollTrigger = window.ScrollTrigger;
     if (!gsap || !ScrollTrigger) { console.warn('[Adamson] GSAP / ScrollTrigger not loaded'); return; }

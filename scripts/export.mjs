@@ -1,21 +1,24 @@
 // Builds the developer handoff from the built site (run `npm run export`, which builds first).
 //
 // export/adamson-handoff/
-//   Home-1.html, Home-2.html  the homepage with each preloader, self-contained apart from media/ (open offline)
-//   global/tokens.css         global CSS: tokens, type, buttons
-//   global/motion-runtime.js  starts Lenis + ScrollTrigger and runs the section inits
-//   sections/<id>/            markup.html, section.css, motion.js, NOTES.md  (built sections only)
-//   media/                    images and video used by the sections
-//   MOTION.md                 every section's NOTES.md in page order
-//   README.md                 how to put it into Elementor
+//   README.md                          how to put it into Elementor
+//   elementor/                         Elementor Pro templates (Home-N, Header, Footer, sections, site CSS)
+//     Home-N-single.html               each page as one HTML file (media from the live site)
+//   other/
+//     Home-1.html, Home-2.html         the homepage with each preloader (open offline, uses media/)
+//     global/                          tokens.css, motion-runtime.js
+//     sections/<id>/                   markup.html, section.css, motion.js, NOTES.md  (built sections only)
+//     media/                           images and video used by the sections
+//     MOTION.md                        every section's NOTES.md in page order
 // and export/adamson-handoff-<date>.zip of the same.
 
-import { readFile, writeFile, mkdir, rm, cp, readdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm, cp, readdir, rename } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'node-html-parser';
+import { exportElementor } from './export-elementor.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -115,6 +118,12 @@ for (const version of [1, 2]) {
     `<!DOCTYPE html>\n<!-- Adamson homepage prototype · handoff export ${stamp} · source: https://github.com/brandvm/adamson -->`,
   );
   await writeFile(join(out, `Home-${version}.html`), html);
+  // One file you can send or open anywhere: same page, media loaded from the live site instead of the media/ folder.
+  await mkdir(join(out, 'elementor'), { recursive: true });
+  await writeFile(
+    join(out, 'elementor', `Home-${version}-single.html`),
+    html.replace(/(^|["'(])media\//g, '$1https://brandvm.github.io/adamson/media/'),
+  );
 }
 
 // ---- MOTION.md + README.md ----
@@ -124,6 +133,17 @@ const readme = (await readFile(join(root, 'src/handoff/README.md'), 'utf8'))
   .replaceAll('{{CDN}}', CDN.map((u) => `<script src="${u}"></script>`).join('\n'))
   .replaceAll('{{SECTIONS}}', built.map((id) => `- \`${id}\``).join('\n'));
 await writeFile(join(out, 'README.md'), readme);
+
+// ---- Elementor templates (JSON) ----
+const MEDIA_BASE = 'https://brandvm.github.io/adamson/media/';
+const el = await exportElementor({ root, out, motion: motionWrapped, runtime, cdn: CDN, built, stamp, mediaBase: MEDIA_BASE });
+console.log(`Elementor templates:\n  ${el.summary}`);
+
+// ---- Two folders: elementor/ (templates + single-file pages) and other/ (everything else) ----
+await mkdir(join(out, 'other'), { recursive: true });
+for (const name of ['global', 'sections', 'media', 'Home-1.html', 'Home-2.html', 'MOTION.md']) {
+  await rename(join(out, name), join(out, 'other', name));
+}
 
 // ---- Zip ----
 const zip = join(root, 'export', `adamson-handoff-${stamp}.zip`);
