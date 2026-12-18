@@ -1,6 +1,7 @@
 // Builds the developer handoff from the built site (run `npm run export`, which builds first).
 //
 // export/adamson-handoff/
+//   single-file/Home-N-single.html  the same pages as one file each (media from the live site)
 //   Home-1.html, Home-2.html  the homepage with each preloader, self-contained apart from media/ (open offline)
 //   global/tokens.css         global CSS: tokens, type, buttons
 //   global/motion-runtime.js  starts Lenis + ScrollTrigger and runs the section inits
@@ -116,6 +117,12 @@ for (const version of [1, 2]) {
     `<!DOCTYPE html>\n<!-- Adamson homepage prototype · handoff export ${stamp} · source: https://github.com/brandvm/adamson -->`,
   );
   await writeFile(join(out, `Home-${version}.html`), html);
+  // One file you can send or open anywhere: same page, media loaded from the live site instead of the media/ folder.
+  await mkdir(join(out, 'single-file'), { recursive: true });
+  await writeFile(
+    join(out, 'single-file', `Home-${version}-single.html`),
+    html.replace(/(^|["'(])media\//g, '$1https://brandvm.github.io/adamson/media/'),
+  );
 }
 
 // ---- MOTION.md + README.md ----

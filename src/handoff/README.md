@@ -4,6 +4,8 @@ Exported {{DATE}} from the motion prototype (live: https://brandvm.github.io/ada
 
 **Open `Home-1.html` and `Home-2.html` first.** They are the homepage running on exactly the files in this folder, so what you see there is what the Elementor build should match, including motion and scroll feel. They differ only in the preloader: 1 is the Adamson logo, 2 is five words. Confirm with Brand Vision which one to build (`sections/01-hero/markup.html` is 1, `markup-2.html` is 2; the CSS and motion are shared).
 
+**Single-file versions:** `single-file/Home-1-single.html` and `Home-2-single.html` are the same pages as one file each (CSS, scripts and markup inline). Images and video load from the live site, so they need an internet connection but nothing else: email them, open them anywhere. `Home-1.html` / `Home-2.html` use the local `media/` folder instead and work offline.
+
 ## Elementor templates (start here to build)
 
 `elementor/` holds the homepage already built as Elementor templates (flexbox containers, Elementor Pro). Nothing to rebuild by hand.
