@@ -1,0 +1,84 @@
+---
+// Application form for people who don't see their role: details, documents, consent. White, the form on a grey card.
+import './section.css';
+import { teams } from '../../jobs';
+type Field = { name: string; label: string; placeholder?: string; type?: string; autocomplete?: string; required?: boolean; options?: string[] };
+const fields: Field[] = [
+  { name: 'first-name', label: 'First name', placeholder: 'First name', autocomplete: 'given-name', required: true },
+  { name: 'last-name', label: 'Last name', placeholder: 'Last name', autocomplete: 'family-name', required: true },
+  { name: 'email', label: 'Email', placeholder: 'you@email.com', type: 'email', autocomplete: 'email', required: true },
+  { name: 'phone', label: 'Phone', placeholder: '+1 000 000 0000', type: 'tel', autocomplete: 'tel' },
+  { name: 'location', label: 'Location', placeholder: 'City, Country', required: true },
+  { name: 'area', label: 'Area of interest', placeholder: 'Select an area', required: true, options: [...teams, 'Other'] },
+  { name: 'link', label: 'LinkedIn or website', placeholder: 'linkedin.com/in/…', autocomplete: 'url' },
+  { name: 'from', label: 'Available from', placeholder: 'Select a date', type: 'date' },
+];
+const documents = [
+  { name: 'resume', label: 'Resume', hint: 'PDF, DOC or DOCX, up to 10 MB', accept: '.pdf,.doc,.docx', required: true },
+  { name: 'cv', label: 'CV', hint: 'PDF, DOC or DOCX, up to 10 MB', accept: '.pdf,.doc,.docx' },
+  { name: 'portfolio', label: 'Portfolio', hint: 'PDF up to 10 MB, or paste a link above', accept: '.pdf' },
+];
+---
+
+<section class="ad-apply" id="apply" data-section="apply-form" data-theme="light" aria-labelledby="ad-apply-title">
+  <div class="ad-container ad-apply__grid">
+    <div class="ad-apply__intro" data-item>
+      <h2 class="ad-apply__title" id="ad-apply-title">Don’t see the right role?</h2>
+      <p class="ad-apply__text">Do you stand out from the crowd? Turn up the volume on your career at Adamson Systems Engineering.</p>
+      <ul class="ad-apply__notes">
+        <li>Accepted files: PDF, DOC, DOCX · up to 10 MB each</li>
+        <li>Portfolio can also be shared as a link</li>
+      </ul>
+    </div>
+
+    <div class="ad-apply__card" data-item>
+      <form class="ad-apply__form" aria-labelledby="ad-apply-title">
+        <div class="ad-apply__fields">
+          {fields.map((f) => (
+            <label class="ad-apply__field">
+              <span class="ad-apply__label">{f.label}{f.required && '*'}</span>
+              {f.options
+                ? <select name={f.name} required={f.required}><option value="" disabled selected hidden>{f.placeholder}</option>{f.options.map((o) => <option>{o}</option>)}</select>
+                : f.type === 'date'
+                  ? <span class="ad-apply__date is-empty" data-placeholder={f.placeholder}><input name={f.name} type="date" /></span>
+                  : <input name={f.name} type={f.type ?? 'text'} placeholder={f.placeholder} autocomplete={f.autocomplete} required={f.required} />}
+            </label>
+          ))}
+        </div>
+
+        <fieldset class="ad-apply__documents">
+          <legend class="ad-apply__label">Documents</legend>
+          <div class="ad-apply__files">
+            {documents.map((d) => (
+              <div class="ad-apply__file" data-file data-hint={d.hint}>
+                <svg class="ad-apply__up" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v5h16v-5M12 15.5V4.5M7.5 9 12 4.5 16.5 9" /></svg>
+                <svg class="ad-apply__doc" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h7.5L18 7.5V21H6zM13.5 3v4.5H18" /></svg>
+                <span class="ad-apply__kind">{d.label}{d.required && '*'}</span>
+                <span class="ad-apply__hint" id={`ad-apply-${d.name}`} aria-live="polite">{d.hint}</span>
+                <span class="ad-apply__browse" aria-hidden="true">Browse files</span>
+                <input type="file" name={d.name} accept={d.accept} aria-label={d.label} aria-describedby={`ad-apply-${d.name}`} required={d.required} />
+                <button class="ad-apply__remove" type="button" aria-label={`Remove ${d.label}`} hidden>Remove</button>
+              </div>
+            ))}
+          </div>
+        </fieldset>
+
+        <label class="ad-apply__field">
+          <span class="ad-apply__label">Tell us about yourself</span>
+          <textarea name="about" rows="3" placeholder="What would you like to work on at Adamson?"></textarea>
+        </label>
+
+        <div class="ad-apply__consents">
+          <label><input type="checkbox" name="privacy" required /><span>I agree to the Privacy Policy and consent to Adamson storing my data for recruitment purposes.*</span></label>
+          <label><input type="checkbox" name="keep" /><span>Keep my application on file and contact me about future openings.</span></label>
+        </div>
+
+        <div class="ad-apply__submit">
+          <button class="ad-btn ad-btn--primary" type="submit">Send application</button>
+          <span class="ad-body-xs">* Required fields</span>
+        </div>
+      </form>
+      <p class="ad-apply__sent ad-h5" role="status" tabindex="-1"></p>
+    </div>
+  </div>
+</section>

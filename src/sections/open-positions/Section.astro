@@ -1,0 +1,47 @@
+---
+// Open positions: the roles, filtered by team or by a search, white. The roles are in src/jobs.ts.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { jobs, teams } from '../../jobs';
+const chips: [string, string, number][] = [['All', '', jobs.length], ...teams.map((t): [string, string, number] => [t, t, jobs.filter((j) => j.team === t).length])];
+---
+
+<section class="ad-jobs" id="open-positions" data-section="open-positions" data-theme="light" aria-labelledby="ad-jobs-title">
+  <div class="ad-container">
+    <div class="ad-jobs__head" data-item>
+      <p class="ad-eyebrow">Current openings</p>
+      <h2 class="ad-jobs__title" id="ad-jobs-title">Open positions</h2>
+    </div>
+
+    <div class="ad-jobs__bar" data-item>
+      <div class="ad-jobs__chips" role="group" aria-label="Filter by team">
+        {chips.map(([label, team, count]) => (
+          <button class="ad-jobs__chip" type="button" data-team={team} aria-pressed={team ? 'false' : 'true'}>{label}<span>{count}</span></button>
+        ))}
+      </div>
+      <label class="ad-jobs__search">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="7.4" cy="7.4" r="4.4" /><path d="m10.7 10.7 2.3 2.3" stroke-linecap="round" /></svg>
+        <input type="search" placeholder="Search roles" aria-label="Search roles" autocomplete="off" spellcheck="false" />
+      </label>
+    </div>
+
+    <div class="ad-jobs__table" data-item>
+      <div class="ad-jobs__columns" aria-hidden="true"><span>Role</span><span>Team</span><span>Location</span><span>Type</span></div>
+      <ul class="ad-jobs__list">
+        {jobs.map((j) => (
+          <li class="ad-jobs__row" data-team={j.team} data-text={`${j.title} ${j.team} ${j.location}`.toLowerCase()}>
+            <div class="ad-jobs__clip"><div class="ad-jobs__job">
+              <h3 class="ad-h3 ad-jobs__name">{j.title}</h3>
+              <p>{j.team}</p>
+              <p>{j.location}</p>
+              <p class="ad-jobs__type">{j.type}</p>
+              <a class="ad-btn ad-btn--secondary ad-jobs__link" href={j.href} target="_blank" rel="noopener" aria-label={`View role: ${j.title} (opens in a new tab)`}>View role<Icon name="arrow" /></a>
+            </div></div>
+          </li>
+        ))}
+      </ul>
+      <p class="ad-jobs__none ad-body-m" hidden>No open role matches. <a href="#apply">Send us your CV</a> and we will keep it in mind.</p>
+      <p class="ad-jobs__status" role="status"></p>
+    </div>
+  </div>
+</section>
