@@ -1,34 +1,41 @@
-# 10 · News · "Making Waves"
+# News
 
-Figma: 463:1137 (header: Section header 491:1226, Row layout, H1; cards: Card / News 489:149). Light section (`data-theme="light"`, white, black heading). 1680 × 974 at the frame: 120px padding, 64px header → cards, three 504px square cards 16px apart, author/date row 16px below each.
+One section on five pages; the articles and which page shows them are in `src/news.ts`. In WordPress: a Posts / Loop Grid of the latest three, by category, with this card as the loop item.
 
-Each card is a single link (`href="#"`; Figma annotation: News → Article Template). **All News** is the secondary button on a light surface (Figma annotation: News page).
+| Page | Figma | Title | Articles |
+|---|---|---|---|
+| Home | 1907:28310 | Making Waves | general |
+| Company | 1907:116602 | Making Waves | general |
+| Software | 1907:102341 | Software news, no eyebrow | software |
+| ArrayIntelligence | 1907:102868 | Software news, no eyebrow | software |
+| FletcherMachine | 1907:103984 | Immersive in action | immersive |
+
+The whole card is one link (the title's, stretched over the card), so it is one tab stop and Read More is only drawn.
 
 ## Motion
 
-| # | What | Trigger | Timing / easing |
+| What | Trigger | Timing | Why |
 |---|---|---|---|
-| 1 | Header: eyebrow, title and All News rise 40px and fade in, 0.1s apart | once, header top at 85% of the screen | 1s `power3.out` |
-| 2 | Cards rise 60px and fade in, 0.12s apart | once, row top at 85% of the screen | 1.1s `power3.out` |
-| 3 | With 2, each photo settles from 115% to 100% (on `.ad-news__zoom`) | same, same stagger | 1.6s `power3.out` |
-| 4 | Hover / keyboard focus on a card: photo pushes in to 106% (CSS `scale` on the img, separate layer from 3 so they never conflict); the avatar ring turns gold-light | hover (pointer devices only) / focus-visible | 1.2s `--ad-ease-out` in and out; ring 0.2s |
-| 5 | All News: secondary-button hover (gold-tinted fill and border) | hover | 0.2s ease |
+| Header, then the cards left to right, fade in rising 24px | once, top at 85% of the screen | 0.8s `power3.out`, 0.1s apart | Newest first, in reading order |
+| Photo pushes in to 104%, Read More gets its button hover and its arrow moves 4px | hover | 0.8s / 0.2s / 0.3s | Shows that the whole card is the link |
 
-## Mobile (< 992px)
+Removed from the first version: the photos settling from 115% while the cards rose 60px, and the gold avatar ring.
 
-Header stacks (title at 56px, button below). The cards become a full-bleed horizontal scroller with scroll-snap, each card `min(82vw, 416px)` wide, content aligned to the page margin, no scrollbar. Card titles drop to 24px, card padding 24px. No page overflow at 390px.
+## Phones and tablets (under 992px)
+
+A row to swipe (native scroll, snaps to a card), 300px cards on phones. Photos keep the 504 × 316 shape, as on the phone Home in Figma; the other phone pages there have an almost square photo.
 
 ## Reduced motion
 
-`motion.js` returns early: everything visible, no reveals. The hover zoom is off (`.ad-reduced` / `prefers-reduced-motion`).
+No arrival, no zoom, no arrow move.
 
 ## To confirm
 
-- Card 1 and 3 photos come from 768 × 1024 sources (≈1.5× at the 504px display), slightly soft on retina at large widths. Higher-res originals would help.
-- Articles, dates and links are static placeholders; in Elementor this should be a Posts / Loop Grid of the latest 3 news posts, using this card as the loop item.
-- The hover zoom and gold avatar ring are motion additions, not in Figma.
+- News and the article template are not designed, so All News and the cards go nowhere yet (`#news`).
+- All excerpts are the placeholder from Figma.
+- Warsaw Theatre: Figma has Oct 15, 2026, the same date as the first card; Dec 8, 2025 is used, as in its case study.
+- FletcherMachine: the middle card is empty on the Figma desktop page; "Spatial audio demo at ISE 2023" comes from the phone page. All three share one product photo.
 
 ## Media (`media/10-news/`)
 
-- `software-firmware.webp` (768w), `warsaw-theatre.webp` (1008w, from a 1920 × 2560 source), `d-block-europe.webp` (768w): card photos, portrait sources center-cropped square by `object-fit: cover` as in Figma.
-- `adamson-mark.svg`: the small gold Adamson mark in the author avatar.
+Originals from Figma: the first three are portrait and cropped by the card; `software-firmware` and `d-block-europe` are 768px wide, `arrayintelligence-1-4-1` 800px, a little soft on very large screens.
