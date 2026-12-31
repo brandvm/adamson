@@ -5,12 +5,14 @@
 }
 .ad-header.is-hidden { transform: translateY(-100%); }
 
-/* With a menu open the page behind dims; the bar and its panel stay above it. Never catches the pointer. */
+/* With a menu open the page behind dims and blurs; the bar and its panel stay above it. Never catches the pointer.
+   The blur radius itself animates: fading a finished blur in would show the sharp and the blurred page at once. */
 .ad-header::before {
   content: ''; position: absolute; inset: 0 0 auto; height: 100vh; z-index: -2; pointer-events: none;
-  background: rgba(0, 0, 0, 0.6); opacity: 0; transition: opacity 0.4s var(--ad-ease-out);
+  background: rgba(0, 0, 0, 0); -webkit-backdrop-filter: blur(0px); backdrop-filter: blur(0px); visibility: hidden;
+  transition: background-color 0.4s var(--ad-ease-out), -webkit-backdrop-filter 0.4s var(--ad-ease-out), backdrop-filter 0.4s var(--ad-ease-out), visibility 0s 0.4s;
 }
-.ad-header.is-open::before { opacity: 1; }
+.ad-header.is-open::before { background: rgba(0, 0, 0, 0.6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); visibility: visible; transition-delay: 0s; }
 
 /* Size of the open menu panel, and how far a menu's content is slid sideways. Registered so they animate:
    the surface and the edge the content is cut to both read them, so they can never drift apart. */
