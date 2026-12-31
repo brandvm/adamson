@@ -1,0 +1,14 @@
+---
+// Staff photo: one photo from edge to edge, fading to black. Company shows the whole team, Careers a crew on site.
+import './section.css';
+interface Props { page: 'company' | 'careers' }
+const { page } = Astro.props;
+const photo = {
+  company: { alt: 'The Adamson team in front of the headquarters in Port Perry', width: 2240, height: 1440 },
+  careers: { alt: 'Crew members talking on a stadium floor', width: 1200, height: 800 },
+}[page];
+---
+
+<section class={`ad-staff ad-staff--${page}`} data-section="staff-photo" aria-label="Adamson team">
+  <img class="ad-staff__photo" src={`${import.meta.env.BASE_URL}media/staff-photo/${page}.webp`} {...photo} loading="lazy" decoding="async" data-photo />
+</section>
