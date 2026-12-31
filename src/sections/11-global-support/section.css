@@ -21,8 +21,8 @@
   -webkit-mask-image: radial-gradient(circle at 25.5% 30.2%, #000 var(--r), transparent calc(var(--r) + 12%));
   mask-image: radial-gradient(circle at 25.5% 30.2%, #000 var(--r), transparent calc(var(--r) + 12%));
 }
-/* The ripple: drawn over the 400px of dots round headquarters, in this text colour */
-.ad-global__ripple { position: absolute; left: 13.005cqw; top: 0.4cqw; width: 26.774cqw; height: 26.774cqw; color: #c9a877; pointer-events: none; }
+/* The ripple: drawn over the dots, in this text colour */
+.ad-global__ripple { position: absolute; left: 1.567cqw; top: 0.24cqw; width: 97.309cqw; aspect-ratio: 1453.79 / 670.485; color: #c9a877; pointer-events: none; }
 /* The map fades to black over the last 240px of the design */
 .ad-global__stage::after {
   content: ''; position: absolute; inset: calc(44.6456 * var(--g)) 0 auto; height: calc(15 * var(--g));

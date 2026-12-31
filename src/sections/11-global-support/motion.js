@@ -2,30 +2,34 @@
 // appears as the edge reaches it, so the nearest comes first and Asia Pacific last.
 // After that only the ripple round headquarters keeps going.
 export default function init(root, { gsap, ScrollTrigger, reduced }) {
-  // ---- Ripple: waves run out from headquarters through the map's own dots. A dot swells and turns gold as
-  // the wave passes; the further out, the weaker. Drawn only while the map is on screen.
+  // ---- Ripple: waves run out from headquarters through the map's own dots, all the way to Asia Pacific. A dot
+  // swells and turns gold as the wave passes. Drawn only while the map is on screen.
   const canvas = root.querySelector('[data-ripple]');
   const ctx = canvas.getContext('2d');
-  const reach = +canvas.dataset.reach;
-  const near = canvas.dataset.ripple.split(',').map((d) => { const [x, y] = d.split(' ').map(Number); return [x, y, Math.hypot(x, y)]; });
+  const W = 1453.8, H = 670.5, HQ = [370.9, 202.4]; // the dots' own coordinates
+  const FAR = 1180; // from headquarters to the far corner
+  const dotList = canvas.dataset.ripple.split('|').flatMap((row) => {
+    const [y, xs] = row.split(':');
+    return xs.split(' ').map((x) => [+x, +y, Math.hypot(x - HQ[0], y - HQ[1])]);
+  });
   const color = getComputedStyle(canvas).color;
-  const SPEED = 62; // Figma px a second
-  const GAP = 2.4; // seconds between waves
-  const draw = (fronts, tail = 26) => {
-    const size = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2));
-    if (canvas.width !== size) canvas.width = canvas.height = size;
-    const k = size / (2 * reach);
-    ctx.setTransform(k, 0, 0, k, size / 2, size / 2);
-    ctx.clearRect(-reach, -reach, 2 * reach, 2 * reach);
+  const SPEED = 210; // Figma px a second: Europe after 2 seconds, Asia Pacific after 4
+  const GAP = 3.2; // seconds between waves
+  const draw = (fronts, tail = 34) => {
+    const width = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2));
+    if (canvas.width !== width) { canvas.width = width; canvas.height = Math.round(width * H / W); }
+    const k = width / W;
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = color;
-    near.forEach(([x, y, d]) => {
+    dotList.forEach(([x, y, d]) => {
       let a = 0;
-      fronts.forEach((f) => { const off = d - f; a = Math.max(a, Math.exp(-((off / (off > 0 ? 12 : tail)) ** 2))); }); // sharp ahead, soft behind
-      a *= (1 - d / reach) * Math.min(1, Math.max(0, (d - 22) / 20)); // none behind the logo itself
+      fronts.forEach((f) => { const off = d - f; if (off < 40 && off > -110) a = Math.max(a, Math.exp(-((off / (off > 0 ? 14 : tail)) ** 2))); }); // sharp ahead, soft behind
+      a *= (1 - 0.45 * d / FAR) * Math.min(1, Math.max(0, (d - 22) / 20)); // weaker further out, none behind the logo itself
       if (a < 0.02) return;
-      ctx.globalAlpha = Math.min(1, a * 1.5);
+      ctx.globalAlpha = Math.min(1, a * 1.5) * (1 - y / H); // the map fades out downwards
       ctx.beginPath();
-      ctx.arc(x, y, 3.35 + 2.4 * a, 0, 7);
+      ctx.arc(x, y, 3.35 + 2.2 * a, 0, 7);
       ctx.fill();
     });
     ctx.globalAlpha = 1;
@@ -41,7 +45,7 @@ export default function init(root, { gsap, ScrollTrigger, reduced }) {
     since ??= time;
     const t = time - since;
     const fronts = [];
-    for (let n = Math.floor(t / GAP); n >= 0; n--) { const f = (t - n * GAP) * SPEED; if (f > reach + 60) break; fronts.push(f); }
+    for (let n = Math.floor(t / GAP); n >= 0; n--) { const f = (t - n * GAP) * SPEED; if (f > FAR + 110) break; fronts.push(f); }
     draw(fronts);
   };
 
