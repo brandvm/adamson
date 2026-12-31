@@ -1,65 +1,58 @@
 ---
-// Global support · "Worldwide support" (Figma 463:1222). Dark section, 954px tall at the 1680
-// frame: a thin 980px ring behind a centred heading, then a dotted world map with three Adamson
-// pins (AMER, EMEA, APAC), each with a glass label. A gradient fades the map out at the bottom.
+// Global support (Figma 1907:28316): a centred title over a dotted world map, headquarters with a ripple
+// running out through the dots round it, and a pin with a glass label per region. Same section on seven pages; only the title and the
+// number of EMEA pins change ("view").
 //
-// The map box is Figma's "World map · dots" (1494 × 685.7px); pins, labels and the dots are placed
-// in % of it, so the whole map scales as one piece (and reflows on phones, see section.css).
+// Everything on the map is placed in % of Figma's map box (1494 × 685.7 at 93, 268), so it scales as one piece.
 import './section.css';
+import { readFileSync } from 'node:fs';
+import { url } from '../../site';
+interface Props { view?: 'world' | 'regional' | 'contact' }
+const { view = 'world' } = Astro.props;
 
-const base = import.meta.env.BASE_URL;
-const m = (f: string) => `${base}media/11-global-support/${f}`;
+const m = (f: string) => `${import.meta.env.BASE_URL}media/11-global-support/${f}`;
+const contact = `${url('contact')}#form`;
+const hq = { key: 'hq', code: 'Headquarters', area: 'Port Perry, Ontario, Canada', href: 'https://www.google.com/maps/dir/?api=1&destination=1401+Scugog+Line+6,+Port+Perry,+Ontario,+Canada', pin: [454.8, 446], label: [424.8, 426.4], left: true };
+const amer = { key: 'amer', code: 'AMER', area: 'North and South America', href: contact, pin: [368.8, 543], label: [348.8, 557], left: true };
+const apac = { key: 'apac', code: 'APAC', area: 'Asia Pacific', href: contact, pin: [1229, 562.8], label: [1305.4, 577.2] };
+// An EMEA label starts 76.3px right of its pin and 14.5px below its top
+const emea = (x: number, y: number) => ({ key: 'emea', code: 'EMEA', area: 'Europe, Middle East and Africa', href: contact, pin: [x, y], label: [x + 76.3, y + 14.5] });
+const emeas = { world: [emea(829, 334), emea(851, 446)], regional: [emea(780.9, 421)], contact: [emea(843, 317), emea(908, 388), emea(847, 456)] }[view];
+const places = [hq, amer, ...emeas, apac];
 
-// x/y: the pin's top-left in % of the map box (unitless). lx/ly: the label's top-left. side: which side of
-// the pin the label sits on (its slide-in direction).
-const regions = [
-  { key: 'amer', region: 'AMER', area: 'North and South America', x: 23.079, y: 28.289, lx: 5.7416, ly: 30.396, side: 'left' },
-  { key: 'emea', region: 'EMEA', area: 'Europe, Middle East and Africa', x: 46.044, y: 22.314, lx: 51.153, ly: 24.421, side: 'right' },
-  { key: 'apac', region: 'APAC', area: 'Asia Pacific', x: 76.041, y: 42.987, lx: 81.149, ly: 45.094, side: 'right' },
-];
+// The dots within 200px of headquarters, as offsets from it: motion.js draws the ripple on them
+const REACH = 200;
+const svg = readFileSync('public/media/11-global-support/world-dots.svg', 'utf8');
+const near = [...svg.matchAll(/M([\d.]+) ([\d.]+)h/g)]
+  .map((d) => [+d[1] - 370.9, +d[2] - 202.4])
+  .filter(([x, y]) => Math.hypot(x, y) < REACH)
+  .map((d) => d.map((n) => +n.toFixed(1)).join(' ')).join(',');
+
+const pc = (n: number) => +(n / 14.94).toFixed(3); // Figma px → % of the map's width
+// Labels left of their pin are placed by their right end, the others by their left end
+const pos = (p: any) => `--x: ${pc(p.pin[0] - 93)}; --y: ${pc(p.pin[1] - 268)}; --lx: ${pc(p.left ? 1587 - p.label[0] : p.label[0] - 93)}; --ly: ${pc(p.label[1] - 268)}`;
 ---
 
 <section class="ad-global" data-section="11-global-support" aria-labelledby="ad-global-title">
   <div class="ad-global__stage">
-    <svg class="ad-global__ring" viewBox="0 0 980 980" aria-hidden="true">
-      <circle cx="490" cy="490" r="489.5" pathLength="1" />
-    </svg>
-
-    <header class="ad-global__head">
-      <p class="ad-eyebrow ad-global__eyebrow" data-reveal>Global company</p>
-      <h2 id="ad-global-title" class="ad-h2 ad-global__title" data-reveal>Worldwide support</h2>
-      <p class="ad-body-s ad-global__desc" data-reveal>
-        <span class="ad-global__hq">Headquarters</span> 1401 Scugog Line 6, Port Perry, Ontario, Canada
-      </p>
-    </header>
+    <h2 id="ad-global-title" class="ad-h2 ad-global__title" data-title>{view === 'regional' ? 'Regional support' : 'Worldwide support'}</h2>
 
     <div class="ad-global__map">
-      <!-- The dots, then the same dots lit gold: a soft glow round each pin (breathing) and a
-           spotlight that follows the pointer. Both are gradients masked by the dots SVG. -->
-      <div class="ad-global__dots" style={`--dots: url('${m('world-dots.svg')}')`} aria-hidden="true">
-        <img class="ad-global__dots-img" src={m('world-dots.svg')} alt="" width="1454" height="670" decoding="async" />
-        <div class="ad-global__lit ad-global__lit--pins"></div>
-        <div class="ad-global__lit ad-global__lit--cursor"></div>
-      </div>
+      <img class="ad-global__dots" data-dots src={m('world-dots.svg')} alt="" width="1454" height="670" loading="lazy" decoding="async" />
+      <canvas class="ad-global__ripple" data-ripple={near} data-reach={REACH} aria-hidden="true"></canvas>
 
-      <ul class="ad-global__regions">
-        {regions.map((r) => (
-          <li class:list={['ad-global__region', `ad-global__region--${r.key}`, `ad-global__region--${r.side}`]} style={`--x: ${r.x}; --y: ${r.y}; --lx: ${r.lx}; --ly: ${r.ly}`}>
-            <span class="ad-global__pin" aria-hidden="true">
-              <span class="ad-global__pulse"></span>
-              <span class="ad-global__pulse ad-global__pulse--late"></span>
-              <img class="ad-global__pin-img" src={m('pin.svg')} alt="" width="65" height="56" />
-            </span>
-            <a class="ad-global__label" href="#">
-              <span class="ad-eyebrow ad-global__code">{r.region}</span>
+      <ul class="ad-global__places">
+        {places.map((p, i) => (
+          <li class:list={['ad-global__place', { 'ad-global__place--left': p.left, 'ad-global__place--again': places.findIndex((q) => q.key === p.key) < i }]} style={pos(p)}>
+            <span class="ad-global__pin" aria-hidden="true"><img src={m('pin.svg')} alt="" width="65" height="56" /></span>
+            <a class="ad-global__label" href={p.href} {...(p.key === 'hq' ? { target: '_blank', rel: 'noopener', 'aria-label': `${p.code}: ${p.area}, directions in Google Maps` } : {})}>
+              <span class="ad-eyebrow ad-global__code">{p.code}</span>
               <span class="ad-global__dot" aria-hidden="true"></span>
-              <span class="ad-body-s ad-global__area">{r.area}</span>
+              <span class="ad-body-s ad-global__area">{p.key === 'hq' ? <Fragment>Port Perry, <span class="ad-global__extra">Ontario, </span>Canada</Fragment> : p.area}</span>
             </a>
           </li>
         ))}
       </ul>
     </div>
-
-    <div class="ad-global__fade" aria-hidden="true"></div>
   </div>
 </section>

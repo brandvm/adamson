@@ -105,6 +105,12 @@ for (const id of heroIds) {
   built.push(id);
 }
 
+// ---- Homepage sections that differ on other pages: their extra versions next to markup.html ----
+for (const f of inner.filter((n) => !['index.html', '2.html'].includes(n))) {
+  const el = parse(await readFile(join(dist, f), 'utf8')).querySelector('[data-section="11-global-support"]');
+  if (el) await writeFile(join(out, 'sections/11-global-support', `markup-${f.slice(0, -5).split('/').pop()}.html`), relMedia(el.outerHTML) + '\n');
+}
+
 // ---- Global files ----
 const tokens = await readFile(join(root, 'src/styles/tokens.css'), 'utf8');
 await writeFile(join(out, 'global/tokens.css'), tokens);
