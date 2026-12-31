@@ -5,7 +5,14 @@
 }
 .ad-header.is-hidden { transform: translateY(-100%); }
 
+/* Size of the open menu panel, and how far a menu's content is slid sideways. Registered so they animate:
+   the surface and the edge the content is cut to both read them, so they can never drift apart. */
+@property --mega-w { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --mega-h { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --dx { syntax: '<length>'; inherits: false; initial-value: 0px; }
+
 .ad-header__bar {
+  transition: --mega-w 0.4s var(--ad-ease-out), --mega-h 0.4s var(--ad-ease-out);
   position: relative; height: 6em;
   padding-inline: calc(3 * var(--ad-layout));
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
@@ -92,24 +99,26 @@
 .ad-header__surface, .ad-mega {
   position: absolute; top: calc(100% + 0.5em); left: 50%;
   border: 1px solid transparent; border-radius: var(--ad-radius-md);
-  opacity: 0; visibility: hidden; transform: translate(calc(-50% + var(--dx, 0em)), var(--dy, -0.5em));
+  opacity: 0; visibility: hidden; transform: translate(calc(-50% + var(--dx)), var(--dy, -0.5em));
 }
 .ad-header__surface {
+  width: var(--mega-w); height: var(--mega-h);
   background: #000; border-color: var(--ad-border-subtle); pointer-events: none;
-  transition: opacity var(--ad-dur-fast) ease, transform 0.3s var(--ad-ease-out), width 0.4s var(--ad-ease-out), height 0.4s var(--ad-ease-out), visibility 0s var(--ad-dur-fast);
+  transition: opacity var(--ad-dur-fast) ease, transform 0.3s var(--ad-ease-out), visibility 0s var(--ad-dur-fast);
 }
 .ad-mega {
   width: min(80.25em, 100% - 2em);
   pointer-events: none; max-height: calc(100vh - 7.5em); overflow-y: auto; overscroll-behavior: contain;
   padding: 3em 4.25em 4em; color: #fff; cursor: default;
-  transition: opacity var(--ad-dur-fast) ease, transform 0.4s var(--ad-ease-out), clip-path 0.4s var(--ad-ease-out), visibility 0s var(--ad-dur-fast);
+  clip-path: inset(0 calc((100% - var(--mega-w)) / 2 + var(--dx)) calc(100% - var(--mega-h)) calc((100% - var(--mega-w)) / 2 - var(--dx)));
+  transition: opacity var(--ad-dur-fast) ease, transform 0.3s var(--ad-ease-out), --dx 0.4s var(--ad-ease-out), visibility 0s var(--ad-dur-fast);
 }
-.ad-header__item.is-open > .ad-mega, .ad-header__surface.is-open { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.ad-header__item.is-open > .ad-mega, .ad-header__surface.is-open { --dx: 0px !important; --dy: 0em !important; opacity: 1; visibility: visible; }
 .ad-header__surface.is-open { transition-delay: 0s; }
-.ad-header__item.is-open > .ad-mega { pointer-events: auto; transition-duration: 0.3s, 0.4s, 0.4s, 0s; transition-delay: 0s; }
+.ad-header__item.is-open > .ad-mega { pointer-events: auto; transition-duration: 0.3s, 0.3s, 0.4s, 0s; transition-delay: 0s; }
 /* Switching: the old content is gone before the new one shows, so they never overlap */
-.ad-header.is-switching .ad-mega { transition-duration: 0.12s, 0.4s, 0.4s, 0s; transition-delay: 0s, 0s, 0s, 0.12s; }
-.ad-header.is-switching .ad-header__item.is-open > .ad-mega { transition-duration: 0.3s, 0.4s, 0.4s, 0s; transition-delay: 0.1s, 0s, 0s, 0s; }
+.ad-header.is-switching .ad-mega { transition-duration: 0.12s, 0s, 0.4s, 0s; transition-delay: 0s, 0s, 0s, 0.12s; }
+.ad-header.is-switching .ad-header__item.is-open > .ad-mega { transition-duration: 0.3s, 0s, 0.4s, 0s; transition-delay: 0.1s, 0s, 0s, 0s; }
 
 .ad-mega--products { width: min(81.5em, 100% - 2em); }
 .ad-mega--narrow { width: min(56.25em, 100% - 2em); }

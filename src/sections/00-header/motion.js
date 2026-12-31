@@ -22,40 +22,36 @@ export default function init(root, { ScrollTrigger, lenis }) {
     $$('[data-cat]', list).forEach((c) => c.classList.toggle('is-active', c === cat));
     list.classList.add('has-active');
   };
-  // The surface behind the panels takes the size of the open one
+  // One size (--mega-w, --mega-h on the bar) drives the surface and the edge every panel is cut to
   const surface = root.querySelector('.ad-header__surface');
   const panelOf = (item) => item.querySelector('.ad-mega');
-  const inset = (panel, w, h) => {
-    const x = Math.max(0, (panel.offsetWidth - w) / 2);
-    return `inset(0px ${x}px ${Math.max(0, panel.offsetHeight - h)}px ${x}px)`;
-  };
   const instantly = (el, fn) => { el.style.transition = 'none'; fn(); el.getBoundingClientRect(); el.style.transition = ''; };
   const place = (el, dx, dy) => { el.style.setProperty('--dx', dx); el.style.setProperty('--dy', dy); };
-  const fit = (panel) => { surface.style.width = `${panel.offsetWidth}px`; surface.style.height = `${panel.offsetHeight}px`; };
+  const fit = (panel) => { bar.style.setProperty('--mega-w', `${panel.offsetWidth}px`); bar.style.setProperty('--mega-h', `${panel.offsetHeight}px`); };
+  const inView = (el) => { const c = getComputedStyle(el); return c.visibility === 'visible' && c.opacity > 0.05; };
+  let last = null; // the menu shown before this one: it may still be fading out
 
   function show(item) {
     clearTimeout(timer);
     if (item === current) return;
-    const from = current && panelOf(current);
+    const before = current || (last && inView(surface) ? last : null);
+    const from = before && before !== item ? panelOf(before) : null;
     const to = item && panelOf(item);
     if (to) {
-      const visible = getComputedStyle(to).visibility === 'visible'; // still fading out: carry on from there
+      const visible = inView(to); // still fading out: carry on from there
       if (!visible) { const first = to.querySelector('[data-cat]'); if (first) setCategory(first); }
       if (from) {
-        // One menu to the next: the content slides the way you moved, cut to the surface as it resizes
-        const dir = items.indexOf(item) > items.indexOf(current) ? 1 : -1;
-        const w = surface.offsetWidth;
-        const h = surface.offsetHeight;
-        if (!visible) instantly(to, () => { place(to, `${dir * 2}em`, '0em'); to.style.clipPath = inset(to, w, h); });
+        // One menu to the next: the content slides the way you moved
+        const dir = items.indexOf(item) > items.indexOf(before) ? 1 : -1;
+        if (!visible) instantly(to, () => place(to, `${dir * 2}em`, '0em'));
         place(from, `${dir * -2}em`, '0em');
-        from.style.clipPath = inset(from, to.offsetWidth, to.offsetHeight);
         fit(to);
-      } else {
-        if (!visible) instantly(to, () => place(to, '0em', '-0.5em'));
-        instantly(surface, () => fit(to));
-      }
-      to.style.clipPath = 'inset(0px 0px 0px 0px)';
-    } else if (from) place(from, '0em', '-0.5em');
+      } else if (!visible) {
+        instantly(to, () => place(to, '0em', '-0.5em'));
+        instantly(bar, () => fit(to));
+      } else fit(to);
+      last = item;
+    } else if (current) place(panelOf(current), '0em', '-0.5em');
     root.classList.toggle('is-switching', !!(from && to));
     current = item;
     items.forEach((i) => {
@@ -65,14 +61,17 @@ export default function init(root, { ScrollTrigger, lenis }) {
     surface.classList.toggle('is-open', !!item);
     root.classList.toggle('is-open', !!item);
   }
-  addEventListener('resize', () => { if (current) instantly(surface, () => fit(panelOf(current))); });
+  addEventListener('resize', () => { if (current) instantly(bar, () => fit(panelOf(current))); });
 
   const searchItem = root.querySelector('[data-menu="search"]');
   items.forEach((item) => {
     const link = item.querySelector('.ad-header__link');
     const toggle = item.querySelector('[data-toggle]');
     let touch = false;
-    toggle.addEventListener('click', () => {
+    let hovered = -1000;
+    toggle.addEventListener('click', (e) => {
+      // Hovering just opened it and the click lands a moment later: don't close it again
+      if (e.detail && current === item && performance.now() - hovered < 400) return;
       show(current === item ? null : item);
       if (current === searchItem) searchItem.querySelector('input').focus({ preventScroll: true });
     });
@@ -81,7 +80,7 @@ export default function init(root, { ScrollTrigger, lenis }) {
     if (item === searchItem) { item.addEventListener('pointerenter', () => clearTimeout(timer)); return; }
 
     // Short waits: opening ignores a pointer passing through, closing forgives a slip off the panel
-    item.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') later(() => show(item), current === searchItem ? 300 : 100); });
+    item.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') later(() => { show(item); hovered = performance.now(); }, current === searchItem ? 300 : 100); });
     item.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; if (current === searchItem) clearTimeout(timer); else later(() => show(null), 250); });
     // Touch: the first tap opens, the second follows the link
     link.addEventListener('pointerdown', (e) => { touch = e.pointerType !== 'mouse'; });
@@ -152,12 +151,8 @@ export default function init(root, { ScrollTrigger, lenis }) {
     input.addEventListener('input', () => {
       const panel = form.closest('.ad-mega');
       if (!panel) { render(); return; }
-      const h = surface.offsetHeight;
       render();
-      // The panel grows or shrinks to the new list, uncovering it on the way
-      instantly(panel, () => { panel.style.clipPath = inset(panel, surface.offsetWidth, h); });
-      panel.style.clipPath = 'inset(0px 0px 0px 0px)';
-      fit(panel);
+      fit(panel); // grows or shrinks to the new list, uncovering it on the way
     });
     form.addEventListener('submit', (e) => { e.preventDefault(); if (input.value.trim() && none.hidden) links()[0]?.click(); });
     form.addEventListener('keydown', (e) => {
