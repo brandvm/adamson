@@ -18,6 +18,7 @@ The menu is a tool, so movement only answers "what opened?" and "where am I?". N
 | White bar stays white | A drop-down opens over a light page, not yet scrolled | Only the drop-down is black; once scrolled the bar turns black with it | The bar does not flash from white to black on hover |
 | Hide / show | Scroll down past 200px / any scroll up | Slides out / in, 0.6s `cubic-bezier(0.2, 0.7, 0.2, 1)` | Gives the page the room, back on demand |
 | Panel opens | Hover for 0.1s, tap, or the chevron button | Fades in 0.2s while dropping 8px, 0.3s; chevron turns; bar goes black | Ties the panel to the bar it came from |
+| Page dims | A drop-down or search is open | A 60% black layer fades over the page, 0.4s, and out when it closes; the bar and panel stay clear; it holds still while moving between entries | Puts the attention on the menu and separates it from dark pages |
 | Moving to another entry | Hover the next one | The panel resizes to the new content, 0.4s; old content fades out and new content fades in with a 32px slide, following the direction you moved along the bar | It is one menu, not five, and you see which way you went |
 | Search | Click the icon; type | Same panel, resized to the field and its links; it grows and shrinks with the results, 0.4s | Search is part of the menu, not a separate place |
 | Product category | Loudspeakers is open from the start; hover or focus another row | Other rows dim, its series and featured product fade in, 0.2s | Shows which list you are looking at |
