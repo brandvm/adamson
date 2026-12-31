@@ -1,0 +1,10 @@
+---
+// The big word, as frosted glass: the picture behind is blurred inside the letters, then brightened by three layers.
+// Four siblings, not one element: each has to blend with the picture itself, so the wrapper must stay free of
+// anything that isolates it (opacity, transform, filter, z-index).
+import type { Word } from '../../heroes';
+interface Props { word: Word }
+const { word: w } = Astro.props;
+const src = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}media/page-hero/word-${w.file}.svg`;
+---
+<span class="ad-page-hero__word" style={`--ratio:${w.ratio.toFixed(4)}; --left:${w.left}; --width:${w.width}; --bottom:${w.bottom}; --blur:${w.blur ?? 1.435}`}>{[1, 2, 3, 4].map(() => <i style={`mask-image:url(${src})`} />)}</span>

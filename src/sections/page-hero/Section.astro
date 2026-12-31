@@ -2,6 +2,7 @@
 // Hero of the inner pages. One section, three layouts (photo, product, stage); the content is in src/heroes.ts.
 // Layers, back to front: backdrop · big word · product cut-out · shade · text.
 import './section.css';
+import Word from './Word.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import Icon from '../../components/Icon.astro';
 import AdamsonLogo from '../../components/AdamsonLogo.astro';
@@ -34,7 +35,7 @@ const index = [['Our Story', '#our-story'], ['History & Patents', '#history'], [
   <div class="ad-page-hero__panel ad-surface-dark">
     <div class="ad-page-hero__media" aria-hidden="true">
       {page === 'arrayintelligence' ? (
-        <><span class="ad-page-hero__word" data-word={h.word!.text} style={`--size:${h.word!.size}; --bottom:${h.word!.bottom}`}></span>
+        <><Word word={h.word!} />
         <img class="ad-page-hero__screen" src={m('arrayintelligence.webp')} alt="" width="1819" height="893" fetchpriority="high" /></>
       ) : (
         <>
@@ -42,7 +43,8 @@ const index = [['Our Story', '#our-story'], ['History & Patents', '#history'], [
             {!whole && page !== 'products' && <source media="(max-width: 600px)" srcset={m(`${page}-phone.webp`)} />}
             <img class="ad-page-hero__back" src={m(`${page}.webp`)} alt="" width={size[0]} height={size[1]} fetchpriority={lit ? undefined : 'high'} />
           </picture>
-          {h.word && <span class="ad-page-hero__word" data-word={h.word.text} style={`--size:${h.word.size}; --bottom:${h.word.bottom}`}></span>}
+          {h.word && <Word word={h.word} />}
+          {h.layout === 'stage' && page !== 'arrayintelligence' && <span class="ad-page-hero__fade"></span>}
           {page === 'fletchermachine' && (
             <svg class="ad-page-hero__orbits" viewBox="0 0 1640 964" preserveAspectRatio="xMidYMid slice" fill="none">
               {rings.map(([rx, ry], i) => <ellipse cx="840" cy="605" rx={rx} ry={ry} stroke="#ab9981" stroke-opacity={[0.38, 0.26, 0.16][i]} stroke-dasharray={i === 1 ? '4 6' : undefined} />)}

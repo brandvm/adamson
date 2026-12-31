@@ -15,6 +15,7 @@ The menu is a tool, so movement only answers "what opened?" and "where am I?". N
 | What | Trigger | Animation | Why |
 |---|---|---|---|
 | Glass background | Page scrolled more than 40px | Fades in, 0.6s; white glass and dark text over light sections | Keeps the links readable |
+| White bar stays white | A drop-down opens over a light page, not yet scrolled | Only the drop-down is black; once scrolled the bar turns black with it | The bar does not flash from white to black on hover |
 | Hide / show | Scroll down past 200px / any scroll up | Slides out / in, 0.6s `cubic-bezier(0.2, 0.7, 0.2, 1)` | Gives the page the room, back on demand |
 | Panel opens | Hover for 0.1s, tap, or the chevron button | Fades in 0.2s while dropping 8px, 0.3s; chevron turns; bar goes black | Ties the panel to the bar it came from |
 | Moving to another entry | Hover the next one | The panel resizes to the new content, 0.4s; old content fades out and new content fades in with a 32px slide, following the direction you moved along the bar | It is one menu, not five, and you see which way you went |
@@ -50,4 +51,4 @@ Same behaviour, no transitions: panels and screens appear at once.
 ## Elementor notes
 Search: keep the look, but feed it from WordPress (a REST search on `/wp-json/wp/v2/search`), so new products and pages are found without editing the header. Whether it should also search inside downloads needs a decision.
 
-Build as the theme header (Elementor Theme Builder → Header) with "sticky" off, best as one HTML widget with `markup.html`: the drop-downs depend on this exact structure. The classes `is-scrolled`, `is-hidden`, `is-light` and `is-open` are toggled by `motion.js`.
+Build as the theme header (Elementor Theme Builder → Header) with "sticky" off, best as one HTML widget with `markup.html`: the drop-downs depend on this exact structure. The classes `is-scrolled`, `is-hidden`, `is-light`, `is-open` and `is-phone-open` are toggled by `motion.js`.

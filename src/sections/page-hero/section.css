@@ -17,7 +17,7 @@
 .ad-page-hero--photo .ad-page-hero__panel { border-radius: 1.5em; }
 
 /* ---- Picture layers ---- */
-.ad-page-hero__media { position: absolute; inset: 0; z-index: -1; }
+.ad-page-hero__media { position: absolute; inset: 0; z-index: -1; background: #050505; } /* the backgrounds sit here, not on the panel: the big word blends with them */
 .ad-page-hero__back, .ad-page-hero__front, .ad-page-hero__orbits { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ad-page-hero__media::after { content: ''; position: absolute; inset: 0; background: var(--shade, none); }
 .ad-page-hero--photo:has(.ad-crumbs) .ad-page-hero__media::before { content: ''; position: absolute; inset: 0 0 auto; z-index: 1; height: 9em; background: linear-gradient(to bottom, #080808b3, #08080800); } /* not in Figma: keeps the breadcrumb readable over bright photos */
@@ -32,21 +32,24 @@
 .ad-page-hero--loudspeaker-product { --shade: linear-gradient(80deg, #000000a6, #0003 45%, #0000 75%); }
 .ad-page-hero--software { --shade: linear-gradient(to left, #000, #0000 27%), linear-gradient(to top, #000000e6, #0000 50%), linear-gradient(to right, #000000d9, #0003 55%, #0000); }
 .ad-page-hero--electronics { --shade: none; } /* already in the picture, behind the amplifiers */
-.ad-page-hero--stage { --shade: linear-gradient(to top, #000000e6, #0000 39%), linear-gradient(to bottom, #0007, #0000 40%); }
+.ad-page-hero--stage { --shade: linear-gradient(to top, #000000e6, #0000 39%), linear-gradient(#000000a6, #0000004d 57%, #0000); }
+.ad-page-hero--arrayintelligence { --shade: linear-gradient(to top, #000000e6, #0000 47%), linear-gradient(25deg, #000000a6 8.5%, #0000004d 42%, #0000 69.5%); }
 
-/* Products: gold and grey light behind the loudspeaker */
-.ad-page-hero--products .ad-page-hero__panel, .ad-page-hero--arrayintelligence .ad-page-hero__panel { background: radial-gradient(45% 95% at 3% 8%, #8b6f4c52, #0000), radial-gradient(52% 110% at 93% 4%, #5b5a5f61, #0000), #000; }
-.ad-page-hero--products .ad-page-hero__back { filter: brightness(0.62) saturate(0.6); }
-.ad-page-hero--arrayintelligence .ad-page-hero__panel { background: radial-gradient(48% 56% at 50% 20%, #8b6f4c5c, #0000), #000; }
+/* Light behind the picture, as in Figma: gold and grey on Products, gold on Software and ArrayIntelligence */
+.ad-page-hero--products .ad-page-hero__media { background: url(/adamson/media/page-hero/products-light.svg) center / 100% 100%; }
+.ad-page-hero--arrayintelligence .ad-page-hero__media { background: radial-gradient(77.6% 82.2% at 50% 90.5%, #8b6f4c6b, #0000), #000; }
+.ad-page-hero--software .ad-page-hero__media { background: linear-gradient(#00000085, #0000 40%), radial-gradient(93.4% 69% at 53.6% 6.8%, #8b6f4c6b, #0000), #000; }
+.ad-page-hero--software .ad-page-hero__back { mix-blend-mode: lighten; } /* the picture is laptops on black: let the light through */
+.ad-page-hero--products .ad-page-hero__back { filter: brightness(0.62); }
 
-/* Big word behind the product */
-.ad-page-hero__word {
-  position: absolute; left: 0; right: 0; bottom: calc(var(--bottom) * 1cqw); text-align: center; white-space: nowrap;
-  font: 400 calc(var(--size) * 1cqw)/0.86 var(--ad-font); color: #d7d7d724;
-}
-.ad-page-hero__word::before { content: attr(data-word); }
-:is(.ad-page-hero--products, .ad-page-hero--software, .ad-page-hero--careers) .ad-page-hero__word { color: #d7d7d740; } /* under the shade */
-.ad-page-hero--arrayintelligence .ad-page-hero__word { color: #d7d7d733; }
+/* Big word: frosted glass in the shape of the letters. See Word.astro for why it is four layers. */
+.ad-page-hero__word { position: absolute; left: calc(var(--left) * 1%); bottom: calc(var(--bottom) * 1cqw); width: calc(var(--width) * 1%); aspect-ratio: var(--ratio); }
+.ad-page-hero__word i { position: absolute; inset: 0; mask-position: center; mask-size: 100% 100%; mask-repeat: no-repeat; }
+.ad-page-hero__word i:nth-child(1) { -webkit-backdrop-filter: blur(calc(var(--blur) * 1cqw)); backdrop-filter: blur(calc(var(--blur) * 1cqw)); }
+.ad-page-hero__word i:nth-child(2) { background: #fff; mix-blend-mode: soft-light; }
+.ad-page-hero__word i:nth-child(3) { background: #d7d7d733; }
+.ad-page-hero__word i:nth-child(4) { background: #fff; mix-blend-mode: soft-light; opacity: 0.4; }
+.ad-page-hero__fade { position: absolute; inset: 53% 0 0; background: linear-gradient(to top, #000000e6, #0000); } /* on the word, under the product */
 
 /* ArrayIntelligence: the app window rising from the bottom edge */
 .ad-page-hero__screen { position: absolute; left: 50%; bottom: 0; width: 69.3%; max-width: none; height: auto; translate: -50%; border-radius: 0.625em 0.625em 0 0; }
@@ -67,6 +70,7 @@
 
 .ad-page-hero__content { display: flex; flex-direction: column; align-items: flex-start; width: min(32.5em, 100%); }
 .is-middle .ad-page-hero__inner { justify-content: center; }
+@media (min-width: 992px) { .ad-page-hero--product.is-middle .ad-page-hero__inner { padding-bottom: 8em; } } /* above the big word */
 .ad-page-hero__content > * { margin: 0; }
 .ad-page-hero__content .ad-eyebrow { font-size: 0.625em; line-height: 1.6; margin-bottom: 2.4em; }
 .ad-page-hero__title { font: 400 4em/0.9375 var(--ad-font); letter-spacing: -0.03em; }
@@ -110,8 +114,8 @@
 /* 2. Parallax: motion.js raises --shift while the hero scrolls away. The big word is further back, so it lags more. */
 .ad-page-hero__media { --shift: 0px; }
 .ad-page-hero__media :is(img, .ad-page-hero__orbits, .adamson-logo) { transform: translateY(var(--shift)); will-change: transform; }
-.ad-page-hero--stage .ad-page-hero__word { transform: translateY(calc(var(--shift) * 1.4)); }
-.ad-page-hero:not(.ad-page-hero--stage) .ad-page-hero__word { transform: translateY(var(--shift)); }
+.ad-page-hero--stage .ad-page-hero__word i { transform: translateY(calc(var(--shift) * 1.4)); }
+.ad-page-hero:not(.ad-page-hero--stage) .ad-page-hero__word i { transform: translateY(var(--shift)); }
 
 /* 3. FletcherMachine: the sounds travel once around the machine, then stay where Figma has them. */
 @property --angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
@@ -142,15 +146,16 @@
   .ad-page-hero--photo:is(.ad-page-hero--careers, .ad-page-hero--projects, .ad-page-hero--manufacturing) { --shade: linear-gradient(to top, #080808 8%, #08080899 42%, #08080800 78%); }
 
   /* Products: the whole product above the text, so nothing runs through the words */
-  .has-whole .ad-page-hero__panel { background: radial-gradient(90% 20em at 50% 9em, #8b6f4c70, #0000), #050505; }
+  .has-whole .ad-page-hero__media { background: radial-gradient(90% 20em at 50% 9em, #8b6f4c70, #0000), #050505; }
   .has-whole .ad-page-hero__media { --shade: none; }
   .has-whole .ad-page-hero__back { display: none; }
   .has-whole .ad-page-hero__front { inset: 4em 0 auto; width: min(100%, 34em); height: 15em; margin-inline: auto; object-fit: contain; }
   .has-whole .ad-page-hero__inner { padding-top: 21em; }
-  .ad-page-hero--product:not(.has-whole) { --shade: linear-gradient(to top, #000 10%, #000000b3 45%, #0000 80%); }
+  .ad-page-hero--product:not(.has-whole) { --shade: linear-gradient(to top, #000 10%, #000000b3 45%, #0000 80%), linear-gradient(to right, #000000d9, #0003 55%, #0000); }
 
   /* Big word: between the picture and the text, or behind the product */
-  .ad-page-hero__word { top: 190px; bottom: auto; font-size: min(var(--size) * 0.94cqw, 8em); }
+  .ad-page-hero__word { top: 190px; bottom: auto; left: 50%; width: min(87%, 36em); margin-left: calc(min(87cqw, 36em) / -2); }
+  .ad-page-hero__fade { inset: 0; background: linear-gradient(#000000a6, #0000004d 57%, #0000); }
   .ad-page-hero:is(.ad-page-hero--fletchermachine, .ad-page-hero--arrayintelligence) .ad-page-hero__word { top: 56px; }
   .ad-page-hero:is(.ad-page-hero--products, .ad-page-hero--careers) .ad-page-hero__word { top: 56%; }
   .ad-page-hero--careers .ad-page-hero__word { top: 60%; }
