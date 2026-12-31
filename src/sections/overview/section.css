@@ -1,0 +1,52 @@
+/* Overview (Figma 1907:108463 and five more): white, 120px above and below. Left: small heading at the top, a
+   260 × 180 photo at the bottom. Right (803 of 1544px): statement, a line 64px below it, then the facts. */
+.ad-overview {
+  --side: max(var(--ad-margin), (100% - var(--ad-container)) / 2);
+  position: relative; display: flex; justify-content: space-between; gap: 2.5em; padding: 7.5em var(--side);
+  background: var(--ad-bg-page); color: var(--ad-text-primary);
+}
+.ad-overview__left { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 2em; }
+.ad-overview__eyebrow { margin: 0; font-size: 0.625em; line-height: 1.6; }
+
+/* ---- Photo and caption: one link to the next section ---- */
+.ad-overview__next { display: block; border-radius: var(--ad-radius-lg); color: inherit; text-decoration: none; }
+.ad-overview__next:focus-visible { outline: 2px solid var(--ad-gold); outline-offset: 4px; }
+.ad-overview__photo { display: block; width: 16.25em; height: 11.25em; overflow: hidden; border-radius: 0.75em; }
+.ad-overview__photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.8s var(--ad-ease-out); }
+.ad-overview__caption { display: flex; align-items: center; gap: 0.5714em; margin-top: 0.8571em; }
+.ad-overview__caption svg { flex: none; width: 0.5714em; height: 0.5714em; transition: rotate 0.4s var(--ad-ease-out); }
+
+/* ---- Statement and facts ---- */
+.ad-overview__right { width: 52.0078%; }
+.ad-overview__statement { margin: 0; text-wrap: pretty; }
+.ad-overview__facts { display: flex; gap: 2.5em; margin: 4em 0 0; padding: 2.5em 0 0; border-top: 1px solid var(--ad-border-subtle); list-style: none; }
+.ad-overview__facts li { flex: 1 1 0; min-width: 0; }
+.ad-overview__facts p { margin: 0; }
+.ad-overview__number { display: flex; align-items: flex-start; gap: 0.0833em; font: 400 min(6em, 6.7vw)/0.9375 var(--ad-font); letter-spacing: -0.03em; white-space: nowrap; } /* 96/90, smaller under 1230px */
+.ad-overview__unit { font-size: 0.4167em; line-height: 1.15; letter-spacing: -0.025em; color: var(--ad-text-accent); }
+.ad-overview__facts .ad-overview__label { margin-top: 0.5714em; color: var(--ad-text-secondary); } /* a step darker than Figma, to be readable at 14px */
+.ad-overview__action { margin-top: 4.5714em; }
+.ad-overview__end { position: absolute; bottom: 0; left: 0; outline: none; }
+
+/* ---- Hover: the photo pushes in a little, the plus turns 45° ---- */
+@media (hover: hover) {
+  .ad-overview__next:hover img { scale: 1.04; }
+  .ad-overview__next:hover svg { rotate: 45deg; }
+}
+
+/* ---- Phones and tablets: one column ---- */
+@media (max-width: 991px) {
+  .ad-overview { flex-direction: column; gap: 2em; padding-block: 3em; }
+  .ad-overview__left { gap: 1em; }
+  .ad-overview__right { width: 100%; }
+  .ad-overview__statement { font-size: 1.75em; line-height: 1.2143; }
+  .ad-overview__facts { margin-top: 2em; padding-top: 1.5em; }
+  .ad-overview__number { font-size: 3em; line-height: 1.0833; gap: 0.1667em; }
+  .ad-overview__unit { font-size: 0.5833em; line-height: 1.2143; }
+  .ad-overview__action { margin-top: 2.2857em; }
+}
+@media (max-width: 599px) { .ad-overview__facts { flex-direction: column; gap: 1.5em; } }
+
+/* ---- Reduced motion ---- */
+.ad-reduced .ad-overview__next :is(img, svg) { transition: none; scale: none !important; rotate: none !important; }
+@media (prefers-reduced-motion: reduce) { .ad-overview__next :is(img, svg) { transition: none; scale: none !important; rotate: none !important; } }
