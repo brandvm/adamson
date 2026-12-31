@@ -17,8 +17,10 @@ import Quotes from '../sections/quotes/Section.astro';
 import AudioFirst from '../sections/audio-first/Section.astro';
 import Numbers from '../sections/numbers/Section.astro';
 import TechnologyList from '../sections/technology-list/Section.astro';
+import ApplicationCards from '../sections/application-cards/Section.astro';
 import DesignedSpace from '../sections/designed-space/Section.astro';
 import CaseStudies from '../sections/case-studies/Section.astro';
+import { applicationCards } from '../application-cards';
 import { designedSpaces } from '../designed-space';
 import { benefits } from '../benefits';
 import { quoteSliders } from '../quotes';
@@ -48,6 +50,7 @@ if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', '404'].includes(p
   {benefits[page.id] && !numbersLater && <Benefits page={page.id} />}
   {numbers[page.id] && !numbersLater && <Numbers page={page.id} />}
   {productSliders[page.id] && <ProductSlider page={page.id} />}
+  {applicationCards[page.id] && <ApplicationCards page={page.id} />}
   {numbersLater && <Benefits page={page.id} />}
   {numbersLater && <Numbers page={page.id} />}
   {['technology', 'installed-sound'].includes(page.id) && <SoftwareCards />}

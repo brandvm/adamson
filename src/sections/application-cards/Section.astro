@@ -1,0 +1,26 @@
+---
+// Applications cards: a heading and three photo cards with a big number, black. One section for three pages; the
+// texts are in src/application-cards.ts. The homepage has its own applications section (05-applications).
+import './section.css';
+import { applicationCards } from '../../application-cards';
+interface Props { page: string }
+const { intro, cards } = applicationCards[Astro.props.page];
+---
+
+<section class="ad-appcards" id="applications" data-section="application-cards" aria-labelledby="ad-appcards-title">
+  <header class="ad-appcards__head" data-head>
+    <h2 class="ad-h2 ad-appcards__title" id="ad-appcards-title">Applications</h2>
+    <p class="ad-body-m ad-appcards__intro">{intro}</p>
+  </header>
+
+  <ul class="ad-appcards__row" data-row>
+    {cards.map((c) => (
+      <li class="ad-appcards__card" data-card>
+        <img class="ad-appcards__photo" src={`${import.meta.env.BASE_URL}media/application-cards/${c.photo}.webp`} alt="" width="504" height="420" loading="lazy" decoding="async" />
+        <p class="ad-appcards__number">{c.number}</p>
+        <h3 class="ad-h4 ad-appcards__name">{c.name}</h3>
+        <p class="ad-appcards__text">{c.text}</p>
+      </li>
+    ))}
+  </ul>
+</section>
