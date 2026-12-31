@@ -1,0 +1,44 @@
+/* Software cards (Figma 1907:105492, 1907:107696): white, 120px above, 60px below, 64px header → cards,
+   two cards 16px apart with a 764 × 430 picture. */
+.ad-software { --side: max(var(--ad-margin), (100% - var(--ad-container)) / 2); padding: 7.5em var(--side) 3.75em; background: var(--ad-bg-page); color: var(--ad-text-primary); }
+.ad-software__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2.5em; margin-bottom: 4em; }
+.ad-software__eyebrow { margin: 0 0 2.4em; font-size: 0.625em; line-height: 1.6; }
+.ad-software__title { margin: 0; font-size: 4em; line-height: 0.9375; }
+.ad-software__intro { max-width: 40.75em; margin: 1.5em 0 0; line-height: 1.375; color: var(--ad-text-secondary); }
+
+/* ---- Cards ---- */
+.ad-software__row { display: flex; gap: 1em; margin: 0; padding: 0; list-style: none; }
+.ad-software__card { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.ad-software__picture { display: block; width: 100%; aspect-ratio: 764 / 430; overflow: hidden; border-radius: var(--ad-radius-lg); isolation: isolate; background: #000; }
+.ad-software__picture img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.8s var(--ad-ease-out); }
+.ad-software__tag { margin: 2.8em 0 0; font-size: 0.625em; line-height: 1.6; }
+.ad-software__name { margin: 0.4em 0 0; }
+.ad-software__text { margin: 0.8889em 0 0; color: var(--ad-text-secondary); }
+.ad-software__actions { display: flex; flex-wrap: wrap; gap: 0.75em; margin-top: auto; padding-top: 2em; }
+.ad-software__actions .ad-btn--primary { color: #fff; }
+
+@media (hover: hover) { .ad-software__card:has(.ad-software__picture:hover, .ad-btn--primary:hover) img { scale: 1.04; } } /* both open the same page */
+
+/* ---- Phones and tablets ---- */
+@media (max-width: 991px) {
+  .ad-software { padding-block: 3em; }
+  .ad-software__head { flex-direction: column; align-items: flex-start; gap: 1.5em; margin-bottom: 2em; }
+  .ad-software__title { font-size: 1.875em; line-height: 1.1; }
+  .ad-software__intro { margin-top: 1.1429em; font-size: 0.875em; line-height: 1.4286; }
+  .ad-software__tag { margin-top: 1.6em; }
+  .ad-software__name { margin-top: 0.5714em; font-size: 1.75em; line-height: 1.2143; }
+  .ad-software__text { margin-top: 1em; font-size: 1em; line-height: 1.5; }
+}
+/* Phones: a row to swipe, 300px cards, buttons one above the other */
+@media (max-width: 767px) {
+  .ad-software__row {
+    gap: 0.75em; margin-inline: calc(-1 * var(--ad-margin)); padding: 0 var(--ad-margin) 0.25em;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--ad-margin); scrollbar-width: none;
+  }
+  .ad-software__row::-webkit-scrollbar { display: none; }
+  .ad-software__card { flex: 0 0 min(18.75em, 82vw); scroll-snap-align: start; }
+  .ad-software__actions { flex-direction: column; align-items: flex-start; }
+}
+
+.ad-reduced .ad-software__picture img { transition: none; scale: none !important; }
+@media (prefers-reduced-motion: reduce) { .ad-software__picture img { transition: none; scale: none !important; } }

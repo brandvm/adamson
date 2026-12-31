@@ -1,0 +1,29 @@
+/* Benefits (Figma 1907:106629, 1907:107650): white, 120px above and below, 64px header → reasons,
+   three 472px columns 64px apart, each under a thin line. */
+.ad-benefits { --side: max(var(--ad-margin), (100% - var(--ad-container)) / 2); padding: 7.5em var(--side); background: var(--ad-bg-page); color: var(--ad-text-primary); }
+.ad-benefits__head { margin-bottom: 4em; }
+.ad-benefits__title { margin: 0; font-size: 4em; line-height: 0.9375; }
+.ad-benefits__text { margin: 0; line-height: 1.375; color: var(--ad-text-secondary); }
+.ad-benefits__head .ad-benefits__text { max-width: 34.75em; margin-top: 1.5em; }
+
+.ad-benefits__row { display: flex; gap: 4em; margin: 0; padding: 0; list-style: none; }
+.ad-benefits__item { flex: 1 1 0; min-width: 0; padding-top: 1.5em; border-top: 1px solid var(--ad-border); }
+.ad-benefits__number { display: block; font-size: 0.625em; line-height: 1.6; }
+.ad-benefits__name { margin: 0.5em 0; }
+
+/* ---- Phones and tablets: a row to swipe, 300px columns ---- */
+@media (max-width: 991px) {
+  .ad-benefits { padding-block: 3em; }
+  .ad-benefits__head { margin-bottom: 2em; }
+  .ad-benefits__title { font-size: 1.875em; line-height: 1.1; }
+  .ad-benefits__head .ad-benefits__text { margin-top: 1em; }
+  .ad-benefits__row {
+    gap: 0.75em; margin-inline: calc(-1 * var(--ad-margin)); padding-inline: var(--ad-margin);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--ad-margin); scrollbar-width: none;
+  }
+  .ad-benefits__row::-webkit-scrollbar { display: none; }
+  .ad-benefits__item { flex: 0 0 min(18.75em, 82vw); padding-top: 1em; scroll-snap-align: start; }
+  .ad-benefits__name { margin: 0.6667em 0; font-size: 1.5em; line-height: 1.25; }
+}
+/* Tablets: all three fit side by side */
+@media (min-width: 768px) and (max-width: 991px) { .ad-benefits__row { gap: 2em; } .ad-benefits__item { flex: 1 1 0; } }
