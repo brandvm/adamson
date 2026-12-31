@@ -1,5 +1,5 @@
 ---
-import EmptyPage from '../components/EmptyPage.astro';
+import HeroPage from '../components/HeroPage.astro';
 import { pages } from '../site';
 ---
 
@@ -7,4 +7,4 @@ import { pages } from '../site';
 <script is:inline data-review-only>
   if (/.\/+$/.test(location.pathname)) location.replace(location.pathname.replace(/\/+$/, '') + location.search + location.hash);
 </script>
-<EmptyPage page={pages.find((p) => p.id === '404')!} />
+<HeroPage page={pages.find((p) => p.id === '404')!} />

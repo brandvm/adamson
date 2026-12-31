@@ -1,0 +1,92 @@
+---
+// Hero of the inner pages. One section, three layouts (photo, product, stage); the content is in src/heroes.ts.
+// Layers, back to front: backdrop · big word · product cut-out · shade · text.
+import './section.css';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Icon from '../../components/Icon.astro';
+import AdamsonLogo from '../../components/AdamsonLogo.astro';
+import { heroes } from '../../heroes';
+import { url } from '../../site';
+interface Props { page: string }
+const { page } = Astro.props;
+const h = heroes[page];
+const m = (f: string) => `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}media/page-hero/${f}`;
+
+// Products whose lit cut-out sits on an unlit picture of the same product
+const lit = ['series', 'loudspeaker-product', 'electronics-product', 'fletchermachine'].includes(page);
+// Products shown whole on phones, above the text, instead of a crop of the desktop picture
+const whole = lit || ['loudspeakers', 'electronics'].includes(page);
+const size = h.layout === 'stage' ? [2624, 1543] : [2624, page === 'company' ? 1286 : page === 'manufacturing' ? 1362 : h.layout === 'product' ? 1216 : 1255];
+
+// FletcherMachine places sounds in the room around the audience: four sounds on two rings. [ring, start in degrees, colour]
+const sounds = [[0, 153, '#d6ba8c'], [1, 304, '#fff'], [2, 129, '#96bfcc'], [0, 19, '#cc9682']] as const;
+const rings = [[768, 233], [673, 178], [573, 123]];
+const index = [['Our Story', '#our-story'], ['History & Patents', '#history'], ['Manufacturing & Innovation', url('manufacturing')], ['Careers', url('careers')], ['Contact', url('contact')]];
+---
+
+<section
+  class:list={['ad-page-hero', `ad-page-hero--${h.layout}`, `ad-page-hero--${page}`, { 'is-light': h.light, 'is-middle': h.middle, 'has-whole': whole, 'has-word': h.word, 'is-lit': lit }]}
+  data-section="page-hero" aria-labelledby="ad-page-hero-title"
+>
+  <!-- Under the navbar: white here turns the navbar's text dark -->
+  <div class="ad-page-hero__top" data-theme={h.light ? 'light' : undefined}></div>
+
+  <div class="ad-page-hero__panel ad-surface-dark">
+    <div class="ad-page-hero__media" aria-hidden="true">
+      {page === 'arrayintelligence' ? (
+        <><span class="ad-page-hero__word" data-word={h.word!.text} style={`--size:${h.word!.size}; --bottom:${h.word!.bottom}`}></span>
+        <img class="ad-page-hero__screen" src={m('arrayintelligence.webp')} alt="" width="1819" height="893" fetchpriority="high" /></>
+      ) : (
+        <>
+          <picture>
+            {!whole && page !== 'products' && <source media="(max-width: 600px)" srcset={m(`${page}-phone.webp`)} />}
+            <img class="ad-page-hero__back" src={m(`${page}.webp`)} alt="" width={size[0]} height={size[1]} fetchpriority={lit ? undefined : 'high'} />
+          </picture>
+          {h.word && <span class="ad-page-hero__word" data-word={h.word.text} style={`--size:${h.word.size}; --bottom:${h.word.bottom}`}></span>}
+          {page === 'fletchermachine' && (
+            <svg class="ad-page-hero__orbits" viewBox="0 0 1640 964" preserveAspectRatio="xMidYMid slice" fill="none">
+              {rings.map(([rx, ry], i) => <ellipse cx="840" cy="605" rx={rx} ry={ry} stroke="#ab9981" stroke-opacity={[0.38, 0.26, 0.16][i]} stroke-dasharray={i === 1 ? '4 6' : undefined} />)}
+              {sounds.map(([r, from, fill]) => (
+                <g class="ad-page-hero__sound" style={`--rx:${rings[r][0]}px; --ry:${rings[r][1]}px; --from:${from}deg`}>
+                  <circle r="16" fill={fill} fill-opacity="0.22" /><circle r="6.5" fill={fill} />
+                </g>
+              ))}
+            </svg>
+          )}
+          {whole && (
+            <picture>
+              <source media="(max-width: 991px)" srcset={m(`${page}-front-phone.webp`)} />
+              {lit
+                ? <img class="ad-page-hero__front" src={m(`${page}-front.webp`)} alt="" width={size[0]} height={size[1]} fetchpriority="high" />
+                : <img class="ad-page-hero__front" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width={size[0]} height={size[1]} />}
+            </picture>
+          )}
+          {page === 'company' && <AdamsonLogo animate={false} color="#ac885d" width="100%" label="" />}
+        </>
+      )}
+    </div>
+
+    <div class="ad-page-hero__inner">
+      {h.crumbs && <Breadcrumb items={h.crumbs} />}
+      <div class="ad-page-hero__content">
+        {h.eyebrow && <p class="ad-eyebrow">{h.eyebrow}</p>}
+        <h1 id="ad-page-hero-title" class:list={[h.small ? 'ad-h5' : 'ad-page-hero__title', { 'ad-page-hero__logo': h.logo }]}>
+          {h.logo ? <><img src={m(h.logo.file)} alt={h.logo.after ? h.title.slice(0, -h.logo.after.length) : h.title} width={h.logo.width} height={h.logo.height} style={`--w:${h.logo.width}`} />{h.logo.after}</> : h.title}
+        </h1>
+        {h.text && <p class="ad-page-hero__text ad-body-l">{h.text}</p>}
+        {h.actions && (
+          <div class="ad-page-hero__actions">
+            {h.actions.map((a) => <a class={`ad-btn ad-btn--${a.style}`} href={a.href}>{a.label}{a.icon && <Icon name={a.icon} />}</a>)}
+          </div>
+        )}
+      </div>
+      {h.specs && <dl class="ad-page-hero__specs">{h.specs.map(([value, label]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
+    </div>
+  </div>
+
+  {page === 'company' && (
+    <nav class="ad-page-hero__index ad-container" aria-label="Company">
+      <ol>{index.map(([label, href], i) => <li><a href={href}><span aria-hidden="true">0{i + 1}</span>{label}</a></li>)}</ol>
+    </nav>
+  )}
+</section>

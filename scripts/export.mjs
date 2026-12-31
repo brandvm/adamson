@@ -4,7 +4,8 @@
 //   Home-1.html, Home-2.html  the homepage with each preloader, self-contained apart from media/ (open offline)
 //   global/tokens.css         global CSS: tokens, type, buttons
 //   global/motion-runtime.js  starts Lenis + ScrollTrigger and runs the section inits
-//   sections/<id>/            markup.html, section.css, motion.js, NOTES.md  (built sections only)
+//   sections/<id>/            markup.html, section.css, motion.js, NOTES.md  (built sections only);
+//                             the inner page heroes have one markup-<page>.html per page
 //   media/                    images and video used by the sections
 //   MOTION.md                 every section's NOTES.md in page order
 //   README.md                 how to put it into Elementor
@@ -44,6 +45,18 @@ const ids = [...homeHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
 const built = ids.filter((id) => existsSync(join(root, 'src/sections', id, 'Section.astro')));
 
 const motionWrapped = {};
+async function exportMotion(id, src, dest) {
+  if (existsSync(join(src, 'motion.js'))) {
+    const code = await readFile(join(src, 'motion.js'), 'utf8');
+    if (/^\s*import\s/m.test(code)) throw new Error(`${id}/motion.js has an import: section motion must be self-contained.`);
+    const body = code.replace(/export\s+default\s+function\s+init/, 'function init');
+    const wrapped =
+      `/* Adamson · ${id} motion. Load after GSAP/ScrollTrigger/Lenis, before global/motion-runtime.js */\n` +
+      `(function () {\n${body.trim()}\n\nwindow.AdamsonMotion = window.AdamsonMotion || {};\nwindow.AdamsonMotion['${id}'] = init;\n})();\n`;
+    motionWrapped[id] = wrapped;
+    await writeFile(join(dest, 'motion.js'), wrapped);
+  }
+}
 const notes = [];
 const hero2 = parse(await readFile(join(dist, '2.html'), 'utf8')).querySelector('[data-section="01-hero"]');
 for (const id of built) {
@@ -59,22 +72,37 @@ for (const id of built) {
 
   await writeFile(join(dest, 'section.css'), relMedia(await readFile(join(src, 'section.css'), 'utf8')));
 
-  if (existsSync(join(src, 'motion.js'))) {
-    const code = await readFile(join(src, 'motion.js'), 'utf8');
-    if (/^\s*import\s/m.test(code)) throw new Error(`${id}/motion.js has an import: section motion must be self-contained.`);
-    const body = code.replace(/export\s+default\s+function\s+init/, 'function init');
-    const wrapped =
-      `/* Adamson · ${id} motion. Load after GSAP/ScrollTrigger/Lenis, before global/motion-runtime.js */\n` +
-      `(function () {\n${body.trim()}\n\nwindow.AdamsonMotion = window.AdamsonMotion || {};\nwindow.AdamsonMotion['${id}'] = init;\n})();\n`;
-    motionWrapped[id] = wrapped;
-    await writeFile(join(dest, 'motion.js'), wrapped);
-  }
+  await exportMotion(id, src, dest);
 
   if (existsSync(join(src, 'NOTES.md'))) {
     const n = await readFile(join(src, 'NOTES.md'), 'utf8');
     await writeFile(join(dest, 'NOTES.md'), n);
     notes.push(n.trim());
   }
+}
+
+// ---- Heroes of the inner pages: one section shared by many pages, so one markup file per page ----
+const homeIds = [...built];
+const heroIds = ['page-hero', 'search-hero', 'contact-hero', 'not-found-hero'];
+const inner = (await readdir(dist, { recursive: true })).filter((f) => f.endsWith('.html') && !f.startsWith('s/') && !f.split('/').pop().startsWith('._')).sort();
+for (const id of heroIds) {
+  const src = join(root, 'src/sections', id);
+  const dest = join(out, 'sections', id);
+  await mkdir(dest, { recursive: true });
+  let pages = 0;
+  for (const f of inner) {
+    const el = parse(await readFile(join(dist, f), 'utf8')).querySelector(`[data-section="${id}"]`);
+    if (!el) continue;
+    pages++;
+    await writeFile(join(dest, `markup-${f.slice(0, -5).split('/').pop()}.html`), relMedia(el.outerHTML) + '\n');
+  }
+  if (!pages) throw new Error(`${id} is on no page`);
+  await writeFile(join(dest, 'section.css'), relMedia(await readFile(join(src, 'section.css'), 'utf8')));
+  await exportMotion(id, src, dest);
+  const n = await readFile(join(src, 'NOTES.md'), 'utf8');
+  await writeFile(join(dest, 'NOTES.md'), n);
+  notes.push(n.trim());
+  built.push(id);
 }
 
 // ---- Global files ----
@@ -106,7 +134,7 @@ for (const version of [1, 2]) {
 
   const scripts =
     CDN.map((u) => `<script src="${u}"></script>`).join('\n') +
-    Object.values(motionWrapped).map((c) => `\n<script>\n${c}</script>`).join('') +
+    homeIds.filter((id) => motionWrapped[id]).map((id) => motionWrapped[id]).map((c) => `\n<script>\n${c}</script>`).join('') +
     `\n<script>\n${runtime}</script>\n`;
   doc.querySelector('body').insertAdjacentHTML('beforeend', scripts);
 
@@ -118,7 +146,7 @@ for (const version of [1, 2]) {
 }
 
 // ---- MOTION.md + README.md ----
-await writeFile(join(out, 'MOTION.md'), `# Adamson homepage · motion spec\n\nExported ${stamp}. One part per section, in page order.\n\n---\n\n${notes.join('\n\n---\n\n')}\n`);
+await writeFile(join(out, 'MOTION.md'), `# Adamson · motion spec\n\nExported ${stamp}. One part per section: the homepage in page order, then the heroes of the other pages.\n\n---\n\n${notes.join('\n\n---\n\n')}\n`);
 const readme = (await readFile(join(root, 'src/handoff/README.md'), 'utf8'))
   .replaceAll('{{DATE}}', stamp)
   .replaceAll('{{CDN}}', CDN.map((u) => `<script src="${u}"></script>`).join('\n'))

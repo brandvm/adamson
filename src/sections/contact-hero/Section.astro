@@ -1,0 +1,41 @@
+---
+// Contact (Figma 1192:15079): the addresses and the form, side by side. No picture: people come here to write or call.
+import './section.css';
+const offices: [string, [string, string?][]][][] = [
+  [['Headquarters', [['1401 Scugog Line 6'], ['Port Perry, Ontario L9L 0C3'], ['Canada']]], ['Phone', [['+1 905-982-0520', 'tel:+19059820520'], ['Fax +1 905-982-0609']]]],
+  [['EMEA office', [['[TBC] street address'], ['[TBC] city, country'], ['Phone [TBC]']]], ['APAC office', [['[TBC] street address'], ['[TBC] city, country'], ['Phone [TBC]']]]],
+  [['Open hours', [['8–4 pm EST daily'], ['Facility tours by appointment only']]], ['Demo request', [['info@adamson.ai', 'mailto:info@adamson.ai']]]],
+];
+const regions = ['North America', 'Latin America', 'Europe', 'Middle East', 'Africa', 'Asia Pacific'];
+const subjects = ['Sales', 'Technical support', 'Demo request', 'Training', 'Press', 'Other'];
+---
+
+<section class="ad-contact" data-section="contact-hero" aria-labelledby="ad-contact-title">
+  <div class="ad-container">
+    <div class="ad-contact__info">
+      <p class="ad-eyebrow">Contact</p>
+      <h1 id="ad-contact-title">Connect with Adamson worldwide</h1>
+      {offices.map((row) => (
+        <div class="ad-contact__row">
+          {row.map(([label, lines]) => (
+            <div><h2 class="ad-eyebrow">{label}</h2>{lines.map(([text, href]) => <p>{href ? <a href={href}>{text}</a> : text}</p>)}</div>
+          ))}
+        </div>
+      ))}
+    </div>
+
+    <form class="ad-contact__form" id="form">
+      <h2 class="ad-h3">Send us a message</h2>
+      <p class="ad-contact__lead">We are here to collaborate, answer questions, and problem solve.</p>
+      <div class="ad-contact__fields">
+        <label><span>Name*</span><input name="name" autocomplete="name" placeholder="Your name" required /></label>
+        <label><span>Email*</span><input name="email" type="email" autocomplete="email" placeholder="you@company.com" required /></label>
+        <label><span>Region*</span><select name="region" required>{regions.map((r) => <option>{r}</option>)}</select></label>
+        <label><span>Subject*</span><select name="subject" required><option value="" disabled selected hidden>Subject</option>{subjects.map((r) => <option>{r}</option>)}</select></label>
+        <label class="is-wide"><span>Message*</span><textarea name="message" rows="3" placeholder="Your message" required></textarea></label>
+      </div>
+      <button class="ad-btn ad-btn--primary" type="submit">Send message</button>
+      <p class="ad-contact__sent" role="status" tabindex="-1"></p>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,168 @@
+/* Hero of the inner pages: a rounded panel under the navbar, 20px in from the sides.
+   Sizes are Figma's at 1680; the panel never gets taller than the window, so the text and buttons always show. */
+.ad-page-hero { --gutter: calc(1.25 * var(--ad-layout)); --height: 47.5em; padding-bottom: var(--gutter); }
+.ad-page-hero--product { padding-bottom: 0; }
+.ad-page-hero--photo { --height: 49em; }
+.ad-page-hero--stage { --height: 60.25em; }
+.ad-page-hero--manufacturing { --height: 53.1875em; }
+.ad-page-hero.is-light { background: #fff; }
+.ad-page-hero__top { height: 6em; }
+
+.ad-page-hero__panel {
+  position: relative; container-type: inline-size; overflow: hidden; isolation: isolate;
+  height: min(var(--height), 58vw, max(34em, 100svh - 6em - var(--gutter)));
+  margin-inline: var(--gutter); border-radius: var(--ad-radius-lg); background: #050505;
+}
+.ad-page-hero--stage .ad-page-hero__panel { height: min(var(--height), 62vw); } /* the product below the text needs the height */
+.ad-page-hero--photo .ad-page-hero__panel { border-radius: 1.5em; }
+
+/* ---- Picture layers ---- */
+.ad-page-hero__media { position: absolute; inset: 0; z-index: -1; }
+.ad-page-hero__back, .ad-page-hero__front, .ad-page-hero__orbits { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ad-page-hero__media::after { content: ''; position: absolute; inset: 0; background: var(--shade, none); }
+.ad-page-hero--photo:has(.ad-crumbs) .ad-page-hero__media::before { content: ''; position: absolute; inset: 0 0 auto; z-index: 1; height: 9em; background: linear-gradient(to bottom, #080808b3, #08080800); } /* not in Figma: keeps the breadcrumb readable over bright photos */
+.ad-page-hero--photo { --shade: linear-gradient(to top, #080808, #08080800 28.6%), linear-gradient(to right, #080808, #08080800); }
+:is(.ad-page-hero--performing-arts, .ad-page-hero--stadiums-arenas, .ad-page-hero--houses-of-worship) { --shade: linear-gradient(to top, #080808, #08080800 47%), linear-gradient(to right, #080808, #08080800); }
+.ad-page-hero--careers { --shade: linear-gradient(to top, #080808, #08080800 28.6%), linear-gradient(to right, #080808cc, #08080800); }
+.ad-page-hero--technology { --shade: linear-gradient(to right, #000000bf, #0000 50%); }
+.ad-page-hero--projects { --shade: linear-gradient(to top, #000 5%, #0000 90%), linear-gradient(200deg, #0000 20%, #000c 85%); }
+.ad-page-hero--manufacturing { --shade: linear-gradient(to top, #000c, #0000 48%); }
+.ad-page-hero--company { --shade: linear-gradient(to top, #000c, #0000 40%), linear-gradient(to right, #000a, #0000 40%); }
+.ad-page-hero--product, .ad-page-hero--stage { --shade: linear-gradient(to top, #000000e6, #0000 50%), linear-gradient(to right, #000000d9, #0003 55%, #0000); }
+.ad-page-hero--loudspeaker-product { --shade: linear-gradient(80deg, #000000a6, #0003 45%, #0000 75%); }
+.ad-page-hero--software { --shade: linear-gradient(to left, #000, #0000 27%), linear-gradient(to top, #000000e6, #0000 50%), linear-gradient(to right, #000000d9, #0003 55%, #0000); }
+.ad-page-hero--electronics { --shade: none; } /* already in the picture, behind the amplifiers */
+.ad-page-hero--stage { --shade: linear-gradient(to top, #000000e6, #0000 39%), linear-gradient(to bottom, #0007, #0000 40%); }
+
+/* Products: gold and grey light behind the loudspeaker */
+.ad-page-hero--products .ad-page-hero__panel, .ad-page-hero--arrayintelligence .ad-page-hero__panel { background: radial-gradient(45% 95% at 3% 8%, #8b6f4c52, #0000), radial-gradient(52% 110% at 93% 4%, #5b5a5f61, #0000), #000; }
+.ad-page-hero--products .ad-page-hero__back { filter: brightness(0.62) saturate(0.6); }
+.ad-page-hero--arrayintelligence .ad-page-hero__panel { background: radial-gradient(48% 56% at 50% 20%, #8b6f4c5c, #0000), #000; }
+
+/* Big word behind the product */
+.ad-page-hero__word {
+  position: absolute; left: 0; right: 0; bottom: calc(var(--bottom) * 1cqw); text-align: center; white-space: nowrap;
+  font: 400 calc(var(--size) * 1cqw)/0.86 var(--ad-font); color: #d7d7d724;
+}
+.ad-page-hero__word::before { content: attr(data-word); }
+:is(.ad-page-hero--products, .ad-page-hero--software, .ad-page-hero--careers) .ad-page-hero__word { color: #d7d7d740; } /* under the shade */
+.ad-page-hero--arrayintelligence .ad-page-hero__word { color: #d7d7d733; }
+
+/* ArrayIntelligence: the app window rising from the bottom edge */
+.ad-page-hero__screen { position: absolute; left: 50%; bottom: 0; width: 69.3%; max-width: none; height: auto; translate: -50%; border-radius: 0.625em 0.625em 0 0; }
+
+/* Company: the logo in the light */
+.ad-page-hero .adamson-logo { position: absolute; top: calc(50% + 0.6em); left: 50%; display: block; max-width: 33.875em; height: min(33.875em, 74%); translate: -50% -50%; }
+.ad-page-hero .adamson-logo path { fill: var(--logo-color); }
+.ad-page-hero--company { --height: 50.25em; }
+.ad-page-hero--company .ad-page-hero__panel { background: #000; }
+.ad-page-hero--company .ad-page-hero__media { background: radial-gradient(38% 60% at 37% 50%, #ab998138, #0000); }
+.ad-page-hero--company .ad-page-hero__back { mix-blend-mode: screen; }
+
+/* ---- Text ---- */
+.ad-page-hero__inner {
+  position: relative; height: 100%; width: min(var(--ad-container), 100% - 2 * (var(--ad-margin) - var(--gutter))); margin-inline: auto;
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 2.5em 0 3em;
+}
+
+.ad-page-hero__content { display: flex; flex-direction: column; align-items: flex-start; width: min(32.5em, 100%); }
+.is-middle .ad-page-hero__inner { justify-content: center; }
+.ad-page-hero__content > * { margin: 0; }
+.ad-page-hero__content .ad-eyebrow { font-size: 0.625em; line-height: 1.6; margin-bottom: 2.4em; }
+.ad-page-hero__title { font: 400 4em/0.9375 var(--ad-font); letter-spacing: -0.03em; }
+.ad-page-hero__content .ad-h5 { max-width: 18.875em; }
+.ad-page-hero--technology .ad-h5 { max-width: 21.6667em; }
+.ad-page-hero__content .ad-page-hero__text { margin-top: 1.1111em; max-width: 25.5556em; color: var(--ad-text-secondary); }
+.ad-page-hero__actions { display: flex; flex-wrap: wrap; gap: 0.75em; padding-top: 1.75em; }
+
+@media (min-width: 992px) { .ad-page-hero__title:not(.ad-page-hero--careers *) { white-space: nowrap; } }
+.ad-page-hero--electronics .ad-page-hero__text { max-width: 17.8em; }
+
+/* Product pages: the product's own logo instead of a name, and white text */
+.ad-page-hero__logo { display: flex; align-items: center; gap: 0.25em; font: 400 2.5em/1.15 var(--ad-font); letter-spacing: -0.025em; }
+.ad-page-hero--fletchermachine .ad-page-hero__logo { margin-block: 0.25em 0.45em; }
+.ad-page-hero__logo img { width: calc(var(--w) / 40 * 1em); height: auto; }
+.ad-page-hero:is(.ad-page-hero--loudspeaker-product, .ad-page-hero--electronics-product) .ad-page-hero__text { color: #fff; }
+.ad-page-hero__specs { position: absolute; top: 2.5em; right: 0; margin: 0; display: grid; gap: 2em; text-align: right; }
+.ad-page-hero__specs > div { display: flex; flex-direction: column-reverse; gap: 0.25em; }
+.ad-page-hero__specs dt { font: 400 0.875em/1.4286 var(--ad-font); color: var(--ad-text-muted); }
+.ad-page-hero__specs dd { margin: 0; font: 400 1.5em/1.25 var(--ad-font); letter-spacing: -0.02em; }
+
+/* Stage: centred, on top */
+.ad-page-hero--stage .ad-page-hero__inner { justify-content: flex-start; align-items: center; padding-top: 6.25em; }
+.ad-page-hero--stage .ad-page-hero__content { align-items: center; text-align: center; width: min(34.75em, 100%); }
+.ad-page-hero--stage .ad-page-hero__text { max-width: 30.8889em; }
+.ad-page-hero--series .ad-page-hero__text { max-width: 25.5556em; }
+.ad-page-hero--stage .ad-page-hero__actions { justify-content: center; }
+
+/* Company: links to its pages, under the panel */
+.ad-page-hero__index { padding: 1.5em 0 1em; }
+.ad-page-hero__index ol { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1em; margin: 0; padding: 0; list-style: none; }
+.ad-page-hero__index a { display: flex; gap: 1em; padding: 1em 0; border-top: 1px solid var(--ad-border); font: 400 1em/1.375 var(--ad-font); color: #fff; text-decoration: none; transition: color var(--ad-dur-fast) ease, border-color var(--ad-dur-fast) ease; }
+.ad-page-hero__index a:hover { color: var(--ad-gold-light); border-color: var(--ad-gold-light); }
+.ad-page-hero__index span { color: var(--ad-gold); font-size: 0.875em; }
+
+/* ---- Motion ----
+   1. The product is lit: the backdrop already holds it in the dark, and the light comes up on it once. */
+.is-lit .ad-page-hero__front { animation: ad-page-hero-light 1.6s 0.3s cubic-bezier(0.3, 0, 0.2, 1) both; }
+@keyframes ad-page-hero-light { from { opacity: 0; } }
+
+/* 2. FletcherMachine: the sounds travel once around the machine, then stay where Figma has them. */
+@property --angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.ad-page-hero__sound {
+  --angle: 0deg; --a: calc(var(--from) + var(--angle));
+  transform: translate(calc(840px + var(--rx) * cos(var(--a))), calc(605px + var(--ry) * sin(var(--a))));
+  animation: ad-page-hero-orbit 4.5s 0.6s cubic-bezier(0.3, 0, 0.15, 1) backwards;
+}
+@keyframes ad-page-hero-orbit { from { --angle: -360deg; } }
+
+.ad-reduced .ad-page-hero :is(.ad-page-hero__front, .ad-page-hero__sound) { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ad-page-hero :is(.ad-page-hero__front, .ad-page-hero__sound) { animation: none; } }
+
+/* ---- 991px and below ---- */
+@media (max-width: 991px) {
+  .ad-page-hero { --gutter: 0.625em; }
+  .ad-page-hero__top { height: 4em; }
+  .ad-page-hero .ad-page-hero__panel { height: auto; border-radius: 0.875em; }
+  .ad-page-hero__inner { height: auto; min-height: 35em; padding: 5em 0 1.5em; }
+  .is-middle .ad-page-hero__inner { justify-content: flex-end; }
+  .ad-page-hero__title { font-size: 2em; line-height: 1.1; }
+  .ad-page-hero__content .ad-h5 { font-size: 1.25em; line-height: 1.3; max-width: 21em; }
+  .ad-page-hero__content .ad-eyebrow { margin-bottom: 1.6em; }
+  .ad-page-hero__content .ad-page-hero__text { margin-top: 0.75em; font-size: 1em; line-height: 1.5; max-width: 30em; }
+  .ad-page-hero__actions { gap: 0.625em; padding-top: 1.5em; }
+  .ad-page-hero__actions .ad-btn { min-height: 3.1429em; } /* 44px to tap; 36 in Figma */
+  .ad-page-hero--photo { --shade: linear-gradient(to top, #080808 8%, #080808b3 42%, #08080800 78%); }
+  .ad-page-hero--photo:is(.ad-page-hero--careers, .ad-page-hero--projects, .ad-page-hero--manufacturing) { --shade: linear-gradient(to top, #080808 8%, #08080899 42%, #08080800 78%); }
+
+  /* Products: the whole product above the text, so nothing runs through the words */
+  .has-whole .ad-page-hero__panel { background: radial-gradient(90% 20em at 50% 9em, #8b6f4c70, #0000), #050505; }
+  .has-whole .ad-page-hero__media { --shade: none; }
+  .has-whole .ad-page-hero__back { display: none; }
+  .has-whole .ad-page-hero__front { inset: 4em 0 auto; width: min(100%, 34em); height: 15em; margin-inline: auto; object-fit: contain; }
+  .has-whole .ad-page-hero__inner { padding-top: 21em; }
+  .ad-page-hero--product:not(.has-whole) { --shade: linear-gradient(to top, #000 10%, #000000b3 45%, #0000 80%); }
+
+  /* Big word: between the picture and the text, or behind the product */
+  .ad-page-hero__word { top: 190px; bottom: auto; font-size: min(var(--size) * 0.94cqw, 8em); }
+  .ad-page-hero:is(.ad-page-hero--fletchermachine, .ad-page-hero--arrayintelligence) .ad-page-hero__word { top: 56px; }
+  .ad-page-hero:is(.ad-page-hero--products, .ad-page-hero--careers) .ad-page-hero__word { top: 56%; }
+  .ad-page-hero--careers .ad-page-hero__word { top: 60%; }
+  .ad-page-hero--software .ad-page-hero__word { top: 42%; }
+
+  .ad-page-hero__specs { position: static; grid-template-columns: 1fr 1fr; gap: 0 1.25em; margin-top: 2em; text-align: left; }
+  .ad-page-hero__specs > div { padding: 0.875em 0; border-top: 1px solid var(--ad-border-subtle); }
+  .ad-page-hero__specs dd { font-size: 1.25em; }
+
+  .ad-page-hero--stage .ad-page-hero__inner { padding-top: 21em; }
+  .ad-page-hero--stage .ad-page-hero__logo { font-size: 1.875em; }
+  .ad-page-hero__orbits { inset: 4em 0 auto; height: 15em; }
+  .ad-page-hero__screen { top: 7em; bottom: auto; width: 92%; }
+  .ad-page-hero--arrayintelligence { --shade: linear-gradient(to top, #000 45%, #0000 70%); }
+
+  .ad-page-hero .adamson-logo { top: 4em; height: 14em; translate: -50% 0; }
+  .ad-page-hero--company .ad-page-hero__inner { min-height: 32em; }
+  .ad-page-hero__index { padding-block: 0.75em; }
+  .ad-page-hero__index ol { grid-template-columns: 1fr; gap: 0; }
+  .ad-page-hero__index li:first-child a { border-top: 0; }
+}

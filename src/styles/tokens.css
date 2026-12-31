@@ -158,3 +158,13 @@ body { text-wrap: pretty; }
 .ad-btn--secondary:hover { background: var(--ad-action-secondary-hover); border-color: var(--ad-action-secondary-border-hover); }
 .ad-btn--contrast { background: var(--ad-action-contrast); color: var(--ad-text-inverse); }
 .ad-btn--contrast:hover { background: var(--ad-action-contrast-hover); }
+
+/* ---- Breadcrumb (inner page heroes) and button icons ---- */
+.ad-crumbs { position: absolute; top: 2.5em; left: 0; }
+.ad-crumbs ol { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; font: 400 0.8125em/1.3846 var(--ad-font); color: var(--ad-text-secondary); }
+.ad-crumbs li + li::before { content: '/'; margin-inline: 0.6154em; color: var(--ad-text-muted); }
+.ad-crumbs a { color: var(--ad-text-muted); text-decoration: none; transition: color var(--ad-dur-fast) ease; }
+.ad-crumbs a:hover { color: #fff; }
+@media (max-width: 991px) { .ad-crumbs { top: 1.25em; right: 0; } }
+
+.ad-icon { flex: none; width: 1.1429em; height: auto; }
