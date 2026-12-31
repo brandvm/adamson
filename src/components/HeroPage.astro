@@ -6,12 +6,14 @@ import SearchHero from '../sections/search-hero/Section.astro';
 import ContactHero from '../sections/contact-hero/Section.astro';
 import NotFoundHero from '../sections/not-found-hero/Section.astro';
 import Connect from '../sections/12-connect/Section.astro';
+import GlobalSupport from '../sections/11-global-support/Section.astro';
 import ProductSlider from '../sections/product-slider/Section.astro';
 import { productSliders } from '../product-sliders';
 import { heroes, searchHeroes } from '../heroes';
 import type { SitePage as Entry } from '../site';
 interface Props { page: Entry }
 const { page } = Astro.props;
+const regional = ['touring', 'installed-sound', 'performing-arts', 'stadiums-arenas', 'houses-of-worship'].includes(page.id);
 if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', '404'].includes(page.id)) throw new Error(`No hero for "${page.id}" in src/heroes.ts`);
 ---
 
@@ -21,5 +23,7 @@ if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', '404'].includes(p
   {page.id === 'contact' && <ContactHero />}
   {page.id === '404' && <NotFoundHero />}
   {productSliders[page.id] && <ProductSlider page={page.id} />}
+  {regional && <GlobalSupport view="regional" />}
+  {page.id === 'contact' && <GlobalSupport view="contact" />}
   {page.id !== 'contact' && <Connect />}
 </SitePage>

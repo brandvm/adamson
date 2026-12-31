@@ -1,37 +1,44 @@
-# 11 · Global support · "Worldwide support"
+# 11 · Global support
 
-Figma: 463:1222 (1680 × 954, dark). Components: Section header · Center (491:1185), Map pin (489:368), Map label (489:353).
+Figma 1907:28316 (1680 × 852, black). One section on seven pages, always right before Let's connect (before the footer on Contact).
 
-At most 954px tall on large screens, with the map up to 1661px wide, centred.
+| View | Pages | Title | EMEA pins |
+|---|---|---|---|
+| `world` | Home | Worldwide support | 2 |
+| `regional` | Touring, Installed Sound, Performing Arts, Stadiums & Arenas, Houses of Worship | Regional support | 1 |
+| `contact` | Contact | Worldwide support | 3 |
 
-Layout: one 105 × 59.625 `--ad-layout` stage (the Figma frame) with everything placed in Figma px / 16. The map box ("World map · dots", 1494 × 685.7 at 74, 312.6) is a size container: dots, pins and labels are placed in `cqw` of it (`--x/--y/--lx/--ly` on each region, in % of the box), so the map scales as one piece.
+Everything on the map is placed in % of the map box (1494 × 685.7), so dots, ripple, pins and labels scale as one piece. Above 1680px the section stays 852px tall and the map grows to 1661px.
 
 ## Motion
 
-| # | What | Trigger | Timing / easing |
+| What | Trigger | Timing | Why |
 |---|---|---|---|
-| 1 | Eyebrow, title, address rise 40px and fade in, 0.1s apart | once, section top at 75% of the screen | 1s `power3.out` |
-| 2 | Ring (980px hairline) draws itself round from the top (`stroke-dashoffset` 1 → 0, `pathLength=1`) | same timeline, 0s | 2.4s `power2.inOut` |
-| 3 | Dotted map spreads out from its centre: a soft-edged radial mask (`--r` 0% → 110%, 18% feather) | same, +0.2s | 2.4s `power2.out` |
-| 4 | Pins drop 24px and fade in, AMER → EMEA → APAC, 0.18s apart | same, +0.8s | 0.9s `power3.out` |
-| 5 | Labels slide 16px out from their pin (AMER from the right, the others from the left) and fade in, 0.18s apart | same, +1.1s | 0.8s `power3.out` |
-| 6 | Pulse: two gold hairline rings spread from each pin (scale 0.3 → 1.6, opacity 0 → 0.55 → 0), out of step per pin | CSS, infinite | 3.6s `cubic-bezier(0.2, 0.7, 0.2, 1)`, second ring +1.8s, pins offset 0.6s |
-| 7 | The dots round each pin glow gold, breathing (opacity 0.35 ↔ 0.75) | CSS, infinite | 5s ease-in-out alternate |
-| 8 | Gold spotlight on the dots under the pointer (13em radial, trails the pointer) | pointer over the map (fine pointers only) | `gsap.quickTo` 0.6s `power3.out`; fades in/out 0.6s |
-| 9 | Label hover/focus: border to gold (`--ad-action-secondary-border-hover`), area text to white, its pin lifts 6px | hover / focus | 0.3s / 0.5s `--ad-ease-out` |
+| The map spreads out from Port Perry: a soft-edged circle (`--r` −12% → 110%) | once, map top at 65% of the screen | 2.4s `sine.inOut` | Support goes out from headquarters to the world |
+| Ripple: waves run out from headquarters through the map's own dots. A dot swells (radius 3.35 → 5.75px) and turns gold as the wave passes, weaker with distance, gone at 200px | from the arrival on, while the map is on screen | a wave every 2.4s, 62px a second | Sound leaving its source; marks headquarters among equal pins. Replaces Figma's three thin rings |
+| Each pin, then its label (12px out from the pin), appears as the edge reaches it | same, by distance | 0.6s / 0.7s `power3.out` | Nearest first, Asia Pacific last |
+| Title fades in, rising 24px | once, title top at 85% | 0.8s `power3.out` | |
+| Label border turns gold, its text white, its pin lifts 6px | hover / focus | 0.3s / 0.5s | Shows which pin the label belongs to |
 
-Gold dots (7, 8) are gradients masked by the same dots SVG (`mask: url(world-dots.svg)`), so only the dots light up. The proof-of-concept's Chladni sand and SoundWaves were considered and not used: both are full-canvas WebGL hero effects that would fight the dotted map; the pin pulses carry the same "sound spreading out" idea at a fraction of the cost.
+The ripple is a small canvas over the dots listed in `data-ripple` (their positions are read from `world-dots.svg` at build time). The first version also had a pointer spotlight, breathing glows and endless pulses on every pin; they said nothing about support, so they are gone.
 
-- **Under 992px**: heading in flow (title 40px), the map full-bleed at 130vw (clipped at the sides), pins on it with their pulses, and the three labels as a centred list below the map. No spotlight on touch. Ring 36em behind. No bottom fade (the dots SVG fades itself).
-- **Reduced motion**: everything visible at once; no pulses, no breathing; the spotlight follows the pointer without easing.
+## Smaller screens
 
-## To confirm with the designer
+- 992–1439px: the map keeps shrinking with the screen (the site's own scale stops at 1440px).
+- 992–1199px: the headquarters label reads "Port Perry, Canada", the full text would run off the screen.
+- Under 992px: title, map, then a list with one line per region. On phones the map is 145% of the screen, not Figma's 164%, because there the Asia Pacific pin is outside the screen.
 
-- Labels are links (`href="#"`). The Figma annotation says the APAC label "Goes to google maps (get direction link) / Contact Us page": confirm targets for all three.
-- Desc copy: Figma has a double space after "Headquarters"; built as a small gap (`.ad-global__hq`). Confirm whether "Headquarters" should be styled differently (e.g. eyebrow or white).
+## Reduced motion
+
+Everything visible at once; the ripple stands still as three rings of lit dots.
+
+## To confirm
+
+- Links: headquarters opens directions in Google Maps (new tab); the regions go to the contact form. The Figma note says "google maps (get direction link) / Contact Us page" without saying which is for what.
+- Home has two EMEA pins and Contact three, all with the same label. If these are offices, each label should name its city.
+- The phone screens of the five application pages say "Worldwide support" with two EMEA pins, their desktop screens "Regional support" with one. Built like the desktop.
 
 ## Media (`media/11-global-support/`)
 
-- `world-dots.svg`: Figma's "Dots · base" (2175 dots, grey #46494B fading to transparent at the bottom), re-encoded from 449KB of circle paths to 35KB (one path of round-capped dots, same positions and 3.35px radius, ~7KB gzipped).
-- `pin.svg`: the Adamson triangle Logo mark (65 × 56, #8A6E4B).
-- The ring and the divider dot are inline (SVG / CSS).
+- `world-dots.svg`: Figma's "Dots · base", re-encoded from 449KB to 35KB.
+- `pin.svg`: the Adamson triangle (65 × 56).
