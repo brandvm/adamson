@@ -1,12 +1,15 @@
 ---
-// Footer (Figma 486:399, component "Footer" 486:398). Black, a 1px border on top.
-// Top row: logo + address (340px) · three link columns (64px apart) · newsletter + socials (344px).
-// 80px below: the legal row (copyright left, links right).
+// Footer (Figma "Footer · V2" 1604:537; phone 1775:26690). Black, a 1px border on top.
+// Row 1: logo, headquarters, socials (320px) · five link columns (64px apart).
+// Row 2: newsletter. Row 3: copyright, credit and privacy left, language right.
+// On phones the link columns are an accordion with Products open.
 import './section.css';
 import { url } from '../../site';
 
 const base = import.meta.env.BASE_URL;
 const m = (f: string) => `${base}media/13-footer/${f}`;
+const shared = (f: string) => `${base}media/shared/${f}`;
+const arrow = '<svg class="ad-menu__arrow" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M10.7824 7.33339L7.20637 3.75738L8.14917 2.81458L13.3346 8.00006L8.14917 13.1855L7.20637 12.2427L10.7824 8.66672H2.66797V7.33339H10.7824Z"/></svg>';
 
 // The logo, drawn inline (not the header's PNG) so it can play the "volume up" intro from the
 // proof of concept: the striped mark opens from its bottom-right corner like a volume ramp, then
@@ -24,27 +27,30 @@ const logoLetters = [
   { x: 522.35, w: 77.4, d: 'M522.35 480.1H534.91L590.35 563.46V480.1H599.75V577.6H588.2L531.75 492.71V577.6H522.35V480.1Z' },
 ];
 
-// [label, page id in src/site.ts]; no id = no page designed yet
-const columns = [
-  { title: 'Products', links: [['Loudspeakers', 'loudspeakers'], ['Electronics', 'electronics'], ['Software', 'software']] },
-  { title: 'Support', links: [['Downloads', 'downloads'], ['Training', 'training'], ['Login']] },
-  { title: 'Company', links: [['History'], ['Careers', 'careers'], ['News']] },
+// Same destinations as the navbar's menus
+const tech = (id: string) => `${url('technology')}#${id}`;
+const LOGIN = 'https://legacy.adamson.ai/support/service-login'; // today's login; the new one isn't designed
+const columns: { id: string; title: string; links: [string, string][] }[] = [
+  { id: 'products', title: 'Products', links: [['Loudspeakers', url('loudspeakers')], ['Electronics', url('electronics')], ['Software', url('software')], ['Immersive', url('fletchermachine')]] },
+  { id: 'technology', title: 'Technology', links: [['Transducers', tech('transducers')], ['Wave shaping', tech('wave-shaping')], ['Amplification', tech('amplification')], ['DSP and network', tech('dsp-and-network')], ['Software', tech('software')], ['Research and development', tech('research-and-development')]] },
+  { id: 'applications', title: 'Applications', links: [['Touring', url('touring')], ['Installed sound', url('installed-sound')], ['Performing Arts', url('performing-arts')], ['Stadiums & Arenas', url('stadiums-arenas')], ['Houses of Worship', url('houses-of-worship')], ['Projects', url('projects')]] },
+  { id: 'support', title: 'Support', links: [['Training & Education', url('training')], ['Downloads', url('downloads')], ['Videos', url('videos')], ['Customer support', url('support')], ['Service login', LOGIN]] },
+  // History & Patents has no page yet
+  { id: 'company', title: 'Company', links: [['Company', url('company')], ['History & Patents', '#'], ['Manufacturing & Innovation', url('manufacturing')], ['Careers', url('careers')], ['Contact', url('contact')]] },
 ];
 
 const socials = [
-  { name: 'LinkedIn', icon: 'icon-linkedin.svg' },
-  { name: 'Instagram', icon: 'icon-instagram.svg' },
-  { name: 'Facebook', icon: 'icon-facebook.svg' },
-  { name: 'YouTube', icon: 'icon-youtube.svg' },
+  { name: 'LinkedIn', icon: 'icon-linkedin.svg', href: 'https://www.linkedin.com/company/adamson-systems-engineering/' },
+  { name: 'Instagram', icon: 'icon-instagram.svg', href: 'https://www.instagram.com/adamsonsystemsengineering/' },
+  { name: 'Facebook', icon: 'icon-facebook.svg', href: 'https://www.facebook.com/AdamsonSystems/' },
+  { name: 'YouTube', icon: 'icon-youtube.svg', href: 'https://www.youtube.com/c/adamsonsystemsengineering' },
 ];
-
-const legal = ['Privacy', 'English', 'Français', 'Instagram', 'LinkedIn', 'Facebook', 'Vimeo'];
 ---
 
 <footer class="ad-footer" data-section="13-footer">
   <div class="ad-footer__inner">
     <div class="ad-footer__top">
-      <div class="ad-footer__brand" data-reveal>
+      <div class="ad-footer__brand">
         <a class="ad-footer__logo" href={base} aria-label="Adamson home">
           <svg class="ad-footer__logo-svg" viewBox="0 0 600 580" role="img" aria-label="Adamson" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -60,57 +66,67 @@ const legal = ['Privacy', 'English', 'Français', 'Instagram', 'LinkedIn', 'Face
             ))}
           </svg>
         </a>
-        <address class="ad-body-s ad-footer__address">
-          1401 Scugog Line 6, Port Perry, Ontario, Canada<br />
-          <a class="ad-footer__link" href="tel:+19059820520">+1 905-982-0520</a>
-        </address>
-      </div>
-
-      <nav class="ad-footer__nav" aria-label="Footer">
-        {columns.map((col) => (
-          <div class="ad-footer__col" data-reveal>
-            <p class="ad-footer__label">{col.title}</p>
-            <ul class="ad-footer__list">
-              {col.links.map(([label, page]) => (
-                <li><a class="ad-body-s ad-footer__link" href={page ? url(page) : '#'}>{label}</a></li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </nav>
-
-      <div class="ad-footer__aside" data-reveal>
-        <div class="ad-footer__news">
-          <div class="ad-footer__news-text">
-            <p class="ad-footer__label" id="ad-footer-news">Newsletter</p>
-            <p class="ad-body-s ad-footer__muted">Sign up for our quarterly newsletter to stay informed with industry news and product updates.</p>
-          </div>
-          <form class="ad-footer__form" action="#" method="post" aria-labelledby="ad-footer-news">
-            <label class="ad-footer__sr" for="ad-footer-email">Email address</label>
-            <input class="ad-body-s ad-footer__input" id="ad-footer-email" type="email" name="email" placeholder="Email address" autocomplete="email" required />
-            <button class="ad-btn ad-btn--contrast ad-footer__submit" type="submit">Subscribe</button>
-          </form>
+        <div class="ad-footer__hq">
+          <p class="ad-footer__label">Headquarters</p>
+          <address class="ad-body-s">1401 Scugog Line 6<br />Port Perry, Ontario, Canada</address>
+          <a class="ad-body-s ad-footer__link ad-footer__phone" href="tel:+19059820520">+1 905-982-0520</a>
         </div>
         <ul class="ad-footer__socials">
           {socials.map((s) => (
             <li>
-              <a class="ad-footer__social" href="#" aria-label={s.name}>
+              <a class="ad-footer__social" href={s.href} target="_blank" rel="noopener" aria-label={`${s.name} (opens in a new tab)`}>
                 <img src={m(s.icon)} alt="" width="20" height="20" />
               </a>
             </li>
           ))}
         </ul>
       </div>
+
+      <nav class="ad-footer__nav" aria-label="Footer">
+        {columns.map((col, i) => (
+          <div class:list={['ad-footer__col', { 'is-open': i === 0 }]} data-col>
+            <p class="ad-footer__label ad-footer__title">{col.title}</p>
+            <button class="ad-footer__label ad-footer__toggle" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`ad-footer-${col.id}`}>
+              {col.title}<img src={shared('icon-chevron.svg')} alt="" width="16" height="16" />
+            </button>
+            <div class="ad-footer__fold" id={`ad-footer-${col.id}`}>
+              <ul class="ad-footer__list">
+                {col.links.map(([label, href]) => <li><a class="ad-body-s ad-footer__link" href={href}>{label}</a></li>)}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </nav>
     </div>
 
-    <div class="ad-footer__bottom ad-body-xs" data-reveal>
-      <div class="ad-footer__credits">
-        <p class="ad-footer__copy">© 2026 Adamson Systems. All Rights Reserved.</p>
-        <p class="ad-footer__by">Website by: <a class="ad-footer__link" href="https://www.brandvm.com" target="_blank" rel="noopener">Brand Vision<span class="ad-footer__sr"> (opens in a new tab)</span></a></p>
+    <div class="ad-footer__news">
+      <div class="ad-footer__news-text">
+        <p class="ad-footer__label" id="ad-footer-news">Newsletter</p>
+        <p class="ad-body-l">Sign up for our quarterly newsletter to stay informed with industry news and product updates.</p>
       </div>
-      <ul class="ad-footer__legal">
-        {legal.map((l) => <li><a class="ad-footer__link" href="#">{l}</a></li>)}
-      </ul>
+      <div class="ad-footer__signup">
+        <form class="ad-footer__form" action="#" method="post" aria-labelledby="ad-footer-news">
+          <label class="ad-footer__sr" for="ad-footer-email">Email address</label>
+          <input class="ad-footer__input" id="ad-footer-email" type="email" name="email" placeholder="Email address" autocomplete="email" required />
+          <button class="ad-btn ad-btn--contrast ad-footer__submit" type="submit">Subscribe<Fragment set:html={arrow} /></button>
+        </form>
+        <p class="ad-body-m ad-footer__thanks" role="status"></p>
+      </div>
+    </div>
+
+    <div class="ad-footer__bottom">
+      <div class="ad-footer__legal">
+        <p>© 2026 Adamson Systems. All Rights Reserved.</p>
+        <p>Website by: <a class="ad-footer__under" href="https://www.brandvm.com" target="_blank" rel="noopener">Brand Vision<span class="ad-footer__sr"> (opens in a new tab)</span></a></p>
+        <a class="ad-footer__under" href="#">Privacy</a>
+      </div>
+      <div class="ad-footer__lang" data-lang>
+        <button class="ad-body-s" type="button" aria-expanded="false" aria-controls="ad-footer-lang" aria-label="Language: English">EN<img src={shared('icon-chevron.svg')} alt="" width="12" height="12" /></button>
+        <ul id="ad-footer-lang">
+          <li><a class="ad-body-s" href="#" lang="en" aria-current="true">English</a></li>
+          <li><a class="ad-body-s" href="#" lang="fr">Français</a></li>
+        </ul>
+      </div>
     </div>
   </div>
 </footer>
