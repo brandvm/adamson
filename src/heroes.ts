@@ -106,7 +106,7 @@ export const heroes: Record<string, Hero> = {
   // ---- Applications ----
   applications: {
     layout: 'photo', title: 'Applications', text: 'Concert tours and festivals, stadiums, theatres, houses of worship and conference centres.',
-    actions: [to('Explore Applications', '#touring')],
+    actions: [to('Explore Applications', '#applications')],
   },
   touring: {
     layout: 'photo', eyebrow: 'Applications', title: 'Touring and Festivals', crumbs: trail('touring', [], 'Touring'),

@@ -1,0 +1,44 @@
+---
+// Category cards: a centred heading and wide photo cards with a big frosted word, black. One section for two pages; the
+// cards are in src/category-cards.ts. The word is four siblings, not one element: each blends with the photo itself, so
+// its wrapper must stay free of anything that isolates it (opacity, transform, filter, z-index).
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { url } from '../../site';
+import { categoryCards, type CategoryCard } from '../../category-cards';
+interface Props { page: string }
+const { style, cards } = categoryCards[Astro.props.page];
+const media = `${import.meta.env.BASE_URL}media/category-cards`;
+const black = (strength: number) => `rgb(0 0 0 / ${strength})`;
+const shade = ({ top, bottom }: CategoryCard) => [
+  top && `linear-gradient(${black(top[2])} ${top[0]}%, #0000 ${top[1]}%)`,
+  `linear-gradient(#0000 ${bottom[0]}%, ${black(bottom[2])} ${bottom[1]}%)`,
+].filter(Boolean).join(', ');
+---
+
+<section class="ad-catcards" id="applications" data-section="category-cards" aria-labelledby="ad-catcards-title">
+  <header class="ad-catcards__head" data-head>
+    <p class="ad-eyebrow ad-catcards__eyebrow">Applications</p>
+    <h2 class="ad-h2 ad-catcards__title" id="ad-catcards-title">Where Adamson is heard</h2>
+    <p class="ad-body-m ad-catcards__intro">Touring systems and permanent installations.</p>
+  </header>
+
+  <div class="ad-catcards__list">
+    {cards.map((c) => (
+      <article class="ad-catcards__card" data-card>
+        <img class="ad-catcards__photo" src={`${media}/${c.page}.webp`} alt="" width="1080" height="700" loading="lazy" decoding="async" />
+        <span class="ad-catcards__shade" style={`background: ${shade(c)}`} />
+        <span class="ad-catcards__word" aria-hidden="true" style={`--left:${c.word[0]}; --top:${c.word[1]}; --width:${c.word[2]}; --height:${c.word[3]}; --blur:${c.word[4]}; --tone:${c.tone ?? 'saturate(1)'}`}>{[1, 2, 3, 4].map(() => <i style={`mask-image:url(${media}/word-${c.page}.svg)`} />)}</span>
+        {c.front && <img class="ad-catcards__front" src={`${media}/${c.page}-front.webp`} alt="" width="1606" height="1318" loading="lazy" decoding="async" style={`--left:${c.front[0]}; --top:${c.front[1]}; --width:${c.front[2]}`} />}
+        <div class="ad-catcards__content">
+          <div class="ad-catcards__text">
+            <h3 class="ad-h4 ad-catcards__name">{c.name}</h3>
+            <p class="ad-body-m ad-catcards__desc">{c.text}</p>
+            {c.tags && <ul class="ad-catcards__tags">{c.tags.map(([label, page]) => <li><a href={url(page)}>{label}</a></li>)}</ul>}
+          </div>
+          <a class={`ad-btn ad-btn--${style} ad-catcards__link`} href={url(c.page)}>{c.button}{style === 'contrast' && <Icon name="arrow" />}</a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

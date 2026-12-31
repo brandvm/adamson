@@ -1,0 +1,70 @@
+/* Category cards (Figma 1271:25653, 1271:25721): black, 120px above and below, 64px header → cards, cards 1080 × 700
+   and 40px apart. Everything on the picture is sized from the card's width: --px is one Figma px. */
+.ad-catcards { padding: 7.5em var(--ad-margin); background: #000; color: var(--ad-text-primary); }
+.ad-catcards__head { margin-bottom: 4em; text-align: center; }
+.ad-catcards__eyebrow { margin: 0; font-size: 0.625em; line-height: 1.6; }
+.ad-catcards__title { margin: 0.375em 0 0; font-size: 4em; line-height: 0.9375; }
+.ad-catcards__intro { margin: 1.5em 0 0; line-height: 1.375; color: var(--ad-text-secondary); }
+
+/* ---- Card ---- */
+.ad-catcards__list { display: grid; gap: 2.5em; max-width: 67.5em; margin: 0 auto; }
+.ad-catcards__card {
+  --px: calc(100cqw / 1080);
+  position: relative; aspect-ratio: 1080 / 700; container-type: inline-size; overflow: hidden; isolation: isolate;
+  border-radius: var(--ad-radius-lg); background: #000;
+}
+.ad-catcards__card::after { content: ''; position: absolute; inset: 0; border: 1px solid var(--ad-border-subtle); border-radius: inherit; pointer-events: none; }
+.ad-catcards__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 0.8s var(--ad-ease-out); }
+.ad-catcards__shade { position: absolute; inset: 0; }
+.ad-catcards__front { position: absolute; left: calc(var(--left) * var(--px)); top: calc(var(--top) * var(--px)); width: calc(var(--width) * var(--px)); max-width: none; height: auto; }
+
+/* ---- The big word: blurred photo, white, brown, white ---- */
+.ad-catcards__word { position: absolute; left: calc(var(--left) * var(--px)); top: calc(var(--top) * var(--px)); width: calc(var(--width) * var(--px)); aspect-ratio: var(--width) / var(--height); }
+.ad-catcards__word i { position: absolute; inset: 0; mask-size: 100% 100%; mask-repeat: no-repeat; }
+.ad-catcards__word i:nth-child(1) { -webkit-backdrop-filter: blur(calc(var(--blur) * var(--px))) var(--tone); backdrop-filter: blur(calc(var(--blur) * var(--px))) var(--tone); }
+.ad-catcards__word i:is(:nth-child(2), :nth-child(4)) { background: #fff; mix-blend-mode: soft-light; }
+.ad-catcards__word i:nth-child(3) { background: #9e583733; }
+
+/* ---- Text bottom left, button bottom right, over a shade that darkens the top ---- */
+.ad-catcards__content {
+  position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 2.5em; padding: 2.5em;
+  background: linear-gradient(#000000b8, #0000 calc(289 * var(--px)));
+}
+.ad-catcards__name { margin: 0; }
+.ad-catcards__desc { max-width: 30em; margin: 0.625em 0 0; line-height: 1.375; color: var(--ad-text-secondary); }
+.ad-catcards__tags { display: flex; flex-wrap: wrap; gap: 0.5em; margin: 1.25em 0 0; padding: 0; list-style: none; }
+.ad-catcards__tags a {
+  position: relative; z-index: 1; display: block; padding: 0.5833em 1em; border: 1px solid #ffffff33; border-radius: var(--ad-radius-full);
+  background: #0000003d; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); font: 500 0.75em/1.3333 var(--ad-font); letter-spacing: -0.02em;
+  color: inherit; text-decoration: none; transition: background-color 0.3s, border-color 0.3s;
+}
+.ad-catcards__link { flex: none; }
+.ad-catcards__link::after { content: ''; position: absolute; inset: 0; } /* the whole card opens the page */
+
+@media (hover: hover) {
+  .ad-catcards__card:hover .ad-catcards__photo { scale: 1.04; }
+  .ad-catcards__tags a:hover { background: #ffffff1f; border-color: #ffffff66; }
+}
+
+/* ---- Phones and tablets ---- */
+@media (max-width: 991px) {
+  .ad-catcards { padding-block: 3em; }
+  .ad-catcards__head { margin-bottom: 2em; text-align: left; }
+  .ad-catcards__title { margin-top: 0.8em; font-size: 1.875em; line-height: 1.1; }
+  .ad-catcards__intro { margin-top: 1.7143em; font-size: 0.875em; line-height: 1.4286; }
+  .ad-catcards__list { gap: 1.5em; }
+  .ad-catcards__content { padding: 1.5em; }
+  .ad-catcards__name { font-size: 1.5em; line-height: 1.25; letter-spacing: -0.025em; }
+  .ad-catcards__desc { margin-top: 0.5714em; font-size: 0.875em; line-height: 1.4286; }
+  .ad-catcards__tags { margin-top: 1em; }
+}
+/* Phones: 350 × 440px cards, the word whole near the top, the text above the button */
+@media (max-width: 767px) {
+  .ad-catcards__card { aspect-ratio: auto; min-height: 27.5em; display: flex; border-radius: var(--ad-radius-sm); }
+  .ad-catcards__word { top: 1.25em; left: 4%; width: 92%; }
+  .ad-catcards__front { left: 50%; top: 4em; width: auto; height: calc(100% - 4em); translate: -50%; }
+  .ad-catcards__content { position: relative; inset: auto; flex: 1; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 1em; padding: 8em 1.25em 1.25em; background: linear-gradient(to top, #000000b3, #0000 60%); }
+}
+
+.ad-reduced .ad-catcards__photo { transition: none; scale: none !important; }
+@media (prefers-reduced-motion: reduce) { .ad-catcards__photo { transition: none; scale: none !important; } }

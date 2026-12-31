@@ -17,9 +17,11 @@ import Quotes from '../sections/quotes/Section.astro';
 import AudioFirst from '../sections/audio-first/Section.astro';
 import Numbers from '../sections/numbers/Section.astro';
 import TechnologyList from '../sections/technology-list/Section.astro';
+import CategoryCards from '../sections/category-cards/Section.astro';
 import ApplicationCards from '../sections/application-cards/Section.astro';
 import DesignedSpace from '../sections/designed-space/Section.astro';
 import CaseStudies from '../sections/case-studies/Section.astro';
+import { categoryCards } from '../category-cards';
 import { applicationCards } from '../application-cards';
 import { designedSpaces } from '../designed-space';
 import { benefits } from '../benefits';
@@ -46,6 +48,7 @@ if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', '404'].includes(p
   {searchHeroes[page.id] && <SearchHero page={page.id} />}
   {page.id === 'contact' && <ContactHero />}
   {page.id === '404' && <NotFoundHero />}
+  {categoryCards[page.id] && <CategoryCards page={page.id} />}
   {overviews[page.id] && <Overview page={page.id} />}
   {benefits[page.id] && !numbersLater && <Benefits page={page.id} />}
   {numbers[page.id] && !numbersLater && <Numbers page={page.id} />}
