@@ -8,7 +8,9 @@ import NotFoundHero from '../sections/not-found-hero/Section.astro';
 import Connect from '../sections/12-connect/Section.astro';
 import GlobalSupport from '../sections/11-global-support/Section.astro';
 import ProductSlider from '../sections/product-slider/Section.astro';
+import News from '../sections/10-news/Section.astro';
 import CaseStudies from '../sections/case-studies/Section.astro';
+import { newsRows } from '../news';
 import { caseSliders } from '../case-studies';
 import { productSliders } from '../product-sliders';
 import { heroes, searchHeroes } from '../heroes';
@@ -28,5 +30,6 @@ if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', '404'].includes(p
   {caseSliders[page.id] && <CaseStudies page={page.id} />}
   {regional && <GlobalSupport view="regional" />}
   {page.id === 'contact' && <GlobalSupport view="contact" />}
+  {newsRows[page.id] && <News page={page.id} />}
   {page.id !== 'contact' && <Connect />}
 </SitePage>

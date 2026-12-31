@@ -1,52 +1,33 @@
 ---
-// News · "Making Waves" (Figma 463:1137). A light section: section header (eyebrow, H1 title,
-// "All News" button bottom-right), then three square news cards (Card / News 489:149) in a row.
-// Each card is one link: the photo with a dark gradient and the title over it, then the author
-// and date below. Under 992px the cards become a swipeable row (scroll-snap).
+// News: a heading, All News, and three article cards. One section for five pages; the articles and which page
+// shows them are in src/news.ts. Each card is one link: the title's, stretched over the whole card.
 import './section.css';
-
-const base = import.meta.env.BASE_URL;
-const m = (f: string) => `${base}media/10-news/${f}`;
-
-// Date format from the Figma component: Mon D, YYYY. `datetime` is the machine-readable date.
-const posts = [
-  { title: 'Fall 2026 Software & Firmware Updates', img: 'software-firmware.webp', author: 'Adamson', date: 'Oct 15, 2026', datetime: '2026-10-15' },
-  { title: 'Adamson Powers Historic Warsaw Theatre in Brooklyn', img: 'warsaw-theatre.webp', author: 'Adamson', date: 'Dec 8, 2025', datetime: '2025-12-08' },
-  { title: 'D-Block Europe’s PTSD2 Arena Tour', img: 'd-block-europe.webp', author: 'Adamson', date: 'Mar 25, 2026', datetime: '2026-03-25' },
-];
+import Icon from '../../components/Icon.astro';
+import { newsRows, excerpt } from '../../news';
+interface Props { page?: string }
+const { page = 'home' } = Astro.props;
+const n = newsRows[page];
+const media = `${import.meta.env.BASE_URL}media/10-news/`;
 ---
 
-<section class="ad-news" data-section="10-news" data-theme="light" aria-labelledby="ad-news-title">
-  <div class="ad-news__inner">
-    <header class="ad-news__head">
-      <div class="ad-news__heading">
-        <p class="ad-eyebrow ad-news__eyebrow" data-reveal>News</p>
-        <h2 id="ad-news-title" class="ad-h1 ad-news__title" data-reveal>Making Waves</h2>
-      </div>
-      <a class="ad-btn ad-btn--secondary ad-news__all" href="#" data-reveal>All News</a>
-    </header>
+<section class="ad-news" id="news" data-section="10-news" data-theme="light" aria-labelledby="ad-news-title">
+  <header class="ad-news__head" data-head>
+    <div>
+      {n.eyebrow && <p class="ad-eyebrow ad-news__eyebrow">{n.eyebrow}</p>}
+      <h2 class="ad-h2 ad-news__title" id="ad-news-title">{n.title}</h2>
+    </div>
+    <a class="ad-btn ad-btn--secondary" href="#news">All News<Icon name="arrow" /></a>
+  </header>
 
-    <ul class="ad-news__row">
-      {posts.map((p) => (
-        <li class="ad-news__item" data-card>
-          <a class="ad-news__card" href="#">
-            <div class="ad-news__media ad-surface-dark">
-              <div class="ad-news__zoom" aria-hidden="true">
-                <img class="ad-news__img" src={m(p.img)} alt="" width="504" height="504" loading="lazy" decoding="async" />
-              </div>
-              <div class="ad-news__shade" aria-hidden="true"></div>
-              <h3 class="ad-h4 ad-news__card-title">{p.title}</h3>
-            </div>
-            <div class="ad-news__meta">
-              <span class="ad-news__author">
-                <span class="ad-news__avatar" aria-hidden="true"><img src={m('adamson-mark.svg')} alt="" width="13" height="11" /></span>
-                <span class="ad-body-s-strong">{p.author}</span>
-              </span>
-              <time class="ad-body-xs ad-news__date" datetime={p.datetime}>{p.date}</time>
-            </div>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </div>
+  <ul class="ad-news__row" data-row>
+    {n.articles.map((a) => (
+      <li class="ad-news__card" data-card>
+        <div class="ad-news__photo"><img src={`${media}${a.photo}.webp`} alt="" width="504" height="316" loading="lazy" decoding="async" /></div>
+        <time class="ad-body-xs ad-news__date" datetime={a.iso}>{a.date}</time>
+        <h3 class="ad-h5 ad-news__name"><a href="#news">{a.title}</a></h3>
+        <p class="ad-body-s ad-news__text">{excerpt}</p>
+        <span class="ad-btn ad-btn--secondary ad-news__more" aria-hidden="true">Read More<Icon name="arrow" /></span>
+      </li>
+    ))}
+  </ul>
 </section>
