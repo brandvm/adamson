@@ -1,0 +1,26 @@
+---
+// Designed for the space: a heading and three or four short points on the left, a photo of a room on the right,
+// black. One section for three pages; the texts are in src/designed-space.ts.
+import './section.css';
+import { designedSpaces } from '../../designed-space';
+interface Props { page: string }
+const { page } = Astro.props;
+const d = designedSpaces[page];
+---
+
+<section class="ad-space" id="designed-for-the-space" data-section="designed-space" aria-labelledby="ad-space-title">
+  <div class="ad-space__text">
+    <h2 class="ad-h2 ad-space__title" id="ad-space-title" data-item>Designed for the space</h2>
+    <ul class="ad-space__list">
+      {d.items.map(([name, text]) => (
+        <li class="ad-space__item" data-item>
+          <h3 class="ad-h4 ad-space__name">{name}</h3>
+          <p class="ad-body-s ad-space__copy">{text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="ad-space__photo" data-item>
+    <img src={`${import.meta.env.BASE_URL}media/designed-space/${page}.webp`} alt={d.alt} width="1030" height="600" loading="lazy" decoding="async" />
+  </div>
+</section>
