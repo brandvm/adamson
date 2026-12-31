@@ -1,0 +1,33 @@
+---
+// FletcherMachine Remote: a screenshot of the software with three numbered callouts, black.
+// The callouts are placed in % of the picture; on phones they become a numbered list under it.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+interface Props { page: string }
+const callouts: [text: string, x: number, y: number, side: 'left' | 'right'][] = [
+  ['8 VCA faders · up to 12 layers', 3.7, 32.4, 'left'],
+  ['Touchscreen object positioning', 45.1, 48, 'left'],
+  ['3D speaker positions from ArrayIntelligence and Blueprint AV™', 96.1, 30.5, 'right'],
+];
+---
+
+<section class="ad-remote" id="remote" data-section="fletcher-remote" aria-labelledby="ad-remote-title">
+  <header class="ad-container ad-remote__head" data-item>
+    <p class="ad-eyebrow ad-remote__eyebrow">Control software</p>
+    <h2 class="ad-remote__title" id="ad-remote-title">FletcherMachine Remote</h2>
+    <p class="ad-body-s ad-remote__text">Control software designed like a mixing desk, with touchscreen object positioning.</p>
+    <a class="ad-btn ad-btn--contrast" href="#downloads">Software downloads<Icon name="download" /></a>
+  </header>
+  <div class="ad-remote__stage" data-item>
+    <div class="ad-remote__screen"><img src={`${import.meta.env.BASE_URL}media/fletcher-remote/dashboard.webp`} alt="FletcherMachine Remote: faders on the left, sound objects and loudspeakers on a map in the middle, a list of snapshots on the right" width="2280" height="1235" loading="lazy" decoding="async" /></div>
+    <ol class="ad-remote__callouts">
+      {callouts.map(([text, x, y, side], i) => (
+        <li class={`ad-remote__callout ad-remote__callout--${side}`} style={`--x:${x}; --y:${y}`}>
+          <i class="ad-remote__leader" aria-hidden="true" />
+          <span class="ad-remote__marker" aria-hidden="true">{i + 1}</span>
+          <span class="ad-remote__label"><b aria-hidden="true">{i + 1}</b>{text}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,48 @@
+/* DSP and Network (Figma 1825:221839): 1680 × 804, black, text left, drawing right and off the edge of the frame */
+.ad-dsp {
+  --side: max(var(--ad-margin), (100% - var(--ad-container)) / 2);
+  position: relative; min-height: 50.25em; padding: 7.5em var(--side); overflow: clip; isolation: isolate; background: var(--ad-bg-page); color: var(--ad-text-primary);
+}
+/* Warm light bottom right, a turned ellipse as in Timeline */
+.ad-dsp__glow { position: absolute; z-index: -1; left: 83%; top: 90%; width: 110em; height: 187em; translate: -50% -50%; rotate: 27deg; background: radial-gradient(closest-side, rgb(139 111 76 / 0.22), rgb(139 111 76 / 0) 60%); pointer-events: none; }
+
+.ad-dsp__text { position: relative; z-index: 1; width: 38.3125em; }
+.ad-dsp__text > * { margin: 0; }
+.ad-dsp__eyebrow { font-size: 0.625em; line-height: 1.6; }
+.ad-dsp__title { margin-top: 0.4em; }
+.ad-dsp__intro { max-width: 24.6667em; margin-top: 0.8889em; color: var(--ad-text-secondary); }
+.ad-dsp__facts { display: flex; gap: 2em; margin-block: 5em; }
+.ad-dsp__facts li { flex: 1 1 9.375em; min-width: 0; }
+.ad-dsp__facts li:last-child { flex-basis: 11.5625em; }
+.ad-dsp__facts li + li { box-sizing: content-box; padding-left: 2em; border-left: 1px solid var(--ad-border); }
+.ad-dsp__number { display: block; margin-bottom: 0.1042em; font: 400 6em/0.9375 var(--ad-font); letter-spacing: -0.03em; }
+.ad-dsp__facts .ad-body-s { display: block; color: var(--ad-text-secondary); }
+@media (min-width: 992px) { .ad-dsp__facts .ad-body-s { white-space: nowrap; } }
+
+/* ---- Drawing: 938px wide in Figma, 768px in ---- */
+.ad-dsp__drawing { position: absolute; left: calc(50% - 4.5 * var(--ad-layout)); top: 14.25em; width: calc(58.625 * var(--ad-layout)); }
+.ad-dsp__view { display: block; width: 100%; height: auto; }
+.ad-dsp__view--phone { display: none; }
+.ad-dsp__view text { font: 400 15.2px var(--ad-font); fill: var(--ad-text-secondary); }
+
+/* ---- Too narrow for both side by side: the drawing goes below ---- */
+@media (max-width: 1279px) {
+  .ad-dsp { min-height: 0; }
+  .ad-dsp__drawing { position: static; width: 100%; max-width: 58.625em; margin: 4em auto 0; }
+}
+@media (max-width: 991px) {
+  .ad-dsp { padding-block: 3em; }
+  .ad-dsp__text { width: auto; }
+  .ad-dsp__title { font-size: 1.75em; line-height: 1.2143; margin-top: 0.5714em; }
+  .ad-dsp__intro { font-size: 1em; line-height: 1.5; margin-top: 1em; }
+  .ad-dsp__facts { gap: 1em; margin-block: 2em; }
+  .ad-dsp__facts li, .ad-dsp__facts li:last-child { flex: 1 1 0; }
+  .ad-dsp__facts li + li { box-sizing: border-box; padding-left: 1em; }
+  .ad-dsp__number { font-size: 3em; line-height: 1.0833; }
+  .ad-dsp__drawing { margin-top: 3em; }
+}
+@media (max-width: 599px) {
+  .ad-dsp__view--wide { display: none; }
+  .ad-dsp__view--phone { display: block; }
+  .ad-dsp__view--phone text { font-size: 12.5px; }
+}

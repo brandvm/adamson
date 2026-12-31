@@ -1,0 +1,13 @@
+---
+// "Made in CANADA": a photo of the headquarters inside the word, black.
+import './section.css';
+interface Props { page: string }
+const base = import.meta.env.BASE_URL;
+---
+
+<section class="ad-canada" id="made-in-canada" data-section="canada-word" aria-labelledby="ad-canada-title">
+  <h2 class="ad-container ad-canada__title" id="ad-canada-title">
+    <span class="ad-eyebrow ad-canada__label" data-item><img src={`${base}media/07-timeline/logo-mark.svg`} alt="" width="22" height="19" />Made in</span>
+    <span class="ad-canada__word" style={`background-image: url(${base}media/canada-word/headquarters.webp)`} data-item>Canada</span>
+  </h2>
+</section>

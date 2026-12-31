@@ -1,0 +1,28 @@
+---
+// Applications overview: one large sentence with photos between the words, black. It lights up phrase by phrase on
+// scroll (motion.js). Without the script it is all white. Applications only.
+import './section.css';
+interface Props { page: string }
+const media = `${import.meta.env.BASE_URL}media/applications-overview`;
+// Lines as in Figma; a string is a phrase, [name] a photo
+const lines: (string | [string])[][] = [
+  ['From concert tours', ['touring'], 'and festivals'],
+  ['to stadiums', ['stadiums'], 'and theatres', ['theatres']],
+  ['and houses of worship.'],
+];
+---
+
+<section class="ad-appsview" id="overview" data-section="applications-overview" aria-labelledby="ad-appsview-title">
+  <div class="ad-container">
+    <p class="ad-eyebrow ad-appsview__eyebrow">Applications overview</p>
+    <h2 class="ad-appsview__statement" id="ad-appsview-title">
+      {lines.map((line) => (
+        <span class="ad-appsview__line">
+          {line.map((part) => (typeof part === 'string'
+            ? <Fragment><span data-phrase>{part}</span>{' '}</Fragment>
+            : <img src={`${media}/${part[0]}.webp`} alt="" width="760" height="367" loading="lazy" decoding="async" />))}
+        </span>
+      ))}
+    </h2>
+  </div>
+</section>

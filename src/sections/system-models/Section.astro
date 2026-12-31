@@ -1,0 +1,61 @@
+---
+// System models: the five FletcherMachines on a scale of inputs. Choosing one swaps the name, figures and picture, black.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+interface Props { page: string }
+const media = `${import.meta.env.BASE_URL}media/system-models`;
+interface Model { name: string; inputs: number; text: string; io: string; also?: string; layers: number; latency: string; pictures: [file: string, alt: string, width: number, height: number][] }
+const traveler: Model['pictures'] = [['traveler-front.svg', 'front, line drawing', 248, 600], ['traveler-rear.svg', 'rear with connectors, line drawing', 240, 600]];
+const models: Model[] = [
+  { name: 'Virtual', inputs: 24, text: 'Software · MacOS, Windows · free of charge', io: '24 / 12', layers: 2, latency: '12 ms', pictures: [['virtual.svg', 'running on a computer, line drawing', 800, 560]] },
+  { name: 'Traveler Lite', inputs: 32, text: 'Small form factor · Milan™ or Dante™ + MADI', io: '32 / 32', layers: 4, latency: '1.33 ms', pictures: traveler },
+  { name: 'Traveler', inputs: 64, text: 'Small form factor · Milan™ or Dante™ + MADI', io: '64 / 32', also: '48 / 48, 32 / 64', layers: 6, latency: '1.33 ms', pictures: traveler },
+  { name: 'Stage', inputs: 96, text: '19″ / 3U · touch display', io: '96 / 32', also: '64 / 64, 32 / 96', layers: 8, latency: '1.33 ms', pictures: [['stage-front.svg', 'front, line drawing', 839, 266], ['stage-rear.svg', 'rear with connectors, line drawing', 839, 257]] },
+  { name: 'Stage Extended', inputs: 128, text: '19″ / 3U · touch display', io: '128 / 128', layers: 12, latency: '1.33 ms', pictures: [['stage-extended.webp', 'rack unit with touch display', 2600, 1626]] },
+];
+const start = models.length - 1;
+const file = (name: string) => name.toLowerCase().replace(' ', '-');
+---
+
+<section class="ad-models" id="models" data-section="system-models" aria-labelledby="ad-models-title" style={`--inputs:${models[start].inputs}`}>
+  <div class="ad-models__pictures">
+    {models.map((m, i) => (
+      <div class:list={['ad-models__picture', `ad-models__picture--${file(m.name)}`, { 'is-on': i === start }]}>
+        {m.pictures.map(([src, alt, width, height]) => <img src={`${media}/${src}`} alt={`${m.name}: ${alt}`} width={width} height={height} loading="lazy" decoding="async" />)}
+      </div>
+    ))}
+  </div>
+
+  <div class="ad-container ad-models__content">
+    <h2 class="ad-eyebrow ad-models__eyebrow" id="ad-models-title" data-item>System models</h2>
+    <div class="ad-models__texts" data-item>
+      {models.map((m, i) => (
+        <div class:list={['ad-models__text', { 'is-on': i === start }]} id={`ad-models-${i}`} role="tabpanel" aria-labelledby={`ad-models-tab-${i}`}>
+          <h3 class="ad-models__name">{m.name}</h3>
+          <p class="ad-body-l ad-models__sub">{m.text}</p>
+          <dl class="ad-models__facts">
+            <div><dt>inputs / outputs{m.also && <> · also {m.also}</>}</dt><dd>{m.io}</dd></div>
+            <div><dt>speaker processing layers</dt><dd>{m.layers}</dd></div>
+            <div><dt>latency at 48 & 96 kHz</dt><dd>{m.latency}</dd></div>
+          </dl>
+        </div>
+      ))}
+    </div>
+    <a class="ad-btn ad-btn--contrast ad-models__brochure" href="#" data-item>Download brochure<Icon name="download" /></a>{/* file address missing */}
+
+    <div class="ad-models__scale" data-item>
+      <div class="ad-models__line" aria-hidden="true">
+        <i />
+        {[0, 32, 64, 96, 128].map((n) => <span style={`--at:${n}`}>{n}</span>)}
+        <b>Inputs</b>
+      </div>
+      <div class="ad-models__tabs" role="tablist" aria-labelledby="ad-models-title">
+        {models.map((m, i) => (
+          <button class="ad-models__tab" type="button" role="tab" id={`ad-models-tab-${i}`} aria-controls={`ad-models-${i}`} aria-selected={i === start ? 'true' : 'false'} tabindex={i === start ? 0 : -1} data-inputs={m.inputs} style={`--at:${m.inputs}`}>
+            <span class="ad-models__pill">{m.name}<span>{m.inputs}</span></span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

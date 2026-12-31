@@ -1,0 +1,29 @@
+/* Quality & testing (Figma 1191:15083): three 504 × 360 photos, 16px apart, with a number, a title and a line */
+.ad-steps { padding: 7.5em 0; background: var(--ad-bg-page); }
+.ad-steps__head { text-align: center; }
+.ad-steps__title { margin: 0; font-size: 4em; line-height: 0.9375; }
+.ad-steps__lead { margin: 1.5em 0 0; font: 400 1em/1.375 var(--ad-font); color: var(--ad-text-secondary); }
+.ad-steps__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1em; margin: 4em 0 0; padding: 0; list-style: none; }
+.ad-steps__photo { width: 100%; height: auto; aspect-ratio: 504 / 360; object-fit: cover; border-radius: var(--ad-radius-lg); }
+.ad-steps__number { margin: 2.4em 0 0; font-size: 0.625em; line-height: 1.6; }
+.ad-steps__name { margin: 0.4167em 0 0; }
+.ad-steps__text { margin: 0.7143em 0 0; color: var(--ad-text-secondary); }
+
+@media (max-width: 991px) {
+  .ad-steps { padding: 3em 0; }
+  .ad-steps__head { text-align: left; }
+  .ad-steps__title { font-size: 1.875em; line-height: 1.1; }
+  .ad-steps__lead { margin-top: 1.1429em; font-size: 0.875em; line-height: 1.4286; }
+  .ad-steps__row { margin-top: 2em; }
+  .ad-steps__name { font-size: 1.25em; line-height: 1.3; }
+}
+/* Phones: a row to swipe */
+@media (max-width: 599px) {
+  .ad-steps__row {
+    display: flex; gap: 0.75em; margin-inline: calc(-1 * var(--ad-margin)); padding-inline: var(--ad-margin);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--ad-margin); scrollbar-width: none;
+  }
+  .ad-steps__row::-webkit-scrollbar { display: none; }
+  .ad-steps__step { flex: 0 0 min(18.75em, 82vw); scroll-snap-align: start; }
+  .ad-steps__photo { aspect-ratio: 300 / 240; }
+}

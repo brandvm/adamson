@@ -1,6 +1,8 @@
 // The overview: a statement and one or two facts. XX is a number still missing in Figma.
 // \u2060 after a hyphen keeps the word on one line.
 
+import { url } from './site';
+
 /** The number, a small gold unit after it, and what it counts. */
 export type Fact = [number: string, unit: string, label: string];
 export interface Overview {
@@ -36,7 +38,7 @@ export const overviews: Record<string, Overview> = {
     eyebrow: 'Innovation & engineering', photo: 'production-floor', caption: 'Port Perry production floor',
     statement: 'We try to ignore conventions in order to engineer a product that only we can make.',
     facts: [['$4M', '', 'Electronics production expansion, 2024'], ['188k', '/hr', 'Components placed per hour on the new PCB line']],
-    action: ['Read: $4M electronics expansion', '#news'], // no News page or article in Figma yet
+    action: ['Read: $4M electronics expansion', `${url('company')}#news`], // the news row on Company; there is no article in Figma yet
   },
   careers: {
     eyebrow: 'Careers at Adamson', photo: 'team', caption: 'Adamson team',

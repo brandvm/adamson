@@ -1,0 +1,29 @@
+---
+// Quality & testing: three steps, each with a photo, white.
+import './section.css';
+interface Props { page: string }
+const steps = [
+  { photo: 'boxes', title: 'Transducers built in-\u2060house', text: 'Kevlar cones and neodymium magnets, built under one roof in Port Perry.' },
+  { photo: 'production-line', title: 'Three levels of optical inspection', text: 'Electronics pass three levels of Automated Optical Inspection on the PCB line.' },
+  { photo: 'arrays', title: 'Measured and A/B tested outdoors', text: 'Systems are measured and A/B tested outdoors.' },
+];
+---
+
+<section class="ad-steps" id="quality-testing" data-section="quality-steps" data-theme="light" aria-labelledby="ad-steps-title">
+  <div class="ad-container">
+    <header class="ad-steps__head" data-item>
+      <h2 class="ad-h2 ad-steps__title" id="ad-steps-title">Quality & testing</h2>
+      <p class="ad-steps__lead">Every item goes through a quality control check, from transducer design to final voicing.</p>
+    </header>
+    <ol class="ad-steps__row">
+      {steps.map((s, i) => (
+        <li class="ad-steps__step" data-item>
+          <img class="ad-steps__photo" src={`${import.meta.env.BASE_URL}media/quality-steps/${s.photo}.webp`} alt="" width="504" height="360" loading="lazy" decoding="async" />
+          <p class="ad-eyebrow ad-steps__number" aria-hidden="true">0{i + 1}</p>
+          <h3 class="ad-h5 ad-steps__name">{s.title}</h3>
+          <p class="ad-body-s ad-steps__text">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

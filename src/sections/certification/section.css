@@ -1,0 +1,48 @@
+/* Certification path (Figma 1858:24614): white, 120px above, 60px below; steps 784px, picture 680 × 480, 80px apart. */
+.ad-cert { padding: 7.5em 0 3.75em; background: var(--ad-bg-page); }
+.ad-cert__row { display: grid; grid-template-columns: 784fr 680fr; gap: 5em; align-items: center; }
+.ad-cert__title { margin: 0; font: 400 4em/0.9375 var(--ad-font); letter-spacing: -0.03em; }
+.ad-cert__steps { margin: 5em 0 0; padding: 0; border-bottom: 1px solid var(--ad-border-subtle); list-style: none; }
+.ad-cert__steps li { display: flex; align-items: center; gap: 1.5em; padding: 1.75em 0; border-top: 1px solid var(--ad-border-subtle); }
+.ad-cert__no { flex: none; width: 1.2857em; font: 400 0.875em/1.2857 var(--ad-font); letter-spacing: 0.08em; color: var(--ad-gold); }
+.ad-cert__name { flex: 1; margin: 0; }
+.ad-cert__time { margin: 0; font: 400 1em/1.25 var(--ad-font); color: var(--ad-text-secondary); white-space: nowrap; }
+
+/* ---- The certificates: --px is one Figma px of the 680px wide picture ---- */
+.ad-cert__visual { position: relative; container-type: inline-size; aspect-ratio: 680 / 480; overflow: hidden; border-radius: var(--ad-radius-lg); background: radial-gradient(closest-side, #dec9a859, #dec9a800) 50% 50% / 100% 110% no-repeat var(--ad-charcoal-50); }
+.ad-cert__sheet { --px: calc(100cqw / 680); position: absolute; transform-origin: 0 0; }
+.ad-cert__sheet--back { left: calc(150 * var(--px)); top: calc(70 * var(--px)); width: calc(440 * var(--px)); height: calc(300 * var(--px)); rotate: -6deg; }
+.ad-cert__sheet--front { left: calc(110 * var(--px)); top: calc(96 * var(--px)); width: calc(460 * var(--px)); height: calc(316 * var(--px)); rotate: 3deg; }
+.ad-cert__paper { position: relative; width: 100%; height: 100%; border-radius: calc(6 * var(--px)); background: #fff; box-shadow: 0 calc(18 * var(--px)) calc(40 * var(--px)) #0000001a; }
+.ad-cert__sheet--front .ad-cert__paper::before { content: ''; position: absolute; inset: calc(14 * var(--px)); border: 1px solid #dec9a8; border-radius: calc(3 * var(--px)); }
+.ad-cert__paper p { position: absolute; left: calc(40 * var(--px)); margin: 0; white-space: nowrap; line-height: 1.3; }
+.ad-cert__paper .ad-cert__brand { top: calc(40 * var(--px)); display: flex; align-items: center; gap: calc(8 * var(--px)); font-size: calc(9 * var(--px)); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+.ad-cert__brand svg { width: calc(22 * var(--px)); color: var(--ad-gold); }
+.ad-cert__paper .ad-cert__kind { top: calc(96 * var(--px)); font-size: calc(10 * var(--px)); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ad-gold); }
+.ad-cert__paper .ad-cert__course { top: calc(116 * var(--px)); font-size: calc(30 * var(--px)); letter-spacing: -0.02em; }
+.ad-cert__paper .ad-cert__small { font-size: calc(10 * var(--px)); color: var(--ad-text-secondary); }
+.ad-cert__paper .ad-cert__awarded { top: calc(172 * var(--px)); font-size: calc(11 * var(--px)); }
+.ad-cert__paper .ad-cert__person { top: calc(188 * var(--px)); font-size: calc(18 * var(--px)); }
+.ad-cert__paper .ad-cert__date, .ad-cert__paper .ad-cert__teacher { top: calc(250 * var(--px)); width: calc(140 * var(--px)); padding-top: calc(7 * var(--px)); border-top: 1px solid #0003; }
+.ad-cert__paper .ad-cert__teacher { left: calc(210 * var(--px)); width: calc(120 * var(--px)); }
+.ad-cert__paper .ad-cert__seal {
+  left: calc(340 * var(--px)); top: calc(190 * var(--px)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(7 * var(--px));
+  width: calc(92 * var(--px)); height: calc(92 * var(--px)); border-radius: 50%; background: radial-gradient(closest-side, #dec9a8, var(--ad-gold)); color: #fff;
+  font-size: calc(8 * var(--px)); font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+}
+.ad-cert__seal::after { content: ''; position: absolute; inset: calc(8 * var(--px)); border: 1px solid #ffffffb3; border-radius: 50%; }
+.ad-cert__seal svg { width: calc(24 * var(--px)); }
+
+@media (min-width: 992px) and (max-width: 1239px) { .ad-cert__row { gap: 3em; } .ad-cert__name { font-size: 1.875em; } }
+
+@media (max-width: 991px) {
+  .ad-cert { padding: 3em 0; }
+  .ad-cert__row { grid-template-columns: 1fr; gap: 2em; }
+  .ad-cert__title { font-size: 1.875em; line-height: 1.1; }
+  .ad-cert__steps { margin-top: 2em; }
+  .ad-cert__name { font-size: 1.75em; line-height: 1.2143; }
+}
+@media (max-width: 599px) {
+  .ad-cert__steps li { display: grid; gap: 0.75em; padding: 1.25em 0; }
+  .ad-cert__time { font-size: 0.875em; }
+}

@@ -1,0 +1,57 @@
+/* Events (Figma 1675:23064): white, 120px above and below, three cards in a row (499 × 358, 24px apart). */
+.ad-events { padding: 7.5em 0; background: var(--ad-bg-page); }
+.ad-events__title { margin: 0; font: 400 4em/0.9375 var(--ad-font); letter-spacing: -0.03em; }
+.ad-events__intro { max-width: 40.75em; margin: 1.5em 0 0; line-height: 1.375; color: var(--ad-text-secondary); }
+
+/* ---- Filters, as in Open positions ---- */
+.ad-events__chips { display: flex; flex-wrap: wrap; gap: 0.5em; margin-top: 4em; }
+.ad-events__chip {
+  height: 2.4286em; padding: 0 1em; border: 1px solid var(--ad-border-subtle); border-radius: 999px; background: none; cursor: pointer;
+  font: 400 0.875em/1.4286 var(--ad-font); color: var(--ad-text-secondary); transition: background-color var(--ad-dur-fast) ease, border-color var(--ad-dur-fast) ease, color var(--ad-dur-fast) ease;
+}
+.ad-events__chip:hover { border-color: #00000066; color: var(--ad-text-primary); }
+.ad-events__chip[aria-pressed="true"] { background: var(--ad-charcoal-50); border-color: #000; color: var(--ad-text-primary); }
+
+/* ---- Cards ---- */
+.ad-events__clip { margin-top: 3em; }
+.ad-events__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5em; }
+.ad-events__card { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 22.375em; padding: 2em; border: 1px solid var(--ad-border); border-radius: var(--ad-radius-md); transition: border-color var(--ad-dur-fast) ease; }
+.ad-events__card[hidden] { display: none; }
+.ad-events__card p { margin: 0; }
+.ad-events__top { display: flex; align-items: center; justify-content: space-between; gap: 1em; width: 100%; }
+.ad-events__card .ad-events__tag { flex: none; padding: 0.5833em 1em; border: 1px solid #9d896f66; border-radius: var(--ad-radius-full); color: var(--ad-gold); }
+.ad-events__place { display: flex; align-items: center; gap: 0.5714em; color: var(--ad-text-secondary); }
+.ad-events__place svg { flex: none; width: 1.1429em; height: 1.1429em; }
+.ad-events__name { margin: 0.6667em 0 0; transition: color var(--ad-dur-fast) ease; }
+.ad-events__card .ad-events__text { margin-top: 0.5714em; color: var(--ad-text-secondary); }
+.ad-events__card .ad-events__date { margin-top: 2em; font: 400 1.25em/1.3 var(--ad-font); letter-spacing: -0.01em; }
+.ad-events__date span { display: block; margin-top: 0.2857em; font-size: 0.7em; letter-spacing: 0; color: var(--ad-text-secondary); }
+.ad-events__link { margin-top: auto; backdrop-filter: none; }
+.ad-events__card > :nth-last-child(2) { margin-bottom: 2.5rem; } /* always some air above the button */
+.ad-events__link::after { content: ''; position: absolute; inset: 0; border-radius: var(--ad-radius-md); } /* the whole card is the link */
+.ad-events__link:focus-visible { outline-offset: 2px; }
+.ad-events__card:hover { border-color: #00000066; }
+.ad-events__card:hover .ad-events__name { color: var(--ad-gold); }
+.ad-events__past { display: inline-block; margin-top: 3.4286em; color: var(--ad-text-secondary); text-decoration: none; transition: color var(--ad-dur-fast) ease; }
+.ad-events__past:hover { color: var(--ad-gold); }
+.ad-events__status { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.ad-reduced .ad-events * { transition: none; }
+
+@media (max-width: 1239px) { .ad-events__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 991px) {
+  .ad-events { padding: 3em 0; }
+  .ad-events__title { font-size: 1.875em; line-height: 1.1; }
+  .ad-events__intro { margin-top: 1.1429em; font-size: 0.875em; line-height: 1.4286; }
+  .ad-events__chips { margin-top: 1.5em; }
+  .ad-events__chip { height: 2.8571em; }
+  .ad-events__clip { margin-top: 2em; }
+  .ad-events__list { gap: 1em; }
+  .ad-events__card { min-height: 0; padding: 1.5em; }
+  .ad-events__link { min-height: 2.8571em; }
+  .ad-events__past { margin-top: 1em; padding-block: 0.7143em; }
+}
+@media (max-width: 699px) {
+  .ad-events__list { grid-template-columns: 1fr; }
+  .ad-events__card .ad-events__date { margin-top: 1.2em; }
+  .ad-events__card > :nth-last-child(2) { margin-bottom: 1.5rem; }
+}

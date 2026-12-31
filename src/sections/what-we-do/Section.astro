@@ -1,0 +1,34 @@
+---
+// What we do: a tall photo tile with the statement, and four numbered tiles, white.
+import './section.css';
+interface Props { page: string }
+const img = (name: string) => `${import.meta.env.BASE_URL}media/what-we-do/${name}.webp`;
+const tiles = [
+  { title: 'Simulation and measurement tools', text: 'Cutting edge simulation and measurement tools.', photo: 'simulation' },
+  { title: 'Material science', text: 'Kevlar cones, neodymium magnets, marine grade birch plywood, aircraft grade aluminum and steel.' },
+  { title: 'Innovative thinking', text: 'We try to ignore conventions in order to engineer a product that only we can make.' },
+  { title: 'A specific purpose', text: 'Nearly everything inside an Adamson product is engineered with a specific purpose.', photo: 'purpose' },
+];
+---
+
+<section class="ad-wedo" id="what-we-do" data-section="what-we-do" data-theme="light" aria-labelledby="ad-wedo-title">
+  <div class="ad-container ad-wedo__grid">
+    <div class="ad-wedo__main" data-item>
+      <img src={img('line-array')} alt="" width="512" height="960" loading="lazy" decoding="async" />
+      <p class="ad-eyebrow ad-wedo__eyebrow">What we do</p>
+      <h2 class="ad-h3 ad-wedo__statement" id="ad-wedo-title">We invent, design and manufacture audio systems that outperform everyone else.</h2>
+    </div>
+    <ul class="ad-wedo__tiles">
+      {tiles.map((t, i) => (
+        <li class:list={['ad-wedo__tile', { 'ad-wedo__tile--photo ad-surface-dark': t.photo }]} data-item>
+          {t.photo && <img src={img(t.photo)} alt="" width="500" height="472" loading="lazy" decoding="async" />}
+          <p class="ad-h1 ad-wedo__number" aria-hidden="true">0{i + 1}</p>
+          <div>
+            <h3 class="ad-h6 ad-wedo__name">{t.title}</h3>
+            <p class="ad-body-xs ad-wedo__text">{t.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

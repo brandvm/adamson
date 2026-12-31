@@ -1,0 +1,53 @@
+/* FletcherMachine Remote (Figma 1170:13719): 120px above, 96px header → picture, which runs out of the section at the bottom */
+.ad-remote { padding-top: 7.5em; overflow: hidden; background: #000; color: var(--ad-text-primary); }
+.ad-remote__head { text-align: center; }
+.ad-remote__head > * { margin: 0; }
+.ad-remote__eyebrow { font-size: 0.625em; line-height: 1.6; }
+.ad-remote__title { margin-top: 0.375em; font: 400 4em/0.9375 var(--ad-font); letter-spacing: -0.03em; }
+.ad-remote__text { margin-top: 1.7143em; color: var(--ad-text-secondary); }
+.ad-remote__head .ad-btn { margin-top: 2.2857em; }
+
+/* ---- Picture: 1137 of the 1680 wide, room for the texts on both sides ---- */
+.ad-remote__stage { position: relative; width: min(100%, var(--ad-layout) * 105); margin: 6em auto 0; }
+.ad-remote__screen { width: 67.65%; margin-inline: 16.17% auto; aspect-ratio: 1136.6 / 550; overflow: hidden; border: solid #b7a793; border-width: 1px 1px 0; border-image: linear-gradient(#b7a793, #8a6e4b4d) 1; }
+.ad-remote__screen img { width: 100%; height: auto; }
+.ad-remote__stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0000, #000000e6); pointer-events: none; }
+
+.ad-remote__callouts { position: absolute; z-index: 1; inset: 0 16.18% 0 16.17%; margin: 0; padding: 0; list-style: none; }
+.ad-remote__callout { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); --reach: calc(var(--x) * 1cqw); }
+.ad-remote__marker { position: absolute; display: grid; place-items: center; width: 1.8571em; height: 1.8571em; border-radius: 50%; background: #fff; color: #000; font: 400 0.875em/1.4286 var(--ad-font); translate: -50% -50%; box-shadow: 0 0 0 0.5em #ffffff1a; }
+.ad-remote__marker::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1px solid #fff; opacity: 0; }
+.ad-remote__callouts { container-type: inline-size; }
+.ad-remote__leader { position: absolute; top: 0; height: 1px; background: #ffffff4d; }
+.ad-remote__callout--left .ad-remote__leader { right: 1.25em; width: calc(var(--reach) - 0.5em); transform-origin: right; }
+.ad-remote__callout--right .ad-remote__leader { left: 1.25em; width: calc(100cqw - var(--reach) - 0.25em); transform-origin: left; }
+.ad-remote__label { position: absolute; top: 0; width: 13.4cqw; min-width: 8.5em; font: 400 1em/1.375 var(--ad-font); translate: 0 -50%; }
+.ad-remote__label b { display: none; }
+.ad-remote__callout--left .ad-remote__label { right: calc(var(--reach) + 1.35em); width: 19.4cqw; text-align: right; }
+.ad-remote__callout--right .ad-remote__label { left: calc(100cqw - var(--reach) + 1.6em); width: 17.5cqw; }
+
+/* Markers pulse twice when they arrive (class set by motion.js) */
+.ad-remote__stage.is-in .ad-remote__marker::after { animation: ad-remote-pulse 1.4s calc(0.5s + var(--n, 0) * 0.3s) 2 ease-out; }
+.ad-remote__callout:nth-child(2) { --n: 1; }
+.ad-remote__callout:nth-child(3) { --n: 2; }
+@keyframes ad-remote-pulse { from { scale: 1; opacity: 0.8; } to { scale: 2.4; opacity: 0; } }
+
+/* ---- Phones and tablets: the texts as a list under the picture ---- */
+@media (max-width: 991px) {
+  .ad-remote { padding-block: 3em; }
+  .ad-remote__title { margin-top: 0.8em; font-size: 1.875em; line-height: 1.1; }
+  .ad-remote__text { margin-top: 1.1429em; }
+  .ad-remote__head .ad-btn { min-height: 2.8571em; margin-top: 1.7143em; }
+  .ad-remote__stage { width: auto; margin: 2.5em var(--ad-margin) 0; }
+  .ad-remote__stage::after { display: none; }
+  .ad-remote__screen { width: 100%; margin: 0; aspect-ratio: 1136.6 / 615; }
+  .ad-remote__callouts { position: static; container-type: normal; display: grid; gap: 0.75em; margin-top: 1.5em; }
+  .ad-remote__callout { position: static; }
+  .ad-remote__leader { display: none; }
+  .ad-remote__marker { left: calc(var(--x) * 1%); top: calc(var(--y) * 0.01 * (100vw - 2 * var(--ad-margin)) * 0.484); }
+  .ad-remote__callout .ad-remote__label { position: static; display: flex; align-items: center; gap: 0.75em; width: auto; text-align: left; translate: none; }
+  .ad-remote__label b { flex: none; display: grid; place-items: center; width: 1.625em; height: 1.625em; border-radius: 50%; background: #fff; color: #000; font-weight: 400; }
+}
+@media (max-width: 599px) { .ad-remote__marker { font-size: 0.6875em; } }
+
+@media (prefers-reduced-motion: reduce) { .ad-remote__marker::after { animation: none !important; } }

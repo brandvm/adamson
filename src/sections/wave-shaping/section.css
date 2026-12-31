@@ -1,0 +1,40 @@
+/* Wave shaping (Figma 1109:11416): 1680 × 1000, photo edge to edge, title top left, text bottom right */
+.ad-wave { position: relative; display: flex; min-height: 62.5em; overflow: clip; isolation: isolate; background: #000; color: var(--ad-text-primary); }
+.ad-wave__photo, .ad-wave__shade, .ad-wave__fronts { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.ad-wave__photo { object-fit: cover; object-position: 0 50%; } /* narrow screens keep the left: seats and fronts */
+.ad-wave__shade { background: linear-gradient(#000000c7, #00000033 30%, #00000040 62%, #000000eb), linear-gradient(90deg, transparent 45%, #00000080 85%); }
+
+/* ---- Fronts: line widths are in screen size, not in the drawing's ---- */
+.ad-wave__fronts { mix-blend-mode: screen; }
+.ad-wave__fronts use { stroke: url(#ad-wave-fade); }
+.ad-wave__line { stroke-width: 0.075em; }
+.ad-wave__glow use { stroke: url(#ad-wave-light); }
+.ad-wave__glow { opacity: var(--strength); }
+.ad-wave__glow-1 { stroke-width: 2.3em; stroke-opacity: 0.04; }
+.ad-wave__glow-2 { stroke-width: 1.8em; stroke-opacity: 0.05; }
+.ad-wave__glow-3 { stroke-width: 1.35em; stroke-opacity: 0.06; }
+.ad-wave__glow-4 { stroke-width: 0.9em; stroke-opacity: 0.08; }
+.ad-wave__glow-5 { stroke-width: 0.45em; stroke-opacity: 0.1; }
+
+.ad-wave__content { display: flex; flex-direction: column; justify-content: space-between; gap: 3em; padding-block: 7.5em; }
+.ad-wave__title { margin: 0; font: 400 4em/0.9375 var(--ad-font); letter-spacing: -0.03em; }
+.ad-wave__caption { width: 27.5em; margin-left: auto; }
+.ad-wave__caption h3 { margin: 0; }
+.ad-wave__caption p { margin: 1.7143em 0 2.2857em; color: var(--ad-text-secondary); }
+.ad-wave__caption p a { color: inherit; text-underline-offset: 0.2em; transition: color var(--ad-dur-fast) ease; }
+.ad-wave__caption p a:hover { color: var(--ad-text-primary); }
+
+/* ---- Phones and tablets: the left of the photo (seats, fronts), text below them ---- */
+@media (max-width: 991px) {
+  .ad-wave { min-height: 40em; }
+  .ad-wave__content { padding-block: 3em; }
+  .ad-wave__title { font-size: 1.875em; line-height: 1.1; }
+  .ad-wave__caption { width: auto; max-width: 27.5em; margin-left: 0; }
+  .ad-wave__caption h3 { font-size: 1.75em; line-height: 1.2143; }
+  .ad-wave__caption p { margin: 1.1429em 0 1.7143em; }
+}
+@media (max-width: 767px) {
+  .ad-wave { min-height: 35em; }
+  .ad-wave__fronts { mask-image: linear-gradient(#000 52%, #0004 66%); } /* faint behind the text */
+  .ad-wave__shade { background: linear-gradient(#000000c7, #00000033 30%, #00000040 50%, #000000eb 85%); }
+}

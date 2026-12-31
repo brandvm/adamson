@@ -1,0 +1,37 @@
+/* What we do (Figma 1208:15348): a 512 × 960 tile and four of 500 × 472, 16px apart */
+.ad-wedo { padding: 7.5em 0; background: var(--ad-bg-page); }
+.ad-wedo__grid { display: grid; grid-template-columns: minmax(0, 512fr) minmax(0, 1016fr); gap: 1em; }
+.ad-wedo__main, .ad-wedo__tile { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; border-radius: var(--ad-radius-md); }
+.ad-wedo img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.ad-wedo__main { padding: 2em; border: 1px solid var(--ad-border); }
+.ad-wedo__main::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(170deg, #f1f2f200 45%, var(--ad-charcoal-50) 82%); }
+.ad-wedo__eyebrow { margin: 0; font-size: 0.625em; line-height: 1.6; }
+.ad-wedo__statement { margin: 0; text-wrap: pretty; }
+
+.ad-wedo__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 29.5em; gap: 1em; }
+.ad-wedo__tile { padding: 1.5em 2em 2em; background: var(--ad-bg-raised); }
+.ad-wedo__tile--photo::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#0000 25%, #000000d9); }
+.ad-wedo__number { margin: 0; text-align: right; }
+.ad-wedo__name { margin: 0; }
+.ad-wedo__text { margin: 0.7692em 0 0; color: var(--ad-text-secondary); }
+
+@media (max-width: 991px) {
+  .ad-wedo { padding: 3em 0; }
+  .ad-wedo__grid { grid-template-columns: minmax(0, 1fr); gap: 0.75em; }
+  .ad-wedo__main { height: 30em; padding: 1.5em; }
+  .ad-wedo__main img { object-position: 50% 15%; }
+  .ad-wedo__statement { font-size: 1.75em; line-height: 1.2143; max-width: 20em; }
+  .ad-wedo__tiles { grid-auto-rows: 18em; gap: 0.75em; }
+  .ad-wedo__tile { padding: 1.25em 1.5em 1.5em; }
+  .ad-wedo__number { font-size: 3em; line-height: 1.0833; }
+}
+/* Phones: the four tiles are a row to swipe */
+@media (max-width: 599px) {
+  .ad-wedo__main { height: 26em; }
+  .ad-wedo__tiles {
+    display: flex; margin-inline: calc(-1 * var(--ad-margin)); padding-inline: var(--ad-margin);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--ad-margin); scrollbar-width: none;
+  }
+  .ad-wedo__tiles::-webkit-scrollbar { display: none; }
+  .ad-wedo__tile { flex: 0 0 min(18.75em, 82vw); height: 16em; scroll-snap-align: start; }
+}

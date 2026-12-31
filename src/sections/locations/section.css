@@ -1,0 +1,33 @@
+/* Locations (Figma 1313:17517): white, 140px above, 60px below. Photo 1016 × 640, two tiles 504 × 308, 24px apart. */
+.ad-locations { padding: 8.75em 0 3.75em; background: var(--ad-bg-page); }
+.ad-locations__title { margin: 0; font: 400 4em/0.9375 var(--ad-font); letter-spacing: -0.03em; }
+.ad-locations__tiles { display: grid; grid-template: 1fr 1fr / 1016fr 504fr; gap: 1.5em; min-height: 40em; margin-top: 4em; }
+.ad-locations__tiles :is(h3, p) { margin: 0; }
+.ad-locations__office { position: relative; grid-row: span 2; display: flex; align-items: flex-end; overflow: hidden; border-radius: 1.5em; }
+.ad-locations__office img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ad-locations__address { position: relative; width: 100%; padding: 8em 3em 3.125em; background: linear-gradient(#0000, #000000bf); }
+.ad-locations__address .ad-eyebrow { font-size: 0.625em; line-height: 1.6; color: #fff; }
+.ad-locations__address h3 { margin-top: 0.25em; }
+.ad-locations__address .ad-body-m { margin-top: 0.625em; line-height: 1.375; color: #fff; }
+.ad-locations__tile { display: flex; flex-direction: column; padding: 2.5em; border-radius: 1.5em; background: var(--ad-bg-glass); }
+.ad-locations__tile svg { width: 2.5em; height: 2.5em; margin-bottom: auto; fill: none; stroke: var(--ad-gold); stroke-width: 2.1667; stroke-linecap: round; stroke-linejoin: round; }
+.ad-locations__tiles .ad-locations__tile h3 { margin-top: 0.8em; }
+.ad-locations__tiles .ad-locations__tile p { margin-top: 0.5em; line-height: 1.375; color: var(--ad-text-secondary); }
+
+@media (max-width: 991px) {
+  .ad-locations { padding: 3em 0; }
+  .ad-locations__title { font-size: 1.875em; line-height: 1.1; }
+  .ad-locations__tiles { grid-template: auto / 1fr 1fr; gap: 1em; min-height: 0; margin-top: 2em; }
+  .ad-locations__office { grid-row: auto; grid-column: 1 / -1; aspect-ratio: 16 / 10; border-radius: var(--ad-radius-lg); }
+  .ad-locations__address { padding: 6em 1.5em 1.5em; }
+  .ad-locations__tiles h3 { font-size: 1.75em; line-height: 1.2143; }
+  .ad-locations__tile { min-height: 12em; padding: 1.5em; border-radius: var(--ad-radius-lg); }
+}
+@media (max-width: 599px) {
+  .ad-locations__tiles { grid-template-columns: 1fr; }
+  /* The text goes under the photo: over it, it would cover the sign */
+  .ad-locations__office { display: block; aspect-ratio: auto; background: #000; }
+  .ad-locations__office img { position: static; height: auto; aspect-ratio: 350 / 220; }
+  .ad-locations__address { padding: 1.25em 1.5em 1.5em; background: none; }
+  .ad-locations__tile { min-height: 10em; }
+}

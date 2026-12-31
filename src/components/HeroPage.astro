@@ -1,49 +1,106 @@
 ---
-// A page so far: the shared structure, its hero, the repeated sections built so far and the closing Let's connect.
+// An inner page: its hero, its sections in the order of the design, and the closing Let's connect.
+// To move or remove a section, change the list for that page. What a section shows on each page is in src/<name>.ts.
 import SitePage from './SitePage.astro';
 import PageHero from '../sections/page-hero/Section.astro';
 import SearchHero from '../sections/search-hero/Section.astro';
 import ContactHero from '../sections/contact-hero/Section.astro';
 import NotFoundHero from '../sections/not-found-hero/Section.astro';
 import Connect from '../sections/12-connect/Section.astro';
-import GlobalSupport from '../sections/11-global-support/Section.astro';
+import ProductCategories from '../sections/product-categories/Section.astro';
+import ProductList from '../sections/product-list/Section.astro';
 import ProductSlider from '../sections/product-slider/Section.astro';
-import News from '../sections/10-news/Section.astro';
-import VideoCards from '../sections/video-cards/Section.astro';
-import Overview from '../sections/overview/Section.astro';
-import StaffPhoto from '../sections/staff-photo/Section.astro';
-import OpenPositions from '../sections/open-positions/Section.astro';
-import ApplyForm from '../sections/apply-form/Section.astro';
-import Benefits from '../sections/benefits/Section.astro';
-import SoftwareCards from '../sections/software-cards/Section.astro';
 import Quotes from '../sections/quotes/Section.astro';
-import AudioFirst from '../sections/audio-first/Section.astro';
+import DownloadTiles from '../sections/download-tiles/Section.astro';
+import KeyFeatures from '../sections/key-features/Section.astro';
+import Specifications from '../sections/specifications/Section.astro';
+import ProductsInAction from '../sections/04-products-in-action/Section.astro';
+import Connections from '../sections/connections/Section.astro';
+import SoftwareProducts from '../sections/software-products/Section.astro';
+import News from '../sections/10-news/Section.astro';
+import HowItWorks from '../sections/how-it-works/Section.astro';
+import FeatureList from '../sections/feature-list/Section.astro';
+import WhatsNew from '../sections/whats-new/Section.astro';
+import VideoCards from '../sections/video-cards/Section.astro';
+import NaturalSound from '../sections/natural-sound/Section.astro';
+import SystemModels from '../sections/system-models/Section.astro';
+import FletcherRemote from '../sections/fletcher-remote/Section.astro';
+import Integrations from '../sections/integrations/Section.astro';
+import Transducers from '../sections/transducers/Section.astro';
+import WaveShaping from '../sections/wave-shaping/Section.astro';
+import Amplification from '../sections/amplification/Section.astro';
+import DspNetwork from '../sections/dsp-network/Section.astro';
+import SoftwareCards from '../sections/software-cards/Section.astro';
+import CardSlider from '../sections/card-slider/Section.astro';
+import ApplicationsOverview from '../sections/applications-overview/Section.astro';
+import CategoryCards from '../sections/category-cards/Section.astro';
+import Benefits from '../sections/benefits/Section.astro';
 import Numbers from '../sections/numbers/Section.astro';
 import TechnologyList from '../sections/technology-list/Section.astro';
-import CategoryCards from '../sections/category-cards/Section.astro';
+import CaseStudies from '../sections/case-studies/Section.astro';
+import TouringPartners from '../sections/touring-partners/Section.astro';
+import GlobalSupport from '../sections/11-global-support/Section.astro';
+import IsSeries from '../sections/is-series/Section.astro';
+import Overview from '../sections/overview/Section.astro';
 import ApplicationCards from '../sections/application-cards/Section.astro';
 import DesignedSpace from '../sections/designed-space/Section.astro';
-import CaseStudies from '../sections/case-studies/Section.astro';
-import { categoryCards } from '../category-cards';
-import { applicationCards } from '../application-cards';
-import { designedSpaces } from '../designed-space';
-import { benefits } from '../benefits';
-import { quoteSliders } from '../quotes';
-import { overviews } from '../overviews';
-import { technologyLists } from '../technology-lists';
-import { numbers } from '../numbers';
-import { videoRows } from '../videos';
-import { newsRows } from '../news';
-import { caseSliders } from '../case-studies';
-import { productSliders } from '../product-sliders';
+import ArtistStrip from '../sections/artist-strip/Section.astro';
+import ProjectCards from '../sections/project-cards/Section.astro';
+import HelpCards from '../sections/help-cards/Section.astro';
+import RegionSupport from '../sections/region-support/Section.astro';
+import Programs from '../sections/programs/Section.astro';
+import Certification from '../sections/certification/Section.astro';
+import Events from '../sections/events/Section.astro';
+import Locations from '../sections/locations/Section.astro';
+import VideoLibrary from '../sections/video-library/Section.astro';
+import FileLibrary from '../sections/file-library/Section.astro';
+import SoftwareVersions from '../sections/software-versions/Section.astro';
+import StaffPhoto from '../sections/staff-photo/Section.astro';
+import Timeline from '../sections/07-timeline/Section.astro';
+import WhatWeDo from '../sections/what-we-do/Section.astro';
+import Team from '../sections/team/Section.astro';
+import AudioFirst from '../sections/audio-first/Section.astro';
+import MadeWithPassion from '../sections/made-with-passion/Section.astro';
+import CanadaWord from '../sections/canada-word/Section.astro';
+import ExportNumbers from '../sections/export-numbers/Section.astro';
+import ReasonCards from '../sections/reason-cards/Section.astro';
+import QualitySteps from '../sections/quality-steps/Section.astro';
+import InsideAdamson from '../sections/inside-adamson/Section.astro';
+import OpenPositions from '../sections/open-positions/Section.astro';
+import ApplyForm from '../sections/apply-form/Section.astro';
 import { heroes, searchHeroes } from '../heroes';
 import type { SitePage as Entry } from '../site';
 interface Props { page: Entry }
 const { page } = Astro.props;
-const numbersLater = page.id === 'installed-sound'; // there the benefits and numbers come after the product slider
-const technologyFirst = page.id === 'touring'; // there the technology list comes before the case studies
-const regional = ['touring', 'installed-sound', 'performing-arts', 'stadiums-arenas', 'houses-of-worship'].includes(page.id);
 if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', '404'].includes(page.id)) throw new Error(`No hero for "${page.id}" in src/heroes.ts`);
+
+const order: Record<string, any[]> = {
+  products: [ProductCategories],
+  loudspeakers: [ProductList],
+  series: [ProductList, ProductSlider, Quotes, DownloadTiles],
+  'loudspeaker-product': [KeyFeatures, Specifications, ProductsInAction, ProductSlider],
+  electronics: [ProductList],
+  'electronics-product': [KeyFeatures, Specifications, Connections, ProductSlider],
+  software: [SoftwareProducts, News],
+  arrayintelligence: [HowItWorks, FeatureList, WhatsNew, VideoCards, News],
+  fletchermachine: [HowItWorks, NaturalSound, FeatureList, SystemModels, FletcherRemote, DownloadTiles, Integrations, News],
+  technology: [Transducers, WaveShaping, Amplification, DspNetwork, SoftwareCards, CardSlider],
+  applications: [ApplicationsOverview, CategoryCards],
+  touring: [Benefits, Numbers, ProductSlider, TechnologyList, CaseStudies, TouringPartners, Quotes, VideoCards, GlobalSupport],
+  'installed-sound': [CategoryCards, IsSeries, ProductSlider, Benefits, Numbers, SoftwareCards, CaseStudies, TechnologyList, Quotes, GlobalSupport],
+  'performing-arts': [Overview, Numbers, ProductSlider, ApplicationCards, CaseStudies, TechnologyList, DesignedSpace, GlobalSupport],
+  'stadiums-arenas': [ArtistStrip, Overview, Numbers, ProductSlider, ApplicationCards, CaseStudies, TechnologyList, DesignedSpace, GlobalSupport],
+  'houses-of-worship': [Overview, Numbers, ProductSlider, ApplicationCards, CaseStudies, TechnologyList, DesignedSpace, GlobalSupport],
+  projects: [CaseStudies, ProjectCards],
+  support: [HelpCards, RegionSupport],
+  training: [Programs, Certification, Events, DownloadTiles, Locations, VideoCards],
+  videos: [VideoLibrary],
+  downloads: [FileLibrary, SoftwareVersions],
+  company: [Overview, StaffPhoto, Timeline, CardSlider, WhatWeDo, Team, AudioFirst, VideoCards, News],
+  manufacturing: [MadeWithPassion, CanadaWord, ExportNumbers, Overview, ReasonCards, QualitySteps, InsideAdamson],
+  careers: [Overview, StaffPhoto, ReasonCards, CardSlider, OpenPositions, ApplyForm],
+  contact: [RegionSupport, GlobalSupport],
+};
 ---
 
 <SitePage id={page.id} title={`${page.name} · Adamson`} description={`Adamson ${page.name}: motion prototype`}>
@@ -51,27 +108,8 @@ if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', '404'].includes(p
   {searchHeroes[page.id] && <SearchHero page={page.id} />}
   {page.id === 'contact' && <ContactHero />}
   {page.id === '404' && <NotFoundHero />}
-  {categoryCards[page.id] && <CategoryCards page={page.id} />}
-  {overviews[page.id] && <Overview page={page.id} />}
-  {(page.id === 'company' || page.id === 'careers') && <StaffPhoto page={page.id} />}
-  {benefits[page.id] && !numbersLater && <Benefits page={page.id} />}
-  {numbers[page.id] && !numbersLater && <Numbers page={page.id} />}
-  {productSliders[page.id] && <ProductSlider page={page.id} />}
-  {applicationCards[page.id] && <ApplicationCards page={page.id} />}
-  {numbersLater && <Benefits page={page.id} />}
-  {numbersLater && <Numbers page={page.id} />}
-  {['technology', 'installed-sound'].includes(page.id) && <SoftwareCards />}
-  {technologyLists[page.id] && technologyFirst && <TechnologyList page={page.id} />}
-  {caseSliders[page.id] && <CaseStudies page={page.id} />}
-  {technologyLists[page.id] && !technologyFirst && <TechnologyList page={page.id} />}
-  {designedSpaces[page.id] && <DesignedSpace page={page.id} />}
-  {quoteSliders[page.id] && <Quotes page={page.id} />}
-  {page.id === 'company' && <AudioFirst />}
-  {videoRows[page.id] && <VideoCards page={page.id} />}
-  {regional && <GlobalSupport view="regional" />}
-  {page.id === 'contact' && <GlobalSupport view="contact" />}
-  {page.id === 'careers' && <OpenPositions />}
-  {page.id === 'careers' && <ApplyForm />}
-  {newsRows[page.id] && <News page={page.id} />}
+  {(order[page.id] ?? []).map((Section) => (Section === GlobalSupport
+    ? <GlobalSupport view={page.id === 'contact' ? 'contact' : 'regional'} />
+    : <Section page={page.id} />))}
   {page.id !== 'contact' && <Connect />}
 </SitePage>

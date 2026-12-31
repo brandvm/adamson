@@ -1,0 +1,29 @@
+---
+// Adamson Network: four partner logos on black, white section. Touring and Festivals only.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+interface Props { page: string }
+// Logo width in Figma px on a 374px wide card
+const partners: [name: string, file: string, width: number, w: number, h: number][] = [
+  ['Visuals Switzerland', 'visuals.webp', 206, 447, 200], ['Lewminadio', 'lewminadio.svg', 160, 160, 68],
+  ['PIB Indonesia (Panca Inti Bermitra)', 'pib.webp', 182, 400, 139], ['Big Knob Audio', 'big-knob.svg', 257, 257, 37],
+];
+---
+
+<section class="ad-partners" id="partners" data-section="touring-partners" data-theme="light" aria-labelledby="ad-partners-title">
+  <div class="ad-container">
+    <div class="ad-partners__head" data-item>
+      <div>
+        <p class="ad-eyebrow ad-partners__eyebrow">Partners</p>
+        <h2 class="ad-partners__title" id="ad-partners-title">Adamson Network</h2>
+        <p class="ad-body-m ad-partners__intro">Distributors in the Adamson Network, from Visuals Switzerland to PIB Indonesia.</p>
+      </div>
+      <a class="ad-btn ad-btn--secondary ad-partners__action" href="#">Find a partner<Icon name="arrow" /></a>
+    </div>
+    <ul class="ad-partners__list">
+      {partners.map(([name, file, width, w, h]) => (
+        <li data-item><img src={`${import.meta.env.BASE_URL}media/touring-partners/${file}`} alt={name} width={w} height={h} loading="lazy" decoding="async" style={`width: ${(width / 3.74).toFixed(1)}%`} /></li>
+      ))}
+    </ul>
+  </div>
+</section>

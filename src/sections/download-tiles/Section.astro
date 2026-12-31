@@ -1,0 +1,52 @@
+---
+// Downloads (white list of files) and Learn online (black, three picture tiles). One section for three pages; what
+// each shows is in src/download-tiles.ts. A whole row or tile is one link.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { downloadTiles } from '../../download-tiles';
+interface Props { page: string }
+const { id, title, all, files, tiles } = downloadTiles[Astro.props.page];
+---
+
+<section class="ad-dl" id={id} data-section="download-tiles" data-theme={files ? 'light' : undefined} aria-labelledby={`${id}-title`}>
+  <div class="ad-container">
+    <header class="ad-dl__head" data-item>
+      <h2 class="ad-h2 ad-dl__title" id={`${id}-title`}>{title}</h2>
+      {all && <a class="ad-btn ad-btn--secondary" href={all}>View all downloads</a>}
+    </header>
+
+    {files && (
+      <ul class="ad-dl__list">
+        {files.map((f) => (
+          <li class="ad-dl__row" data-item>
+            <p class="ad-label-tag ad-dl__type">{f.type}</p>
+            <div class="ad-dl__text">
+              <h3 class="ad-h5 ad-dl__name">{f.name}</h3>
+              <p class="ad-body-s">{f.text}</p>
+            </div>
+            <p class="ad-dl__product">{f.product}</p>
+            <p class="ad-dl__size">{f.size}</p>
+            <a class="ad-btn ad-btn--secondary ad-dl__link" href={f.href} aria-label={`Download ${f.name}`}>Download<Icon name="download" /></a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+
+  {tiles && (
+    <ul class="ad-dl__tiles">
+      {tiles.map((t) => (
+        <li data-item>
+          <a class="ad-dl__tile" href={t.href}>
+            <img src={`${import.meta.env.BASE_URL}media/download-tiles/${t.picture}.webp`} alt="" width="1008" height="760" loading="lazy" decoding="async" />
+            <div class="ad-dl__label">
+              <h3 class="ad-h6">{t.name}</h3>
+              <span class="ad-body-xs">{t.text}</span>
+            </div>
+            <span class="ad-dl__arrow"><Icon name="arrow" /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</section>

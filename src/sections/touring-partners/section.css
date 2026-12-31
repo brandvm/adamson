@@ -1,0 +1,20 @@
+/* Adamson Network (Figma 1115:12751): white, 120px above and below, four black cards 374 × 140, 16px apart. */
+.ad-partners { padding: 7.5em 0; background: var(--ad-bg-page); }
+.ad-partners__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2em; }
+.ad-partners__eyebrow { margin: 0; font-size: 0.625em; line-height: 1.6; }
+.ad-partners__title { margin: 0.375em 0 0; font: 400 4em/0.9375 var(--ad-font); letter-spacing: -0.03em; }
+.ad-partners__intro { margin: 1.5em 0 0; line-height: 1.375; color: var(--ad-text-secondary); }
+.ad-partners__action { flex: none; }
+.ad-partners__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1em; margin-top: 4em; }
+.ad-partners__list li { display: grid; place-items: center; aspect-ratio: 374 / 140; border-radius: var(--ad-radius-md); background: #000; }
+.ad-partners__list img { height: auto; }
+
+@media (max-width: 991px) {
+  .ad-partners { padding: 3em 0; }
+  .ad-partners__head { flex-direction: column; align-items: flex-start; gap: 1.5em; }
+  .ad-partners__title { margin-top: 0.8em; font-size: 1.875em; line-height: 1.1; }
+  .ad-partners__intro { margin-top: 1.1429em; font-size: 0.875em; line-height: 1.4286; }
+  .ad-partners__action { min-height: 2.8571em; }
+  .ad-partners__list { grid-template-columns: 1fr 1fr; gap: 0.75em; margin-top: 2em; }
+}
+@media (max-width: 599px) { .ad-partners__list li { aspect-ratio: 169 / 96; border-radius: var(--ad-radius-sm); } }

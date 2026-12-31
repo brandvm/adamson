@@ -27,7 +27,7 @@ const gbiAruna: CaseStudy = {
 
 /** By page id (src/site.ts). "read" is where Read case study goes: no case study page is designed yet. */
 export const caseSliders: Record<string, CaseSlider> = {
-  projects: { title: 'Featured case studies', text: 'Recent tours, venues and festivals powered by Adamson.', light: true, read: '#projects', cases: [rockWerchter, warsaw, dBlock] },
+  projects: { title: 'Featured case studies', text: 'Recent tours, venues and festivals powered by Adamson.', light: true, read: '#all-projects', cases: [rockWerchter, warsaw, dBlock] },
   touring: { title: 'Touring projects', text: 'Recent tours and festivals powered by Adamson.', all: true, cases: [rockWerchter, dBlock] },
   'installed-sound': { title: 'Featured projects', light: true, read: url('projects'), cases: [warsaw, gbiAruna] },
   'performing-arts': { title: 'Featured venues', text: 'Theatres and live shows powered by Adamson.', all: true, cases: [{ ...warsaw, photo: 'warsaw-ceiling' }, rockWerchter] },

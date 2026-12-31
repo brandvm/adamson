@@ -1,0 +1,39 @@
+---
+// Software & firmware: the latest version of each, a table, white. Also filtered by the search field in the hero.
+// Content: src/software-versions.ts.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { software, softwareNote } from '../../software-versions';
+interface Props { page: string }
+---
+
+<section class="ad-versions" id="software-firmware" data-section="software-versions" data-theme="light" aria-labelledby="ad-versions-title">
+  <div class="ad-container">
+    <div class="ad-versions__head" data-item>
+      <h2 class="ad-h3" id="ad-versions-title">Software & firmware</h2>
+      <p class="ad-body-m">{softwareNote}</p>
+    </div>
+    <div class="ad-versions__table" data-item>
+      <div class="ad-versions__columns" aria-hidden="true"><span>Software</span><span>Version</span><span>Released</span></div>
+      <ul>
+        {software.map((s) => (
+          <li class="ad-versions__row" data-text={`${s.name} ${s.text} software firmware`.toLowerCase()}>
+            <div class="ad-versions__clip"><div class="ad-versions__item">
+              <div class="ad-versions__name">
+                <h3 class="ad-h5">{s.name}</h3>
+                <p>{s.text}</p>
+              </div>
+              <p class="ad-h4 ad-versions__version"><span class="ad-versions__sr">Version </span>{s.version || <><span aria-hidden="true">—</span><span class="ad-versions__sr">to be confirmed</span></>}</p>
+              <p class="ad-versions__date"><span class="ad-versions__sr">Released </span>{s.released || <><span aria-hidden="true">—</span><span class="ad-versions__sr">to be confirmed</span></>}</p>
+              <div class="ad-versions__actions">
+                <a class="ad-btn ad-btn--secondary" href={s.notes ?? '#'} aria-label={`Release notes: ${s.name}`}>Release notes<Icon name="arrow" /></a>
+                <a class="ad-btn ad-btn--contrast" href={s.href ?? '#'} aria-label={`Download ${s.name}`}>Download<Icon name="download" /></a>
+              </div>
+            </div></div>
+          </li>
+        ))}
+      </ul>
+      <p class="ad-versions__none ad-body-m" role="status"></p>
+    </div>
+  </div>
+</section>

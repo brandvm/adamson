@@ -1,0 +1,117 @@
+---
+// Product list: tiles in groups, white, with a filter bar that stays on screen. One section for three pages; the products
+// are in src/product-list.ts. On E Series there is one group and no bar.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { productLists, type Group, type Product } from '../../product-list';
+interface Props { page: string }
+const list = productLists[Astro.props.page];
+const { groups, noun, hideTitle } = list;
+const media = `${import.meta.env.BASE_URL}media/product-list`;
+const products = (g: Group) => g.tiles.filter((t): t is Product => t.kind === 'product');
+const all = groups.flatMap(products);
+const count = (n: number) => `${n} ${noun[n === 1 ? 0 : 1]}`;
+const types = [...new Set(all.map((p) => p.type))];
+const summary = `${groups.length} ${list.groupNoun} · ${count(all.length)}`;
+const Name = hideTitle ? 'h3' : 'h4';
+/** Rows the small tiles need beside the large one. */
+const rows = (g: Group) => Math.max(2, Math.ceil(g.tiles.filter((t) => !(t.kind === 'product' && t.featured)).length / 2));
+---
+
+<section class={`ad-products${hideTitle ? ' ad-products--plain' : ''}`} id={list.anchor} data-section="product-list" data-theme="light" aria-labelledby="ad-products-title" data-one={noun[0]} data-many={noun[1]}>
+  <div class="ad-container">
+    <div class:list={['ad-products__head', { 'ad-products__hidden': hideTitle }]} data-item>
+      <h2 class="ad-products__title" id="ad-products-title">{list.title}</h2>
+      {!hideTitle && <p class="ad-body-s ad-products__count" role="status">{summary}</p>}
+    </div>
+
+    {list.search && (
+      <div class="ad-products__bar" data-item>
+        <div class="ad-products__chips" role="group" aria-label={`Filter by ${groups[0].href ? 'series' : 'category'}`}>
+          <button class="ad-products__chip" type="button" data-group="" aria-pressed="true">All</button>
+          {groups.map((g) => <button class="ad-products__chip" type="button" data-group={g.id} aria-pressed="false">{g.name}</button>)}
+        </div>
+        <div class="ad-products__fields">
+          {list.types && (
+            <label class="ad-products__select">
+              <span>Type:</span>
+              <select aria-label="Filter by type"><option value="">All</option>{types.map((t) => <option>{t}</option>)}</select>
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+            </label>
+          )}
+          <label class="ad-products__search">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="7.4" cy="7.4" r="4.4" /><path d="m10.7 10.7 2.3 2.3" stroke-linecap="round" /></svg>
+            <input type="search" placeholder={list.search} aria-label={list.search} autocomplete="off" spellcheck="false" />
+          </label>
+        </div>
+      </div>
+    )}
+
+    <div class="ad-products__groups">
+      {groups.map((g) => (
+        <div class="ad-products__group" id={hideTitle ? undefined : g.id} data-group={g.id} data-item>
+          {!hideTitle && (
+            <div class="ad-products__series">
+              <h3 class="ad-h5 ad-products__name">{g.name}</h3>
+              <p class="ad-body-s ad-products__meta">{[g.meta, count(products(g).length)].filter(Boolean).join(' · ')}</p>
+              {g.href && <a class="ad-btn ad-btn--secondary ad-products__view" href={g.href} aria-label={`View ${g.name}`}>View series<Icon name="arrow" /></a>}
+            </div>
+          )}
+          <ul class={`ad-products__grid ad-products__grid--${g.side}`} style={`--rows:${rows(g)}`}>
+            {g.tiles.map((t) => t.kind === 'product' ? (
+              <li class:list={['ad-products__tile', { 'ad-products__tile--featured': t.featured, 'ad-products__tile--whole': t.whole }]} data-type={t.type} data-text={`${t.name} ${t.type} ${t.label} ${g.name}`.toLowerCase()}>
+                <img class="ad-products__photo" src={`${media}/${t.image}.webp`} alt="" loading="lazy" decoding="async" />
+                <div class="ad-products__top"><span class="ad-label-tag ad-products__type">{t.type}</span><span class="ad-body-s">{t.label}</span></div>
+                {t.featured ? (
+                  <div class="ad-products__bottom">
+                    <div>
+                      <p class="ad-eyebrow ad-products__eyebrow">{t.featured.eyebrow}</p>
+                      <Name class="ad-products__model">{t.name}</Name>
+                      <dl class="ad-products__specs">{t.featured.specs.map(([v, l]) => <div><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
+                    </div>
+                    <a class="ad-btn ad-btn--primary ad-products__link" href={t.href} aria-label={`View ${t.name}`}>{t.featured.button}</a>
+                  </div>
+                ) : (
+                  <div class="ad-products__bottom">
+                    <div>
+                      <Name class="ad-products__model"><a class="ad-products__link" href={t.href}>{t.name}</a></Name>
+                      <p class="ad-body-s ad-products__line">{t.line}</p>
+                    </div>
+                    {t.value && <dl class="ad-products__specs"><div><dt>{t.value[1]}</dt><dd>{t.value[0]}</dd></div></dl>}
+                  </div>
+                )}
+              </li>
+            ) : t.kind === 'photo' ? (
+              <li class:list={['ad-products__tile ad-products__tile--photo', { 'ad-products__tile--tall': t.tall }]}>
+                <img class="ad-products__photo" src={`${media}/${t.image}.webp`} alt={t.alt} loading="lazy" decoding="async" />
+                <div class="ad-products__bottom"><div>
+                  <p class="ad-eyebrow ad-products__eyebrow">{t.eyebrow}</p>
+                  <p class="ad-h5 ad-products__caption">{t.title}</p>
+                  <p class="ad-body-s ad-products__line">{t.text}</p>
+                </div></div>
+              </li>
+            ) : (
+              <li class="ad-products__tile ad-products__tile--stat">
+                <p class="ad-eyebrow ad-products__eyebrow">Network</p>
+                <svg class="ad-products__drawing" viewBox="0 0 380 260" fill="none" aria-hidden="true">
+                  <g stroke="var(--ad-gold)"><path d="M0 130h110" />{[-1, -.6, -.2, .2, .6, 1].map((k) => <path d={`M180 ${130 + 45 * k}C240 ${130 + 45 * k} 240 ${130 + 110 * k} 300 ${130 + 110 * k}`} />)}</g>
+                  <circle cx="5" cy="130" r="5" fill="var(--ad-gold)" />
+                  <g fill="var(--ad-gold)">{[-1, -.6, -.2, .2, .6, 1].map((k) => <circle cx="180" cy={130 + 45 * k} r="3" />)}</g>
+                  <rect x="110.5" y="70.5" width="69" height="119" rx="6" stroke="#ffffff99" />
+                  {[-1, -.6, -.2, .2, .6, 1].map((k) => <rect x="304.5" y={117.5 + 110 * k} width="55" height="25" rx="4" stroke="#ffffff66" />)}
+                  <text x="145" y="214" fill="#ffffff" fill-opacity=".7" font-size="14" text-anchor="middle">NDS</text>
+                </svg>
+                <div class="ad-products__bottom"><div>
+                  <p class="ad-products__big">1 cable</p>
+                  <p class="ad-h6 ad-products__caption">Redundant audio and control</p>
+                  <p class="ad-body-s ad-products__line">NDS: six outputs carry Milan audio and control over a single cable.</p>
+                </div></div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {list.search && <p class="ad-body-m ad-products__none" hidden>Nothing matches. <button type="button">Clear filters</button></p>}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+/* Amplification (Figma 1111:11428): white, 120px above and below, 64px header → cards, two 764 × 480 cards 16px apart */
+.ad-amp { --side: max(var(--ad-margin), (100% - var(--ad-container)) / 2); padding: 7.5em 0; background: var(--ad-bg-page); }
+.ad-amp__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2.5em; padding-inline: var(--side); }
+.ad-amp__title { margin: 0; font: 400 4em/0.9375 var(--ad-font); letter-spacing: -0.03em; }
+.ad-amp__intro { margin: 1.5em 0 0; line-height: 1.375; color: var(--ad-text-secondary); }
+
+.ad-amp__row { display: flex; gap: 1em; margin-top: 4em; padding-inline: var(--side); }
+.ad-amp__card {
+  position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 764 / 480;
+  padding: 2.5em 2em; overflow: hidden; isolation: isolate; border-radius: var(--ad-radius-lg); background: radial-gradient(62% 56% at 50% 50%, #333, #0a0a0a);
+}
+.ad-amp__card img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.ad-amp__card::before { content: ''; position: absolute; inset: auto 0 0; z-index: -1; height: 17.5em; background: linear-gradient(transparent, #000000d9); }
+.ad-amp__card p, .ad-amp__name { margin: 0; }
+.ad-amp__card .ad-amp__label { font-size: 0.625em; line-height: 1.6; }
+.ad-amp__card .ad-amp__name { margin-top: 0.25em; }
+.ad-amp__card .ad-amp__text { margin-top: 1.2857em; color: var(--ad-text-secondary); }
+
+/* ---- Phones and tablets ---- */
+@media (max-width: 991px) {
+  .ad-amp { padding: 3em 0; }
+  .ad-amp__head { flex-direction: column; align-items: flex-start; gap: 1.5em; }
+  .ad-amp__title { font-size: 1.875em; line-height: 1.1; }
+  .ad-amp__intro { margin-top: 1.1429em; font-size: 0.875em; line-height: 1.4286; }
+  .ad-amp__row { gap: 0.75em; margin-top: 2em; }
+  .ad-amp__card { aspect-ratio: auto; min-height: 27.5em; padding: 1.5em; }
+  .ad-amp__card .ad-amp__name { font-size: 1.75em; line-height: 1.2143; }
+  .ad-amp__card .ad-amp__text { margin-top: 0.8571em; }
+}
+/* Phones: 300 × 440 cards that swipe */
+@media (max-width: 767px) {
+  .ad-amp__row { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); }
+  .ad-amp__row::-webkit-scrollbar { display: none; }
+  .ad-amp__row:focus-visible { outline-offset: -2px; }
+  .ad-amp__card { flex: 0 0 min(18.75em, 82vw); scroll-snap-align: start; }
+}

@@ -1,0 +1,31 @@
+---
+// How it works: four steps that explain the product, black. Two drawings, one behaviour:
+// ArrayIntelligence shows a venue from the side (Venue.astro), FletcherMachine sound objects in a hall (Hall.astro).
+// The step is the attribute data-step on the section; everything that moves is CSS reacting to it.
+import './section.css';
+import Venue from './Venue.astro';
+import Hall from './Hall.astro';
+import { howItWorks } from '../../how-it-works';
+interface Props { page: string }
+const { title, steps, start, drawing } = howItWorks[Astro.props.page];
+---
+
+<section class="ad-how" id="how-it-works" data-section="how-it-works" data-step={start} aria-labelledby="ad-how-title">
+  <h2 class="ad-how__title" id="ad-how-title">{title}</h2>
+  <div class="ad-container ad-how__tabs" role="tablist" aria-labelledby="ad-how-title">
+    {steps.map(([name, hint], i) => (
+      <button class="ad-how__tab" type="button" role="tab" id={`ad-how-tab-${i}`} aria-controls="ad-how-panel" aria-selected={i === start ? 'true' : 'false'} tabindex={i === start ? 0 : -1}>
+        <span class="ad-how__name">{name}</span><span class="ad-how__hint">{hint}</span><span class="ad-how__track"><i /></span>
+      </button>
+    ))}
+  </div>
+  <div class="ad-how__panel" id="ad-how-panel" role="tabpanel" aria-labelledby={`ad-how-tab-${start}`}>
+    {drawing === 'venue' ? <Venue /> : <Hall />}
+    <div class="ad-how__foot">
+      <p class="ad-how__status">{steps.map(([, , status], i) => <span data-for={i}>{status}</span>)}</p>
+      <button class="ad-how__play" type="button" aria-label="Pause" hidden>
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="ad-how__icon-pause" d="M4 3h3v10H4zM9 3h3v10H9z" /><path class="ad-how__icon-start" d="M5 3l8 5-8 5z" /></svg>
+      </button>
+    </div>
+  </div>
+</section>

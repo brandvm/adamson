@@ -1,6 +1,6 @@
 // Search heroes: no animation, only what the field does.
 //   ⌘K / Ctrl K puts the cursor in the field · Support searches the whole site, in the navbar's own search
-//   · a popular search fills the field. The Videos and Downloads lists below will filter on the same field.
+//   · a popular search fills the field. The Videos and Downloads lists filter on the same field.
 export default function init(root) {
   const form = root.querySelector('form');
   const input = form.querySelector('input');

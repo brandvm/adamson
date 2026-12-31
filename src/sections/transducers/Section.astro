@@ -1,0 +1,53 @@
+---
+// Transducers: three black cards in a row, a drawing on top and the text below it. On phones and tablets the row swipes.
+// The third drawing is live: the M140's band on a 20 Hz – 20 kHz scale (logarithmic), drawn once when it is reached.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { url } from '../../site';
+const media = `${import.meta.env.BASE_URL}media/transducers`;
+const cards = [
+  { label: 'Kevlar cones', name: 'Advanced Cone Architecture', text: 'Raises the frequency of radial cone modes and extends the linear pass band of low-mid drivers.', img: 'cone', w: 1000, h: 590, alt: 'Cutaway drawing of a loudspeaker cone' },
+  { label: 'Co-entrant MF / HF', name: 'Co-Linear Drive Module', text: 'The HF compression driver sits coaxially on the back plate of the MF driver. A slotted phase plug turns rings into vertical slots for a flat wavefront.', img: 'co-linear', w: 700, h: 854, alt: 'Patent drawing: stacked drivers sending out one flat wavefront' },
+  { label: 'VGt · Vergence Group', name: 'M140 MF compression driver', text: 'A Kevlar diaphragm on a neodymium magnet, covering 300 Hz to 4 kHz, the range where voices live.' },
+];
+// Where a frequency sits on the scale, in %
+const at = (hz: number) => +((Math.log10(hz / 20) / 3) * 100).toFixed(2);
+const ticks: [string, number][] = [['20 Hz', 20], ['300 Hz', 300], ['4 kHz', 4000], ['20 kHz', 20000]];
+---
+
+<section class="ad-trans" id="transducers" data-section="transducers" aria-labelledby="ad-trans-title">
+  <header class="ad-trans__head" data-item>
+    <div>
+      <h2 class="ad-trans__title" id="ad-trans-title">Transducers</h2>
+      <p class="ad-body-m ad-trans__intro">Where the sound starts: cones, drivers and the way they are combined.</p>
+    </div>
+    <a class="ad-btn ad-btn--secondary" href={url('loudspeaker-product')}>View VGt<Icon name="arrow" /></a>
+  </header>
+
+  <ul class="ad-trans__row" data-row aria-labelledby="ad-trans-title">
+    {cards.map((c) => (
+      <li class="ad-trans__card" data-item>
+        <div class="ad-trans__drawing">
+          {c.img
+            ? <img src={`${media}/${c.img}.webp`} alt={c.alt} width={c.w} height={c.h} loading="lazy" decoding="async" class={`ad-trans__img--${c.img}`} />
+            : (
+              <div class="ad-trans__band" role="img" aria-label="The M140 covers 300 Hz to 4 kHz of the 20 Hz to 20 kHz range">
+                <span class="ad-trans__m140">M140</span>
+                <div class="ad-trans__scale">
+                  <span class="ad-trans__range" data-band style={`left:${at(300)}%; width:${(at(4000) - at(300)).toFixed(2)}%`}>
+                    <svg viewBox="0 0 138.5 10.2" fill="none" aria-hidden="true"><path d="M0 7.2C6 10.5 8.5 9.8 12.6 6.8S20.5 0 23.6 0c4.200 0 9.200 8.200 16.500 8.200 5 0 8.500-3.200 13.400-3.200 4 0 6 1.700 10.200 1.700 5.800 0 9.300-6 15-6 7.300 0 11.700 9.500 18 9.500 6.200 0 10.200-7.800 16.600-7.800 4.600 0 8 2.800 12.600 2.800 4.300 0 7.600-2.600 12.600-1.800" stroke="#fff" stroke-opacity=".6" vector-effect="non-scaling-stroke" /></svg>
+                  </span>
+                  {ticks.map(([label, hz]) => <span class="ad-trans__tick" style={`left:${at(hz)}%`}><span>{label}</span></span>)}
+                </div>
+              </div>
+            )}
+        </div>
+        <div>
+          <p class="ad-eyebrow ad-trans__label">{c.label}</p>
+          <h3 class="ad-h4 ad-trans__name">{c.name}</h3>
+          <p class="ad-body-m ad-trans__text">{c.text}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

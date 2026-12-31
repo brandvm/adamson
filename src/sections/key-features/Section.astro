@@ -1,0 +1,32 @@
+---
+// Key features: a bento of dark picture cards, white. The cards are in src/key-features.ts; the grid follows
+// their number (1 to 6) in plain CSS, so a product only needs its own list.
+import './section.css';
+import { keyFeatures } from '../../key-features';
+interface Props { page: string }
+const { text, items } = keyFeatures[Astro.props.page];
+---
+
+<section class="ad-keyf" id="key-features" data-section="key-features" data-theme="light" aria-labelledby="ad-keyf-title">
+  <div class="ad-container">
+    <header class="ad-keyf__head" data-item>
+      <h2 class="ad-h2 ad-keyf__title" id="ad-keyf-title">Key features</h2>
+      <p class="ad-body-m ad-keyf__intro">{text}</p>
+    </header>
+
+    <ul class="ad-keyf__grid">
+      {items.map((f) => (
+        <li class:list={['ad-keyf__item', { 'has-hover': f.text && !f.open }]} data-item>
+          <div class:list={['ad-keyf__card', 'ad-surface-dark', { 'ad-keyf__card--whole': f.whole }]} tabindex={f.text && !f.open ? 0 : undefined}>
+            <img class="ad-keyf__img" src={`${import.meta.env.BASE_URL}media/key-features/${f.picture}.webp`} alt="" loading="lazy" decoding="async" />
+            <div class="ad-keyf__text">
+              <p class="ad-eyebrow ad-keyf__eyebrow">{f.eyebrow}</p>
+              <h3 class="ad-h5 ad-keyf__name">{f.title}</h3>
+              {f.text && <div class="ad-keyf__more"><div><p class="ad-body-s ad-keyf__desc">{f.text}</p></div></div>}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

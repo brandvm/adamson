@@ -1,0 +1,43 @@
+---
+// What's new in ArrayIntelligence 1.4: a photo with the version number behind the hands, and three tiles, black.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { url } from '../../site';
+interface Props { page: string }
+const media = `${import.meta.env.BASE_URL}media/whats-new`;
+const tiles = [
+  ['XG amplifiers, VGx and VGd', 'Now included in the platform.'],
+  ['Updated VGt presets', 'Latest presets for the flagship array.'],
+  ['Optimization online', 'Run optimization on a live system.'],
+];
+---
+
+<section class="ad-new" id="download" data-section="whats-new" aria-labelledby="ad-new-title">
+  <div class="ad-container">
+    <header class="ad-new__head" data-item>
+      <div>
+        <p class="ad-new__eyebrow"><img src={`${import.meta.env.BASE_URL}media/shared/logo-mark.png`} alt="" width="22" height="19" /><span class="ad-eyebrow">Free download</span></p>
+        <h2 class="ad-new__title" id="ad-new-title">What’s new in 1.4</h2>
+      </div>
+      <div class="ad-new__actions">
+        <a class="ad-btn ad-btn--secondary" href={url('downloads')}>All release notes<Icon name="arrow" /></a>
+        <a class="ad-btn ad-btn--primary" href="#">Download V1.4.1 for Windows</a>{/* file address missing */}
+      </div>
+    </header>
+    <div class="ad-new__tiles">
+      <div class="ad-new__photo" data-item>
+        <img src={`${media}/photo.webp`} alt="An engineer adjusts a system in ArrayIntelligence on a tablet, next to stacked loudspeakers" width="1840" height="1222" loading="lazy" decoding="async" />
+        <span class="ad-new__version" aria-hidden="true">V1.4.1</span>
+        <img src={`${media}/hands.webp`} alt="" width="1840" height="1222" loading="lazy" decoding="async" />
+      </div>
+      <ol class="ad-new__list">
+        {tiles.map(([name, text], i) => (
+          <li class="ad-new__tile" data-item>
+            <span class="ad-new__number" aria-hidden="true">0{i + 1}</span>
+            <div><h3 class="ad-h5 ad-new__name">{name}</h3><p class="ad-body-s ad-new__text">{text}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

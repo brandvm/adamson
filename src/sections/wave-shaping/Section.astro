@@ -1,0 +1,59 @@
+---
+// Wave shaping: a full-width concert photo with sound fronts lying on the seats. Every front is the outline of a seating
+// zone, scaled from the side of the arrays, so it lands exactly on the audience and nowhere else.
+// Photo and drawing share one size (1680 × 1120) and one crop, so the lines stay on the seats on every screen.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { url } from '../../site';
+// origin: where the fronts start; scales: how far each of the three has come when it stops
+const zones = [
+  { id: 'upper', origin: [604.8, 276.1], scales: [0.86, 0.58, 0.3], hangs: true, d: 'M-33.6 236.2C-33.6 108.800-7 44.100 46.200 42.100 99.400 40.200 154 44.800 210 56S323.400 75.900 382.200 82 490 94.800 529.200 101.800 598.100 117.200 618.200 127 648.900 170.400 649.700 227.800 625.100 315.300 573.300 318.100 492.800 339.100 487.200 372.700 441 423.800 365.400 425.200 204.400 427.300 109.200 427.300-33.600 363.600-33.600 236.200Z' },
+  { id: 'lower', origin: [722.4, 813.7], scales: [0.82, 0.54, 0.26], hangs: true, d: 'M-33.6 916.600C-33.600 794.800-2.800 731.100 58.800 725.500S196 713.300 285.600 705.800 466.200 694.700 558.600 695.300 704.200 710.100 718.200 738.100 750.400 794.100 772.800 822.100 810.600 880.900 819 914.500 834.400 987.300 840 1032.100 701.400 1099.300 407.400 1099.300-33.600 1038.400-33.600 916.600Z' },
+];
+const strength = [0.19, 0.47, 0.147]; // of one line; three on top of each other make Figma's 0.47, 0.85 and 0.38
+---
+
+<section class="ad-wave" id="wave-shaping" data-section="wave-shaping" aria-labelledby="ad-wave-title">
+  <img class="ad-wave__photo" src={`${import.meta.env.BASE_URL}media/wave-shaping/hall.webp`} alt="" width="2560" height="1706" loading="lazy" decoding="async" />
+  <span class="ad-wave__shade"></span>
+  <svg class="ad-wave__fronts" viewBox="0 -60 1680 1120" preserveAspectRatio="xMinYMid slice" fill="none" aria-hidden="true" data-fronts>
+    <defs>
+      <radialGradient id="ad-wave-fade" cx="0" cy="0" r="1" gradientTransform="translate(.94 .607) scale(1 1.79)"><stop offset=".38" stop-color="#ffeccc" stop-opacity="0" /><stop offset=".8" stop-color="#ffeccc" /></radialGradient>
+      <radialGradient id="ad-wave-light" cx="0" cy="0" r="1" gradientTransform="translate(.94 .607) scale(1 1.79)"><stop offset=".38" stop-color="#ffd499" stop-opacity="0" /><stop offset=".8" stop-color="#ffd499" /></radialGradient>
+      {zones.map((z) => (
+        <Fragment>
+          <path id={`ad-wave-${z.id}`} d={z.d} vector-effect="non-scaling-stroke" />
+          <mask id={`ad-wave-seats-${z.id}`} maskUnits="userSpaceOnUse" x="-40" y="-60" width="1720" height="1180">
+            <path d={z.d} fill="#fff" />
+            <g fill="#000">{/* the loudspeakers hanging in front of the seats */}
+              <path d="m239.400 175.300 58.800 4.200 5.900 231 27.700 117.600 46.200 75.600 50.400 71.400-33.600 29.400-58.800-37.800-58.800-75.600-35.300-96.600-16.800-134.400Z" />
+              <path d="m317.500 322.300 52.100 5.900 4.200 115.900 29.400 100.800 50.400 67.200 21 42-21 29.400-58.800-37.800-50.400-67.200-21-100.800Z" />
+              <path d="M401.500 225.700h64.700l9.200 317.500-63.800 3.400Z" />
+            </g>
+          </mask>
+        </Fragment>
+      ))}
+    </defs>
+    {zones.map((z) => (
+      <g mask={`url(#ad-wave-seats-${z.id})`}>
+        {z.scales.map((s, i) => (
+          <g data-front data-scale={s} data-x={z.origin[0]} data-y={z.origin[1]} data-order={i}>
+            <g class="ad-wave__glow" data-glow style={`--strength:${[0.55, 1, 0.45][i]}`}>
+              {[1, 2, 3, 4, 5].map((n) => <use href={`#ad-wave-${z.id}`} class={`ad-wave__glow-${n}`} transform={`translate(${z.origin.join(' ')}) scale(${s}) translate(${z.origin.map((v) => -v).join(' ')})`} />)}
+            </g>
+            {[-1, 0, 1].map((n) => <use href={`#ad-wave-${z.id}`} class="ad-wave__line" data-line={n} stroke-opacity={strength[i]} transform={`translate(${z.origin.join(' ')}) scale(${s}) translate(${z.origin.map((v) => -v).join(' ')})`} />)}
+          </g>
+        ))}
+      </g>
+    ))}
+  </svg>
+
+  <div class="ad-container ad-wave__content">
+    <h2 class="ad-wave__title" id="ad-wave-title" data-item>Wave shaping</h2>
+    <div class="ad-wave__caption" data-item>
+      <h3 class="ad-h3">Controlled Summation Technology</h3>
+      <p class="ad-body-s">Wave Shaping Sound Chamber · <a href="https://patents.google.com/patent/US6581719B2/en" target="_blank" rel="noopener" aria-label="US 6581719 B2 (Google Patents, opens in a new tab)">US 6581719 B2</a></p>
+      <a class="ad-btn ad-btn--secondary" href={url('loudspeakers')}>Explore loudspeakers<Icon name="arrow" /></a>
+    </div>
+  </div>
+</section>

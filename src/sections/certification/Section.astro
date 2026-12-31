@@ -1,0 +1,39 @@
+---
+// Certification path: the three steps beside a drawn certificate, white. The certificate is plain HTML, sized from the
+// picture's width, so it stays sharp and its text can change. Training & Education only.
+import './section.css';
+interface Props { page: string }
+const steps = [['Applied Certification', '2 days'], ['Advanced Certification', '2 days after Applied'], ['Certificate of attendance', 'on completion']];
+const mark = 'M20.06 19.86l-1.49-.08 1.82-2.79.68 1.32zM12.64 19.47l-1.5-.08 5.87-8.96.69 1.32zM20.43 19.89l.81-1.23.65 1.3zM.65 18.84l-.64-.03L11.95.57l.68 1.33-6.02 9.18-.38-.75zM2.5 18.94l-.64-.04L12.78 2.22l.68 1.32-6 9.17-.4-.75zM4.36 19.03l-.63-.03L13.63 3.86l.69 1.31-6.01 9.19-.4-.76zM6.23 19.13l-.65-.03L14.49 5.5l.67 1.31-6.01 9.18-.38-.74zM8.08 19.23l-.64-.03L15.33 7.14l.68 1.32-6.02 9.18-.38-.75zM9.94 19.33l-.65-.04L16.17 8.78l.68 1.32-6.01 9.18-.39-.74zM14.48 19.56l4.05-6.18-.67-1.31-4.86 7.42zM16.35 19.66l-1.5-.08 3.86-5.87.68 1.32zM18.2 19.76l-1.48-.08 2.83-4.33.68 1.31z';
+---
+
+<section class="ad-cert" id="certification" data-section="certification" data-theme="light" aria-labelledby="ad-cert-title">
+  <div class="ad-container ad-cert__row">
+    <div class="ad-cert__path">
+      <h2 class="ad-cert__title" id="ad-cert-title" data-item>Certification path</h2>
+      <ol class="ad-cert__steps">
+        {steps.map(([name, time], i) => (
+          <li data-item>
+            <span class="ad-cert__no" aria-hidden="true">0{i + 1}</span>
+            <h3 class="ad-h3 ad-cert__name">{name}</h3>
+            <p class="ad-cert__time">{time}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="ad-cert__visual" role="img" aria-label="Example of an Adamson Advanced Certification certificate">
+      <div class="ad-cert__sheet ad-cert__sheet--back"><div class="ad-cert__paper" data-item></div></div>
+      <div class="ad-cert__sheet ad-cert__sheet--front"><div class="ad-cert__paper" data-item>
+        <p class="ad-cert__brand"><svg viewBox="0 0 23 21"><path d={mark} fill="currentColor" /></svg>Adamson Systems Engineering</p>
+        <p class="ad-cert__kind">Certificate of completion</p>
+        <p class="ad-cert__course">Advanced Certification</p>
+        <p class="ad-cert__small ad-cert__awarded">Awarded to</p>
+        <p class="ad-cert__person">Name Surname</p>
+        <p class="ad-cert__small ad-cert__date">Date</p>
+        <p class="ad-cert__small ad-cert__teacher">Instructor</p>
+        <p class="ad-cert__seal"><svg viewBox="0 0 23 21"><path d={mark} fill="currentColor" /></svg>Certified</p>
+      </div></div>
+    </div>
+  </div>
+</section>
