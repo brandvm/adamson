@@ -9,7 +9,9 @@ import Connect from '../sections/12-connect/Section.astro';
 import GlobalSupport from '../sections/11-global-support/Section.astro';
 import ProductSlider from '../sections/product-slider/Section.astro';
 import News from '../sections/10-news/Section.astro';
+import VideoCards from '../sections/video-cards/Section.astro';
 import CaseStudies from '../sections/case-studies/Section.astro';
+import { videoRows } from '../videos';
 import { newsRows } from '../news';
 import { caseSliders } from '../case-studies';
 import { productSliders } from '../product-sliders';
@@ -28,6 +30,7 @@ if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', '404'].includes(p
   {page.id === '404' && <NotFoundHero />}
   {productSliders[page.id] && <ProductSlider page={page.id} />}
   {caseSliders[page.id] && <CaseStudies page={page.id} />}
+  {videoRows[page.id] && <VideoCards page={page.id} />}
   {regional && <GlobalSupport view="regional" />}
   {page.id === 'contact' && <GlobalSupport view="contact" />}
   {newsRows[page.id] && <News page={page.id} />}

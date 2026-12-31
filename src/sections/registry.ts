@@ -46,7 +46,7 @@ export const sections: SectionEntry[] = [
   { id: '06-why-adamson', name: 'Why Adamson', figma: '463:922', status: 'in-progress', component: WhyAdamson },
   { id: '07-timeline', name: 'Timeline', figma: '463:969', status: 'in-progress', component: Timeline },
   { id: '08-trusted', name: 'Trusted by top engineers', figma: '463:1002', status: 'in-progress', component: Trusted },
-  { id: '09-videos', name: 'Featured videos', figma: '463:1072', status: 'in-progress', component: Videos },
+  { id: '09-videos', name: 'Featured videos', figma: '1907:28266', status: 'in-progress', component: Videos },
   { id: '10-news', name: 'News', figma: '1907:28310', status: 'in-progress', component: News },
   { id: '11-global-support', name: 'Global support', figma: '1907:28316', status: 'in-progress', component: GlobalSupport },
   { id: '12-connect', name: "Let's connect", figma: '505:770', status: 'in-progress', component: Connect },

@@ -1,0 +1,38 @@
+---
+// Video cards: a heading, a button and three cards, white. One section for four pages; what each shows is in
+// src/videos.ts. Each card is one link: the title's, stretched over the whole card.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { videoRows } from '../../videos';
+import { url } from '../../site';
+interface Props { page: string }
+const v = videoRows[Astro.props.page];
+const media = `${import.meta.env.BASE_URL}media/09-videos/`;
+---
+
+<section class="ad-vcards" id="videos" data-section="video-cards" data-theme="light" aria-labelledby="ad-vcards-title">
+  <header class="ad-vcards__head" data-head>
+    <div>
+      <p class="ad-eyebrow ad-vcards__eyebrow">{v.eyebrow}</p>
+      <h2 class="ad-h2 ad-vcards__title" id="ad-vcards-title">{v.title}</h2>
+      {v.text && <p class="ad-body-m ad-vcards__text">{v.text}</p>}
+    </div>
+    <a class="ad-btn ad-btn--secondary" href={v.action[1]}>{v.action[0]}<Icon name="arrow" /></a>
+  </header>
+
+  <ul class="ad-vcards__row">
+    {v.videos.map((c) => (
+      <li class="ad-vcards__card" data-card>
+        <div class="ad-vcards__photo">
+          <img src={`${media}${c.photo}.webp`} alt="" width="498" height="280" loading="lazy" decoding="async" />
+          <span class="ad-vcards__play" aria-hidden="true"><svg viewBox="0 0 18 18" width="18" height="18"><path d="M4.496 3.508v11l9-5.5-9-5.5Z" fill="currentColor" /></svg></span>
+        </div>
+        <div class="ad-vcards__body">
+          <p class="ad-eyebrow">Video</p>
+          <h3 class="ad-h5 ad-vcards__name"><a href={url('videos')}>{c.title}</a></h3>
+          <p class="ad-body-s ad-vcards__credit">{c.credit}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
