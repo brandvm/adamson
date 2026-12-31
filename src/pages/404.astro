@@ -1,0 +1,6 @@
+---
+import EmptyPage from '../components/EmptyPage.astro';
+import { pages } from '../site';
+---
+
+<EmptyPage page={pages.find((p) => p.id === '404')!} />

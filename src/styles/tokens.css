@@ -113,6 +113,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 body { text-wrap: pretty; }
 :is(h1, h2, h3, h4, h5, h6, .ad-h1, .ad-h2, .ad-h3, .ad-h4, .ad-h5, .ad-h6, .ad-quote) { text-wrap: balance; }
 
+.ad-main:focus { outline: none; }
+.ad-skip { position: fixed; top: 1em; left: 1em; z-index: 200; }
+.ad-skip:not(:focus) { transform: translateY(-300%); }
+
 .ad-container { width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); margin-inline: auto; }
 
 /* ---- Text styles (Figma names). Letter-spacing values in Figma are % of size. ---- */

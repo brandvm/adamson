@@ -1,0 +1,19 @@
+---
+// A page that isn't built yet: the shared structure with an empty hero carrying the page name.
+import SitePage from './SitePage.astro';
+import type { SitePage as Entry } from '../site';
+interface Props { page: Entry }
+const { page } = Astro.props;
+---
+
+<SitePage id={page.id} title={`${page.name} · Adamson`} description={`Adamson ${page.name}: motion prototype`}>
+  <section class="empty">
+    <div class="ad-container"><h1 class="ad-h1">{page.name}</h1></div>
+  </section>
+</SitePage>
+
+<style>
+  .empty { display: grid; align-items: end; min-height: 100svh; padding-block: 8em 5em; }
+  h1 { margin: 0; }
+  @media (max-width: 991px) { h1 { font-size: 3em; line-height: 1; } }
+</style>

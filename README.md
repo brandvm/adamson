@@ -1,15 +1,20 @@
-# Adamson · homepage motion prototype
+# Adamson · motion prototype
 
-The Adamson homepage, built section by section so the team can review motion before the
-site is handed to the developer for WordPress + Elementor.
+The Adamson site, built section by section so the team can review motion before the design, this
+prototype and the Elementor code go to the developer.
 
-- **Live:** [version 1](https://brandvm.github.io/adamson/1/) (logo preloader) · [version 2](https://brandvm.github.io/adamson/2/) (three words preloader); the root shows version 1 · [sections](https://brandvm.github.io/adamson/sections/)
+**What it is for:** on past projects, impressive animation added up to too much and gave the design little
+meaning. Here every piece of motion has to earn its place: it should help someone understand the product,
+see where they are, or notice what matters. If a section reads just as well without it (`?reduced`), cut it.
+Judge motion on the whole page as well as section by section.
+
+- **Live:** [home](https://brandvm.github.io/adamson/) (logo preloader) · [home with the five-word preloader](https://brandvm.github.io/adamson/2/) · [sitemap](https://brandvm.github.io/adamson/sitemap/), the way into every page · [homepage sections](https://brandvm.github.io/adamson/sections/)
 - **Design:** [Figma · Home](https://www.figma.com/design/Z9vjuAohqnHDLjOBc5ZQBb/Adamson?node-id=463-596)
 - **Earlier studies:** [brandvm/adamson-poc](https://github.com/brandvm/adamson-poc) ([live](https://brandvm.github.io/adamson-poc/))
 
 ## Reviewing
 
-Every push to `main` deploys in about a minute. The **1 | 2** switch (right edge, **H** hides it) swaps homepage versions.
+Every push to `main` deploys in about a minute.
 
 - Add `?review` to any URL to show the review bar (it is hidden by default so pages look final). The preloader plays on every page load; `?skip` opens straight on the hero.
 - **Full page / Sections** switch between the whole homepage and the list of sections (each can be opened on its own at `/s/<id>/`).
@@ -30,7 +35,8 @@ npm run export     # builds, then writes the handoff to export/
 Astro is only the frame: every section is plain HTML, CSS and JS that maps onto one Elementor section.
 
 ```
-src/sections/registry.ts     page order, Figma node and status of each section
+src/site.ts                  every page: address, parent, Figma frame
+src/sections/registry.ts     homepage order, Figma node and status of each section
 src/sections/<id>/
   Section.astro              markup; imports ./section.css
   section.css                styles; every class prefixed ad-
@@ -41,6 +47,22 @@ src/scripts/motion.ts        GSAP + ScrollTrigger + Lenis, runs each section's m
 src/handoff/                 the runtime and README that go into the export
 scripts/export.mjs           builds the handoff
 ```
+
+### Page structure
+
+```
+body
+  div.ad-page [data-page]                page wrapper
+    a.ad-skip                            skip link, visible on keyboard focus
+    header.ad-header                     same on every page
+    main.ad-main #content                main wrapper
+      section.ad-<name> [data-section]   full width: background, spacing
+        div.ad-container                 content width (1544px at 1680)
+    footer.ad-footer                     same on every page
+```
+
+`src/components/SitePage.astro` holds it. In Elementor, header and footer are Theme Builder templates and a page
+holds only what is inside `main`. All pages are listed in `src/site.ts`; link with `url('<id>')`.
 
 ### Adding a section
 

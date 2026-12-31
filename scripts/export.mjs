@@ -36,7 +36,7 @@ await rm(out, { recursive: true, force: true });
 await mkdir(join(out, 'global'), { recursive: true });
 
 // Prototype paths (/adamson/media/x) → handoff-relative (media/x)
-const relMedia = (s) => s.replaceAll(`${BASE}media/`, 'media/').replaceAll(`href="${BASE}"`, 'href="/"');
+const relMedia = (s) => s.replaceAll(`${BASE}media/`, 'media/').replaceAll(`href="${BASE}`, 'href="/');
 
 // ---- Sections, in registry order (read the order from the built full page) ----
 const homeHtml = await readFile(join(dist, 'index.html'), 'utf8');
@@ -89,7 +89,7 @@ await cp(join(root, 'public/media'), join(out, 'media'), { recursive: true });
 // the wrapped section motion and the runtime), so this file also tests the handoff code.
 const stamp = new Date().toISOString().slice(0, 10);
 for (const version of [1, 2]) {
-  const doc = parse(await readFile(join(dist, String(version), 'index.html'), 'utf8'));
+  const doc = parse(await readFile(join(dist, version === 1 ? '' : String(version), 'index.html'), 'utf8'));
   doc.querySelectorAll('[data-review-only], .ad-placeholder').forEach((n) => n.remove());
   doc.querySelectorAll('script[type="module"], link[rel="modulepreload"]').forEach((n) => n.remove());
 

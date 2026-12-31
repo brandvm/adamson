@@ -1,0 +1,29 @@
+---
+// The structure every page of the site shares:
+//
+//   body
+//     div.ad-page [data-page]     page wrapper
+//       a.ad-skip                 "Skip to content", visible on keyboard focus
+//       header.ad-header          same on every page
+//       main.ad-main #content     main wrapper: this page's sections, in order
+//         section.ad-<name> [data-section] > .ad-container
+//       footer.ad-footer          same on every page
+//
+// In Elementor the header and footer are Theme Builder templates; the page holds only what is in main.
+import Page from '../layouts/Page.astro';
+import Header from '../sections/00-header/Section.astro';
+import Footer from '../sections/13-footer/Section.astro';
+interface Props { id: string; title: string; description?: string }
+const { id, title, description } = Astro.props;
+---
+
+<Page title={title} description={description}>
+  <div class="ad-page" data-page={id}>
+    <a class="ad-skip ad-btn ad-btn--contrast" href="#content">Skip to content</a>
+    <Header />
+    <main class="ad-main" id="content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </div>
+</Page>

@@ -3,6 +3,7 @@
 // Top row: logo + address (340px) · three link columns (64px apart) · newsletter + socials (344px).
 // 80px below: the legal row (copyright left, links right).
 import './section.css';
+import { url } from '../../site';
 
 const base = import.meta.env.BASE_URL;
 const m = (f: string) => `${base}media/13-footer/${f}`;
@@ -23,10 +24,11 @@ const logoLetters = [
   { x: 522.35, w: 77.4, d: 'M522.35 480.1H534.91L590.35 563.46V480.1H599.75V577.6H588.2L531.75 492.71V577.6H522.35V480.1Z' },
 ];
 
+// [label, page id in src/site.ts]; no id = no page designed yet
 const columns = [
-  { title: 'Products', links: ['Loudspeakers', 'Electronics', 'Software'] },
-  { title: 'Support', links: ['Downloads', 'Training', 'Login'] },
-  { title: 'Company', links: ['History', 'Careers', 'News'] },
+  { title: 'Products', links: [['Loudspeakers', 'loudspeakers'], ['Electronics', 'electronics'], ['Software', 'software']] },
+  { title: 'Support', links: [['Downloads', 'downloads'], ['Training', 'training'], ['Login']] },
+  { title: 'Company', links: [['History'], ['Careers', 'careers'], ['News']] },
 ];
 
 const socials = [
@@ -69,8 +71,8 @@ const legal = ['Privacy', 'English', 'Français', 'Instagram', 'LinkedIn', 'Face
           <div class="ad-footer__col" data-reveal>
             <p class="ad-footer__label">{col.title}</p>
             <ul class="ad-footer__list">
-              {col.links.map((l) => (
-                <li><a class="ad-body-s ad-footer__link" href="#">{l}</a></li>
+              {col.links.map(([label, page]) => (
+                <li><a class="ad-body-s ad-footer__link" href={page ? url(page) : '#'}>{label}</a></li>
               ))}
             </ul>
           </div>
