@@ -68,11 +68,17 @@ import QualitySteps from '../sections/quality-steps/Section.astro';
 import InsideAdamson from '../sections/inside-adamson/Section.astro';
 import OpenPositions from '../sections/open-positions/Section.astro';
 import ApplyForm from '../sections/apply-form/Section.astro';
+import CaseHero from '../sections/case-hero/Section.astro';
+import EventFacts from '../sections/event-facts/Section.astro';
+import StageSystems from '../sections/stage-systems/Section.astro';
+import CaseGallery from '../sections/case-gallery/Section.astro';
+import VideoFeature from '../sections/video-feature/Section.astro';
+import RelatedProjects from '../sections/related-projects/Section.astro';
 import { heroes, searchHeroes } from '../heroes';
 import type { SitePage as Entry } from '../site';
 interface Props { page: Entry }
 const { page } = Astro.props;
-if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', '404'].includes(page.id)) throw new Error(`No hero for "${page.id}" in src/heroes.ts`);
+if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', 'case-study', '404'].includes(page.id)) throw new Error(`No hero for "${page.id}" in src/heroes.ts`);
 
 const order: Record<string, any[]> = {
   products: [ProductCategories],
@@ -92,6 +98,7 @@ const order: Record<string, any[]> = {
   'stadiums-arenas': [ArtistStrip, Overview, Numbers, ProductSlider, ApplicationCards, CaseStudies, TechnologyList, DesignedSpace, GlobalSupport],
   'houses-of-worship': [Overview, Numbers, ProductSlider, ApplicationCards, CaseStudies, TechnologyList, DesignedSpace, GlobalSupport],
   projects: [CaseStudies, ProjectCards],
+  'case-study': [EventFacts, StageSystems, CaseGallery, VideoFeature, RelatedProjects],
   support: [HelpCards, RegionSupport],
   training: [Programs, Certification, Events, DownloadTiles, Locations, VideoCards],
   videos: [VideoLibrary],
@@ -107,6 +114,7 @@ const order: Record<string, any[]> = {
   {heroes[page.id] && <PageHero page={page.id} />}
   {searchHeroes[page.id] && <SearchHero page={page.id} />}
   {page.id === 'contact' && <ContactHero />}
+  {page.id === 'case-study' && <CaseHero />}
   {page.id === '404' && <NotFoundHero />}
   {(order[page.id] ?? []).map((Section) => (Section === GlobalSupport
     ? <GlobalSupport view={page.id === 'contact' ? 'contact' : 'regional'} />

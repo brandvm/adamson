@@ -21,6 +21,6 @@ A row to swipe with all projects, so no Load more; the filter does not stick, th
 
 ## To confirm
 
-- Case study pages are not designed: every card goes to `#`.
+- Rock Werchter 2025 is the template for all case studies: every card goes there.
 - Stadiums & Arenas and Houses of Worship have no projects, so they say "No projects here yet".
 - Republika tribute (behind Load more, named in Figma's layer only): no photo, exact date or systems. The photo is the one Figma's news card with this title has: a FletcherMachine.

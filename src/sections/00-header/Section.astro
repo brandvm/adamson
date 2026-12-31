@@ -65,8 +65,8 @@ const menu: Menu[] = [
     ],
     all: { label: 'All applications', href: url('applications') },
     cards: [
-      { img: 'rock-werchter.webp', eyebrow: 'Touring', title: 'Rock Werchter 2025', href: url('projects') },
-      { img: 'warsaw.webp', eyebrow: 'Performing Arts', title: 'Warsaw Theatre, Brooklyn', href: url('projects') },
+      { img: 'rock-werchter.webp', eyebrow: 'Touring', title: 'Rock Werchter 2025', href: url('case-study') },
+      { img: 'warsaw.webp', eyebrow: 'Performing Arts', title: 'Warsaw Theatre, Brooklyn', href: url('case-study') },
     ],
   },
   {
@@ -100,7 +100,7 @@ interface Result { label: string; group: string; href: string; meta?: string; wo
 const words: Record<string, string> = {
   loudspeakers: 'speakers line array subwoofer point source', series: 'line array', 'loudspeaker-product': 'vergence group line array speaker', electronics: 'amplifier network rack',
   'electronics-product': 'xg 8 integration amplifier', software: 'app download control prediction', arrayintelligence: 'array intelligence software prediction control free windows', fletchermachine: 'fletcher machine immersive spatial audio',
-  touring: 'concert tour rental festival', 'installed-sound': 'installation venue', 'performing-arts': 'theatre concert hall', 'stadiums-arenas': 'sports', 'houses-of-worship': 'church', projects: 'case studies references',
+  touring: 'concert tour rental festival', 'installed-sound': 'installation venue', 'performing-arts': 'theatre concert hall', 'stadiums-arenas': 'sports', 'houses-of-worship': 'church', projects: 'case studies references', 'case-study': 'case study festival touring',
   support: 'help service repair warranty customer', training: 'course seminar certification learn', videos: 'tutorial watch', downloads: 'spec sheet manual data drawing cad firmware brochure pdf',
   company: 'about history team', manufacturing: 'factory production canada', careers: 'jobs work hiring', contact: 'distributor dealer sales email phone address quote', technology: 'innovation research',
 };
@@ -109,7 +109,7 @@ const results: Result[] = [
   ...pages.filter((p) => !['home', '404'].includes(p.id)).map((p) => ({ label: p.name, group: top(p.id), href: url(p.id), meta: pages.find((x) => x.id === p.parent)?.name, words: words[p.id] })),
   ...menu[0].categories!.flatMap((c) => c.items.filter((i) => !pages.some((p) => p.name === i.label)).map((i) => ({ label: i.label, group: 'Products', href: i.href, meta: c.label }))),
   ...menu[1].links!.map((l) => ({ label: l.label, group: 'Technology', href: l.href, meta: 'Technology' })),
-  ...menu[2].cards.map((c) => ({ label: c.title, group: 'Applications', href: c.href, meta: 'Projects', words: c.eyebrow })),
+  ...menu[2].cards.filter((c) => !pages.some((p) => p.name === c.title)).map((c) => ({ label: c.title, group: 'Applications', href: c.href, meta: 'Projects', words: c.eyebrow })),
   { label: 'Service login', group: 'Support', href: LOGIN, meta: 'Support', words: 'account sign in' },
 ];
 const groups = menu.map((n) => ({ name: n.label, items: results.filter((r) => r.group === n.label) }));

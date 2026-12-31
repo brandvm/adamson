@@ -25,11 +25,11 @@ const gbiAruna: CaseStudy = {
   facts: [['1,600', 'capacity'], ['16', 'IS7 cabinets'], ['IDN', 'location'], ['2018', 'year']],
 };
 
-/** By page id (src/site.ts). "read" is where Read case study goes: no case study page is designed yet. */
+/** By page id (src/site.ts). "read" is where Read case study goes: Rock Werchter 2025 is the template for all case studies. */
 export const caseSliders: Record<string, CaseSlider> = {
-  projects: { title: 'Featured case studies', text: 'Recent tours, venues and festivals powered by Adamson.', light: true, read: '#all-projects', cases: [rockWerchter, warsaw, dBlock] },
+  projects: { title: 'Featured case studies', text: 'Recent tours, venues and festivals powered by Adamson.', light: true, read: url('case-study'), cases: [rockWerchter, warsaw, dBlock] },
   touring: { title: 'Touring projects', text: 'Recent tours and festivals powered by Adamson.', all: true, cases: [rockWerchter, dBlock] },
-  'installed-sound': { title: 'Featured projects', light: true, read: url('projects'), cases: [warsaw, gbiAruna] },
+  'installed-sound': { title: 'Featured projects', light: true, read: url('case-study'), cases: [warsaw, gbiAruna] },
   'performing-arts': { title: 'Featured venues', text: 'Theatres and live shows powered by Adamson.', all: true, cases: [{ ...warsaw, photo: 'warsaw-ceiling' }, rockWerchter] },
   'stadiums-arenas': { title: 'Featured installations', text: 'Arena tours and stadium shows powered by Adamson.', all: true, cases: [dBlock, rockWerchter] },
   'houses-of-worship': { title: 'Featured installations', text: 'Churches running on the IS-Series.', all: true, cases: [gbiAruna] },

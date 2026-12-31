@@ -1,0 +1,29 @@
+---
+// Related projects (Figma 1160:12285): three cards as on the Projects page. White.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { relatedProjects } from '../../case-study';
+import { url } from '../../site';
+---
+
+<section class="ad-related" id="related" data-section="related-projects" data-theme="light" aria-labelledby="ad-related-title">
+  <div class="ad-container">
+    <header class="ad-related__head" data-item>
+      <div>
+        <p class="ad-eyebrow">Products in Action</p>
+        <h2 class="ad-h2" id="ad-related-title">Related Projects</h2>
+      </div>
+      <a class="ad-btn ad-btn--secondary" href={url('projects')}>More projects<Icon name="arrow" /></a>
+    </header>
+    <ul class="ad-related__row">
+      {relatedProjects.map((p) => (
+        <li class="ad-related__card" data-item>
+          <div class="ad-related__photo"><img src={`${import.meta.env.BASE_URL}media/project-cards/${p.photo}.webp`} alt="" width="504" height="284" loading="lazy" decoding="async" /></div>
+          <p class="ad-related__meta"><span class="ad-label-tag ad-related__tag">{p.tag}</span><span class="ad-body-s">{p.date}</span></p>
+          <h3 class="ad-h5 ad-related__name"><a href={p.href}>{p.title}</a></h3>
+          <p class="ad-body-s ad-related__system">{p.system}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

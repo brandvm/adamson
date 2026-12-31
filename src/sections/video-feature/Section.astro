@@ -1,0 +1,16 @@
+---
+// Behind the Curtain (Figma 1202:19512): one video between the two words of its title. Black with a gold glow.
+import './section.css';
+import { url } from '../../site';
+---
+
+<section class="ad-vfeature" id="video" data-section="video-feature" aria-labelledby="ad-vfeature-title">
+  <a class="ad-vfeature__link" href={url('videos')} aria-label="Behind the Curtain, Rock Werchter 2014: watch on the Videos page">
+    <span class="ad-vfeature__photo">
+      <img src={`${import.meta.env.BASE_URL}media/video-feature/rock-werchter-2014.webp`} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+      <span class="ad-vfeature__play" aria-hidden="true"><svg viewBox="0 0 18 18" width="24" height="24"><path d="M4.496 3.508v11l9-5.5-9-5.5Z" fill="currentColor" /></svg></span>
+    </span>
+  </a>
+  <h2 class="ad-h1 ad-vfeature__title" id="ad-vfeature-title"><span data-word>Behind</span><span class="ad-vfeature__sr"> the </span><span data-word>Curtain</span></h2>
+  <p class="ad-body-s ad-vfeature__caption" data-item>Behind the Curtain · Rock Werchter 2014</p>
+</section>

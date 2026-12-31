@@ -1,0 +1,28 @@
+/* Behind [video] Curtain: video 480 × 340 in the middle, a word on each side 40px away */
+.ad-vfeature {
+  display: grid; grid-template-columns: 1fr min(30em, 100%) 1fr; column-gap: 2.5em; align-items: center; padding: 13em var(--ad-margin); overflow: clip; color: var(--ad-text-primary);
+  background: radial-gradient(38em 50em at 0 6%, #8b6f4c52, #8b6f4c00 60%), radial-gradient(38em 50em at 100% 94%, #8b6f4c52, #8b6f4c00 60%), #050505;
+}
+.ad-vfeature__title { display: contents; margin: 0; font-size: 1em; }
+.ad-vfeature__title span { font: 400 6em/0.9375 var(--ad-font); letter-spacing: -0.03em; grid-row: 1; }
+.ad-vfeature__title [data-word]:first-child { grid-column: 1; justify-self: end; }
+.ad-vfeature__title [data-word]:last-child { grid-column: 3; justify-self: start; }
+.ad-vfeature__title .ad-vfeature__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ad-vfeature__link { position: relative; z-index: 1; grid-area: 1 / 2; display: block; border-radius: var(--ad-radius-lg); color: #000; }
+.ad-vfeature__photo { position: relative; display: block; aspect-ratio: 480 / 340; overflow: hidden; border-radius: inherit; background: #111; }
+.ad-vfeature__photo img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.4); transition: scale 0.8s var(--ad-ease-out), filter 0.3s ease; }
+.ad-vfeature__play { position: absolute; inset: 0; display: grid; place-items: center; width: 4.5em; height: 4.5em; margin: auto; border-radius: 50%; background: #fff; }
+.ad-vfeature__link:hover img { scale: 1.04; filter: brightness(0.55); }
+.ad-vfeature__caption { grid-area: 2 / 2; margin: 2em 0 0; text-align: center; color: var(--ad-text-muted); }
+
+@media (max-width: 1199px) { .ad-vfeature__title span { font-size: 4.5em; } }
+/* Tablet and phone: the full title above the video */
+@media (max-width: 991px) {
+  .ad-vfeature { display: flex; flex-direction: column; align-items: stretch; gap: 1.5em; padding-block: 5em; text-align: center; }
+  .ad-vfeature__title { display: block; order: -1; font-size: clamp(2.5em, 9vw, 4.5em); line-height: 1; }
+  .ad-vfeature__title span, .ad-vfeature__title .ad-vfeature__sr { display: inline-block; position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-size: 1em; white-space: pre; }
+  .ad-vfeature__link { width: min(40em, 100%); margin-inline: auto; }
+  .ad-vfeature__caption { margin: 0; }
+}
+.ad-reduced .ad-vfeature__link:hover img { scale: none; }
+.ad-reduced .ad-vfeature__photo img { transition: none; }
