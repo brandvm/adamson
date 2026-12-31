@@ -92,7 +92,7 @@ export const heroes: Record<string, Hero> = {
     layout: 'stage', title: 'FletcherMachine', logo: { file: 'logo-fletchermachine.svg', width: 375, height: 44 }, crumbs: trail('fletchermachine', [], 'Immersive'),
     // Figma repeats ArrayIntelligence's text here: to be written
     text: 'A single software platform which allows the user to design and deploy a system, all from a single interface. From room design and simulation to connectivity and diagnostics.',
-    actions: [main('Download FletcherMachine Remote', url('downloads')), to('Watch tutorials', '#')],
+    actions: [main('Download FletcherMachine Remote', '#downloads'), to('Watch tutorials', '#')],
     word: { file: 'immersive', ratio: 1599 / 225, left: 1.65, width: 97.45, bottom: 4.38 },
   },
 

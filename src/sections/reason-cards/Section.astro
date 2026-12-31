@@ -1,0 +1,45 @@
+---
+// Reason cards, black with a gold glow. Two layouts of one card: `grid` (heading beside 2 × 2 cards, as "Why Adamson"
+// on the homepage) and `row` (heading above four small cards). What each page shows is in src/reason-cards.ts.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { reasons } from '../../reason-cards';
+interface Props { page: string }
+const r = reasons[Astro.props.page];
+const img = (name: string) => `${import.meta.env.BASE_URL}media/reason-cards/${name}.webp`;
+const format = (n: number) => n.toLocaleString('en-US');
+---
+
+<section class={`ad-reasons ad-reasons--${r.layout}`} id={r.id} data-section="reason-cards" aria-labelledby="ad-reasons-title">
+  <div class="ad-container ad-reasons__inner">
+    <header class="ad-reasons__head" data-item>
+      <div class="ad-reasons__heading">
+        {r.eyebrow && <p class="ad-eyebrow ad-reasons__eyebrow">{r.eyebrow}</p>}
+        <h2 class="ad-h2 ad-reasons__title" id="ad-reasons-title">{r.title}</h2>
+        <p class="ad-reasons__lead">{r.text}</p>
+      </div>
+      <a class="ad-btn ad-btn--secondary" href={r.action[1]}>{r.action[0]}<Icon name="arrow" /></a>
+    </header>
+
+    <ul class="ad-reasons__cards">
+      {r.cards.map((c) => (
+        <li class={`ad-reasons__card ad-reasons__card--${c.background}`} data-item>
+          {c.image && <img class="ad-reasons__img" src={img(c.image)} alt="" loading="lazy" decoding="async" />}
+          {c.number && (
+            <p class="ad-number-m ad-reasons__number">
+              <span class="ad-reasons__sr">{c.number.before}{format(c.number.value)}{c.number.after}</span>
+              <span aria-hidden="true">{c.number.before}<span class="ad-reasons__count" data-count={c.number.count ? c.number.value : undefined}>{format(c.number.value)}</span>{c.number.after}</span>
+            </p>
+          )}
+          <div class="ad-reasons__bottom">
+            <div class="ad-reasons__text">
+              <h3 class="ad-h6">{c.title}</h3>
+              <p class="ad-body-xs">{c.text}</p>
+            </div>
+            {c.href && <a class="ad-reasons__link" href={c.href} aria-label={c.title}><Icon name="arrow" /></a>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

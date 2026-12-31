@@ -3,19 +3,20 @@
 // photos that play on their own, one every 6s, while the page scrolls past as normal. Each venue
 // has its own title and its own set of products; the counter, arrows and progress lines stay put.
 import './section.css';
+import { url } from '../../site';
 
 const base = import.meta.env.BASE_URL;
 const m = (f: string) => `${base}media/04-products-in-action/${f}`;
 
 // logo: how each product-line wordmark is drawn (Figma "Product logo" variants)
-// href: where Explore Product goes (placeholders that go nowhere until the product pages exist)
+// href: where Explore Product goes (the product's own page once it exists, until then its list)
 const products = {
-  vgx: { key: 'vgx', name: 'VGx', logo: 'svg', href: '#product-page-vgx' },
-  vgt: { key: 'vgt', name: 'VGt', logo: 'mark', href: '#product-page-vgt' },
-  vgd: { key: 'vgd', name: 'VGd', logo: 'img', href: '#product-page-vgd' },
-  vgo: { key: 'vgo', name: 'VGo', logo: 'img', href: '#product-page-vgo' },
-  xg: { key: 'xg', name: 'XG', logo: 'img', href: '#product-page-xg' },
-  m: { key: 'm-series', name: 'M Series', logo: 'mark', href: '#product-page-m-series' },
+  vgx: { key: 'vgx', name: 'VGx', logo: 'svg', href: url('loudspeakers') },
+  vgt: { key: 'vgt', name: 'VGt', logo: 'mark', href: url('loudspeaker-product') },
+  vgd: { key: 'vgd', name: 'VGd', logo: 'img', href: url('loudspeakers') },
+  vgo: { key: 'vgo', name: 'VGo', logo: 'img', href: url('loudspeakers') },
+  xg: { key: 'xg', name: 'XG', logo: 'img', href: url('electronics') },
+  m: { key: 'm-series', name: 'M Series', logo: 'mark', href: url('loudspeakers') },
 };
 const all = Object.values(products);
 const { vgx, vgt, vgd, vgo, xg, m: ms } = products;

@@ -1,0 +1,15 @@
+/* Made in Canada (Figma 1213:20077): 1680 × 956, the word 300px high in the middle, the label 120px from the top */
+.ad-canada { position: relative; display: grid; align-items: center; height: 59.75em; background: var(--ad-bg-page); }
+.ad-canada__title { margin-block: 0; font: inherit; }
+.ad-canada__label { position: absolute; top: 12em; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 1.2em; font-size: 0.625em; line-height: 1.6; }
+.ad-canada__label img { width: 2.2em; height: auto; }
+.ad-canada__word {
+  display: block; font: 500 calc(18.75 * min(var(--ad-layout), 100vw / 105))/0.7867 var(--ad-font); letter-spacing: -0.05em; text-indent: -0.05em; text-align: center; text-transform: uppercase;
+  background: var(--ad-gold) center / cover; -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@media (max-width: 991px) {
+  .ad-canada { height: auto; padding: 4em 0; }
+  .ad-canada__title { display: grid; gap: 1.5em; }
+  .ad-canada__label { position: static; }
+  .ad-canada__word { font-size: 22.4vw; }
+}

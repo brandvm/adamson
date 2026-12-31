@@ -1,0 +1,27 @@
+/* Inside Adamson (Figma 1191:15102): a 1544 × 760 video poster above two 764 × 420 photos, 16px apart */
+.ad-inside { padding: 7.5em 0 3.75em; background: var(--ad-bg-page); }
+.ad-inside__title { margin: 0; font-size: 4em; line-height: 0.9375; text-align: center; }
+.ad-inside__media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1em; margin-top: 4em; }
+.ad-inside__video { position: relative; grid-column: 1 / -1; display: grid; place-items: center; aspect-ratio: 1544 / 760; overflow: hidden; border-radius: 1.5em; }
+.ad-inside__video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 0.8s var(--ad-ease-out); }
+.ad-inside__video::before { content: ''; position: absolute; inset: 0; z-index: 1; background: #00000040; }
+.ad-inside__play { position: relative; z-index: 2; display: grid; place-items: center; width: 7em; aspect-ratio: 1; border-radius: 50%; background: #ffffffeb; color: #000; transition: background-color var(--ad-dur-fast) ease; }
+.ad-inside__play svg { width: 1.625em; height: auto; margin-left: 0.375em; }
+.ad-inside__video:is(:hover, :focus-visible) .ad-inside__play { background: #fff; }
+@media (hover: hover) { .ad-inside__video:hover img { scale: 1.04; } }
+.ad-inside__photo { width: 100%; height: auto; aspect-ratio: 764 / 420; object-fit: cover; border-radius: var(--ad-radius-lg); }
+
+@media (max-width: 991px) {
+  .ad-inside { padding: 3em 0; }
+  .ad-inside__title { font-size: 1.875em; line-height: 1.1; text-align: left; }
+  .ad-inside__media { gap: 0.75em; margin-top: 2em; }
+  .ad-inside__play { width: 4em; }
+  .ad-inside__play svg { width: 1em; margin-left: 0.2em; }
+}
+@media (max-width: 599px) {
+  .ad-inside__video { aspect-ratio: 350 / 220; border-radius: var(--ad-radius-lg); }
+  .ad-inside__photo { grid-column: 1 / -1; }
+}
+
+.ad-reduced .ad-inside__video img { transition: none; scale: none !important; }
+@media (prefers-reduced-motion: reduce) { .ad-inside__video img { transition: none; scale: none !important; } }

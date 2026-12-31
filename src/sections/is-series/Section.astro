@@ -1,0 +1,33 @@
+---
+// IS-Series: a product picture beside four features, white. Installed Sound only.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { url } from '../../site';
+interface Props { page: string }
+const features = [
+  ['Controlled Summation Technology', 'Proprietary technology carried over from the touring line.'],
+  ['Advanced Cone Architecture', 'Kevlar cone designs in the low-mid components.'],
+  ['Integrated rigging', 'Intuitive rigging solutions on every model.'],
+  ['Weatherized options', 'IP67 cable gland with weatherized connection on selected models.'],
+];
+---
+
+<section class="ad-is" id="is-series" data-section="is-series" data-theme="light" aria-labelledby="ad-is-title">
+  <div class="ad-container ad-is__row">
+    <div class="ad-is__picture" data-item>
+      <img src={`${import.meta.env.BASE_URL}media/is-series/is-series.webp`} alt="An IS-Series loudspeaker, a compact black cabinet with a honeycomb grille" width="1061" height="1120" loading="lazy" decoding="async" />
+      <p class="ad-body-s ad-is__caption">IS-{'\u2060'}Series</p>
+    </div>
+    <div class="ad-is__text">
+      <div data-item>
+        <p class="ad-eyebrow ad-is__eyebrow">Installation overview</p>
+        <h2 class="ad-is__title" id="ad-is-title">IS-{'\u2060'}Series</h2>
+        <p class="ad-body-l ad-is__intro">Permanent installations present their own set of expectations. IS-{'\u2060'}Series blends into the space, so the architecture stays the centre of attention.</p>
+      </div>
+      <ul class="ad-is__features">
+        {features.map(([name, text]) => <li data-item><h3 class="ad-h5">{name}</h3><p class="ad-body-m">{text}</p></li>)}
+      </ul>
+      <a class="ad-btn ad-btn--secondary ad-is__action" href={url('series')} data-item>Explore IS-{'\u2060'}Series<Icon name="arrow" /></a>
+    </div>
+  </div>
+</section>

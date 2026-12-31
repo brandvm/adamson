@@ -1,0 +1,32 @@
+---
+// Amplification: two wide picture cards, white. On phones the cards swipe.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { url } from '../../site';
+const media = `${import.meta.env.BASE_URL}media/amplification`;
+const cards = [
+  { label: 'Onboard', name: 'Class-D inside the box', text: 'CS-Series and Vergence Group loudspeakers carry their own amplification and DSP.', img: 'onboard', w: 1528, h: 891, alt: 'A powered Adamson loudspeaker' },
+  { label: 'XG Integration Amplifiers', name: 'XG', text: '1RU and 2RU · 4 or 8 channels · up to 16 kW in 2RU · native Milan AVB', img: 'xg', w: 1000, h: 850, alt: 'XG amplifier, front view' },
+];
+---
+
+<section class="ad-amp" id="amplification" data-section="amplification" data-theme="light" aria-labelledby="ad-amp-title">
+  <header class="ad-amp__head" data-item>
+    <div>
+      <h2 class="ad-amp__title" id="ad-amp-title">Amplification</h2>
+      <p class="ad-body-m ad-amp__intro">Power where it is needed: inside the loudspeaker, or in a rack built for it.</p>
+    </div>
+    <a class="ad-btn ad-btn--secondary" href={`${url('electronics')}#amplifiers`}>Explore XG amplifiers<Icon name="arrow" /></a>
+  </header>
+
+  <ul class="ad-amp__row" data-row aria-labelledby="ad-amp-title">
+    {cards.map((c) => (
+      <li class="ad-amp__card ad-surface-dark" data-item>
+        <img src={`${media}/${c.img}.webp`} alt={c.alt} width={c.w} height={c.h} loading="lazy" decoding="async" />
+        <p class="ad-eyebrow ad-amp__label">{c.label}</p>
+        <h3 class="ad-h3 ad-amp__name">{c.name}</h3>
+        <p class="ad-body-s ad-amp__text">{c.text}</p>
+      </li>
+    ))}
+  </ul>
+</section>

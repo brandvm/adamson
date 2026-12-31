@@ -1,0 +1,46 @@
+---
+// Training programs: the two courses side by side, dark cards on white. Training & Education only.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+interface Props { page: string }
+const courses = [
+  {
+    id: 'applied', title: 'Applied Certification', text: 'The basic framework to design, deploy and control an Adamson loudspeaker system, with a module on alignment.',
+    audience: 'Recommended for all E-\u2060Series and S-\u2060Series users.',
+    facts: [['Duration', '2 days'], ['For', 'E-\u2060Series, S-\u2060Series users'], ['Location', 'Port Perry HQ']],
+  },
+  {
+    id: 'advanced', title: 'Advanced Certification', text: 'Advanced design and control, electro-acoustic concepts, Blueprint AV™ techniques and system optimization.',
+    audience: 'For touring system engineers and integrators who completed Applied Certification.',
+    facts: [['Duration', '2 days · after Applied'], ['For', 'Touring system engineers and integrators'], ['Location', 'Port Perry HQ']],
+  },
+];
+---
+
+<section class="ad-programs" id="programs" data-section="programs" data-theme="light" aria-labelledby="ad-programs-title">
+  <div class="ad-container">
+    <div class="ad-programs__head" data-item>
+      <p class="ad-eyebrow ad-programs__eyebrow">Courses</p>
+      <h2 class="ad-programs__title" id="ad-programs-title">Training programs</h2>
+      <p class="ad-body-m ad-programs__intro">Education programs at our head office in Port Perry and virtually through webinars.</p>
+    </div>
+
+    <div class="ad-programs__list">
+      {courses.map((c) => (
+        <article class={`ad-programs__card ad-programs__card--${c.id} ad-surface-dark`} data-item>
+          <p class="ad-label-tag ad-programs__tag">Certificate of attendance</p>
+          <h3 class="ad-programs__name">{c.title}</h3>
+          <p class="ad-body-m ad-programs__text">{c.text}</p>
+          <p class="ad-body-s ad-programs__audience">{c.audience}</p>
+          <dl class="ad-programs__facts">
+            {c.facts.map(([label, value]) => <div><dt>{label}</dt><dd class="ad-body-s">{value}</dd></div>)}
+          </dl>
+          <div class="ad-programs__actions">
+            <a class="ad-btn ad-btn--contrast" href="#" aria-label={`Register: ${c.title}`}>Register<Icon name="arrow" /></a>
+            <a class="ad-btn ad-btn--secondary" href="#" aria-label={`Read more: ${c.title}`}>Read more<Icon name="arrow" /></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+/* Adamson team (Figma 1276:27650): 374px people, 16px apart, four in view. Same row and arrows as product-slider. */
+.ad-team { --side: max(var(--ad-margin), (100% - var(--ad-container)) / 2); padding: 7.5em 0; background: var(--ad-bg-page); color: var(--ad-text-primary); }
+.ad-team__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2.5em; padding-inline: var(--side); }
+.ad-team__heading > * { margin: 0; }
+.ad-team__eyebrow { font-size: 0.625em; line-height: 1.6; }
+.ad-team__title { margin-top: 0.375em; font-size: 4em; line-height: 0.9375; }
+.ad-team__text { margin-top: 1.5em; max-width: 42em; line-height: 1.375; color: var(--ad-text-secondary); }
+.ad-team__arrows { flex: none; display: flex; gap: 0.625em; }
+.ad-team__arrow {
+  display: grid; place-items: center; width: 2.75em; height: 2.75em; padding: 0; border-radius: var(--ad-radius-full);
+  border: 1px solid var(--ad-border); background: var(--ad-action-secondary); color: inherit; font: inherit; cursor: pointer;
+  transition: background-color var(--ad-dur-fast) ease, border-color var(--ad-dur-fast) ease, opacity var(--ad-dur-fast) ease;
+}
+.ad-team__arrow svg { width: 0.875em; height: 0.875em; }
+.ad-team__arrow:hover { background: var(--ad-action-secondary-hover); border-color: var(--ad-action-secondary-border-hover); }
+.ad-team__arrow[aria-disabled="true"] { opacity: 0.35; cursor: default; }
+
+.ad-team__row {
+  display: flex; gap: 1em; margin-top: 4em; padding-inline: var(--side);
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side);
+}
+.ad-team__row::-webkit-scrollbar { display: none; }
+.ad-team__row:focus-visible { outline-offset: -2px; }
+.ad-team__row.is-moving { scroll-snap-type: none; }
+.ad-team__row.is-dragging { cursor: grabbing; user-select: none; }
+.ad-team__person { flex: 0 0 calc((100% - 3em) / 4); min-width: 0; scroll-snap-align: start; }
+.ad-team__photo { position: relative; display: grid; place-items: center; aspect-ratio: 374 / 440; overflow: hidden; border-radius: var(--ad-radius-lg); background: var(--ad-bg-raised); color: var(--ad-text-muted); }
+.ad-team__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ad-team__name { margin: 1.0833em 0 0; }
+.ad-team__role { margin: 0.4286em 0 0; color: var(--ad-text-secondary); }
+
+@media (max-width: 991px) {
+  .ad-team { padding: 3em 0; }
+  .ad-team__head { flex-direction: column; align-items: flex-start; gap: 1.5em; }
+  .ad-team__title { margin-top: 0.8em; font-size: 1.875em; line-height: 1.1; }
+  .ad-team__text { margin-top: 1.1429em; font-size: 0.875em; line-height: 1.4286; }
+  .ad-team__row { margin-top: 2em; gap: 0.75em; }
+  .ad-team__person { flex-basis: min(18.75em, 82vw); }
+  .ad-team__name { margin-top: 0.8em; font-size: 1.25em; line-height: 1.3; }
+}

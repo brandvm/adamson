@@ -1,0 +1,28 @@
+---
+// Export numbers: the headquarters photo in a rounded panel, a statement and three facts; two rings spread out from
+// Port Perry on the photo.
+import './section.css';
+interface Props { page: string }
+const facts = [['100,000', 'sq ft headquarters'], ['100+', 'craftsmen and women'], ['1984', 'since']];
+---
+
+<section class="ad-export" id="innovation" data-section="export-numbers" aria-labelledby="ad-export-title">
+  <div class="ad-export__panel">
+    <img class="ad-export__photo" src={`${import.meta.env.BASE_URL}media/export-numbers/headquarters.webp`} alt="The Adamson headquarters in Port Perry, with the Adamson sign in front" width="1920" height="1280" loading="lazy" decoding="async" />
+    <div class="ad-export__pin" aria-hidden="true">
+      <span class="ad-export__ring ad-export__ring--far" data-ring></span>
+      <span class="ad-export__ring" data-ring></span>
+      <span class="ad-export__dot"></span>
+      <span class="ad-eyebrow ad-export__place">Port Perry, ON</span>
+    </div>
+    <div class="ad-export__text">
+      <h2 class="ad-h3 ad-export__title" id="ad-export-title" data-item>Canada’s most recognized exporter of loudspeaker technology for the pro-audio sector.</h2>
+      <p class="ad-export__copy" data-item>As a highly vertically integrated manufacturer, we purchase raw materials locally and process them at our facility.</p>
+    </div>
+    <ul class="ad-export__facts" data-item>
+      {facts.map(([number, label]) => (
+        <li><p class="ad-export__number">{number}</p><p class="ad-body-s ad-export__label">{label}</p></li>
+      ))}
+    </ul>
+  </div>
+</section>

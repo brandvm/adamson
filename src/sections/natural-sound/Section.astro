@@ -1,0 +1,35 @@
+---
+// Natural Sound: the same hall twice, blurred (stereo) and sharp (object-based), with a line to drag between them, black.
+// The line is a range input over the whole picture: it works by mouse, touch and keyboard. --pos is its place in %.
+import './section.css';
+interface Props { page: string }
+const photo = `${import.meta.env.BASE_URL}media/natural-sound/hall.webp`;
+const objects: [color: string, x: number, y: number][] = [ // in % of the photo
+  ['#e3b27a', 62, 78.5], ['#fff', 55.5, 86], ['#9cc4e3', 71, 84.3], ['#e88f7a', 59, 94], ['#e3b27a', 67, 73],
+];
+---
+
+<section class="ad-natural" id="natural-sound" data-section="natural-sound" aria-labelledby="ad-natural-title">
+  <header class="ad-container ad-natural__head" data-item>
+    <div>
+      <p class="ad-eyebrow ad-natural__eyebrow">Spatial unmasking</p>
+      <h2 class="ad-natural__title" id="ad-natural-title">Natural Sound</h2>
+    </div>
+    <p class="ad-body-l ad-natural__text">Precise rendering with strong spatial unmasking: easier mixing, less dynamics and EQ, less listening fatigue.</p>
+  </header>
+
+  <div class="ad-natural__compare" style="--pos:50">
+    <div class="ad-natural__picture">
+      <img src={photo} alt="A concert hall with wooden balconies and an orchestra stage" width="800" height="411" loading="lazy" decoding="async" />
+      {objects.map(([color, x, y], i) => <span class="ad-natural__object" aria-hidden="true" style={`--color:${color}; left:${x}%; top:${y}%`}><b>Object {i + 1}</b></span>)}
+    </div>
+    <div class="ad-natural__stereo">
+      <div class="ad-natural__picture"><img src={photo} alt="" width="800" height="411" loading="lazy" decoding="async" /></div>
+      <div class="ad-natural__speakers" aria-hidden="true">{[1, 2].map(() => <span><i /><i /><i /><i /></span>)}</div>
+    </div>
+    <p class="ad-eyebrow ad-natural__label ad-natural__label--stereo"><span>Stereo</span></p>
+    <p class="ad-eyebrow ad-natural__label ad-natural__label--objects"><span>Object-based · FletcherMachine</span></p>
+    <input class="ad-natural__range" type="range" min="0" max="100" step="0.1" value="50" aria-label="Compare stereo with object-based sound" aria-valuetext="50% stereo" />
+    <span class="ad-natural__line" aria-hidden="true"><b><i>‹</i>Drag<i>›</i></b></span>
+  </div>
+</section>

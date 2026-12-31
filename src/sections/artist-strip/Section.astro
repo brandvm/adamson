@@ -1,0 +1,10 @@
+---
+// Artist strip: six artists heard on Adamson systems, one quiet line under the hero, black. Stadiums & Arenas only.
+import './section.css';
+interface Props { page: string }
+const artists = ['Drake', 'Lady Gaga', 'Imagine Dragons', 'Paul McCartney', 'Linkin Park', 'David Guetta'];
+---
+
+<section class="ad-artists" data-section="artist-strip" aria-label="Artists on Adamson systems">
+  <ul class="ad-container ad-artists__list">{artists.map((name) => <li class="ad-label-marquee">{name}</li>)}</ul>
+</section>

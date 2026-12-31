@@ -1,0 +1,47 @@
+/* Connections (Figma 1170:13663): black, 120px above and below. Rear panel as wide as the content, five texts under it. */
+.ad-conn { --side: max(var(--ad-margin), (100% - var(--ad-container)) / 2); padding: 7.5em var(--side); background: #000; color: var(--ad-text-primary); overflow: hidden; }
+.ad-conn__title { margin: 0; font-size: 4em; line-height: 0.9375; }
+.ad-conn__text { margin: 1.5em 0 0; line-height: 1.375; color: var(--ad-text-secondary); }
+
+/* ---- Rear panel with its numbers, on a faint gold glow ---- */
+.ad-conn__stage { position: relative; margin-top: 4.875em; }
+.ad-conn__stage::before { content: ''; position: absolute; left: 50%; top: 58%; width: 90.7%; aspect-ratio: 1400 / 520; translate: -50% -50%; background: radial-gradient(closest-side, #997d572e, #997d5700); pointer-events: none; }
+.ad-conn__panel { position: relative; }
+.ad-conn__panel img { width: 100%; height: auto; }
+.ad-conn__pin { position: absolute; display: grid; place-items: center; width: 2.5em; height: 2.5em; translate: -50% -50%; border-radius: 50%; background: #ffffff1a; backdrop-filter: blur(5px); transition: background-color var(--ad-dur-fast) ease, opacity var(--ad-dur-fast) ease; }
+.ad-conn__pin span { display: grid; place-items: center; width: 1.8571em; height: 1.8571em; border-radius: 50%; background: #fff; font: 400 0.875em/1 var(--ad-font); color: #000; transition: background-color var(--ad-dur-fast) ease, color var(--ad-dur-fast) ease; }
+
+/* ---- What the numbers are ---- */
+.ad-conn__legend { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1em; margin: 5.25em 0 0; padding: 0; list-style: none; }
+.ad-conn__item { padding-top: 1.25em; border-top: 1px solid var(--ad-border); transition: border-color var(--ad-dur-fast) ease, opacity var(--ad-dur-fast) ease; }
+.ad-conn__number { color: var(--ad-text-accent); }
+.ad-conn__item h3 { margin: 0.5em 0; }
+.ad-conn__item p { margin: 0; color: var(--ad-text-secondary); }
+
+/* ---- Pointing at a number or its text ---- */
+.ad-conn.has-on .ad-conn__pin:not(.is-on) { opacity: 0.35; }
+.ad-conn__pin.is-on { background: #ab998166; }
+.ad-conn__pin.is-on span { background: var(--ad-gold); color: #fff; }
+.ad-conn__item.is-on { border-color: var(--ad-gold-light); }
+
+/* ---- Tablets: texts in two columns ---- */
+@media (max-width: 991px) {
+  .ad-conn { padding-block: 3em; }
+  .ad-conn__title { font-size: 1.875em; line-height: 1.1; }
+  .ad-conn__text { margin-top: 1.1429em; font-size: 0.875em; line-height: 1.4286; }
+  .ad-conn__stage { margin-top: 2.5em; }
+  .ad-conn__legend { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5em 1em; margin-top: 2.5em; }
+}
+/* ---- Phones: the panel is twice as wide as the screen and swipes sideways, so the numbers don't overlap ---- */
+@media (max-width: 767px) {
+  .ad-conn__stage { margin-inline: calc(-1 * var(--ad-margin)); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .ad-conn__stage::-webkit-scrollbar { display: none; }
+  .ad-conn__stage::before { display: none; }
+  .ad-conn__panel { width: 46em; margin-inline: var(--ad-margin); }
+  .ad-conn__panel::after { content: ''; position: absolute; left: 100%; width: var(--ad-margin); height: 1px; } /* keeps the margin at the end of the swipe */
+  .ad-conn__pin { width: 2em; height: 2em; }
+}
+@media (max-width: 599px) {
+  .ad-conn__legend { grid-template-columns: 100%; gap: 1.25em; }
+}
+.ad-reduced .ad-conn * { transition: none; }

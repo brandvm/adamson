@@ -1,0 +1,88 @@
+---
+// File library: every file to download, filtered by product, file type and the search field in the hero. White.
+// The files, products and types are in src/file-library.ts.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { families, files, types } from '../../file-library';
+interface Props { page: string }
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+// What the search looks through. A file for a whole family is also found by its models, a file for all products by every product.
+const words = (f: (typeof files)[number]) => {
+  const products = families.filter(([name]) => !f.family || name === f.family).flatMap(([name, models]) => [name, ...(f.models ?? models)]);
+  return [f.title, f.text, f.ext, f.type, ...products].join(' ').replaceAll('\u2060', '').toLowerCase();
+};
+---
+
+<section class="ad-files" id="library" data-section="file-library" data-theme="light" aria-labelledby="ad-files-title">
+  <div class="ad-container ad-files__layout">
+    <div class="ad-files__side" data-item>
+      <button class="ad-btn ad-btn--secondary ad-files__open" type="button" aria-expanded="false" aria-controls="ad-files-filters">Filters<span data-on></span><i class="ad-files__chevron" aria-hidden="true" /></button>
+      <div class="ad-files__filters" id="ad-files-filters">
+        <fieldset>
+          <legend>Product family</legend>
+          {families.map(([name, models]) => (
+            <div class="ad-files__family" data-family={name} data-slug={slug(name)}>
+              <div class="ad-files__line">
+                <label class="ad-files__option"><input type="checkbox" value={name} data-kind="family" />{name}</label>
+                {models.length > 0 && <button class="ad-files__more" type="button" aria-expanded="false" aria-label={`${name} models`}><i class="ad-files__chevron" aria-hidden="true" /></button>}
+              </div>
+              {models.length > 0 && (
+                <div class="ad-files__models"><div>
+                  {models.map((m) => <label class="ad-files__option"><input type="checkbox" value={m} data-kind="model" data-slug={slug(m)} />{m}</label>)}
+                </div></div>
+              )}
+            </div>
+          ))}
+        </fieldset>
+        <fieldset>
+          <legend>File type</legend>
+          {types.map((t) => <label class="ad-files__option"><input type="checkbox" value={t} data-kind="type" />{t}</label>)}
+        </fieldset>
+        <fieldset>
+          <legend>Archive</legend>
+          <label class="ad-files__option"><input type="checkbox" value="Legacy Series" data-kind="legacy" />Show Legacy Series</label>
+        </fieldset>
+      </div>
+    </div>
+
+    <div class="ad-files__results">
+      <div class="ad-files__bar" data-item>
+        <div>
+          <h2 class="ad-h3 ad-files__title" id="ad-files-title" tabindex="-1">All files</h2>
+          <p class="ad-files__count">{files.length} files</p>
+        </div>
+        <div class="ad-files__actions">
+          <select class="ad-btn ad-btn--secondary ad-files__sort" aria-label="Sort files">
+            <option value="type">Sort: File type</option>
+            <option value="name">Sort: Name</option>
+            <option value="size">Sort: Size</option>
+          </select>
+          <button class="ad-btn ad-btn--contrast ad-files__selected" type="button" disabled>Download selected<span data-picked></span><Icon name="download" /></button>
+        </div>
+      </div>
+      <div class="ad-files__tags" role="group" aria-label="Active filters" hidden></div>
+
+      <div class="ad-files__table" data-item>
+        <div class="ad-files__columns" aria-hidden="true"><span>Type</span><span>File</span><span>Size</span></div>
+        <ul class="ad-files__list">
+          {files.map((f) => (
+            <li class="ad-files__row" data-family={f.family} data-models={f.models?.join('|')} data-type={f.type} data-order={types.indexOf(f.type)} data-title={f.title} data-size={f.size} data-text={words(f)}>
+              <div class="ad-files__clip"><div class="ad-files__file">
+                <label class="ad-files__pick"><input type="checkbox" aria-label={`Select ${f.title}`} /></label>
+                <p class="ad-files__ext">{f.ext}</p>
+                <div class="ad-files__name">
+                  <h3 class="ad-h6">{f.title}</h3>
+                  <p>{f.text}</p>
+                </div>
+                <p class="ad-files__size">{f.size}</p>
+                <a class="ad-btn ad-btn--secondary ad-files__get" href={f.href ?? '#'} aria-label={`Download ${f.title}`}>Download<Icon name="download" /></a>
+              </div></div>
+            </li>
+          ))}
+        </ul>
+        <p class="ad-files__none ad-body-m" hidden>No files match. <button type="button" data-clear>Clear all filters</button> or look in <a href="#software-firmware">Software & firmware</a> below.</p>
+        <p class="ad-files__total" role="status">Showing all {files.length} files</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,92 @@
+---
+// Specifications: three tabs with the product's figures, accessories (or what it works with) and downloads, white.
+// The content is in src/specifications.ts. A link to #downloads (the button in the hero) opens that tab: motion.js.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { specifications } from '../../specifications';
+interface Props { page: string }
+const tabs = specifications[Astro.props.page];
+const base = import.meta.env.BASE_URL;
+---
+
+<section class="ad-specs" id="specifications" data-section="specifications" data-theme="light" aria-label="Specifications">
+  <div class="ad-container">
+    <div class="ad-specs__tabs" role="tablist" aria-label="Product details" data-item>
+      {tabs.map((t, i) => (
+        <button class="ad-specs__tab" type="button" role="tab" id={`ad-specs-tab-${t.id}`} aria-controls={t.id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? undefined : -1}>{t.label}</button>
+      ))}
+    </div>
+
+    <div class="ad-specs__body" data-item>
+      {tabs.map((t, i) => (
+        <div class="ad-specs__panel" role="tabpanel" id={t.id} aria-labelledby={`ad-specs-tab-${t.id}`} tabindex="0" hidden={i > 0}>
+          {t.rows && (
+            <div class="ad-specs__split">
+              {t.drawing && <div class="ad-specs__drawing"><img src={base + t.drawing.src} alt={t.drawing.alt} width={t.drawing.width} height={t.drawing.height} style={`width:${t.drawing.share}%`} loading="lazy" decoding="async" /></div>}
+              <div class="ad-specs__table">
+                <dl>{t.rows.map(([name, value]) => <div class="ad-specs__row"><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+                {t.source && <p class="ad-body-s ad-specs__source">{t.source}</p>}
+              </div>
+            </div>
+          )}
+
+          {t.groups?.map((g) => (
+            <div class="ad-specs__group">
+              <h3 class="ad-h6 ad-specs__group-name">{g.name}<span>{g.items.length}</span></h3>
+              <ul class="ad-specs__cards">
+                {g.items.map((a) => (
+                  <li>
+                    <div class="ad-specs__picture">{a.picture ? <img src={`${base}media/specifications/${a.picture}.webp`} alt="" loading="lazy" decoding="async" /> : <span aria-hidden="true">{a.placeholder}</span>}</div>
+                    <p class="ad-specs__name">{a.name}</p>
+                    <p class="ad-body-s ad-specs__number">{a.number}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          {t.series && (
+            <>
+              <p class="ad-body-s ad-specs__caption">{t.caption}</p>
+              <div class="ad-specs__series">
+                {t.series.map((s) => (
+                  <div class="ad-specs__chart">
+                    <h3 class="ad-h6">{s.name}</h3>
+                    <p class="ad-body-s" aria-hidden="true">per circuit · per {t.unit}</p>
+                    <table>
+                      <thead class="ad-specs__sr"><tr><th scope="col">Model</th><th scope="col">Per circuit</th><th scope="col">Per {t.unit}</th></tr></thead>
+                      <tbody>
+                        {s.models.map(([model, circuit, unit]) => (
+                          <tr><th scope="row">{model}</th>{unit ? <><td>{circuit}</td><td class="ad-specs__per">{unit}</td></> : <td colspan="2">n/a</td>}</tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+
+          {t.files && (
+            <ul class="ad-specs__cards ad-specs__files">
+              {t.files.map((f) => (
+                <li class="ad-specs__file">
+                  <p class="ad-specs__type"><span class="ad-h3">{f.type}</span><span class="ad-body-s">{f.size}</span></p>
+                  <h3 class="ad-body-l">{f.name}</h3>
+                  <a class="ad-btn ad-btn--contrast" href={f.href} aria-label={`Download ${f.name} (${f.type}, ${f.size})`}>Download<Icon name="download" /></a>
+                </li>
+              ))}
+              {t.all && (
+                <li class="ad-specs__file ad-specs__file--all">
+                  <p class="ad-body-l">{t.all.text}</p>
+                  {t.all.brochure && <a class="ad-btn ad-btn--contrast" href={t.all.brochure}>Download series brochure<Icon name="download" /></a>}
+                  <a class="ad-btn ad-btn--secondary" href={t.all.href}>View all downloads<Icon name="arrow" /></a>
+                </li>
+              )}
+            </ul>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

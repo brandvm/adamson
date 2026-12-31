@@ -1,0 +1,55 @@
+---
+// Integrations: twelve systems wired to the FletcherMachine, like a circuit, black. Drawn in Figma's 1680 × 472.
+// A line starts at the system and ends at the machine, so a signal runs inwards. Under 1200px: a plain list.
+import './section.css';
+interface Props { page: string }
+const base = import.meta.env.BASE_URL;
+interface Port { name: string; x: number; y: number; width: number; d: string; out: [number, number] }
+const ports: Port[] = [
+  { name: 'Avid S6', x: 367, y: 0, width: 111, d: 'M471 28h44l126 126h39', out: [0, 302] },
+  { name: 'DiGiCo', x: 191, y: 82, width: 109, d: 'M293 110h255l62 62h70', out: [0, 117] },
+  { name: 'QLab', x: 420, y: 168, width: 96, d: 'M516 196h78l6-6h80', out: [0, 372] },
+  { name: 'ADM-OSC', x: 167, y: 254, width: 141, d: 'M301 282h245l74-74h60', out: [0, 119] },
+  { name: 'Atlas', x: 397, y: 336, width: 91, d: 'M481 364h44l138-138h17', out: [0, 349] },
+  { name: 'Grapes', x: 159, y: 416, width: 111, d: 'M263 444h207l200-200h10', out: [0, 117] },
+  { name: 'BlackTrax', x: 1205, y: 18, width: 133, d: 'M1205 46h-57L1040 154h-40', out: [1345, 1680] },
+  { name: 'Stagetracker II', x: 1400, y: 100, width: 175, d: 'M1400 128h-286l-44 44h-70', out: [1575, 1680] },
+  { name: 'zactrack', x: 1161, y: 172, width: 122, d: 'M1161 200h-71l-10-10h-80', out: [1309, 1680] },
+  { name: 'Naostage', x: 1432, y: 254, width: 132, d: 'M1432 282h-298l-74-74h-60', out: [1572, 1680] },
+  { name: 'Follow-Me', x: 1198, y: 336, width: 139, d: 'M1198 364h-38L1022.5 226H1000', out: [1370, 1680] },
+  { name: 'TiMax', x: 1406, y: 416, width: 101, d: 'M1406 444h-186L1020 244h-20', out: [1525, 1680] },
+];
+---
+
+<section class="ad-integrations" id="integrations" data-section="integrations" aria-labelledby="ad-integrations-title">
+  <header class="ad-container ad-integrations__head" data-item>
+    <p class="ad-eyebrow ad-integrations__eyebrow">Integrations</p>
+    <h2 class="ad-integrations__title" id="ad-integrations-title">Dynamic and Connected</h2>
+    <p class="ad-body-l ad-integrations__text">Per-object trajectories, console and DAW integration, tracking systems and timecode, through standard protocols.</p>
+  </header>
+  <div class="ad-integrations__stage" data-item>
+    <div class="ad-integrations__circuit">
+      <svg class="ad-integrations__lines" viewBox="0 0 1680 472" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="ad-int-left" gradientUnits="userSpaceOnUse" x1="0" x2="360" y1="0" y2="0"><stop stop-color="#fff" stop-opacity="0" /><stop offset="1" stop-color="#fff" stop-opacity=".16" /></linearGradient>
+          <linearGradient id="ad-int-right" gradientUnits="userSpaceOnUse" x1="1330" x2="1680" y1="0" y2="0"><stop stop-color="#fff" stop-opacity=".16" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
+        </defs>
+        {ports.map((p) => (
+          <g data-port={p.name}>
+            <path stroke={`url(#ad-int-${p.x < 840 ? 'left' : 'right'})`} d={`M${p.out[0]} ${p.y + 28.01}H${p.out[1]}`} />
+            <path class="ad-integrations__trace" d={p.d} />
+            <path class="ad-integrations__signal" d={p.d} />
+          </g>
+        ))}
+      </svg>
+      <div class="ad-integrations__chip">
+        <img src={`${base}media/integrations/fletchermachine.webp`} alt="" width="400" height="250" loading="lazy" decoding="async" />
+        <img class="ad-integrations__logo" src={`${base}media/page-hero/logo-fletchermachine.svg`} alt="FletcherMachine" width="383" height="45" loading="lazy" />
+        <p class="ad-body-s">{ports.length} integrations</p>
+      </div>
+      <ul class="ad-integrations__ports">
+        {ports.map((p) => <li data-port={p.name} style={`--x:${p.x}; --y:${p.y}; --w:${p.width}`}>{p.name}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>

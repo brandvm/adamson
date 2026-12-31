@@ -1,0 +1,21 @@
+---
+// Inside Adamson: the factory video (a link to Videos until its address is known) and two photos, black.
+import './section.css';
+import { url } from '../../site';
+interface Props { page: string }
+const img = (name: string) => `${import.meta.env.BASE_URL}media/inside-adamson/${name}.webp`;
+---
+
+<section class="ad-inside" id="inside" data-section="inside-adamson" aria-labelledby="ad-inside-title">
+  <div class="ad-container">
+    <h2 class="ad-h2 ad-inside__title" id="ad-inside-title" data-item>Inside Adamson</h2>
+    <div class="ad-inside__media">
+      <a class="ad-inside__video" href={url('videos')} aria-label="Watch the Manufacturing video" data-item>
+        <img src={img('production-line')} alt="" width="1544" height="760" loading="lazy" decoding="async" />
+        <span class="ad-inside__play"><svg viewBox="0 0 26 30" width="26" height="30" aria-hidden="true"><path d="M1.5 2v26l23-13z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg></span>
+      </a>
+      <img class="ad-inside__photo" src={img('ready-to-ship')} alt="Adamson systems under covers on dollies, ready to ship" width="764" height="420" loading="lazy" decoding="async" data-item />
+      <img class="ad-inside__photo" src={img('arrays')} alt="Two line arrays hanging from rigging" width="764" height="420" loading="lazy" decoding="async" data-item />
+    </div>
+  </div>
+</section>

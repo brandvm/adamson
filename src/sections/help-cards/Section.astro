@@ -1,0 +1,42 @@
+---
+// Help cards: three square cards to Training, Downloads and the service login, black, under the search on Support.
+// The login form on the third card is a drawing (hidden from screen readers), not a form.
+import './section.css';
+import { url } from '../../site';
+interface Props { page: string }
+const media = `${import.meta.env.BASE_URL}media/`;
+const cards = [
+  { title: 'Training & Education', text: 'Applied and Advanced Certification, at our head office and online.', href: url('training'), photo: 'training' },
+  { title: 'Downloads', text: 'Brochures, user manuals, spec sheets, EASE data and 3D CAD.', href: url('downloads'), photo: 'downloads' },
+  { title: 'Services', text: 'Service Claim', href: 'https://legacy.adamson.ai/support/service-login' }, // today's login; the new one isn't designed
+];
+---
+
+<section class="ad-help" id="help" data-section="help-cards" aria-label="Explore how we can help">
+  <ul class="ad-help__row">
+    {cards.map((c) => (
+      <li class="ad-help__card" data-card>
+        {c.photo
+          ? <img class="ad-help__photo" src={`${media}help-cards/${c.photo}.webp`} alt="" width="504" height="504" loading="lazy" decoding="async" />
+          : (
+            <div class="ad-help__login" aria-hidden="true">
+              <div class="ad-help__panel">
+                <p class="ad-help__brand"><img src={`${media}shared/logo-mark.png`} alt="" width="17" height="17" />Service Claim</p>
+                <p class="ad-help__heading">Log in</p>
+                <p class="ad-help__field">Email<span>name@company.com</span></p>
+                <p class="ad-help__field is-filled">Password<span>••••••••••</span></p>
+                <p class="ad-help__submit">Log in</p>
+              </div>
+            </div>
+          )}
+        <div class="ad-help__content">
+          <div>
+            <h2 class="ad-h3 ad-help__title"><a href={c.href}>{c.title}</a></h2>
+            <p class="ad-body-m ad-help__text">{c.text}</p>
+          </div>
+          <span class="ad-help__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor"><path d="M13.478 9.167 9.008 4.697l1.178-1.179L16.668 10l-6.482 6.482-1.178-1.179 4.47-4.47H3.335V9.167h10.143Z" /></svg></span>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

@@ -1,0 +1,53 @@
+/* Help cards (Figma 1186:14145): three 504px squares, 16px apart, 120px above and below */
+.ad-help { padding: 7.5em max(var(--ad-margin), (100% - var(--ad-container)) / 2); background: #000; color: var(--ad-text-primary); }
+.ad-help__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1em; }
+.ad-help__card { position: relative; aspect-ratio: 1; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; isolation: isolate; border-radius: 1.5em; background: #0f0f11; }
+.ad-help__photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: scale 0.8s var(--ad-ease-out); }
+.ad-help__card::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#0000000d 22.4%, #000000f2 74.7%); }
+.ad-help__card::after { content: ''; position: absolute; inset: 0; border: 1px solid var(--ad-border-subtle); border-radius: inherit; pointer-events: none; }
+.ad-help__content { display: flex; align-items: flex-end; justify-content: space-between; gap: 1em; padding: 2em; }
+.ad-help__title { margin: 0; }
+.ad-help__title a { color: inherit; text-decoration: none; outline: none; }
+.ad-help__title a::after { content: ''; position: absolute; inset: 0; z-index: 1; } /* the whole card is the link */
+.ad-help__card:has(a:focus-visible) { outline: 2px solid var(--ad-gold-light); outline-offset: 3px; }
+.ad-help__text { margin: 0.75em 0 0; line-height: 1.375; color: var(--ad-text-secondary); }
+.ad-help__arrow { flex: none; display: grid; place-items: center; width: 3.75em; height: 3.75em; border: 1px solid var(--ad-border); border-radius: 999px; background: var(--ad-action-secondary); transition: background-color 0.3s ease, border-color 0.3s ease; }
+.ad-help__arrow svg { width: 1.25em; height: auto; }
+
+/* ---- The drawn login form ---- */
+.ad-help__login { position: absolute; inset: 0; z-index: -1; display: flex; justify-content: center; align-items: flex-start; padding-top: 7.9%; background: radial-gradient(40% 32% at 50% 36%, #c79e5c38, #0000); }
+.ad-help__panel { width: 17.8125em; padding: 1.4375em; border: 1px solid #ffffff17; border-radius: 0.9375em; background: #ffffff05; }
+.ad-help__panel p { margin: 0; }
+.ad-help__brand { display: flex; align-items: center; gap: 0.625em; font: 400 0.75em/1.25 var(--ad-font); color: #ffffff99; }
+.ad-help__brand img { width: 1.5em; height: auto; }
+.ad-help__panel .ad-help__heading { margin-top: 0.75em; font: 400 1.3125em/1.27 var(--ad-font); }
+.ad-help__panel .ad-help__field { margin-top: 1.25em; font: 400 0.6875em/1.2 var(--ad-font); color: #ffffff8c; }
+.ad-help__field span { display: block; margin-top: 0.5em; padding: 0.7692em 0.9231em; border: 1px solid #ffffff29; border-radius: 0.6154em; background: #ffffff0a; font-size: 1.1818em; color: #ffffff73; }
+.ad-help__field.is-filled span { color: #ffffffcc; }
+.ad-help__panel .ad-help__submit { margin-top: 1.25em; padding: 0.8em; border-radius: 0.6154em; background: #fff; font: 500 0.8125em/1.25 var(--ad-font); text-align: center; color: #0d0d0d; }
+
+@media (hover: hover) {
+  .ad-help__card:hover .ad-help__photo { scale: 1.04; }
+  .ad-help__card:hover .ad-help__arrow { background: var(--ad-action-primary); border-color: var(--ad-action-primary); }
+}
+@media (min-width: 992px) and (max-width: 1279px) {
+  .ad-help__card { aspect-ratio: 5 / 6; } /* room for the drawn form above the title */
+  .ad-help__content { padding: 1.5em; }
+  .ad-help__title { font-size: 2em; }
+  .ad-help__login { font-size: 0.8em; }
+}
+
+/* ---- Phones and tablets: a row to swipe ---- */
+@media (max-width: 991px) {
+  .ad-help { padding: 3em 0; }
+  .ad-help__row { display: flex; gap: 0.75em; padding-inline: var(--ad-margin); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--ad-margin); scrollbar-width: none; }
+  .ad-help__row::-webkit-scrollbar { display: none; }
+  .ad-help__card { flex: 0 0 min(24em, 82vw); aspect-ratio: auto; min-height: 26em; scroll-snap-align: start; border-radius: var(--ad-radius-lg); }
+  .ad-help__card:has(a:focus-visible) { outline-offset: -2px; }
+  .ad-help__content { padding: 1.25em; }
+  .ad-help__title { font-size: 1.75em; line-height: 1.2143; }
+  .ad-help__text { margin-top: 0.5714em; font-size: 0.875em; line-height: 1.4286; }
+  .ad-help__arrow { width: 3em; height: 3em; }
+  .ad-help__login { padding: 1.75em 1.25em 0; font-size: 0.9em; }
+}
+.ad-reduced .ad-help__photo { transition: none; scale: none !important; }

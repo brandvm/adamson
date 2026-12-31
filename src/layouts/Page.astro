@@ -1,6 +1,6 @@
 ---
 // Page shell: fonts, tokens, the motion runtime, and (with `reviewBar`) the review toolbar.
-import '../styles/tokens.css';
+import tokens from '../styles/tokens.css?url'; // as a <link> ahead of the section styles: they must be able to override it
 import ReviewBar from '../components/ReviewBar.astro';
 
 interface Props { title: string; description?: string; reviewBar?: boolean }
@@ -17,6 +17,7 @@ const base = import.meta.env.BASE_URL;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href={tokens} />
     <title>{title}</title>
     <meta name="description" content={description} />
   </head>

@@ -1,0 +1,54 @@
+/* Regional support (Figma 1856:24532): 64px heading → regions, 48px → the other ways, cards 16px apart */
+.ad-regions { padding: 7.5em 0; background: var(--ad-bg-page); }
+.ad-regions__head > * { margin: 0; }
+.ad-regions__head .ad-eyebrow, .ad-regions__card .ad-eyebrow { font-size: 0.625em; line-height: 1.6; }
+.ad-regions__title { font: 400 4em/0.9375 var(--ad-font); letter-spacing: -0.03em; }
+.ad-regions__head .ad-regions__title { margin-top: 0.375em; }
+.ad-regions__head .ad-body-l { max-width: 35.5556em; margin-top: 1.3333em; color: var(--ad-text-secondary); }
+
+/* ---- Regions ---- */
+.ad-regions__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1em; margin-top: 4em; }
+.ad-regions__card { padding: 2.5em; border-radius: var(--ad-radius-lg); background: var(--ad-charcoal-50); }
+.ad-regions__card h3 { margin: 0; }
+.ad-regions__area { margin: 0.5em 0 0; font: 400 1em/1.375 var(--ad-font); color: var(--ad-text-secondary); }
+.ad-regions__card dl { margin: 2em 0; }
+.ad-regions__card dl div { padding: 1em 0; border-top: 1px solid var(--ad-border); }
+.ad-regions__card dd { margin: 0.3333em 0 0; font: 400 1.125em/1.4444 var(--ad-font); overflow-wrap: anywhere; }
+.ad-regions a:not(.ad-btn) { color: inherit; text-decoration: none; text-underline-offset: 0.2em; transition: color var(--ad-dur-fast) ease; }
+.ad-regions a.is-email { text-decoration: underline; text-decoration-thickness: 1px; }
+.ad-regions a:not(.ad-btn):hover { color: var(--ad-gold); text-decoration: underline; }
+
+/* ---- Other ways ---- */
+.ad-regions__others { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1em; margin-top: 3em; }
+.ad-regions__others li { display: flex; align-items: center; justify-content: space-between; gap: 1.5em; min-height: 8.25em; padding: 1.75em 2em; border: 1px solid var(--ad-border); border-radius: var(--ad-radius-lg); }
+.ad-regions__others h3 { margin: 0; }
+.ad-regions__others p { margin: 0.2857em 0 0; font: 400 0.875em/1.4286 var(--ad-font); color: var(--ad-text-secondary); }
+.ad-regions__others .ad-btn { flex: none; backdrop-filter: none; }
+.ad-regions__user { width: 1.4286em; height: auto; }
+
+@media (min-width: 992px) and (max-width: 1279px) {
+  .ad-regions__card { padding: 1.75em; }
+  .ad-regions__others li { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 991px) {
+  .ad-regions { padding: 3em 0; }
+  .ad-regions__head .ad-regions__title { margin-top: 0.8em; font-size: 1.875em; line-height: 1.1; }
+  .ad-regions__head .ad-body-l { margin-top: 1em; font-size: 1em; line-height: 1.5; }
+  /* A row to swipe */
+  .ad-regions__row {
+    display: flex; gap: 0.75em; margin: 2em calc(-1 * var(--ad-margin)) 0; padding-inline: var(--ad-margin);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--ad-margin); scrollbar-width: none;
+  }
+  .ad-regions__row::-webkit-scrollbar { display: none; }
+  .ad-regions__card { flex: 0 0 min(20em, 82vw); padding: 1.5em; scroll-snap-align: start; }
+  .ad-regions__card h3 { font-size: 1.75em; line-height: 1.2143; }
+  .ad-regions__card dl { margin: 1.5em 0; }
+  .ad-regions__card dd { font-size: 1em; }
+  .ad-regions__card dd a { display: inline-block; padding-block: 0.4em; margin-block: -0.4em; }
+  .ad-regions .ad-btn { min-height: 2.8571em; }
+  .ad-regions__others { grid-template-columns: minmax(0, 1fr); margin-top: 2em; }
+  .ad-regions__others li { min-height: 0; padding: 1.5em; }
+}
+@media (max-width: 599px) {
+  .ad-regions__others li { flex-direction: column; align-items: stretch; gap: 1em; }
+}

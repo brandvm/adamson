@@ -1,0 +1,16 @@
+---
+// "Manufactured (photo) with passion": the round photo between the words opens to the full screen as you scroll.
+import './section.css';
+interface Props { page: string }
+---
+
+<section class="ad-passion" id="passion" data-section="made-with-passion" aria-labelledby="ad-passion-title">
+  <div class="ad-passion__stage">
+    <div class="ad-passion__photo" data-photo>
+      <img src={`${import.meta.env.BASE_URL}media/made-with-passion/grille.webp`} alt="Close-up of an Adamson loudspeaker grille with the Adamson mark" width="2560" height="1707" loading="lazy" decoding="async" />
+      <div class="ad-passion__shade" data-shade></div>
+    </div>
+    <h2 class="ad-h1 ad-passion__title" id="ad-passion-title" data-item><span>Manufactured</span> <span>with passion</span></h2>
+    <p class="ad-body-s ad-passion__text" data-item>We invent, design and manufacture audio systems that outperform everyone else.</p>
+  </div>
+</section>

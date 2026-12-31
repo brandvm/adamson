@@ -1,0 +1,53 @@
+---
+// DSP and Network: three figures on the left, on the right the back of a VGt with its four connectors named.
+// Two drawings of the same thing: on phones a closer view of the connector panel, so the names stay readable.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { url } from '../../site';
+const drawing = `${import.meta.env.BASE_URL}media/dsp-network/vgt-rear.svg`;
+const facts = [['18', 'VGt in one array'], ['4', 'rack units'], ['6', 'power and network homeruns']];
+// Per connector: the line from its pin to its name, the name's place, and which end of the text sits there
+type Plug = [name: string, pin: [number, number], line: string, x: number, y: number, anchor: 'start' | 'end'];
+const views: { name: string; box: string; image: [number, number, number, number]; plugs: Plug[] }[] = [
+  { name: 'wide', box: '0 0 938 456', image: [48, 112, 890, 232.4], plugs: [
+    ['Analog audio', [434.2, 189], 'M434.200 189V12H282.300', 254, 17, 'end'],
+    ['Power', [465.7, 186.700], 'M465.700 186.700V51H596', 607, 56, 'start'],
+    ['Milan audio + AES70 control', [411.500, 188.900], 'M411.500 188.900H398.500V404.900H216', 188, 410, 'end'],
+    ['Redundant network', [411.500, 213.900], 'M411.500 213.900V444.100H585.200', 596, 449, 'start'],
+  ] },
+  { name: 'phone', box: '0 0 350 300', image: [-346, 50, 1157, 302.100], plugs: [
+    ['Analog audio', [156, 150.100], 'M156 150.100V12H98', 88, 16.500, 'end'],
+    ['Power', [197, 147.100], 'M197 147.100V32H234', 244, 36.500, 'start'],
+    ['Milan audio + AES70 control', [126.500, 150], 'M126.500 150H110V288H176', 186, 292.500, 'start'],
+    ['Redundant network', [126.500, 182.500], 'M126.500 182.500V262H176', 186, 266.500, 'start'],
+  ] },
+];
+---
+
+<section class="ad-dsp" id="dsp-network" data-section="dsp-network" aria-labelledby="ad-dsp-title">
+  <span class="ad-dsp__glow"></span>
+  <div class="ad-dsp__text">
+    <p class="ad-eyebrow ad-dsp__eyebrow" data-item>DSP</p>
+    <h2 class="ad-h3 ad-dsp__title" id="ad-dsp-title" data-item>DSP and Network</h2>
+    <p class="ad-body-l ad-dsp__intro" data-item>A networked DSP endpoint in every powered box: VGt, VGs and CS-Series.</p>
+    <ul class="ad-dsp__facts" data-item>
+      {facts.map(([number, label]) => <li><span class="ad-dsp__number">{number}</span> <span class="ad-body-s">{label}</span></li>)}
+    </ul>
+    <a class="ad-btn ad-btn--secondary" href={url('electronics')} data-item>Explore electronics<Icon name="arrow" /></a>
+  </div>
+
+  <div class="ad-dsp__drawing" data-drawing role="img" aria-label="Back of a VGt with four connectors: analog audio, power, Milan audio and AES70 control, and redundant network">
+    {views.map((v) => (
+      <svg class={`ad-dsp__view ad-dsp__view--${v.name}`} viewBox={v.box} fill="none" aria-hidden="true">
+        <image href={drawing} x={v.image[0]} y={v.image[1]} width={v.image[2]} height={v.image[3]} />
+        {v.plugs.map(([name, [cx, cy], line, x, y, anchor]) => (
+          <g data-plug>
+            <path d={line} pathLength="1" stroke="#fff" stroke-opacity=".45" data-line />
+            <circle cx={cx} cy={cy} r="3.8" fill="#dec9a8" />
+            <text x={x} y={y} text-anchor={anchor} data-name>{name}</text>
+          </g>
+        ))}
+      </svg>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,40 @@
+/* Training programs (Figma 1187:14295): white, 120px above, 60px below, two dark cards 16px apart. */
+.ad-programs { padding: 7.5em 0 3.75em; background: var(--ad-bg-page); }
+.ad-programs__head { text-align: center; }
+.ad-programs__eyebrow { margin: 0; font-size: 0.625em; line-height: 1.6; }
+.ad-programs__title { margin: 0.375em 0 0; font: 400 4em/0.9375 var(--ad-font); letter-spacing: -0.03em; }
+.ad-programs__intro { margin: 1.5em 0 0; line-height: 1.375; color: var(--ad-text-secondary); }
+
+.ad-programs__list { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; margin-top: 4em; }
+.ad-programs__card {
+  --glow: 97% 95%; --reach: 45em;
+  display: flex; flex-direction: column; align-items: flex-start; min-height: 36.5625em; padding: 2.5em; border: 1px solid var(--ad-border-subtle); border-radius: var(--ad-radius-md);
+  background: radial-gradient(circle var(--reach) at var(--glow), #8b6f4c52, #8b6f4c00) #000;
+}
+.ad-programs__card--advanced { --glow: 10% 93%; --reach: 35em; }
+.ad-programs__card p { margin: 0; }
+.ad-programs__card .ad-programs__tag { padding: 0.5833em 1em; border: 1px solid var(--ad-border); border-radius: var(--ad-radius-full); background: var(--ad-bg-glass); }
+.ad-programs__name { margin: 1em 0 0; font: 400 4em/0.9375 var(--ad-font); letter-spacing: -0.03em; }
+.ad-programs__card .ad-programs__text { margin-top: 1.25em; line-height: 1.375; color: var(--ad-text-secondary); }
+.ad-programs__card .ad-programs__audience { margin-top: 1.4286em; color: var(--ad-text-secondary); }
+.ad-programs__facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; width: 100%; margin: 4em 0 2em; }
+.ad-programs__facts div { padding-top: 1em; border-top: 1px solid var(--ad-border-subtle); }
+.ad-programs__facts dt { font: 500 0.625em/1.6 var(--ad-font); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ad-text-secondary); }
+.ad-programs__facts dd { margin: 0.4286em 0 0; }
+.ad-programs__actions { display: flex; flex-wrap: wrap; gap: 0.75em; margin-top: auto; }
+
+/* The names stay on one line down to 992px */
+@media (min-width: 992px) and (max-width: 1239px) { .ad-programs__name { font-size: 3.25em; } }
+
+@media (max-width: 991px) {
+  .ad-programs { padding: 3em 0; }
+  .ad-programs__head { text-align: left; }
+  .ad-programs__title { margin-top: 0.8em; font-size: 1.875em; line-height: 1.1; }
+  .ad-programs__intro { margin-top: 1.1429em; font-size: 0.875em; line-height: 1.4286; }
+  .ad-programs__list { grid-template-columns: 1fr; margin-top: 2em; }
+  .ad-programs__card { min-height: 0; padding: 1.5em; --reach: 28em; }
+  .ad-programs__name { margin-top: 1.0667em; font-size: 1.875em; line-height: 1.1; }
+  .ad-programs__facts { margin-top: 2em; }
+  .ad-programs__actions .ad-btn { min-height: 2.8571em; }
+}
+@media (max-width: 599px) { .ad-programs__facts { grid-template-columns: 1fr; } }

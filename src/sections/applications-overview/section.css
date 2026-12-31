@@ -1,0 +1,23 @@
+/* Applications overview (Figma 1179:12836): black, 120px above, 60px below, 64px type. Everything in the statement is
+   sized from its own font-size: photos 120 × 58px, 20px between, 12px between the lines. */
+.ad-appsview { padding: 7.5em 0 3.75em; background: #000; color: var(--ad-text-primary); }
+.ad-appsview__eyebrow { margin: 0; font-size: 0.625em; line-height: 1.6; text-align: center; }
+.ad-appsview__statement { margin: 0.625em 0 0; font: 400 4em/0.9375 var(--ad-font); letter-spacing: -0.03em; }
+.ad-appsview__line { display: flex; align-items: center; justify-content: center; gap: 0.3125em; white-space: nowrap; }
+.ad-appsview__line + .ad-appsview__line { margin-top: 0.1875em; }
+.ad-appsview__line img { width: 1.875em; height: 0.9063em; border-radius: var(--ad-radius-full); object-fit: cover; }
+/* Not reached yet (set by motion.js) */
+.ad-appsview [data-phrase] { transition: color 0.4s ease; }
+.ad-appsview .is-dim { color: #525557; }
+
+@media (max-width: 991px) {
+  .ad-appsview { padding: 3em 0; }
+  .ad-appsview__statement { margin-top: 0.8em; font-size: 5.8vw; }
+}
+/* Phones: one phrase per line, each photo as wide as the text column */
+@media (max-width: 599px) {
+  .ad-appsview__statement { margin-top: 1.0667em; font-size: 1.875em; line-height: 1.1; }
+  .ad-appsview__line { flex-direction: column; align-items: flex-start; gap: 0.4em; white-space: normal; }
+  .ad-appsview__line + .ad-appsview__line { margin-top: 0.4em; }
+  .ad-appsview__line img { width: 100%; height: 1.9333em; }
+}

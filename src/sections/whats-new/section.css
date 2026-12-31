@@ -1,0 +1,40 @@
+/* What's new (Figma 942:13022): 120px above and below, 64px header → tiles, tiles 608 + 3 × 296 by 364 */
+.ad-new { padding: 7.5em 0; background: #000; color: var(--ad-text-primary); }
+.ad-new__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2em; }
+.ad-new__eyebrow { display: flex; align-items: center; gap: 0.75em; margin: 0 0 1em; }
+.ad-new__eyebrow img { width: 1.375em; height: auto; }
+.ad-new__eyebrow span { font-size: 0.625em; line-height: 1.6; }
+.ad-new__title { margin: 0; font: 400 4em/0.9375 var(--ad-font); letter-spacing: -0.03em; }
+.ad-new__actions { display: flex; flex-wrap: wrap; gap: 0.75em; }
+.ad-new__tiles { display: grid; grid-template-columns: minmax(0, 608fr) minmax(0, 920fr); gap: 1em; margin-top: 4em; }
+.ad-new__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1em; margin: 0; padding: 0; list-style: none; }
+
+/* ---- Photo: picture, version number, then the hands and tablet once more on top ---- */
+.ad-new__photo { position: relative; min-height: 22.75em; overflow: hidden; isolation: isolate; border-radius: 1.5em; container-type: inline-size; }
+.ad-new__photo img { position: absolute; left: -24.2%; top: 0; translate: 0 -24.5%; width: 151.5%; max-width: none; height: auto; }
+.ad-new__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0000 20%, #000000d9 95%); }
+.ad-new__photo::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #0c1114; }
+.ad-new__version { position: absolute; left: 0; bottom: -0.02em; font: 500 37cqw/0.7867 var(--ad-font); letter-spacing: -0.05em; color: #c9ab8566; white-space: nowrap; }
+
+.ad-new__tile { display: flex; flex-direction: column; justify-content: space-between; gap: 2em; min-height: 22.75em; padding: 1.75em; border: 1px solid var(--ad-border-subtle); border-radius: 1.5em; background: radial-gradient(120% 60% at 60% 0, #8b6f4c38, #0000); }
+.ad-new__number { font: 400 2.5em/1.15 var(--ad-font); letter-spacing: -0.025em; color: var(--ad-gold-light); }
+.ad-new__name, .ad-new__text { margin: 0; }
+.ad-new__text { margin-top: 0.5714em; color: var(--ad-text-secondary); }
+
+@media (max-width: 1199px) {
+  .ad-new__tiles { grid-template-columns: minmax(0, 1fr); }
+  .ad-new__photo { min-height: 0; aspect-ratio: 608 / 364; }
+  .ad-new__tile { min-height: 15em; }
+}
+@media (max-width: 991px) {
+  .ad-new { padding: 3em 0; }
+  .ad-new__head { flex-direction: column; align-items: flex-start; gap: 1.25em; }
+  .ad-new__title { font-size: 1.875em; line-height: 1.1; }
+  .ad-new__actions .ad-btn { min-height: 2.8571em; }
+  .ad-new__tiles { margin-top: 2em; }
+}
+@media (max-width: 767px) {
+  .ad-new__list { grid-template-columns: minmax(0, 1fr); }
+  .ad-new__tile { min-height: 0; gap: 0.5em; padding: 1.25em 1em; border-radius: var(--ad-radius-lg); }
+  .ad-new__number { font-size: 1.75em; }
+}

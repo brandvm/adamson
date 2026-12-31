@@ -1,0 +1,36 @@
+---
+// Feature list: numbered features that open one at a time, next to a picture that stays in view, white.
+// One section for two pages; the texts are in src/feature-lists.ts.
+import './section.css';
+import { featureLists } from '../../feature-lists';
+interface Props { page: string }
+const { page } = Astro.props;
+const { eyebrow, title, text, image, features } = featureLists[page];
+---
+
+<section class="ad-features" id="features" data-section="feature-list" data-theme="light" aria-labelledby="ad-features-title">
+  <div class="ad-container">
+    <header class="ad-features__head" data-item>
+      {eyebrow && <p class="ad-eyebrow ad-features__eyebrow">{eyebrow}</p>}
+      <h2 class="ad-features__title" id="ad-features-title">{title}</h2>
+      <p class="ad-body-m ad-features__intro">{text}</p>
+    </header>
+    <div class="ad-features__body">
+      <ol class="ad-features__list" data-item>
+        {features.map((f, i) => (
+          <li class:list={['ad-features__row', { 'is-open': i === 0 }]}>
+            <h3 class="ad-features__name">
+              <span class="ad-features__number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              {f.text
+                ? <button class="ad-features__button" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`ad-features-${i}`}><span>{f.name}</span></button>
+                : <span>{f.name}</span>}
+            </h3>
+            {f.tag && <p class="ad-features__tag">{f.tag}</p>}
+            {f.text && <div class="ad-features__clip" id={`ad-features-${i}`}><p class="ad-features__text">{f.text}</p></div>}
+          </li>
+        ))}
+      </ol>
+      <div class={`ad-features__image ad-features__image--${page}`} data-item><img src={`${import.meta.env.BASE_URL}media/feature-list/${image.file}.webp`} alt={image.alt} width={page === 'arrayintelligence' ? 1920 : 2048} height={page === 'arrayintelligence' ? 1039 : 1281} loading="lazy" decoding="async" /></div>
+    </div>
+  </div>
+</section>

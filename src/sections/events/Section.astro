@@ -1,0 +1,48 @@
+---
+// Events: courses, webinars, trade shows and demos as cards, with a filter by kind, white. The events are in src/events.ts.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { events, eventKinds } from '../../events';
+interface Props { page: string }
+---
+
+<section class="ad-events" id="events" data-section="events" data-theme="light" aria-labelledby="ad-events-title">
+  <div class="ad-container">
+    <div data-item>
+      <h2 class="ad-events__title" id="ad-events-title">Events</h2>
+      <p class="ad-body-m ad-events__intro">Courses, webinars and trade shows. Adamson Education Events take place at our head office and worldwide.</p>
+    </div>
+
+    <div class="ad-events__chips" role="group" aria-label="Filter by kind of event" data-item>
+      {[['All', ''], ...eventKinds].map(([label, kind]) => <button class="ad-events__chip" type="button" data-kind={kind} aria-pressed={kind ? 'false' : 'true'}>{label}</button>)}
+    </div>
+
+    <div class="ad-events__clip">
+      <ul class="ad-events__list">
+        {events.map((e) => {
+          const away = e.href.startsWith('http');
+          return (
+            <li class="ad-events__card" data-kind={e.kind} data-item>
+              <div class="ad-events__top">
+                <p class="ad-label-tag ad-events__tag">{e.kind}</p>
+                <p class="ad-body-s ad-events__place">
+                  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">{e.place === 'Online'
+                    ? <path d="M2.66 3.33v7.34h10.67V3.33H2.66ZM1.33 2.67c0-.37.3-.67.66-.67H14c.37 0 .66.3.66.67V12H1.33V2.67ZM.66 12.67h14.67V14H.66v-1.33Z" />
+                    : <path d="m8 15.82-4.24-4.24a6 6 0 1 1 8.48 0L8 15.82Zm3.3-5.19a4.67 4.67 0 1 0-6.6 0L8 13.93l3.3-3.3ZM8 8.67A1.33 1.33 0 1 1 8 6a1.33 1.33 0 0 1 0 2.67Z" />}</svg>
+                  {e.place}
+                </p>
+              </div>
+              <h3 class="ad-h5 ad-events__name">{e.title}</h3>
+              <p class="ad-body-s ad-events__text">{e.text}</p>
+              {e.date && <p class="ad-events__date">{e.date}<span class="ad-body-s">{e.detail}</span></p>}
+              <a class={`ad-btn ad-btn--${e.button === 'Register' ? 'contrast' : 'secondary'} ad-events__link`} href={e.href} target={away ? '_blank' : undefined} rel={away ? 'noopener' : undefined}
+                aria-label={`${e.button}: ${e.title}${away ? ' (opens in a new tab)' : ''}`}>{e.button}<Icon name="arrow" /></a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+    <p class="ad-events__status" role="status"></p>
+    <a class="ad-body-s ad-events__past" href="#">Past events archive</a>
+  </div>
+</section>

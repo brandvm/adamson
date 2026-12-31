@@ -32,7 +32,7 @@ const tech = (id: string) => `${url('technology')}#${id}`;
 const LOGIN = 'https://legacy.adamson.ai/support/service-login'; // today's login; the new one isn't designed
 const columns: { id: string; title: string; links: [string, string][] }[] = [
   { id: 'products', title: 'Products', links: [['Loudspeakers', url('loudspeakers')], ['Electronics', url('electronics')], ['Software', url('software')], ['Immersive', url('fletchermachine')]] },
-  { id: 'technology', title: 'Technology', links: [['Transducers', tech('transducers')], ['Wave shaping', tech('wave-shaping')], ['Amplification', tech('amplification')], ['DSP and network', tech('dsp-and-network')], ['Software', tech('software')], ['Research and development', tech('research-and-development')]] },
+  { id: 'technology', title: 'Technology', links: [['Transducers', tech('transducers')], ['Wave shaping', tech('wave-shaping')], ['Amplification', tech('amplification')], ['DSP and network', tech('dsp-network')], ['Software', tech('software')], ['Research and development', tech('patents')]] },
   { id: 'applications', title: 'Applications', links: [['Touring', url('touring')], ['Installed sound', url('installed-sound')], ['Performing Arts', url('performing-arts')], ['Stadiums & Arenas', url('stadiums-arenas')], ['Houses of Worship', url('houses-of-worship')], ['Projects', url('projects')]] },
   { id: 'support', title: 'Support', links: [['Training & Education', url('training')], ['Downloads', url('downloads')], ['Videos', url('videos')], ['Customer support', url('support')], ['Service login', LOGIN]] },
   // History & Patents has no page yet

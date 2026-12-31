@@ -1,0 +1,50 @@
+/* Transducers (Figma 1867:24617): black, 120px above and below, 64px header → cards, three 499 × 550 cards 24px apart */
+.ad-trans { --side: max(var(--ad-margin), (100% - var(--ad-container)) / 2); padding: 7.5em 0; background: var(--ad-bg-page); color: var(--ad-text-primary); }
+.ad-trans__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2.5em; padding-inline: var(--side); }
+.ad-trans__title { margin: 0; font: 400 4em/0.9375 var(--ad-font); letter-spacing: -0.03em; }
+.ad-trans__intro { margin: 1.5em 0 0; line-height: 1.375; color: var(--ad-text-secondary); }
+
+.ad-trans__row { display: flex; gap: 1.5em; margin-top: 4em; padding-inline: var(--side); }
+.ad-trans__card {
+  flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2em; padding: 2em; border: 1px solid var(--ad-border-subtle); border-radius: 1.5em;
+  background: radial-gradient(189% 159% at 7% 92%, transparent 40%, rgb(139 111 76 / 0.32)), #0b0907; /* gold light from the top right */
+}
+.ad-trans__drawing { display: grid; grid-template: 100% / 100%; place-items: center; height: 18.75em; }
+.ad-trans__drawing img { width: auto; height: 100%; }
+.ad-trans__drawing .ad-trans__img--cone { width: 86%; height: auto; }
+.ad-trans__card p, .ad-trans__name { margin: 0; }
+.ad-trans__card .ad-trans__label { font-size: 0.625em; line-height: 1.6; }
+.ad-trans__card .ad-trans__name { margin-top: 0.5em; }
+.ad-trans__card .ad-trans__text { margin-top: 1em; line-height: 1.375; color: var(--ad-text-secondary); }
+
+/* ---- M140: the name, and its band on the frequency scale ---- */
+.ad-trans__band { container-type: inline-size; align-self: stretch; justify-self: center; width: 86%; display: flex; flex-direction: column; justify-content: space-between; padding: 1.5em 0 2.5em; }
+.ad-trans__m140 { width: max-content; font: 500 42.3cqw/0.79 var(--ad-font); letter-spacing: -0.05em; color: transparent; background: linear-gradient(100deg, #fff 35%, #ffffff1f 85%, #ffffff0f); -webkit-background-clip: text; background-clip: text; padding-right: 0.06em; }
+.ad-trans__scale { position: relative; height: 1px; background: #ffffff4d; }
+.ad-trans__range { position: absolute; top: -0.5625em; height: 1.125em; padding-block: 0.25em; background: var(--ad-gold); }
+.ad-trans__range svg { display: block; width: 100%; height: 100%; }
+.ad-trans__tick { position: absolute; top: 0.1875em; width: 1px; height: 0.25em; background: #ffffffb3; }
+.ad-trans__tick span { position: absolute; top: 1em; left: 0; font: 400 0.75em/1.3333 var(--ad-font); color: var(--ad-text-secondary); white-space: nowrap; }
+.ad-trans__tick:last-child span { left: auto; right: 0; }
+
+/* Narrow cards: the scale takes the full width, and "4 kHz" ends at its mark to stay clear of "20 kHz" */
+@media (max-width: 1279px) {
+  .ad-trans__band { width: 100%; }
+  .ad-trans__tick:nth-last-child(2) span { left: auto; right: 0; }
+}
+
+/* ---- Phones and tablets: header stacks, 300px cards that swipe ---- */
+@media (max-width: 991px) {
+  .ad-trans { padding: 3em 0; }
+  .ad-trans__head { flex-direction: column; align-items: flex-start; gap: 1.5em; }
+  .ad-trans__title { font-size: 1.875em; line-height: 1.1; }
+  .ad-trans__intro { margin-top: 1.1429em; font-size: 0.875em; line-height: 1.4286; }
+  .ad-trans__row { gap: 0.75em; margin-top: 2em; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); }
+  .ad-trans__row::-webkit-scrollbar { display: none; }
+  .ad-trans__row:focus-visible { outline-offset: -2px; }
+  .ad-trans__card { flex: 0 0 min(18.75em, 82vw); gap: 1.5em; padding: 1.5em; scroll-snap-align: start; }
+  .ad-trans__drawing { height: 12em; }
+  .ad-trans__drawing .ad-trans__img--cone { width: 100%; }
+  .ad-trans__band { padding: 1em 0 2em; }
+  .ad-trans__card .ad-trans__name { font-size: 1.5em; line-height: 1.25; margin-top: 0.6667em; }
+}

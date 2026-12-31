@@ -1,0 +1,59 @@
+/* Key features (Figma 1825:212942, 1069:10127): white, 120px above, 60px below, 64px header → cards. Cards 400px tall,
+   16px apart, on four columns. */
+.ad-keyf { padding: 7.5em 0 3.75em; background: var(--ad-bg-page); }
+.ad-keyf__head { text-align: center; }
+.ad-keyf__title { margin: 0; font-size: 4em; line-height: 0.9375; }
+.ad-keyf__intro { margin: 1.5em 0 0; line-height: 1.375; color: var(--ad-text-secondary); }
+
+/* ---- The grid follows the number of cards ----
+   1: whole width · 2: halves · 3: wide + 2 · 4: four in a row · 5: wide + 2, then 2 wide · 6: wide + 2, then 2 + wide */
+.ad-keyf__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 25em; gap: 1em; margin-top: 4em; }
+.ad-keyf__item:first-child:nth-last-child(n + 5),
+.ad-keyf__item:first-child:nth-last-child(3),
+.ad-keyf__item:first-child:nth-last-child(2), .ad-keyf__item:first-child:nth-last-child(2) ~ .ad-keyf__item,
+.ad-keyf__item:first-child:nth-last-child(5) ~ .ad-keyf__item:nth-child(n + 4),
+.ad-keyf__item:nth-child(6):last-child { grid-column: span 2; }
+.ad-keyf__item:only-child { grid-column: 1 / -1; }
+
+/* ---- Card ---- */
+.ad-keyf__card { position: relative; display: flex; align-items: flex-end; height: 100%; overflow: hidden; isolation: isolate; border-radius: var(--ad-radius-md); background: #080808; }
+.ad-keyf__img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.ad-keyf__card::before, .ad-keyf__card::after { content: ''; position: absolute; inset: 35% 0 0; z-index: -1; background: linear-gradient(#0000, #000c); }
+.ad-keyf__card::after { inset: 0; background: #0006; opacity: 0; transition: opacity 0.4s ease; } /* behind the longer text on hover */
+.ad-keyf__text { width: 100%; padding: 2em; }
+.ad-keyf__text p, .ad-keyf__text h3 { margin: 0; }
+.ad-keyf__eyebrow { font-size: 0.625em; line-height: 1.6; }
+.ad-keyf__name { max-width: 13em; margin-top: 0.3333em !important; }
+.ad-keyf__item:not(.has-hover) .ad-keyf__name { max-width: 22em; }
+.ad-keyf__item:not(.has-hover) .ad-keyf__desc { max-width: 38em; }
+.ad-keyf__desc { max-width: 27em; padding-top: 0.5714em; color: var(--ad-text-secondary); }
+
+/* ---- Text that appears on hover: it opens under the title and pushes it up ---- */
+.ad-keyf__more { display: grid; }
+.ad-keyf__more > div { min-height: 0; overflow: hidden; }
+@media (hover: hover) and (min-width: 992px) {
+  .has-hover .ad-keyf__more { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.4s var(--ad-ease-out), opacity 0.3s ease; }
+  .has-hover :is(:hover, :focus-visible) > .ad-keyf__text .ad-keyf__more { grid-template-rows: 1fr; opacity: 1; }
+  .has-hover .ad-keyf__card:is(:hover, :focus-visible)::after { opacity: 1; }
+}
+
+/* ---- Tablets: two columns ---- */
+@media (max-width: 991px) {
+  .ad-keyf { padding: 3em 0; }
+  .ad-keyf__head { text-align: left; }
+  .ad-keyf__title { font-size: 1.875em; line-height: 1.1; }
+  .ad-keyf__intro { margin-top: 1.1429em; font-size: 0.875em; line-height: 1.4286; }
+  .ad-keyf__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 23em; margin-top: 2em; }
+}
+/* ---- Phones: one column; wide pictures are shown whole, at the top of the card ---- */
+@media (max-width: 599px) {
+  .ad-keyf__grid { grid-template-columns: 100%; grid-auto-rows: auto; gap: 0.75em; }
+  .ad-keyf__item { grid-column: 1 !important; }
+  .ad-keyf__card { min-height: 21em; border-radius: var(--ad-radius-sm); }
+  .ad-keyf__card--whole { min-height: 17.5em; }
+  .ad-keyf__card--whole .ad-keyf__img { height: auto; mask-image: linear-gradient(#000 55%, #0000); }
+  .ad-keyf__text { padding: 1.25em; }
+  .ad-keyf__name { font-size: 1.25em; line-height: 1.3; }
+}
+
+.ad-reduced .ad-keyf *, .ad-reduced .ad-keyf__card::after { transition: none; }

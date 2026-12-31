@@ -1,0 +1,35 @@
+---
+// Project cards: all projects, filtered by application, white. Content: src/project-cards.ts.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { firstProjects, projects, projectTags } from '../../project-cards';
+interface Props { page: string }
+const media = `${import.meta.env.BASE_URL}media/project-cards/`;
+---
+
+<section class="ad-projects" id="all-projects" data-section="project-cards" data-theme="light" aria-labelledby="ad-projects-title" data-first={firstProjects}>
+  <h2 class="ad-projects__sr" id="ad-projects-title">All projects</h2>
+  <div class="ad-projects__bar" data-item>
+    <div class="ad-container">
+      <div class="ad-projects__chips" role="group" aria-label="Filter by application">
+        {['All', ...projectTags].map((t, i) => <button class="ad-projects__chip" type="button" data-tag={i ? t : ''} aria-pressed={i ? 'false' : 'true'}>{t}</button>)}
+      </div>
+      <p class="ad-projects__count" role="status">{projects.length} projects</p>
+    </div>
+  </div>
+
+  <div class="ad-container">
+    <ul class="ad-projects__grid">
+      {projects.map((p) => (
+        <li class="ad-projects__card" data-item data-tag={p.tag}>
+          <div class="ad-projects__photo"><img src={`${media}${p.photo}.webp`} alt="" width="504" height="284" loading="lazy" decoding="async" /></div>
+          <div class="ad-projects__meta"><p class="ad-projects__tag">{p.tag}</p><p class="ad-projects__date">{p.date}</p></div>
+          <h3 class="ad-h5 ad-projects__name"><a href={p.href ?? '#'}>{p.title}</a></h3>
+          {p.system && <p class="ad-projects__system">{p.system}</p>}
+        </li>
+      ))}
+    </ul>
+    <p class="ad-projects__none ad-body-m" hidden>No projects here yet. <button type="button">Show all projects</button></p>
+    <button class="ad-btn ad-btn--secondary ad-projects__more" type="button" hidden>Load more projects<Icon name="arrow" /></button>
+  </div>
+</section>

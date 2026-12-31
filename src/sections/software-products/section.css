@@ -1,0 +1,55 @@
+/* Software products (Figma 1649:38907): black, 120px above and below, 64px header → cards and between the rows.
+   One card of 1544 × 697, then 856 and 664 × 705. Sized with --ad-layout, like the container; text in em. */
+.ad-softprod { --u: var(--ad-layout); padding: 7.5em 0; background: #000; color: var(--ad-text-primary); }
+.ad-softprod__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5em; margin-bottom: 4em; }
+.ad-softprod__title { margin: 0; font: 400 4em/0.9375 var(--ad-font); letter-spacing: -0.03em; }
+.ad-softprod__count { margin: 0; color: var(--ad-text-secondary); }
+
+.ad-softprod__grid { display: grid; grid-template-columns: 856fr 664fr; gap: calc(4 * var(--u)) calc(1.5 * var(--u)); }
+.ad-softprod__card {
+  position: relative; min-width: 0; height: calc(44.0625 * var(--u)); overflow: hidden; border-radius: var(--ad-radius-lg); scroll-margin-top: 7em;
+  background: radial-gradient(70% 90% at 0 0, #8b6f4c52, #8b6f4c00) #000;
+}
+.ad-softprod__card::after { content: ''; position: absolute; inset: 0; border: 1px solid var(--ad-border-subtle); border-radius: inherit; pointer-events: none; }
+.ad-softprod__card--wide { grid-column: 1 / -1; height: calc(43.5625 * var(--u)); background: radial-gradient(60% 100% at 100% 0, #8b6f4c52, #8b6f4c00) #000; }
+
+/* ---- The screen, cut off by the card's edge and fading to black at the bottom ---- */
+.ad-softprod__picture { width: calc(50.875 * var(--u)); margin: calc(5.0625 * var(--u)) 0 0 calc(-0.4375 * var(--u)); border: 1px solid #8a6e4b99; border-radius: 0.5em; overflow: hidden; }
+.ad-softprod__picture img { width: 100%; height: auto; }
+.ad-softprod__card:last-child .ad-softprod__picture { margin-left: calc(100% - 53.9375 * var(--u)); }
+.ad-softprod__card--wide .ad-softprod__picture { position: absolute; right: 48.96%; top: calc(4.5 * var(--u)); width: calc(77.75 * var(--u)); margin: 0; border-color: #b7a793; border-radius: 0.625em; }
+.ad-softprod__card::before { content: ''; position: absolute; inset: auto 0 0; z-index: 1; height: calc(17.5625 * var(--u)); background: linear-gradient(#0000, #000000e6); pointer-events: none; }
+.ad-softprod__card--wide::before { height: calc(26.375 * var(--u)); }
+
+/* ---- Text ---- */
+.ad-softprod__text { position: relative; z-index: 2; padding: 3em 3em 0; }
+.ad-softprod__card--wide .ad-softprod__text { width: 39.4%; height: 100%; margin-left: 57.5%; padding: 0; display: flex; flex-direction: column; justify-content: center; }
+.ad-softprod__tag { margin: 0; font-size: 0.625em; line-height: 1.6; }
+.ad-softprod__name { margin: 0.4em 0 0; }
+.ad-softprod__desc { margin: 0.8889em 0 0; color: var(--ad-text-secondary); }
+.ad-softprod__latest { margin-top: 2em; padding-top: 1.25em; border-top: 1px solid var(--ad-border-subtle); }
+.ad-softprod__latest p { margin: 0; max-width: 35em; line-height: 1.375; }
+.ad-softprod__latest .ad-body-s { margin-bottom: 0.4286em; color: var(--ad-text-secondary); }
+.ad-softprod__actions { display: flex; flex-wrap: wrap; gap: 0.75em; margin-top: 2em; }
+
+/* ---- Phones and tablets: text first, the screen below it ---- */
+@media (max-width: 991px) {
+  .ad-softprod { padding-block: 3em; }
+  .ad-softprod__head { flex-direction: column; align-items: flex-start; gap: 1em; margin-bottom: 2em; }
+  .ad-softprod__title { font-size: 1.875em; line-height: 1.1; }
+  .ad-softprod__grid { grid-template-columns: minmax(0, 1fr); gap: 1em; }
+  .ad-softprod__card.ad-softprod__card { height: auto; }
+  .ad-softprod__card .ad-softprod__text.ad-softprod__text { width: auto; height: auto; margin: 0; padding: 2em 2em 0; }
+  .ad-softprod__name { font-size: 1.75em; line-height: 1.2143; margin-top: 0.5714em; }
+  .ad-softprod__desc { font-size: 1em; line-height: 1.5; margin-top: 1em; }
+  .ad-softprod__latest { margin-top: 1.25em; }
+  .ad-softprod__actions .ad-btn { min-height: 2.8571em; }
+  .ad-softprod__card .ad-softprod__picture.ad-softprod__picture { position: static; width: calc(100% - 2em); margin: 2em 0 -2em 2em; border-radius: 0.5em 0 0 0; }
+  .ad-softprod__card.ad-softprod__card::before { height: 8em; }
+}
+@media (max-width: 599px) {
+  .ad-softprod__card .ad-softprod__text.ad-softprod__text { padding: 1.25em 1.25em 0; }
+  .ad-softprod__card .ad-softprod__picture.ad-softprod__picture { width: calc(100% - 1.25em); margin-left: 1.25em; }
+  .ad-softprod__picture img { width: 160%; max-width: none; } /* large enough to make out */
+  #blueprint-av .ad-softprod__picture img { margin-left: -60%; } /* its drawing is on the right */
+}

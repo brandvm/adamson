@@ -8,7 +8,7 @@ interface Props { page: string }
 const o = overviews[Astro.props.page];
 ---
 
-<section class="ad-overview" data-section="overview" data-theme="light" aria-labelledby="ad-overview-title">
+<section class="ad-overview" id={Astro.props.page === 'company' ? 'our-story' : 'overview'} data-section="overview" data-theme="light" aria-labelledby="ad-overview-title">
   <div class="ad-overview__left" data-item>
     <p class="ad-eyebrow ad-overview__eyebrow">{o.eyebrow}</p>
     <a class="ad-overview__next" href="#after-overview" data-next>

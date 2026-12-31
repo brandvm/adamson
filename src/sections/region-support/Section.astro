@@ -1,0 +1,51 @@
+---
+// Regional support: a card for each region and three other ways to get help, white. The same on Support and Contact.
+// The regions are in src/region-support.ts.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { regions } from '../../region-support';
+import { url } from '../../site';
+interface Props { page: string }
+---
+
+<section class="ad-regions" id="regional-support" data-section="region-support" data-theme="light" aria-labelledby="ad-regions-title">
+  <div class="ad-container">
+    <div class="ad-regions__head" data-item>
+      <p class="ad-eyebrow">Customer support</p>
+      <h2 class="ad-regions__title" id="ad-regions-title">Talk to your regional support team</h2>
+      <p class="ad-body-l">Questions about a system, a preset or a repair? Your regional team answers, with help from Adamson Network partners on the ground.</p>
+    </div>
+
+    <ul class="ad-regions__row">
+      {regions.map((r) => (
+        <li class="ad-regions__card" data-item>
+          <h3 class="ad-h3">{r.code}</h3>
+          <p class="ad-regions__area">{r.area}</p>
+          <dl>
+            <div><dt class="ad-eyebrow">Regional manager</dt><dd>{r.manager}</dd></div>
+            <div><dt class="ad-eyebrow">Customer support</dt><dd><a class="is-email" href={`mailto:${r.email}`}>{r.email}</a></dd></div>
+            <div><dt class="ad-eyebrow">Phone</dt><dd>{r.phone.startsWith('+') ? <a href={`tel:${r.phone.replace(/[^+\d]/g, '')}`}>{r.phone}</a> : r.phone}</dd></div>
+          </dl>
+          <a class="ad-btn ad-btn--contrast" href={`mailto:${r.email}`}>Contact the {r.code} team<Icon name="arrow" /></a>
+        </li>
+      ))}
+    </ul>
+
+    <ul class="ad-regions__others">
+      <li data-item>
+        <div><h3 class="ad-h5">Find a local partner</h3><p>Adamson Network distributors give first-{'\u2060'}line support in your country.</p></div>
+        <a class="ad-btn ad-btn--secondary" href="#">Find a partner<Icon name="arrow" /></a>
+      </li>
+      <li data-item>
+        <div><h3 class="ad-h5">Sales and demos</h3><p><a href="mailto:info@adamson.ai">info@adamson.ai</a></p></div>
+        <a class="ad-btn ad-btn--secondary" href={`${url('contact')}#form`}>Request a demo<Icon name="arrow" /></a>
+      </li>
+      <li data-item>
+        <div><h3 class="ad-h5">Service login</h3><p>For approved clients.</p></div>
+        <a class="ad-btn ad-btn--contrast" href="https://legacy.adamson.ai/support/service-login" aria-label="Login: service login">
+          <svg class="ad-regions__user" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16.667 18.333H15v-1.666a2.5 2.5 0 0 0-2.5-2.5h-5a2.5 2.5 0 0 0-2.5 2.5v1.666H3.333v-1.666A4.167 4.167 0 0 1 7.5 12.5h5a4.167 4.167 0 0 1 4.167 4.167v1.666Zm-6.667-7.5a5 5 0 1 1 0-10 5 5 0 0 1 0 10Zm0-1.666A3.333 3.333 0 1 0 10 2.5a3.333 3.333 0 0 0 0 6.667Z" /></svg>Login
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>

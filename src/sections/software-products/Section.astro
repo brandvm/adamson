@@ -1,0 +1,45 @@
+---
+// Software products: ArrayIntelligence on a wide card, FletcherMachine Remote and Blueprint AV below it, black.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { url } from '../../site';
+const tools = [
+  {
+    id: 'arrayintelligence', name: 'ArrayIntelligence', tag: 'Free · Windows', text: 'One platform to design, deploy and diagnose an Adamson system.', size: [1920, 1039],
+    latest: ['Latest release · V1.4', 'Adds support for VGx, VGd and XG amplifiers, with new presets for VGx, VGt, MG and XG / IS.'],
+    href: url('arrayintelligence'), download: `${url('arrayintelligence')}#download`,
+  },
+  {
+    id: 'fletchermachine-remote', name: 'FletcherMachine Remote', tag: 'Mac and Windows', text: 'Control software designed like a mixing desk, with touchscreen object positioning.', size: [1628, 881],
+    href: `${url('fletchermachine')}#remote`, download: `${url('fletchermachine')}#downloads`,
+  },
+  { id: 'blueprint-av', name: 'Blueprint AV™', tag: 'Free · PC and Mac', text: 'Free design and simulation software for Adamson systems.', size: [1628, 880], download: '#' },
+];
+---
+
+<section class="ad-softprod" id="software" data-section="software-products" aria-labelledby="ad-softprod-title">
+  <div class="ad-container">
+    <header class="ad-softprod__head" data-item>
+      <h2 class="ad-softprod__title" id="ad-softprod-title">Design and control</h2>
+      <p class="ad-body-s ad-softprod__count">2 tools · both free</p>
+    </header>
+
+    <div class="ad-softprod__grid">
+      {tools.map((t) => (
+        <article class={`ad-softprod__card${t.latest ? ' ad-softprod__card--wide' : ''}`} id={t.id} data-item>
+          <div class="ad-softprod__text">
+            <p class="ad-eyebrow ad-softprod__tag">{t.tag}</p>
+            <h3 class="ad-h3 ad-softprod__name">{t.name}</h3>
+            <p class="ad-body-l ad-softprod__desc">{t.text}</p>
+            {t.latest && <div class="ad-softprod__latest"><p class="ad-body-s">{t.latest[0]}</p><p class="ad-body-m">{t.latest[1]}</p></div>}
+            <div class="ad-softprod__actions">
+              {t.href && <a class="ad-btn ad-btn--primary" href={t.href}>Explore {t.name}</a>}
+              <a class="ad-btn ad-btn--secondary" href={t.download} aria-label={`Download ${t.name}`}>Download{!t.href && ` ${t.name}`}<Icon name="download" /></a>
+            </div>
+          </div>
+          <div class="ad-softprod__picture"><img src={`${import.meta.env.BASE_URL}media/software-products/${t.id}.webp`} alt={`${t.name} on screen`} width={t.size[0]} height={t.size[1]} loading="lazy" decoding="async" /></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
