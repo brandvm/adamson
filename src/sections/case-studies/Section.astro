@@ -1,0 +1,59 @@
+---
+// Case study slider: one large card, photo left and facts right, one case study at a time. One section for
+// six pages; what each shows is in src/case-studies.ts. All texts are stacked in one place, so the card is as
+// tall as the longest and never jumps.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { caseSliders } from '../../case-studies';
+import { url } from '../../site';
+interface Props { page: string }
+const s = caseSliders[Astro.props.page];
+const many = s.cases.length > 1;
+const two = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="ad-cases" id="projects" data-section="case-studies" data-theme={s.light ? 'light' : undefined} aria-labelledby="ad-cases-title">
+  <header class:list={['ad-cases__head', { 'ad-cases__head--center': !s.text }]} data-head>
+    <div>
+      <h2 class="ad-h2 ad-cases__title" id="ad-cases-title">{s.title}</h2>
+      {s.text && <p class="ad-body-m ad-cases__text">{s.text}</p>}
+    </div>
+    {s.all && <a class="ad-btn ad-btn--secondary" href={url('projects')}>All Projects<Icon name="arrow" /></a>}
+  </header>
+
+  <div class="ad-cases__card" data-card>
+    <div class="ad-cases__photos">
+      {s.cases.map((c, i) => (
+        <div class:list={['ad-cases__photo', { 'is-active': !i }]} data-photo><img src={`${import.meta.env.BASE_URL}media/case-studies/${c.photo}.webp`} alt="" loading="lazy" decoding="async" draggable="false" /></div>
+      ))}
+    </div>
+
+    <div class="ad-cases__content">
+      <div class="ad-cases__stack" aria-live="polite">
+        {s.cases.map((c, i) => (
+          <article class:list={['ad-cases__case', { 'is-active': !i }]} data-case>
+            <p class="ad-cases__meta" data-part><span class="ad-label-tag ad-cases__tag">{c.tag}</span><span class="ad-body-s">{c.date}</span></p>
+            <h3 class="ad-h3 ad-cases__name" data-part>{c.title}</h3>
+            <p class="ad-body-s ad-cases__desc" data-part>{c.text}</p>
+            <dl class="ad-cases__facts" data-part>
+              {c.facts.map(([value, label]) => <div><dt class="ad-body-s">{label}</dt><dd class="ad-h3">{value}</dd></div>)}
+            </dl>
+          </article>
+        ))}
+      </div>
+
+      {(s.read || many) && (
+        <div class:list={['ad-cases__foot', { 'ad-cases__foot--split': s.read }]}>
+          {s.read && <a class="ad-btn ad-btn--primary" href={s.read}>Read case study</a>}
+          {many && (
+            <div class="ad-cases__nav">
+              <p class="ad-cases__counter" aria-hidden="true"><span class="ad-counter" data-current>01</span><span class="ad-body-xs">/ {two(s.cases.length)}</span></p>
+              <button class="ad-cases__arrow" type="button" data-step="-1" aria-label="Previous case study" aria-disabled="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3125" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.75 2.625 4.375 7l4.375 4.375" /></svg></button>
+              <button class="ad-cases__arrow" type="button" data-step="1" aria-label="Next case study"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3125" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.25 2.625 9.625 7 5.25 11.375" /></svg></button>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  </div>
+</section>

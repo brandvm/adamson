@@ -8,6 +8,8 @@ import NotFoundHero from '../sections/not-found-hero/Section.astro';
 import Connect from '../sections/12-connect/Section.astro';
 import GlobalSupport from '../sections/11-global-support/Section.astro';
 import ProductSlider from '../sections/product-slider/Section.astro';
+import CaseStudies from '../sections/case-studies/Section.astro';
+import { caseSliders } from '../case-studies';
 import { productSliders } from '../product-sliders';
 import { heroes, searchHeroes } from '../heroes';
 import type { SitePage as Entry } from '../site';
@@ -23,6 +25,7 @@ if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', '404'].includes(p
   {page.id === 'contact' && <ContactHero />}
   {page.id === '404' && <NotFoundHero />}
   {productSliders[page.id] && <ProductSlider page={page.id} />}
+  {caseSliders[page.id] && <CaseStudies page={page.id} />}
   {regional && <GlobalSupport view="regional" />}
   {page.id === 'contact' && <GlobalSupport view="contact" />}
   {page.id !== 'contact' && <Connect />}
