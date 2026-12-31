@@ -5,6 +5,13 @@
 }
 .ad-header.is-hidden { transform: translateY(-100%); }
 
+/* With a menu open the page behind dims; the bar and its panel stay above it. Never catches the pointer. */
+.ad-header::before {
+  content: ''; position: absolute; inset: 0 0 auto; height: 100vh; z-index: -2; pointer-events: none;
+  background: rgba(0, 0, 0, 0.6); opacity: 0; transition: opacity 0.4s var(--ad-ease-out);
+}
+.ad-header.is-open::before { opacity: 1; }
+
 /* Size of the open menu panel, and how far a menu's content is slid sideways. Registered so they animate:
    the surface and the edge the content is cut to both read them, so they can never drift apart. */
 @property --mega-w { syntax: '<length>'; inherits: true; initial-value: 0px; }
@@ -188,6 +195,7 @@
 
 /* ---- 991px and below: logo, search, menu button (Figma "Header / Mobile", variant A) ---- */
 @media (max-width: 991px) {
+  .ad-header::before { display: none; } /* the phone menu covers the page itself */
   .ad-header__bar { height: 4em; padding-inline: 1.25em 0.75em; grid-template-columns: auto 1fr; }
   .ad-header__logo img { width: 2.5em; }
   .ad-header__nav, .ad-header__surface, .ad-header__actions > :is(.ad-header__lang, .ad-header__login, .ad-header__contact) { display: none; }
@@ -235,4 +243,4 @@
 }
 html.ad-menu-lock { overflow: hidden; }
 
-.ad-reduced .ad-header, .ad-reduced .ad-header *, .ad-reduced .ad-header *::before, .ad-reduced .ad-header *::after { transition: none !important; animation: none !important; }
+.ad-reduced .ad-header, .ad-reduced .ad-header::before, .ad-reduced .ad-header *, .ad-reduced .ad-header *::before, .ad-reduced .ad-header *::after { transition: none !important; animation: none !important; }
