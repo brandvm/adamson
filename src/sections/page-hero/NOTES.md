@@ -23,3 +23,5 @@ One section, three layouts: `photo`, `product`, `stage`. Content per page is in 
 **Different from Figma, on purpose**
 - A soft shade behind the breadcrumb on photos: it was unreadable on the bright ones.
 - Buttons are 44px high on phones (36 in Figma), to be tapped.
+
+Big word: `word-<name>.svg` is the letters' outline used as a mask over four stacked layers (blur of what is behind, white soft-light, 20% grey, 40% white soft-light), as in Figma. The layers blend with the picture, so do not put `opacity`, `transform`, `filter` or `z-index` on `.ad-page-hero__word` itself.

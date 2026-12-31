@@ -70,7 +70,7 @@ for (const id of built) {
   // The hero's second version (three words preloader); CSS and motion are shared
   if (id === '01-hero') await writeFile(join(dest, 'markup-2.html'), relMedia(hero2.outerHTML) + '\n');
 
-  await writeFile(join(dest, 'section.css'), relMedia(await readFile(join(src, 'section.css'), 'utf8')));
+  await writeFile(join(dest, 'section.css'), relMedia(await readFile(join(src, 'section.css'), 'utf8')).replaceAll('url(media/', 'url(../../media/'));
 
   await exportMotion(id, src, dest);
 
@@ -97,7 +97,7 @@ for (const id of heroIds) {
     await writeFile(join(dest, `markup-${f.slice(0, -5).split('/').pop()}.html`), relMedia(el.outerHTML) + '\n');
   }
   if (!pages) throw new Error(`${id} is on no page`);
-  await writeFile(join(dest, 'section.css'), relMedia(await readFile(join(src, 'section.css'), 'utf8')));
+  await writeFile(join(dest, 'section.css'), relMedia(await readFile(join(src, 'section.css'), 'utf8')).replaceAll('url(media/', 'url(../../media/'));
   await exportMotion(id, src, dest);
   const n = await readFile(join(src, 'NOTES.md'), 'utf8');
   await writeFile(join(dest, 'NOTES.md'), n);

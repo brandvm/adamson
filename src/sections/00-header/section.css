@@ -163,17 +163,21 @@
 .ad-search__none .ad-body-s { color: var(--ad-text-secondary); }
 .ad-search__none > div { display: flex; flex-wrap: wrap; gap: 0.75em; margin-top: 1.5em; }
 
-/* ---- Over a light section ([data-theme="light"] under the bar): white glass, dark text ---- */
+/* ---- Over a light section ([data-theme="light"] under the bar): white glass, dark text ----
+   Stays white with a drop-down open at the top of the page; once scrolled, or with the phone menu open, it turns black with the menu. */
 .ad-header__bar::before, .ad-header__link, .ad-header__toggle::before, .ad-header__search img, .ad-header__login img, .ad-header__more::after, .ad-header__burger, .ad-header__bar .ad-btn--contrast {
   transition: opacity var(--ad-dur-base) ease, background-color var(--ad-dur-base) ease, color var(--ad-dur-fast) ease, filter var(--ad-dur-base) ease, border-color var(--ad-dur-base) ease, transform 0.3s var(--ad-ease-out);
 }
-.ad-header.is-light:not(.is-open) .ad-header__bar::before { background: rgba(255, 255, 255, 0.72); border-bottom-color: rgba(0, 0, 0, 0.08); }
-.ad-header.is-light:not(.is-open) :is(.ad-header__link, .ad-header__burger) { color: #000; }
-.ad-header.is-light:not(.is-open) .ad-header__link:hover { color: var(--ad-gold); }
-.ad-header.is-light:not(.is-open) :is(.ad-header__search img, .ad-header__login img),
-.ad-header.is-light:not(.is-open) .ad-header__more::after,
-.ad-header.is-light:not(.is-open) .ad-header__toggle::before { filter: invert(1); }
-.ad-header.is-light:not(.is-open) .ad-header__contact { background: #000; color: #fff; }
+.ad-header.is-light:not(.is-open.is-scrolled, .is-phone-open) .ad-header__bar::before { background: rgba(255, 255, 255, 0.72); border-bottom-color: rgba(0, 0, 0, 0.08); }
+.ad-header.is-light:not(.is-open.is-scrolled, .is-phone-open) :is(.ad-header__link, .ad-header__burger) { color: #000; }
+.ad-header.is-light:not(.is-open.is-scrolled, .is-phone-open) .ad-header__link:hover { color: var(--ad-gold); }
+.ad-header.is-light:not(.is-open.is-scrolled, .is-phone-open) :is(.ad-header__search img, .ad-header__login img),
+.ad-header.is-light:not(.is-open.is-scrolled, .is-phone-open) .ad-header__more::after,
+.ad-header.is-light:not(.is-open.is-scrolled, .is-phone-open) .ad-header__toggle::before { filter: invert(1); }
+.ad-header.is-light:not(.is-open.is-scrolled, .is-phone-open) .ad-header__contact { background: #000; color: #fff; }
+.ad-header.is-light.is-open:not(.is-scrolled, .is-phone-open) .ad-header__bar::before { background: #fff; border-color: transparent; }
+.ad-header.is-light.is-open:not(.is-scrolled, .is-phone-open) .ad-header__item:not(.is-open) .ad-header__link { color: #000000a6; }
+.ad-header.is-light.is-open:not(.is-scrolled, .is-phone-open) .ad-header__item:not(.is-open) .ad-header__link:hover { color: #000; }
 
 /* Small laptops and landscape tablets: closer together, so nothing touches */
 @media (min-width: 992px) and (max-width: 1199px) {

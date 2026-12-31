@@ -9,6 +9,8 @@ import { pages, url } from './site';
 
 export interface Action { label: string; href: string; style: 'primary' | 'secondary' | 'contrast'; icon?: 'arrow' | 'download' }
 export interface Crumb { label: string; href?: string }
+/** media/page-hero/word-<file>.svg: the letters' outline from Figma. Position and size in % of the panel's width. */
+export interface Word { file: string; ratio: number; left: number; width: number; bottom: number; blur?: number }
 export interface Hero {
   layout: 'photo' | 'product' | 'stage';
   title: string;
@@ -19,7 +21,7 @@ export interface Hero {
   actions?: Action[];
   crumbs?: Crumb[];
   specs?: [value: string, label: string][];
-  word?: { text: string; size: number; bottom: number };  // big word behind the product; both in % of the panel's width
+  word?: Word;             // big frosted-glass word
   light?: boolean;         // the page itself is white around the panel
   middle?: boolean;        // text halfway up instead of at the bottom
 }
@@ -42,7 +44,7 @@ export const heroes: Record<string, Hero> = {
     layout: 'product', middle: true, small: true, eyebrow: 'Products',
     title: 'Professional Audio Products: Loudspeakers, Amplifiers & Software',
     actions: [main('Explore all products', '#categories')],
-    word: { text: 'PRODUCTS', size: 18.05, bottom: -0.6 },
+    word: { file: 'products', ratio: 1511 / 212, left: 4.29, width: 92.1, bottom: 0.31, blur: 1.95 },
   },
   loudspeakers: {
     layout: 'product', light: true, title: 'Loudspeakers', crumbs: trail('loudspeakers'),
@@ -53,7 +55,7 @@ export const heroes: Record<string, Hero> = {
     layout: 'stage', light: true, eyebrow: 'Loudspeakers', title: 'E Series', crumbs: trail('series'),
     text: 'E15, E12, E219 and E119 for touring and rental houses that need system flexibility and fast setup and teardown.',
     actions: [main('Download brochure', '#'), to('Explore Series', '#products')],
-    word: { text: 'E SERIES', size: 25.33, bottom: 7.44 },
+    word: { file: 'e-series', ratio: 1586 / 297, left: 2.16, width: 96.67, bottom: 3.4 },
   },
   'loudspeaker-product': {
     layout: 'product', light: true, title: 'VGt', logo: { file: 'logo-vgt.svg', width: 125, height: 42.5 },
@@ -78,20 +80,20 @@ export const heroes: Record<string, Hero> = {
     layout: 'product', middle: true, title: 'Software', crumbs: trail('software'),
     text: 'The brilliance behind the scenes: free tools to design, deploy and monitor Adamson systems.',
     actions: [file('Download ArrayIntelligence', `${url('arrayintelligence')}#download`), file('Download Blueprint AV™')],
-    word: { text: 'SOFTWARE', size: 18.91, bottom: -4.9 },
+    word: { file: 'software', ratio: 1614 / 222, left: 0.7, width: 98.41, bottom: -3.91 },
   },
   arrayintelligence: {
     layout: 'stage', title: 'ArrayIntelligence', logo: { file: 'logo-arrayintelligence.svg', width: 376, height: 72 }, crumbs: trail('arrayintelligence'),
     text: 'A single software platform which allows the user to design and deploy a system, all from a single interface. From room design and simulation to connectivity and diagnostics.',
     actions: [main('Download ArrayIntelligence', '#download'), to('Watch tutorials', url('videos'))],
-    word: { text: 'SOFTWARE', size: 18.91, bottom: 3.4 },
+    word: { file: 'software', ratio: 1614 / 222, left: 0.7, width: 98.41, bottom: 4.38 },
   },
   fletchermachine: {
     layout: 'stage', title: 'FletcherMachine', logo: { file: 'logo-fletchermachine.svg', width: 375, height: 44 }, crumbs: trail('fletchermachine', [], 'Immersive'),
     // Figma repeats ArrayIntelligence's text here: to be written
     text: 'A single software platform which allows the user to design and deploy a system, all from a single interface. From room design and simulation to connectivity and diagnostics.',
     actions: [main('Download FletcherMachine Remote', url('downloads')), to('Watch tutorials', '#')],
-    word: { text: 'IMMERSIVE', size: 19.17, bottom: 3.4 },
+    word: { file: 'immersive', ratio: 1599 / 225, left: 1.65, width: 97.45, bottom: 4.38 },
   },
 
   // ---- Technology ----
@@ -154,7 +156,7 @@ export const heroes: Record<string, Hero> = {
   careers: {
     layout: 'photo', middle: true, title: 'Do you stand out from the crowd?', crumbs: trail('careers'),
     actions: [to('Current openings', '#open-positions', 'contrast')],
-    word: { text: 'CAREERS', size: 23.62, bottom: -1.34 },
+    word: { file: 'careers', ratio: 1632 / 277, left: 0.27, width: 99.51, bottom: -0.2 },
   },
 };
 

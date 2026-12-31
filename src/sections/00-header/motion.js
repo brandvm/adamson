@@ -206,6 +206,7 @@ export default function init(root, { ScrollTrigger, lenis }) {
     finder.setAttribute('aria-expanded', String(on && level === 'search'));
     root.classList.remove('is-hidden');
     root.classList.toggle('is-open', on);
+    root.classList.toggle('is-phone-open', on);
     burger.setAttribute('aria-expanded', String(on));
     burger.setAttribute('aria-label', on ? 'Close menu' : 'Menu');
     document.documentElement.classList.toggle('ad-menu-lock', on);
