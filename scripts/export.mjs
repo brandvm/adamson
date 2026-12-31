@@ -45,13 +45,13 @@ const built = ids.filter((id) => existsSync(join(root, 'src/sections', id, 'Sect
 
 const motionWrapped = {};
 const notes = [];
-const hero2 = parse(await readFile(join(dist, '2/index.html'), 'utf8')).querySelector('[data-section="01-hero"]');
+const hero2 = parse(await readFile(join(dist, '2.html'), 'utf8')).querySelector('[data-section="01-hero"]');
 for (const id of built) {
   const src = join(root, 'src/sections', id);
   const dest = join(out, 'sections', id);
   await mkdir(dest, { recursive: true });
 
-  const page = parse(await readFile(join(dist, 's', id, 'index.html'), 'utf8'));
+  const page = parse(await readFile(join(dist, 's', `${id}.html`), 'utf8'));
   const el = page.querySelector(`[data-section="${id}"]`);
   await writeFile(join(dest, 'markup.html'), relMedia(el.outerHTML) + '\n');
   // The hero's second version (three words preloader); CSS and motion are shared
@@ -89,7 +89,7 @@ await cp(join(root, 'public/media'), join(out, 'media'), { recursive: true });
 // the wrapped section motion and the runtime), so this file also tests the handoff code.
 const stamp = new Date().toISOString().slice(0, 10);
 for (const version of [1, 2]) {
-  const doc = parse(await readFile(join(dist, version === 1 ? '' : String(version), 'index.html'), 'utf8'));
+  const doc = parse(await readFile(join(dist, version === 1 ? 'index.html' : `${version}.html`), 'utf8'));
   doc.querySelectorAll('[data-review-only], .ad-placeholder').forEach((n) => n.remove());
   doc.querySelectorAll('script[type="module"], link[rel="modulepreload"]').forEach((n) => n.remove());
 

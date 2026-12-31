@@ -1,21 +1,153 @@
-// Header: hide on scroll down, show on scroll up, glass background after 40px, and a light
-// version (dark text on white glass) while a [data-theme="light"] section is under the bar.
+// Header: hide on scroll down, show on scroll up, glass background after 40px, a light version
+// (dark text on white glass) while a [data-theme="light"] section is under the bar, the drop-down
+// menus (hover, touch, keyboard) and the phone menu. All movement is CSS; this only sets classes.
 // Runs with or without Lenis (ScrollTrigger reads the real scroll position).
-export default function init(root, { ScrollTrigger }) {
-  const lights = [...document.querySelectorAll('[data-theme="light"]')];
+export default function init(root, { ScrollTrigger, lenis }) {
+  const $$ = (s, el = root) => [...el.querySelectorAll(s)];
   const bar = root.querySelector('.ad-header__bar');
+  const lights = [...document.querySelectorAll('[data-theme="light"]')];
   const theme = () => {
     const y = bar.offsetHeight / 2;
     root.classList.toggle('is-light', lights.some((s) => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; }));
   };
+
+  // ---- Drop-down menus ----
+  const items = $$('.ad-header__item');
+  let current = null;
+  let timer = 0;
+  const later = (fn, ms) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
+
+  const setCategory = (cat) => {
+    const list = cat.parentElement;
+    $$('[data-cat]', list).forEach((c) => c.classList.toggle('is-active', c === cat));
+    list.classList.add('has-active');
+  };
+  const clearCategories = (item) => {
+    $$('[data-cat]', item).forEach((c) => c.classList.remove('is-active'));
+    $$('.has-active', item).forEach((l) => l.classList.remove('has-active'));
+  };
+  function show(item) {
+    clearTimeout(timer);
+    if (item === current) return;
+    root.classList.toggle('is-switching', !!(item && current)); // straight from one menu to another: no drop
+    if (item) clearCategories(item);
+    current = item;
+    items.forEach((i) => {
+      i.classList.toggle('is-open', i === item);
+      i.querySelector('.ad-header__toggle').setAttribute('aria-expanded', String(i === item));
+    });
+    root.classList.toggle('is-open', !!item);
+  }
+
+  items.forEach((item) => {
+    const link = item.querySelector('.ad-header__link');
+    const toggle = item.querySelector('.ad-header__toggle');
+    let touch = false;
+    // Short waits: opening ignores a pointer passing through, closing forgives a slip off the panel
+    item.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') later(() => show(item), 100); });
+    item.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') later(() => show(null), 250); });
+    // Touch: the first tap opens, the second follows the link
+    link.addEventListener('pointerdown', (e) => { touch = e.pointerType !== 'mouse'; });
+    link.addEventListener('click', (e) => { if (touch && current !== item) { e.preventDefault(); show(item); } touch = false; });
+    toggle.addEventListener('click', () => show(current === item ? null : item));
+    item.addEventListener('focusout', (e) => { if (current === item && e.relatedTarget && !item.contains(e.relatedTarget)) show(null); });
+
+    $$('[data-cat]', item).forEach((cat) => {
+      const row = cat.querySelector('.ad-menu__row');
+      let wait = 0;
+      let tapped = false;
+      const cancel = () => clearTimeout(wait);
+      // Heading right, towards the open series list, crosses other rows: wait before switching
+      row.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || cat.classList.contains('is-active')) return;
+        cancel();
+        const open = cat.parentElement.classList.contains('has-active');
+        if (open && e.movementX > Math.abs(e.movementY) * 0.4) wait = setTimeout(() => setCategory(cat), 180);
+        else setCategory(cat);
+      });
+      row.addEventListener('pointerleave', cancel);
+      row.addEventListener('focus', () => { if (row.matches(':focus-visible')) setCategory(cat); });
+      row.addEventListener('pointerdown', (e) => { tapped = e.pointerType !== 'mouse' && !cat.classList.contains('is-active'); });
+      row.addEventListener('click', (e) => { if (tapped) { e.preventDefault(); setCategory(cat); } tapped = false; });
+    });
+  });
+
+  // ---- Language list ----
+  const langs = $$('[data-lang]');
+  const setLang = (el, on) => { el.classList.toggle('is-open', on); el.querySelector('button').setAttribute('aria-expanded', String(on)); };
+  langs.forEach((el) => {
+    el.querySelector('button').addEventListener('click', () => setLang(el, !el.classList.contains('is-open')));
+    el.addEventListener('focusout', (e) => { if (e.relatedTarget && !el.contains(e.relatedTarget)) setLang(el, false); });
+    el.querySelectorAll('a').forEach((a) => a.addEventListener('click', (e) => { if (a.getAttribute('href') === '#') { e.preventDefault(); setLang(el, false); } }));
+  });
+
+  // ---- Phone menu ----
+  const burger = root.querySelector('.ad-header__burger');
+  const phone = root.querySelector('.ad-phone');
+  const levels = $$('.ad-phone__level');
+  const behind = document.querySelectorAll('.ad-main, .ad-footer');
+  let phoneOpen = false;
+  const depth = (id) => (id === 'main' ? 0 : id.includes('-') ? 2 : 1);
+  function go(id, focus = true) {
+    const from = levels.find((l) => l.classList.contains('is-current'));
+    const to = levels.find((l) => l.dataset.level === id);
+    levels.forEach((l) => {
+      l.classList.toggle('is-current', l === to);
+      l.classList.toggle('is-behind', depth(l.dataset.level) < depth(id));
+    });
+    to.scrollTop = 0;
+    if (!focus) return;
+    // Going in: the back button. Coming back: the row you left from.
+    const target = depth(id) > depth(from.dataset.level) ? to.querySelector('.ad-phone__back') : to.querySelector(`[data-to="${from.dataset.level}"]`);
+    target?.focus({ preventScroll: true });
+  }
+  function setPhone(on) {
+    if (on === phoneOpen) return;
+    phoneOpen = on;
+    if (on) go('main', false);
+    root.classList.remove('is-hidden');
+    root.classList.toggle('is-open', on);
+    burger.setAttribute('aria-expanded', String(on));
+    burger.setAttribute('aria-label', on ? 'Close menu' : 'Menu');
+    document.documentElement.classList.toggle('ad-menu-lock', on);
+    behind.forEach((el) => { el.inert = on; });
+    langs.forEach((l) => setLang(l, false));
+    if (lenis) on ? lenis.stop() : lenis.start();
+  }
+  burger.addEventListener('click', () => setPhone(!phoneOpen));
+  $$('[data-to]').forEach((b) => b.addEventListener('click', () => go(b.dataset.to)));
+  phone.addEventListener('click', (e) => { if (e.target.closest('a[href*="#"]')) setPhone(false); }); // links within the same page
+  matchMedia('(min-width: 992px)').addEventListener('change', () => { setPhone(false); show(null); });
+
+  // ---- Closing ----
+  document.addEventListener('pointerdown', (e) => {
+    if (current && !current.contains(e.target)) show(null);
+    langs.forEach((l) => { if (!l.contains(e.target)) setLang(l, false); });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const lang = langs.find((l) => l.classList.contains('is-open'));
+    if (lang) { setLang(lang, false); lang.querySelector('button').focus(); }
+    else if (current) { const t = current.querySelector('.ad-header__toggle'); if (current.contains(document.activeElement)) t.focus(); show(null); }
+    else if (phoneOpen) {
+      const back = phone.querySelector('.is-current .ad-phone__back');
+      if (back) go(back.dataset.to); else { setPhone(false); burger.focus(); }
+    }
+  });
+  // Back button of the browser restores the page as it was left: start closed
+  addEventListener('pageshow', (e) => { if (e.persisted) { show(null); setPhone(false); } });
+
   ScrollTrigger.create({
     start: 0,
     end: 'max',
     onUpdate(self) {
+      if (phoneOpen) return;
       const y = self.scroll();
       root.classList.toggle('is-scrolled', y > 40);
       // Keep it visible near the top; otherwise follow scroll direction
-      root.classList.toggle('is-hidden', y > 200 && self.direction === 1);
+      const hide = y > 200 && self.direction === 1;
+      if (hide) { show(null); langs.forEach((l) => setLang(l, false)); }
+      root.classList.toggle('is-hidden', hide);
       theme();
     },
   });

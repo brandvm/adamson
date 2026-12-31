@@ -5,7 +5,7 @@ import EmptyPage from '../components/EmptyPage.astro';
 import { pages } from '../site';
 export function getStaticPaths() {
   const own = ['home', '404'];
-  return pages.filter((p) => !own.includes(p.id)).map((page) => ({ params: { path: page.path.replace(/\/$/, '') }, props: { page } }));
+  return pages.filter((p) => !own.includes(p.id)).map((page) => ({ params: { path: page.path }, props: { page } }));
 }
 const { page } = Astro.props;
 ---

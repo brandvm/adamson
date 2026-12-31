@@ -3,4 +3,8 @@ import EmptyPage from '../components/EmptyPage.astro';
 import { pages } from '../site';
 ---
 
+<!-- Old links ended in a slash: send them to the same address without it -->
+<script is:inline data-review-only>
+  if (/.\/+$/.test(location.pathname)) location.replace(location.pathname.replace(/\/+$/, '') + location.search + location.hash);
+</script>
 <EmptyPage page={pages.find((p) => p.id === '404')!} />
