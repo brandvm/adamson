@@ -1,0 +1,8 @@
+---
+// The two icons used in buttons, 16px, in the button's text colour.
+interface Props { name: 'arrow' | 'download' }
+const { name } = Astro.props;
+---
+{name === 'arrow'
+  ? <svg class="ad-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M10.7824 7.33339L7.20637 3.75738L8.14917 2.81458L13.3346 8.00006L8.14917 13.1855L7.20637 12.2427L10.7824 8.66672H2.66797V7.33339H10.7824Z" /></svg>
+  : <svg class="ad-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M3 19H21V21H3V19ZM13 13.1716L19.0711 7.1005L20.4853 8.51472L12 17L3.51472 8.51472L4.92893 7.1005L11 13.1716V2H13V13.1716Z" /></svg>}

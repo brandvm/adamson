@@ -1,0 +1,15 @@
+---
+// 404 (Figma 1228:15983)
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { url } from '../../site';
+---
+
+<section class="ad-not-found" data-section="not-found-hero" aria-labelledby="ad-not-found-title">
+  <div class="ad-container">
+    <p class="ad-not-found__number" aria-hidden="true">404</p>
+    <h1 class="ad-h3" id="ad-not-found-title">Page not found</h1>
+    <p class="ad-not-found__text ad-body-l">The page you are looking for doesn’t exist or has been moved.</p>
+    <a class="ad-btn ad-btn--secondary" href={url('home')}>Back to homepage<Icon name="arrow" /></a>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+---
+// Hero of the pages people come to with a question (Support, Videos, Downloads): no picture, the search field is the point.
+import './section.css';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { searchHeroes } from '../../heroes';
+interface Props { page: string }
+const { page } = Astro.props;
+const h = searchHeroes[page];
+---
+
+<section class={`ad-search-hero ad-search-hero--${page}`} data-section="search-hero" aria-labelledby="ad-search-hero-title">
+  <div class="ad-container">
+    {h.crumbs && <Breadcrumb items={h.crumbs} />}
+    {h.eyebrow && <p class="ad-eyebrow">{h.eyebrow}</p>}
+    <h1 id="ad-search-hero-title">{h.title}</h1>
+    {h.text && <p class="ad-search-hero__text ad-body-l">{h.text}</p>}
+    <form class="ad-search-hero__form" role="search" data-site-search={h.site ? '' : undefined}>
+      <input type="search" placeholder={h.placeholder} aria-label={h.placeholder.replace('…', '')} autocomplete="off" spellcheck="false" enterkeyhint="search" aria-keyshortcuts="Meta+K Control+K" />
+      <kbd aria-hidden="true">⌘ K</kbd>
+    </form>
+    {h.tags && <ul class="ad-search-hero__tags">{h.tags.map(([label, href]) => <li><a class="ad-search-hero__tag" href={href}>{label}</a></li>)}</ul>}
+    {h.popular && (
+      <div class="ad-search-hero__tags" role="group" aria-label="Popular searches">
+        <span class="ad-body-s">Popular:</span>
+        {h.popular.map((label) => <button class="ad-search-hero__tag" type="button" data-fill>{label}</button>)}
+      </div>
+    )}
+  </div>
+</section>

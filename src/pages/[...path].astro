@@ -1,7 +1,7 @@
 ---
-// Every page in src/site.ts that isn't built yet. To build one, give it its own file in src/pages/
-// and add its id to `own`.
-import EmptyPage from '../components/EmptyPage.astro';
+// Every page in src/site.ts except the homepage: hero built, sections to come. To build a page further,
+// give it its own file in src/pages/ and add its id to `own`.
+import HeroPage from '../components/HeroPage.astro';
 import { pages } from '../site';
 export function getStaticPaths() {
   const own = ['home', '404'];
@@ -10,4 +10,4 @@ export function getStaticPaths() {
 const { page } = Astro.props;
 ---
 
-<EmptyPage page={page} />
+<HeroPage page={page} />

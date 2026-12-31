@@ -1,0 +1,9 @@
+---
+// Every page above this one is a link; the last item is the page you're on.
+import type { Crumb } from '../heroes';
+interface Props { items: Crumb[] }
+const { items } = Astro.props;
+---
+<nav class="ad-crumbs" aria-label="Breadcrumb">
+  <ol>{items.map((c) => <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>)}</ol>
+</nav>

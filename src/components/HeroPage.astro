@@ -1,0 +1,20 @@
+---
+// A page so far: the shared structure and its hero. The sections below the hero come next.
+import SitePage from './SitePage.astro';
+import PageHero from '../sections/page-hero/Section.astro';
+import SearchHero from '../sections/search-hero/Section.astro';
+import ContactHero from '../sections/contact-hero/Section.astro';
+import NotFoundHero from '../sections/not-found-hero/Section.astro';
+import { heroes, searchHeroes } from '../heroes';
+import type { SitePage as Entry } from '../site';
+interface Props { page: Entry }
+const { page } = Astro.props;
+if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', '404'].includes(page.id)) throw new Error(`No hero for "${page.id}" in src/heroes.ts`);
+---
+
+<SitePage id={page.id} title={`${page.name} · Adamson`} description={`Adamson ${page.name}: motion prototype`}>
+  {heroes[page.id] && <PageHero page={page.id} />}
+  {searchHeroes[page.id] && <SearchHero page={page.id} />}
+  {page.id === 'contact' && <ContactHero />}
+  {page.id === '404' && <NotFoundHero />}
+</SitePage>
