@@ -17,8 +17,8 @@ The menu is a tool, so movement only answers "what opened?" and "where am I?". N
 | Glass background | Page scrolled more than 40px | Fades in, 0.6s; white glass and dark text over light sections | Keeps the links readable |
 | Hide / show | Scroll down past 200px / any scroll up | Slides out / in, 0.6s `cubic-bezier(0.2, 0.7, 0.2, 1)` | Gives the page the room, back on demand |
 | Panel opens | Hover for 0.1s, tap, or the chevron button | Fades in 0.2s while dropping 8px, 0.3s; chevron turns; bar goes black | Ties the panel to the bar it came from |
-| Moving to another entry | Hover the next one | The panel stays, only its content fades, 0.2s | It is one menu, not five |
-| Product category | Hover or focus a row | Other rows dim, its series and featured product fade in, 0.2s | Shows which list you are looking at |
+| Moving to another entry | Hover the next one | The panel resizes to the new content, 0.4s; old content fades out and new content fades in with a 32px slide, following the direction you moved along the bar | It is one menu, not five, and you see which way you went |
+| Product category | Loudspeakers is open from the start; hover or focus another row | Other rows dim, its series and featured product fade in, 0.2s | Shows which list you are looking at |
 | Panel closes | 0.25s after leaving, scroll down, Escape, click outside | Reverse of opening | A slip of the mouse doesn't lose the menu |
 | Phone menu | Menu button | Fades in 0.2s, the three lines become a cross | |
 | Phone screens | Tap a row / Back | New screen slides in from the right, back slides from the left, 0.35s | Direction tells you how deep you are |
@@ -39,6 +39,7 @@ Same behaviour, no transitions: panels and screens appear at once.
 - **Language** list (English / Français) is a simple list in the menu style.
 - **Login** and **Service login** go to today's login page. **History & Patents** has no page yet (`#`).
 - All six series open the one series template (E Series). Electronics sub-links and Blueprint AV™ open their parent page. The project cards open Projects.
+- Products opens with Loudspeakers selected (asked for in review); Figma's default has nothing selected.
 - The VGt / XG8 / ArrayIntelligence logos are lined up with the text; in Figma they sit about 10px in.
 
 ## Elementor notes
