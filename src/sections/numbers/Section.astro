@@ -1,0 +1,26 @@
+---
+// Numbers on a photo: a heading and four numbers over a full-width photo. One section for five pages; what each
+// shows is in src/numbers.ts.
+import './section.css';
+import { numbers } from '../../numbers';
+interface Props { page: string }
+const { page } = Astro.props;
+const n = numbers[page];
+---
+
+<section class="ad-numbers ad-surface-dark" data-section="numbers" aria-labelledby="ad-numbers-title">
+  <img class="ad-numbers__photo" src={`${import.meta.env.BASE_URL}media/numbers/${page}.webp`} alt="" loading="lazy" decoding="async" style={n.focus && `object-position: ${n.focus}`} />
+  <div class="ad-numbers__head" data-item>
+    <h2 class="ad-h2 ad-numbers__title" id="ad-numbers-title">{n.title}</h2>
+    {n.text && <p class="ad-numbers__text">{n.text}</p>}
+  </div>
+  <ul class="ad-numbers__row" data-row>
+    {n.stats.map(([number, label, note]) => (
+      <li class="ad-numbers__stat" data-stat>
+        <p class="ad-numbers__number">{number}</p>
+        <p class="ad-body-s ad-numbers__label">{label}</p>
+        <p class="ad-body-xs ad-numbers__note">{note}</p>
+      </li>
+    ))}
+  </ul>
+</section>

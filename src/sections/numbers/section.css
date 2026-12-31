@@ -1,0 +1,39 @@
+/* Numbers on a photo (Figma 1907:106653 and four more): 880px tall, heading 120px from the top,
+   four numbers 68px from the bottom, two shades between photo and text. */
+.ad-numbers {
+  --side: max(var(--ad-margin), (100% - var(--ad-container)) / 2);
+  position: relative; isolation: isolate; overflow: hidden; box-sizing: border-box; min-height: 55em; padding: 7.5em var(--side) 4.25em;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 4em; background: #000; color: var(--ad-text-primary);
+}
+.ad-numbers__photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.ad-numbers::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, #000000e6, transparent 65.5%), linear-gradient(transparent 42.5%, #000000e6);
+}
+.ad-numbers__head { max-width: 33em; }
+.ad-numbers__title { margin: 0; font-size: 4em; line-height: 0.9375; }
+.ad-numbers__text { margin: 0.8889em 0 0; font-size: 1.125em; line-height: 1.4444; color: var(--ad-text-secondary); }
+
+/* ---- Numbers: four equal columns, a line between them ---- */
+.ad-numbers__row { display: flex; margin: 0; padding: 0; list-style: none; }
+.ad-numbers__stat { flex: 1 1 0; box-sizing: content-box; min-width: 0; padding-right: 2.5em; }
+.ad-numbers__stat + .ad-numbers__stat { padding-left: 2.5em; border-left: 1px solid var(--ad-border); }
+.ad-numbers__stat > * { margin: 0; }
+.ad-numbers__number { font: 400 min(6.25em, 5.95vw)/1.1 var(--ad-font); letter-spacing: -0.03em; white-space: nowrap; }
+.ad-numbers__label { margin-top: 0.5714em; color: var(--ad-text-secondary); }
+.ad-numbers__note { margin-top: 0.6154em; color: var(--ad-text-muted); }
+
+/* ---- Phones and tablets: shorter, the numbers are a row to swipe ---- */
+@media (max-width: 991px) {
+  .ad-numbers { min-height: 22.5em; padding-block: 1.25em; gap: 3em; }
+  .ad-numbers__title { font-size: 1.875em; line-height: 1.1; }
+  .ad-numbers__text { margin-top: 1em; font-size: 1em; line-height: 1.5; }
+  .ad-numbers__row {
+    gap: 0.75em; margin-inline: calc(-1 * var(--ad-margin)); padding-inline: var(--ad-margin);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--ad-margin); scrollbar-width: none;
+  }
+  .ad-numbers__row::-webkit-scrollbar { display: none; }
+  .ad-numbers__stat { flex: 0 0 min(18.75em, 82vw); box-sizing: border-box; padding-right: 1.5em; scroll-snap-align: start; }
+  .ad-numbers__stat + .ad-numbers__stat { padding-left: 1.5em; }
+  .ad-numbers__number { font-size: 3.5em; line-height: 1.0714; }
+}
