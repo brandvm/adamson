@@ -21,7 +21,7 @@ const milestones = [
 const place = (d: number) => (d === 0 ? ['now', 1] : d === 1 ? ['next', 2] : ['off', 3]);
 ---
 
-<section class="ad-tl" data-section="07-timeline" aria-roledescription="carousel" aria-labelledby="ad-tl-eyebrow" style={`--count: ${milestones.length}`}>
+<section class="ad-tl" id="timeline" data-section="07-timeline" aria-roledescription="carousel" aria-labelledby="ad-tl-eyebrow" style={`--count: ${milestones.length}`}>
   <!-- Stays on screen while the section, one stretch of scroll per milestone taller, goes past -->
   <div class="ad-tl__pin">
   <div class="ad-tl__glow" aria-hidden="true"></div>

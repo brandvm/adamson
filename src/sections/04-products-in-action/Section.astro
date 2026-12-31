@@ -1,8 +1,9 @@
 ---
-// Products in action (Figma review page 1342:1441, 20491, 20608, 21216, 21338, 21651). Six venue
-// photos that play on their own, one every 6s, while the page scrolls past as normal. Each venue
-// has its own title and its own set of products; the counter, arrows and progress lines stay put.
+// Products in action (Figma 1817:29580, 470:1209, 1327, 1445, 1563). Five show
+// photos that play on their own, one every 6s, while the page scrolls past as normal. Each show
+// has its own title and set of products; the counter, arrows and progress lines stay put.
 import './section.css';
+import Icon from '../../components/Icon.astro';
 import { url } from '../../site';
 
 const base = import.meta.env.BASE_URL;
@@ -12,24 +13,22 @@ const m = (f: string) => `${base}media/04-products-in-action/${f}`;
 // href: where Explore Product goes (the product's own page once it exists, until then its list)
 const products = {
   vgx: { key: 'vgx', name: 'VGx', logo: 'svg', href: url('loudspeakers') },
-  vgt: { key: 'vgt', name: 'VGt', logo: 'mark', href: url('loudspeaker-product') },
+  vgt: { key: 'vgt', name: 'VGt', logo: 'svg', href: url('loudspeaker-product') },
   vgd: { key: 'vgd', name: 'VGd', logo: 'img', href: url('loudspeakers') },
   vgo: { key: 'vgo', name: 'VGo', logo: 'img', href: url('loudspeakers') },
   xg: { key: 'xg', name: 'XG', logo: 'img', href: url('electronics') },
   m: { key: 'm-series', name: 'M Series', logo: 'mark', href: url('loudspeakers') },
 };
 const all = Object.values(products);
-const { vgx, vgt, vgd, vgo, xg, m: ms } = products;
 
 // pos: which part of the photo shows when the screen is wider than it (Figma's crops)
+// products: every show lists all six, as in Figma; give a show its own list once the client confirms it
 const slides = [
-  { title: "L'auditorium de la Maison", pos: 'center', products: all },
-  { title: 'Cardi B Concert in 2026 de la Maison', pos: 'center 59%', products: [vgx, vgt, vgd, vgo, xg] },
-  { title: 'Title for event', pos: 'center 72%', products: [vgx, vgo, xg, ms] },
-  { title: 'Title for event', pos: 'center', products: [vgo, ms] },
-  { title: 'David Guetta Concert', pos: 'center 85%', products: all },
-  // The review page repeats "David Guetta Concert" on this photo; this is the title it had before
-  { title: '2025 FM Systems Oxford Stomp', pos: 'center bottom', products: all },
+  { photo: 2, title: 'Cardi B — Toronto, Canada', pos: 'center 59%', products: all },
+  { photo: 3, title: 'Doja Cat — Dallas, Texas', pos: 'center 72%', products: all },
+  { photo: 4, title: 'Linkin Park — Toronto, Canada', pos: 'center', products: all },
+  { photo: 5, title: 'David Guetta — Marseille, France', pos: 'center 85%', products: all },
+  { photo: 6, title: 'Limp Bizkit — London, Canada', pos: 'center bottom', products: all },
 ];
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
@@ -39,7 +38,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <div class="ad-pia__track" aria-hidden="true">
       {slides.map((s, i) => (
         <div class:list={['ad-pia__slide', { 'is-shown': i === 0 }]}>
-          <img class="ad-pia__photo" src={m(`slide-${i + 1}.webp`)} alt="" style={`object-position: ${s.pos}`} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+          <img class="ad-pia__photo" src={m(`slide-${s.photo}.webp`)} alt="" style={`object-position: ${s.pos}`} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
         </div>
       ))}
     </div>
@@ -48,7 +47,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <div class="ad-pia__ui">
       <div class="ad-pia__head">
         <div class="ad-pia__heading">
-          <p id="ad-pia-eyebrow" class="ad-eyebrow ad-pia__eyebrow">Adamson products in action</p>
+          <p id="ad-pia-eyebrow" class="ad-eyebrow ad-pia__eyebrow">Adamson’s products in action</p>
           <div class="ad-pia__titles">
             {slides.map((s, i) => (
               <h3 class:list={['ad-h3', 'ad-pia__title', { 'is-on': i === 0 }]} aria-hidden={i === 0 ? undefined : 'true'}>{s.title}</h3>
@@ -74,7 +73,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   {p.logo === 'mark' && <><img class="ad-pia__mark" src={m('logo-mark.svg')} alt="" />{p.name}</>}
                 </span>
                 <span class="ad-pia__media"><img src={m(`product-${p.key}.webp`)} alt="" loading="lazy" decoding="async" /></span>
-                <a class="ad-btn ad-btn--secondary ad-pia__btn" href={p.href}>Explore Product<span class="ad-pia__sr"> {p.name}</span></a>
+                <a class="ad-btn ad-btn--secondary ad-pia__btn" href={p.href}>Explore Product<span class="ad-pia__sr"> {p.name}</span><Icon name="arrow" /></a>
               </li>
             ))}
           </ul>

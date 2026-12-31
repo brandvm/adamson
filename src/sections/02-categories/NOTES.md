@@ -36,3 +36,9 @@ No pinning or tabs; the page scrolls normally. Four cards under each other: pict
 ## Media (`media/02-categories/`)
 
 From the Figma frames' source images, re-encoded as WebP (`cwebp -q 82–86 -sharp_yuv`, alpha kept): backgrounds and product cut-outs up to 2560px wide, card pictures up to 1200px. The three photo backgrounds are extended past their edges (30% each side, 15% top and bottom) so they fill the screen behind a smaller product. The Electronics product (1400px) and some card pictures are as large as Figma has them.
+
+## To confirm
+
+- Software shows three cards (Fletcher Remote is new; the full name is FletcherMachine Remote) while its tab and text still say "2 tools · both free", as in Figma.
+- Loudspeaker Modules: no picture and "XX models" in Figma.
+- All six series go to the E Series page, the one template so far.

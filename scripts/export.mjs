@@ -83,7 +83,7 @@ for (const id of built) {
 
 // ---- Heroes and repeated sections of the inner pages: shared by many pages, so one markup file per page ----
 const homeIds = [...built];
-const heroIds = ['page-hero', 'search-hero', 'contact-hero', 'not-found-hero', 'product-slider', 'case-studies', 'video-cards', 'numbers', 'technology-list', 'overview', 'quotes', 'audio-first', 'benefits', 'software-cards', 'designed-space', 'application-cards', 'category-cards', 'staff-photo', 'open-positions', 'apply-form',
+const heroIds = ['page-hero', 'search-hero', 'contact-hero', 'not-found-hero', 'product-slider', 'case-studies', 'video-cards', 'numbers', 'technology-list', 'overview', 'quotes', 'audio-first', 'benefits', 'software-cards', 'designed-space', 'application-cards', 'category-cards', 'staff-photo', '07-timeline', 'open-positions', 'apply-form',
   'key-features', 'specifications', 'connections', 'download-tiles', 'product-list', 'product-categories', 'software-products', 'file-library', 'software-versions', 'video-library', 'project-cards', 'help-cards', 'region-support', 'how-it-works', 'feature-list', 'whats-new', 'natural-sound', 'system-models', 'fletcher-remote', 'integrations', 'transducers', 'wave-shaping', 'amplification', 'dsp-network', 'card-slider', 'reason-cards', 'what-we-do', 'team', 'made-with-passion', 'canada-word', 'export-numbers', 'quality-steps', 'inside-adamson', 'programs', 'certification', 'events', 'locations', 'applications-overview', 'touring-partners', 'is-series', 'artist-strip'];
 const inner = (await readdir(dist, { recursive: true })).filter((f) => f.endsWith('.html') && !f.startsWith('s/') && !f.split('/').pop().startsWith('._')).sort();
 for (const id of heroIds) {

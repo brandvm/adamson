@@ -1,8 +1,11 @@
 /* Technology (Figma 463:894): light section, 120px top and bottom, 64px heading → cards. */
 .ad-tech { position: relative; background: var(--ad-bg-page); color: var(--ad-text-primary); padding: 7.5em 0; }
 .ad-tech__inner { width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); margin: 0 auto; display: grid; gap: 4em; }
-.ad-tech__head { display: grid; gap: 1em; justify-items: start; }
-.ad-tech__head > * { margin: 0; }
+.ad-tech__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2em; }
+.ad-tech__heading { display: grid; gap: 1.5em; }
+.ad-tech__heading > * { margin: 0; }
+.ad-tech__lead { color: var(--ad-text-secondary); }
+.ad-tech__all { flex: none; }
 
 /* ---- The row: flex-grow in Figma's widths (760 open / 376 closed, 16px apart), so the open card
    takes 760 / (760 + 2 × 376) of the row and the widths animate together ---- */
@@ -64,11 +67,13 @@
 @media (max-width: 991px) {
   .ad-tech { padding: 5em 0; }
   .ad-tech__inner { width: calc(100% - 2em); gap: 2.5em; }
-  .ad-tech__title { font-size: 3.5em; }
+  .ad-tech__head { flex-direction: column; align-items: flex-start; gap: 1.5em; }
+  .ad-tech__heading { gap: 1em; }
+  .ad-tech__title { font-size: 2.5em; }
   .ad-tech__row { flex-direction: column; height: auto; }
   .ad-tech__card, .ad-tech__card.is-open { flex: none; height: 28em; }
   .ad-tech__card .ad-tech__media { opacity: 1; }
-  .ad-tech__card :is(.ad-tech__bg, .ad-tech__product), .ad-tech__card.is-open :is(.ad-tech__bg, .ad-tech__product) { left: 50%; height: 70%; top: 4%; }
+  .ad-tech__card :is(.ad-tech__bg, .ad-tech__product), .ad-tech__card.is-open :is(.ad-tech__bg, .ad-tech__product) { left: 50%; height: 74%; top: 0; }
   .ad-tech__card--transducers :is(.ad-tech__bg, .ad-tech__product), .ad-tech__card--transducers.is-open :is(.ad-tech__bg, .ad-tech__product) { left: 25%; }
   .ad-tech__card .ad-tech__more { grid-template-rows: 1fr; }
   .ad-tech__card .ad-tech__more-inner, .ad-tech__card:not(.is-open) .ad-tech__more-inner { opacity: 1; translate: none; width: 100%; }

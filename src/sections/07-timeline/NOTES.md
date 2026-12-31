@@ -1,5 +1,7 @@
 # 07 · Timeline
 
+On the Company page only; the homepage no longer has it (Figma, December 2026).
+
 Figma: 463:969 ("08 Timeline", 1680 × 880). Dark section: black with a warm gold glow bottom right. Huge stacked years on the left (Display / Number XL, 300/236): the current milestone's year in the middle in gold, the next above it (52px further right, as Figma's top row) and the last below it, both in grey (50%). Figma has the current year at the bottom; moved to the middle on request, 2026-12-14. Milestone text, **View Full Story**, counter and arrows on the right.
 
 Layout: a 736px stage in the 1544px container, centred on the screen while pinned; positions taken from Figma (px / 16 → em). On screens lower than 832px everything scales down to fit (12.5px base at the least).

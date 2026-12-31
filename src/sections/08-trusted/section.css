@@ -13,12 +13,11 @@
 .ad-trust__heading { display: grid; gap: 1em; justify-items: start; }
 .ad-trust__heading > * { margin: 0; }
 .ad-trust__eyebrow { color: var(--ad-gold-light); }
-.ad-trust__action { flex: none; }
 
 /* ---- Row: feature card + 2 × 2 grid, 723px tall. Figma's widths are 648 / 856 (1520 of the
    1544 content); here they keep that ratio and fill the content width, so the right edge lines
    up with the header button. ---- */
-.ad-trust__row { display: flex; gap: 1em; height: 45.1875em; }
+.ad-trust__row { display: flex; gap: 1em; min-height: 45.1875em; }
 .ad-trust__feature { flex: 648 1 0; min-width: 0; }
 .ad-trust__grid { flex: 856 1 0; min-width: 0; display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: 1em; }
 
@@ -48,7 +47,7 @@ blockquote.ad-trust__feature-quote, blockquote.ad-trust__quote-text { margin: 0;
 
 /* ---- Feature card: photo (695 × 618 at the top left of a 648 × 723 card, so it overhangs the
    right edge), a 20% → 92% black gradient over it, copy at the bottom ---- */
-.ad-trust__media { position: absolute; left: 0; top: 0; width: 107.25%; height: 85.48%; will-change: transform; }
+.ad-trust__media { position: absolute; left: 0; top: 0; width: 107.25%; height: 85.48%; will-change: transform; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
 /* Three layers, one transform each: media = scroll parallax (GSAP), zoom = hover (CSS),
    photo = reveal zoom (GSAP) */
 .ad-trust__zoom { width: 100%; height: 100%; transition: scale 1.4s var(--ad-ease-out); }
@@ -59,22 +58,17 @@ blockquote.ad-trust__feature-quote, blockquote.ad-trust__quote-text { margin: 0;
   position: absolute; left: 2em; right: 2em; bottom: 2.8125em; z-index: 1;
   display: grid; gap: 1.75em;
 }
-.ad-trust__feature-quote p { max-width: 12.53em; } /* 401px at 32px */
+.ad-trust__feature-quote p { max-width: 18.22em; text-wrap: pretty; } /* 583px at 32px */
 .ad-trust__feature .ad-trust__foot { gap: 1.75em; }
 
 /* ---- Grid cards: 32px padding, content spread top to bottom ---- */
-.ad-trust__quote, .ad-trust__stat { display: flex; flex-direction: column; justify-content: space-between; padding: 2em; min-height: 18.875em; }
-.ad-trust__quote-text p { max-width: 15.045em; } /* 331px at 22px */
-.ad-trust__quote:hover, .ad-trust__stat:hover { background: #070605; }
-
-/* Stat: four 46px avatars overlapping by 17px (each image has its own 3px black ring) */
-.ad-trust__avatars { display: flex; }
-.ad-trust__avatar { position: relative; width: 2.875em; height: 2.875em; flex: none; }
-.ad-trust__avatar + .ad-trust__avatar { margin-left: -1.0625em; }
-.ad-trust__avatar img { position: absolute; inset: -6.52%; width: 113.04%; height: 113.04%; max-width: none; }
-.ad-trust__stat-text { margin: 0; display: grid; gap: 1em; justify-items: start; }
-.ad-trust__stat-num { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ad-trust__stat-label { font: 400 0.875em/1.4286 var(--ad-font); color: var(--ad-text-muted); } /* Body/S */
+.ad-trust__quote { display: flex; flex-direction: column; gap: 1.25em; padding: 2em; min-height: 18.875em; }
+/* Name under the quote, Watch Video at the foot of the card */
+.ad-trust__quote .ad-trust__foot { flex: 1; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 1em; }
+.ad-trust__quote .ad-trust__who { flex: none; }
+.ad-trust__quote-text p { font-size: 1.25em; line-height: 1.5; text-wrap: pretty; } /* 20/30 */
+@media (min-width: 992px) and (max-width: 1399px) { .ad-trust__quote-text p { font-size: 1.0625em; } .ad-trust__quote { padding: 1.5em; } }
+.ad-trust__quote:hover { background: #070605; }
 
 /* ---- Tablet and phone ---- */
 @media (max-width: 991px) {
@@ -82,18 +76,17 @@ blockquote.ad-trust__feature-quote, blockquote.ad-trust__quote-text { margin: 0;
   .ad-trust__inner { gap: 2.5em; }
   .ad-trust__head { flex-direction: column; align-items: flex-start; gap: 1.5em; }
   .ad-trust__title { font-size: 2.5em; }
-  .ad-trust__row { flex-direction: column; height: auto; }
+  .ad-trust__row { flex-direction: column; min-height: 0; }
   .ad-trust__feature { flex: none; height: 32em; }
   .ad-trust__media { width: 100%; height: 82%; }
   .ad-trust__feature-body { left: 1.5em; right: 1.5em; bottom: 1.5em; gap: 1.25em; }
   .ad-trust__feature-quote p { font-size: 1.625em; }
   .ad-trust__grid { flex: none; grid-template: auto / 1fr 1fr; }
-  .ad-trust__quote, .ad-trust__stat { padding: 1.5em; min-height: 17em; gap: 2em; }
+  .ad-trust__quote { padding: 1.5em; min-height: 17em; gap: 2em; }
 }
 @media (max-width: 639px) {
   .ad-trust__grid { grid-template-columns: 1fr; }
   .ad-trust__feature { height: 28em; }
-  .ad-trust__quote .ad-trust__foot { flex-wrap: wrap; gap: 1em; }
 }
 
 /* ---- Reduced motion: hover colour changes stay, nothing moves ---- */
