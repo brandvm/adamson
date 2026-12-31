@@ -1,0 +1,78 @@
+/* Product card slider (Figma 1907:108512 and seven more): 120px above and below, 64px header → cards, three
+   504 × 420 cards 16px apart. White by default in the design, black on series pages. */
+.ad-pslider { --side: max(var(--ad-margin), (100% - var(--ad-container)) / 2); padding: 7.5em 0; background: var(--ad-bg-page); color: var(--ad-text-primary); scroll-margin-top: 4em; }
+.ad-pslider--tight { padding-bottom: 3.75em; }
+
+/* ---- Header: text left, arrows or button right, on the same bottom line ---- */
+.ad-pslider__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2.5em; padding-inline: var(--side); }
+.ad-pslider__heading > * { margin: 0; }
+.ad-pslider__eyebrow { font-size: 0.625em; line-height: 1.6; }
+.ad-pslider__title { font-size: 4em; line-height: 0.9375; }
+.ad-pslider__eyebrow + .ad-pslider__title { margin-top: 0.375em; }
+.ad-pslider__text { margin-top: 1.5em; max-width: 42em; line-height: 1.375; color: var(--ad-text-secondary); }
+.ad-pslider__text--narrow { max-width: 32em; }
+
+.ad-pslider__arrows { flex: none; display: flex; gap: 0.625em; }
+.ad-pslider__arrow {
+  display: grid; place-items: center; width: 2.75em; height: 2.75em; padding: 0; border-radius: var(--ad-radius-full);
+  border: 1px solid var(--ad-border); background: var(--ad-action-secondary); color: inherit; font: inherit; cursor: pointer;
+  transition: background-color var(--ad-dur-fast) ease, border-color var(--ad-dur-fast) ease, opacity var(--ad-dur-fast) ease;
+}
+.ad-pslider__arrow svg { width: 0.875em; height: 0.875em; }
+.ad-pslider__arrow:hover { background: var(--ad-action-secondary-hover); border-color: var(--ad-action-secondary-border-hover); }
+.ad-pslider__arrow[aria-disabled="true"] { opacity: 0.35; cursor: default; }
+
+/* ---- Row: as wide as the screen, its first and last card on the page margins ---- */
+.ad-pslider__row {
+  display: flex; gap: 1em; margin-top: 4em; padding-inline: var(--side);
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+  scroll-snap-type: x mandatory; scroll-padding-inline: var(--side);
+}
+.ad-pslider__row::-webkit-scrollbar { display: none; }
+.ad-pslider__row.is-moving { scroll-snap-type: none; }
+.ad-pslider__row.is-dragging { cursor: grabbing; user-select: none; }
+.ad-pslider__row.is-dragging a { pointer-events: none; }
+.ad-pslider__item { flex: 0 0 calc((100% - 2em) / 3); min-width: 0; scroll-snap-align: start; }
+.ad-pslider__note { margin: 1em 0 0; color: var(--ad-text-secondary); }
+.ad-pslider__foot { margin-top: 3em; padding-inline: var(--side); }
+.ad-pslider--notes .ad-pslider__foot { margin-top: 4em; }
+
+/* ---- Card: always dark, the whole of it a link ---- */
+.ad-pcard {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 504 / 420;
+  padding: 1.5em; overflow: hidden; isolation: isolate; border-radius: var(--ad-radius-lg); background: #1f1f1f; text-decoration: none;
+}
+.ad-pcard:focus-visible { outline-offset: -4px; } /* the row would cut an outer ring */
+.ad-pcard__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: scale 0.8s var(--ad-ease-out); }
+.ad-pcard::before { /* Figma: 45% black over the top 120px, 85% over the bottom 200px */
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(#00000073, transparent) top / 100% 7.5em no-repeat, linear-gradient(transparent, #000000d9) bottom / 100% 12.5em no-repeat;
+}
+.ad-pcard__top, .ad-pcard__bottom { display: flex; justify-content: space-between; gap: 1em; }
+.ad-pcard__top { align-items: center; }
+.ad-pcard__type { display: grid; align-items: center; min-height: 2.6667em; padding: 0 1em; border: 1px solid var(--ad-border); border-radius: var(--ad-radius-full); background: var(--ad-bg-glass); backdrop-filter: blur(var(--ad-blur-s)); white-space: nowrap; }
+.ad-pcard__series, .ad-pcard__name > span, .ad-pcard__spec .ad-body-xs { color: var(--ad-text-secondary); }
+.ad-pcard__bottom { align-items: flex-end; padding: 0 0.25em 0.25em; }
+.ad-pcard__name, .ad-pcard__spec { display: grid; }
+.ad-pcard__name { gap: 0.25em; }
+.ad-pcard__name h3 { margin: 0; }
+.ad-pcard__spec { gap: 0.125em; text-align: right; white-space: nowrap; }
+
+@media (hover: hover) { .ad-pcard:hover .ad-pcard__img { scale: 1.04; } }
+.ad-pcard:focus-visible .ad-pcard__img { scale: 1.04; }
+
+/* ---- Phones and tablets: header stacks, 300px cards that show the whole product ---- */
+@media (max-width: 991px) {
+  .ad-pslider, .ad-pslider--tight { padding: 3em 0; }
+  .ad-pslider__head { flex-direction: column; align-items: flex-start; gap: 1.5em; }
+  .ad-pslider__title { font-size: 1.875em; line-height: 1.1; }
+  .ad-pslider__eyebrow + .ad-pslider__title { margin-top: 0.8em; }
+  .ad-pslider__text { margin-top: 1.1429em; font-size: 0.875em; line-height: 1.4286; }
+  .ad-pslider__row { margin-top: 2em; gap: 0.75em; }
+  .ad-pslider__item { flex-basis: min(18.75em, 82vw); }
+  .ad-pcard { aspect-ratio: 300 / 320; }
+  .ad-pslider__foot, .ad-pslider--notes .ad-pslider__foot { margin-top: 2em; }
+}
+
+.ad-reduced .ad-pcard__img { transition: none; scale: none; }
+@media (prefers-reduced-motion: reduce) { .ad-pcard__img { transition: none; scale: none !important; } }

@@ -1,0 +1,60 @@
+---
+// Product card slider: Related products, Powered by, Featured systems… One section for eight pages; what
+// each shows is in src/product-sliders.ts. The row is a plain sideways scroller (it works without any
+// script); with more than three products it also has arrows.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { productSliders } from '../../product-sliders';
+interface Props { page: string }
+const s = productSliders[Astro.props.page];
+const img = (name: string) => `${import.meta.env.BASE_URL}media/product-cards/${name.toLowerCase()}.webp`;
+const arrows = s.products.length > 3;
+const notes = s.products.some((p) => p.note);
+---
+
+<section class:list={['ad-pslider', { 'ad-pslider--tight': s.tight, 'ad-pslider--notes': notes }]} id={s.id} data-section="product-slider" data-theme={s.dark ? undefined : 'light'} aria-labelledby={`${s.id}-title`}>
+  <header class="ad-pslider__head" data-head>
+    <div class="ad-pslider__heading">
+      {s.eyebrow && <p class="ad-eyebrow ad-pslider__eyebrow">{s.eyebrow}</p>}
+      <h2 class="ad-h2 ad-pslider__title" id={`${s.id}-title`}>{s.title}</h2>
+      <p class:list={['ad-body-m', 'ad-pslider__text', { 'ad-pslider__text--narrow': s.narrow }]}>{s.text}</p>
+    </div>
+    {arrows ? (
+      <div class="ad-pslider__arrows">
+        <button class="ad-pslider__arrow" type="button" data-step="-1" aria-label="Previous products" aria-disabled="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3125" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.75 2.625 4.375 7l4.375 4.375" /></svg></button>
+        <button class="ad-pslider__arrow" type="button" data-step="1" aria-label="More products"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3125" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.25 2.625 9.625 7 5.25 11.375" /></svg></button>
+      </div>
+    ) : (
+      <a class="ad-btn ad-btn--secondary" href={s.action.href}>{s.action.label}<Icon name="arrow" /></a>
+    )}
+  </header>
+
+  <ul class="ad-pslider__row" data-row>
+    {s.products.map((p) => (
+      <li class="ad-pslider__item">
+        <div data-card>
+          <a class="ad-pcard ad-surface-dark" href={p.href} draggable="false">
+            <img class="ad-pcard__img" src={img(p.name)} alt="" width="504" height="420" loading="lazy" decoding="async" draggable="false" />
+            <span class="ad-pcard__top">
+              <span class="ad-label-tag ad-pcard__type">{p.type}</span>
+              <span class="ad-body-s ad-pcard__series">{p.series}</span>
+            </span>
+            <div class="ad-pcard__bottom">
+              <div class="ad-pcard__name">
+                <h3 class="ad-h4">{p.name}</h3>
+                <span class="ad-body-s">{p.detail}</span>
+              </div>
+              <div class="ad-pcard__spec">
+                <span class="ad-h5">{p.value}</span>
+                <span class="ad-body-xs">{p.label}</span>
+              </div>
+            </div>
+          </a>
+          {p.note && <p class="ad-body-s ad-pslider__note">{p.note}</p>}
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  {arrows && <div class="ad-pslider__foot"><a class="ad-btn ad-btn--secondary" href={s.action.href}>{s.action.label}<Icon name="arrow" /></a></div>}
+</section>
