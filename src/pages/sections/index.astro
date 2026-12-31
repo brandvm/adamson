@@ -18,7 +18,7 @@ const label = { placeholder: 'Not built', 'in-progress': 'In progress', review: 
       {sections.map((s, i) => (
         <li>
           <span class="num">{String(i).padStart(2, '0')}</span>
-          <a class="name ad-h6" href={`${base}s/${s.id}/`}>{s.name}</a>
+          <a class="name ad-h6" href={`${base}s/${s.id}`}>{s.name}</a>
           <span class:list={['status', s.status]}>{label[s.status]}</span>
           <a class="figma ad-body-s" href={figmaLink(s.figma)} target="_blank" rel="noopener">Figma ↗</a>
         </li>

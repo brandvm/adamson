@@ -1,21 +1,45 @@
 # 00 · Header
 
-Figma: [486:219](https://www.figma.com/design/Z9vjuAohqnHDLjOBc5ZQBb/Adamson?node-id=486-219) · Status: in progress (ported from adamson-poc, awaiting review)
+Figma: [486:219](https://www.figma.com/design/Z9vjuAohqnHDLjOBc5ZQBb/Adamson?node-id=486-219), drop-downs and phone menus beside it · Status: built, awaiting review
 
 ## Layout
-- Fixed to the top, 96px tall at 1680 (6em), 72px below 992px.
-- Logo left, nav centred, language / login / Contact Us right. Below 992px: logo and Contact Us only (mobile menu still to design).
+- Fixed to the top, 96px tall at 1680 (6em), 48px side margins; 64px below 992px.
+- Logo left, nav centred, language / Login / Contact Us right.
+- Drop-downs sit 8px under the bar, centred on the page: 1304px (Products), 1284px (Technology, Applications, Company), 900px (Support).
+- Below 992px: logo, search and menu button (Figma variant A). The menu fills the screen: main list → section → product category.
+- All menus come from the one `menu` list at the top of `Section.astro`.
 
 ## Motion
-| What | Trigger | Animation |
-|---|---|---|
-| Glass background | Page scrolled more than 40px | Background `#0000003d` + 32px backdrop blur + subtle bottom border fade in, 0.6s ease |
-| Hide | Scrolling down, more than 200px from the top | Slides up out of view (translateY −100%), 0.6s `cubic-bezier(0.2, 0.7, 0.2, 1)` |
-| Show | Any scroll up | Slides back in, same timing |
-| Link hover | Hover | Text to gold-light `#ab9981`, 0.2s |
+The menu is a tool, so movement only answers "what opened?" and "where am I?". Nothing staggers, bounces or loops.
+
+| What | Trigger | Animation | Why |
+|---|---|---|---|
+| Glass background | Page scrolled more than 40px | Fades in, 0.6s; white glass and dark text over light sections | Keeps the links readable |
+| Hide / show | Scroll down past 200px / any scroll up | Slides out / in, 0.6s `cubic-bezier(0.2, 0.7, 0.2, 1)` | Gives the page the room, back on demand |
+| Panel opens | Hover for 0.1s, tap, or the chevron button | Fades in 0.2s while dropping 8px, 0.3s; chevron turns; bar goes black | Ties the panel to the bar it came from |
+| Moving to another entry | Hover the next one | The panel stays, only its content fades, 0.2s | It is one menu, not five |
+| Product category | Hover or focus a row | Other rows dim, its series and featured product fade in, 0.2s | Shows which list you are looking at |
+| Panel closes | 0.25s after leaving, scroll down, Escape, click outside | Reverse of opening | A slip of the mouse doesn't lose the menu |
+| Phone menu | Menu button | Fades in 0.2s, the three lines become a cross | |
+| Phone screens | Tap a row / Back | New screen slides in from the right, back slides from the left, 0.35s | Direction tells you how deep you are |
+
+While a category is open, moving right towards its list doesn't switch category when the pointer crosses another row.
+
+## Keyboard and touch
+- The name is a link to the page; the chevron next to it is a button that opens the menu. Tab goes row → its series → its product → next row. Escape closes and returns to the chevron.
+- Touch on wide screens: first tap opens, second tap follows the link. Same for the product categories.
+- Phone menu: the page behind can't scroll or take focus. Escape goes back one screen, then closes.
 
 ## Reduced motion
-Same behaviour (it is a state change, not decoration).
+Same behaviour, no transitions: panels and screens appear at once.
+
+## Not in Figma, please confirm
+- **Technology** has a menu but no chevron in Figma; one was added so it matches the others.
+- **Search** results aren't designed, so the button does nothing yet.
+- **Language** list (English / Français) is a simple list in the menu style.
+- **Login** and **Service login** go to today's login page. **History & Patents** has no page yet (`#`).
+- All six series open the one series template (E Series). Electronics sub-links and Blueprint AV™ open their parent page. The project cards open Projects.
+- The VGt / XG8 / ArrayIntelligence logos are lined up with the text; in Figma they sit about 10px in.
 
 ## Elementor notes
-Build as the theme header (Elementor Theme Builder → Header) with the "sticky" off: the classes `is-scrolled` / `is-hidden` are toggled by `motion.js` on the header element.
+Build as the theme header (Elementor Theme Builder → Header) with "sticky" off, best as one HTML widget with `markup.html`: the drop-downs depend on this exact structure. The classes `is-scrolled`, `is-hidden`, `is-light` and `is-open` are toggled by `motion.js`.

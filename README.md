@@ -8,7 +8,7 @@ meaning. Here every piece of motion has to earn its place: it should help someon
 see where they are, or notice what matters. If a section reads just as well without it (`?reduced`), cut it.
 Judge motion on the whole page as well as section by section.
 
-- **Live:** [home](https://brandvm.github.io/adamson/) (logo preloader) · [home with the five-word preloader](https://brandvm.github.io/adamson/2/) · [sitemap](https://brandvm.github.io/adamson/sitemap/), the way into every page · [homepage sections](https://brandvm.github.io/adamson/sections/)
+- **Live:** [home](https://brandvm.github.io/adamson/) (logo preloader) · [home with the five-word preloader](https://brandvm.github.io/adamson/2) · [sitemap](https://brandvm.github.io/adamson/sitemap), the way into every page · [homepage sections](https://brandvm.github.io/adamson/sections)
 - **Design:** [Figma · Home](https://www.figma.com/design/Z9vjuAohqnHDLjOBc5ZQBb/Adamson?node-id=463-596)
 - **Earlier studies:** [brandvm/adamson-poc](https://github.com/brandvm/adamson-poc) ([live](https://brandvm.github.io/adamson-poc/))
 
@@ -17,7 +17,7 @@ Judge motion on the whole page as well as section by section.
 Every push to `main` deploys in about a minute.
 
 - Add `?review` to any URL to show the review bar (it is hidden by default so pages look final). The preloader plays on every page load; `?skip` opens straight on the hero.
-- **Full page / Sections** switch between the whole homepage and the list of sections (each can be opened on its own at `/s/<id>/`).
+- **Full page / Sections** switch between the whole homepage and the list of sections (each can be opened on its own at `/s/<id>`).
 - **Smooth scroll** turns Lenis off and on (`?nosmooth`).
 - **Reduced motion** shows what visitors with reduced motion get (`?reduced`).
 - The fps counter shows jank. Press **H** to hide the bar for screen recordings.
