@@ -22,22 +22,50 @@ export default function init(root, { ScrollTrigger, lenis }) {
     $$('[data-cat]', list).forEach((c) => c.classList.toggle('is-active', c === cat));
     list.classList.add('has-active');
   };
-  const clearCategories = (item) => {
-    $$('[data-cat]', item).forEach((c) => c.classList.remove('is-active'));
-    $$('.has-active', item).forEach((l) => l.classList.remove('has-active'));
+  // The surface behind the panels takes the size of the open one
+  const surface = root.querySelector('.ad-header__surface');
+  const panelOf = (item) => item.querySelector('.ad-mega');
+  const inset = (panel, w, h) => {
+    const x = Math.max(0, (panel.offsetWidth - w) / 2);
+    return `inset(0px ${x}px ${Math.max(0, panel.offsetHeight - h)}px ${x}px)`;
   };
+  const instantly = (el, fn) => { el.style.transition = 'none'; fn(); el.getBoundingClientRect(); el.style.transition = ''; };
+  const place = (el, dx, dy) => { el.style.setProperty('--dx', dx); el.style.setProperty('--dy', dy); };
+  const fit = (panel) => { surface.style.width = `${panel.offsetWidth}px`; surface.style.height = `${panel.offsetHeight}px`; };
+
   function show(item) {
     clearTimeout(timer);
     if (item === current) return;
-    root.classList.toggle('is-switching', !!(item && current)); // straight from one menu to another: no drop
-    if (item) clearCategories(item);
+    const from = current && panelOf(current);
+    const to = item && panelOf(item);
+    if (to) {
+      const visible = getComputedStyle(to).visibility === 'visible'; // still fading out: carry on from there
+      if (!visible) { const first = to.querySelector('[data-cat]'); if (first) setCategory(first); }
+      if (from) {
+        // One menu to the next: the content slides the way you moved, cut to the surface as it resizes
+        const dir = items.indexOf(item) > items.indexOf(current) ? 1 : -1;
+        const w = surface.offsetWidth;
+        const h = surface.offsetHeight;
+        if (!visible) instantly(to, () => { place(to, `${dir * 2}em`, '0em'); to.style.clipPath = inset(to, w, h); });
+        place(from, `${dir * -2}em`, '0em');
+        from.style.clipPath = inset(from, to.offsetWidth, to.offsetHeight);
+        fit(to);
+      } else {
+        if (!visible) instantly(to, () => place(to, '0em', '-0.5em'));
+        instantly(surface, () => fit(to));
+      }
+      to.style.clipPath = 'inset(0px 0px 0px 0px)';
+    } else if (from) place(from, '0em', '-0.5em');
+    root.classList.toggle('is-switching', !!(from && to));
     current = item;
     items.forEach((i) => {
       i.classList.toggle('is-open', i === item);
       i.querySelector('.ad-header__toggle').setAttribute('aria-expanded', String(i === item));
     });
+    surface.classList.toggle('is-open', !!item);
     root.classList.toggle('is-open', !!item);
   }
+  addEventListener('resize', () => { if (current) instantly(surface, () => fit(panelOf(current))); });
 
   items.forEach((item) => {
     const link = item.querySelector('.ad-header__link');

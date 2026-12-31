@@ -1,7 +1,7 @@
 ---
 // Header (Figma 486:219), its drop-down panels and the phone menu, all from `menu` below.
 // A drop-down is a list of links plus one or two picture cards; Products also has a second column,
-// which changes with the category you point at.
+// which changes with the category you point at (the first one is open from the start).
 import './section.css';
 import { url } from '../../site';
 const base = import.meta.env.BASE_URL;
@@ -111,6 +111,7 @@ const cardHtml = (c: Card, logo: boolean) => `
   <div class="ad-header__bar">
     <a class="ad-header__logo" href={base}><img src={m('logo-mark.png')} alt="Adamson" width="59" height="59" /></a>
 
+    <div class="ad-header__surface" aria-hidden="true"></div>
     <nav class="ad-header__nav" aria-label="Main">
       <ul class="ad-header__list">
         {menu.map((n) => (
@@ -122,9 +123,9 @@ const cardHtml = (c: Card, logo: boolean) => `
               <div class="ad-mega__body">
                 <div class="ad-mega__main">
                   <p class="ad-eyebrow ad-menu__eyebrow">{n.label}</p>
-                  <ul class="ad-menu__list">
-                    {n.categories?.map((c) => (
-                      <li class="ad-menu__cat" data-cat>
+                  <ul class:list={['ad-menu__list', { 'has-active': n.categories }]}>
+                    {n.categories?.map((c, i) => (
+                      <li class:list={['ad-menu__cat', { 'is-active': i === 0 }]} data-cat>
                         <a class="ad-menu__row" href={c.href}>{c.label}<Fragment set:html={arrow} /></a>
                         <div class="ad-mega__detail">
                           {c.items.length > 0 && (
@@ -147,7 +148,7 @@ const cardHtml = (c: Card, logo: boolean) => `
                   {n.all && <a class="ad-btn ad-btn--secondary" href={n.all.href}>{n.all.label}<Fragment set:html={arrow} /></a>}
                   {n.contact && <a class="ad-btn ad-btn--contrast" href={url('contact')}>Contact Us</a>}
                 </div>
-                <div class="ad-mega__cards" set:html={n.cards.map((c) => cardHtml(c, true)).join('')} />
+                {!n.categories && <div class="ad-mega__cards" set:html={n.cards.map((c) => cardHtml(c, true)).join('')} />}
               </div>
             </div>
           </li>

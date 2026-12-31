@@ -86,20 +86,30 @@
 .ad-menu__explore::after { content: ''; position: absolute; inset: 0; } /* the whole card is the link */
 .ad-menu__explore { position: static; backdrop-filter: none; }
 
-/* ---- Drop-down panels: 8px under the bar, centred on the page ---- */
-.ad-mega {
-  position: absolute; top: calc(100% + 0.5em); left: 50%; width: min(80.25em, 100% - 2em);
-  max-height: calc(100vh - 7.5em); overflow-y: auto; overscroll-behavior: contain;
-  padding: 3em 4.25em 4em;
-  border: 1px solid var(--ad-border-subtle); border-radius: var(--ad-radius-md); background: #000; color: #fff; cursor: default;
-  opacity: 0; visibility: hidden; transform: translate(-50%, -0.5em);
-  transition: opacity var(--ad-dur-fast) ease, transform 0.3s var(--ad-ease-out), visibility 0s var(--ad-dur-fast);
+/* ---- Drop-down panels: 8px under the bar, centred on the page ----
+   One black surface sits behind all five panels. motion.js gives it the size of the open one, so
+   going from menu to menu resizes it while the content slides the way you moved along the bar. */
+.ad-header__surface, .ad-mega {
+  position: absolute; top: calc(100% + 0.5em); left: 50%;
+  border: 1px solid transparent; border-radius: var(--ad-radius-md);
+  opacity: 0; visibility: hidden; transform: translate(calc(-50% + var(--dx, 0em)), var(--dy, -0.5em));
 }
-.ad-header__item.is-open > .ad-mega { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
-/* Moving from one entry to the next: the panel stays put, only its content changes */
-.ad-header.is-switching .ad-mega { transition: none; }
-.ad-header.is-switching .ad-header__item.is-open .ad-mega__body { animation: ad-mega-swap var(--ad-dur-fast) ease; }
-@keyframes ad-mega-swap { from { opacity: 0; } }
+.ad-header__surface {
+  background: #000; border-color: var(--ad-border-subtle); pointer-events: none;
+  transition: opacity var(--ad-dur-fast) ease, transform 0.3s var(--ad-ease-out), width 0.4s var(--ad-ease-out), height 0.4s var(--ad-ease-out), visibility 0s var(--ad-dur-fast);
+}
+.ad-mega {
+  width: min(80.25em, 100% - 2em);
+  max-height: calc(100vh - 7.5em); overflow-y: auto; overscroll-behavior: contain;
+  padding: 3em 4.25em 4em; color: #fff; cursor: default;
+  transition: opacity var(--ad-dur-fast) ease, transform 0.4s var(--ad-ease-out), clip-path 0.4s var(--ad-ease-out), visibility 0s var(--ad-dur-fast);
+}
+.ad-header__item.is-open > .ad-mega, .ad-header__surface.is-open { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.ad-header__surface.is-open { transition-delay: 0s; }
+.ad-header__item.is-open > .ad-mega { transition-duration: 0.3s, 0.4s, 0.4s, 0s; transition-delay: 0s; }
+/* Switching: the old content is gone before the new one shows, so they never overlap */
+.ad-header.is-switching .ad-mega { transition-duration: 0.12s, 0.4s, 0.4s, 0s; transition-delay: 0s, 0s, 0s, 0.12s; }
+.ad-header.is-switching .ad-header__item.is-open > .ad-mega { transition-duration: 0.3s, 0.4s, 0.4s, 0s; transition-delay: 0.1s, 0s, 0s, 0s; }
 
 .ad-mega--products { width: min(81.5em, 100% - 2em); }
 .ad-mega--narrow { width: min(56.25em, 100% - 2em); }
@@ -112,15 +122,12 @@
 /* Products: list, series of the category you point at, and its featured product */
 .ad-mega--products .ad-mega__body { min-height: 26.25em; }
 .ad-mega--products .ad-mega__main { flex: none; width: 29.11%; }
-.ad-mega--products .ad-mega__cards { position: absolute; top: 0; right: 0; width: 30.82%; grid-template-columns: 1fr; transition: opacity var(--ad-dur-fast) ease; }
 .ad-mega__detail { opacity: 0; visibility: hidden; transition: opacity var(--ad-dur-fast) ease, visibility 0s var(--ad-dur-fast); }
 .ad-menu__cat.is-active .ad-mega__detail { opacity: 1; visibility: visible; transition-delay: 0s; }
 .ad-mega__sub { position: absolute; top: 1em; left: 34.59%; width: 29.11%; }
 .ad-mega__feature { position: absolute; top: 0; right: 0; width: 30.82%; }
-.ad-menu__list.has-active + .ad-btn { color: #fff; }
 .ad-menu__list.has-active .ad-menu__cat:not(.is-active) > .ad-menu__row { color: var(--ad-text-muted); }
 .ad-menu__list.has-active .ad-menu__cat.is-active > .ad-menu__row { color: #fff; }
-.ad-mega__body:has(.is-active) > .ad-mega__cards { opacity: 0; visibility: hidden; }
 
 /* ---- Over a light section ([data-theme="light"] under the bar): white glass, dark text ---- */
 .ad-header__bar::before, .ad-header__link, .ad-header__toggle::before, .ad-header__search img, .ad-header__login img, .ad-header__more::after, .ad-header__burger, .ad-header__bar .ad-btn--contrast {
@@ -145,7 +152,7 @@
 @media (max-width: 991px) {
   .ad-header__bar { height: 4em; padding-inline: 1.25em 0.75em; grid-template-columns: auto 1fr; }
   .ad-header__logo img { width: 2.5em; }
-  .ad-header__nav, .ad-header__actions > :is(.ad-header__lang, .ad-header__login, .ad-header__contact) { display: none; }
+  .ad-header__nav, .ad-header__surface, .ad-header__actions > :is(.ad-header__lang, .ad-header__login, .ad-header__contact) { display: none; }
   .ad-header__actions { gap: 0.25em; }
   .ad-header__search--phone, .ad-header__burger { display: grid; place-items: center; width: 2.5em; aspect-ratio: 1; padding: 0; }
   .ad-header__burger { border: 0; border-radius: 0.375em; background: none; color: #fff; cursor: pointer; }
