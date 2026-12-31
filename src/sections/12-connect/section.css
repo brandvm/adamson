@@ -9,20 +9,20 @@
 /* ---- Photo: 1682 × 1122 at (-0.36, -49); gold hue + a fade to 70% black ---- */
 /* On small laptops the photo is wider than the screen (98.1g), so it always reaches the bottom; it is cut on
    the left, which keeps the hang in view */
-.ad-connect__photo { position: absolute; left: min(-0.0214%, 100% - 98.1 * var(--g)); top: min(-3.0625 * var(--g), 52.3 * var(--g) - 52.7vw); width: max(100.1376%, 98.1 * var(--g)); aspect-ratio: 1682.32 / 1121.68; will-change: transform; }
+.ad-connect__photo { position: absolute; left: min(-0.0214%, 100% - 98.1 * var(--g)); top: min(-3.0625 * var(--g), 52.3 * var(--g) - 52.7vw); width: max(100.1376%, 98.1 * var(--g)); aspect-ratio: 1682.32 / 1121.68; background: #000; will-change: transform; } /* black, or the gold shows on its own until the photo has loaded */
 .ad-connect__photo img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .ad-connect__photo::before { content: ''; position: absolute; inset: 0; background: var(--ad-gold); mix-blend-mode: hue; }
 .ad-connect__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.7)); }
 
-/* ---- Wordmark "ADAMSON": 1684.6 × 284 sitting on the bottom edge (bottom -6px). Figma stacks it
-   three times: white soft-light, #564E81 at 20%, white soft-light. Drawn as masks so the blend
-   modes act on the photo underneath; the three are siblings (a wrapper would isolate the blend). ---- */
+/* ---- Wordmark "ADAMSON": 1684.6 × 284 sitting on the bottom edge (bottom -6px). Frosted glass: the photo behind is
+   blurred, brightened and tinted inside the letters. Figma does it with four layers (blur 64, white soft-light, #564E81
+   at 20%, white soft-light); browsers mix soft-light differently on dark pictures (grey, with yellow patches), so the
+   brightness and tint here are measured from Figma's result. ---- */
 .ad-connect__word {
   position: absolute; left: -0.2679%; bottom: calc(-0.375 * var(--g)); width: 100.2679%; aspect-ratio: 1684.59 / 284.046;
   -webkit-mask: var(--ad-connect-word) center / 100% 100% no-repeat; mask: var(--ad-connect-word) center / 100% 100% no-repeat;
+  -webkit-backdrop-filter: blur(1.9vw) brightness(2.3) saturate(0.7); backdrop-filter: blur(1.9vw) brightness(2.3) saturate(0.7); background: #c8c4dc3a; /* the blur is 32px at 1680, 7px on phones */
 }
-.ad-connect__word--soft { background: #fff; mix-blend-mode: soft-light; }
-.ad-connect__word--tint { background: rgba(86, 78, 129, 0.2); }
 
 /* ---- Black over the top of the photo (Figma's flipped fade: black to 15%, then clear) ---- */
 .ad-connect__fade-top { position: absolute; left: 0; right: 0; top: calc(-0.2917 * var(--g)); height: calc(58.9167 * var(--g)); background: linear-gradient(#000 15%, transparent); }

@@ -16,10 +16,8 @@ const m = (f: string) => `${base}media/12-connect/${f}`;
   <div class="ad-connect__photo" aria-hidden="true">
     <img src={m('photo.webp')} alt="" loading="lazy" decoding="async" />
   </div>
-  <!-- The wordmark, three times as in Figma; siblings (not grouped) so their blend modes reach the photo -->
-  <span class="ad-connect__word ad-connect__word--soft" aria-hidden="true"></span>
-  <span class="ad-connect__word ad-connect__word--tint" aria-hidden="true"></span>
-  <span class="ad-connect__word ad-connect__word--soft" aria-hidden="true"></span>
+  <!-- The wordmark: frosted glass in the shape of the letters -->
+  <span class="ad-connect__word" aria-hidden="true"></span>
   <div class="ad-connect__fade-top" aria-hidden="true"></div>
   <!-- The hang: the same photo again, masked to the line array, so it stands above the top fade -->
   <div class="ad-connect__photo ad-connect__photo--hang" aria-hidden="true">
