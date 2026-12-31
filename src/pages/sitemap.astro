@@ -1,0 +1,48 @@
+---
+// Review page: a picture of every page design, linking to that page in the prototype.
+import Page from '../layouts/Page.astro';
+import SitemapCard from '../components/SitemapCard.astro';
+import { pages } from '../site';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const home = pages.find((p) => p.id === 'home')!;
+const notFound = pages.find((p) => p.id === '404')!;
+const top = pages.filter((p) => !p.parent && p !== home && p !== notFound);
+---
+
+<Page title="Sitemap · Adamson" description="Every page of the Adamson prototype">
+  <main>
+    <h1>Sitemap</h1>
+    <p class="intro">Pictures show the Figma designs. Select one to open that page in the prototype. Home is built; the other pages are empty for now.</p>
+    <div class="home">
+      <SitemapCard page={home} />
+      <a class="alt" href={`${base}2/`}>Home with the five-word preloader</a>
+    </div>
+    <div class="tree">
+      {top.map((p) => <section><SitemapCard page={p} /></section>)}
+    </div>
+    <div class="extra"><SitemapCard page={notFound} /></div>
+  </main>
+</Page>
+
+<style>
+  main { max-width: 1400px; margin: auto; padding: clamp(32px, 5vw, 72px) clamp(20px, 3vw, 48px) 80px; font-size: 16px; }
+  h1 { margin: 0 0 12px; font: 400 clamp(32px, 4.4vw, 56px)/1.05 var(--ad-font); letter-spacing: -0.03em; }
+  .intro { max-width: 62ch; margin: 0 0 32px; font: 400 17px/1.5 var(--ad-font); color: var(--ad-text-secondary); }
+  .home { position: relative; width: min(320px, 100%); margin: 0 auto; padding-bottom: 32px; }
+  .home::after { content: ''; position: absolute; bottom: 0; left: 50%; height: 24px; border-left: 1px solid var(--ad-border); }
+  .alt { display: block; padding: 4px 0; font: 400 14px/1.4 var(--ad-font); color: var(--ad-gold-light); text-decoration: none; }
+  .alt:hover { text-decoration: underline; }
+  .tree { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 28px; }
+  section { position: relative; padding-top: 24px; }
+  section::before { content: ''; position: absolute; top: 0; left: -14px; right: -14px; border-top: 1px solid var(--ad-border); }
+  section:first-child::before { left: 50%; }
+  section:last-child::before { right: 50%; }
+  section::after { content: ''; position: absolute; top: 0; left: 50%; height: 24px; border-left: 1px solid var(--ad-border); }
+  .extra { width: min(240px, 100%); margin-top: 56px; }
+  @media (max-width: 991px) {
+    .home { margin: 0; padding-bottom: 0; }
+    .home::after, section::before, section::after { display: none; }
+    .tree { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+    section { margin-top: 32px; border-top: 1px solid var(--ad-border); }
+  }
+</style>

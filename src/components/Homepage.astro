@@ -1,17 +1,15 @@
 ---
 // The full homepage, in registry order. Two versions that differ only in the preloader:
-//   1  the Adamson logo          /1/ (also the root, /)
-//   2  PRECISION, IMPACT, ENGINEERED   /2/
-import Page from '../layouts/Page.astro';
+//   1  the Adamson logo: the main one, at /
+//   2  POWER, CONTROL, PRECISION, IMPACT, ENGINEERED: at /2/
+import SitePage from './SitePage.astro';
 import Sections from './Sections.astro';
-import VersionSwitch from './VersionSwitch.astro';
+import { sections } from '../sections/registry';
 interface Props { version: 1 | 2 }
 const { version } = Astro.props;
+const content = sections.filter((s) => s.id !== '00-header' && s.id !== '13-footer');
 ---
 
-<Page title={`${version} · Adamson homepage prototype`}>
-  <main>
-    <Sections preloader={version === 2 ? 'words' : 'logo'} />
-  </main>
-  <VersionSwitch version={version} />
-</Page>
+<SitePage id="home" title={version === 1 ? 'Adamson' : 'Adamson · words preloader'}>
+  <Sections only={content} preloader={version === 2 ? 'words' : 'logo'} />
+</SitePage>
