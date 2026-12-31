@@ -7,7 +7,9 @@
 .ad-connect { --g: min(var(--ad-layout), 16px); position: relative; height: calc(62.25 * var(--g)); overflow: hidden; isolation: isolate; background: #000; color: var(--ad-text-primary); }
 
 /* ---- Photo: 1682 × 1122 at (-0.36, -49); gold hue + a fade to 70% black ---- */
-.ad-connect__photo { position: absolute; left: -0.0214%; top: min(-3.0625 * var(--g), 52.3 * var(--g) - 52.7vw); width: 100.1376%; aspect-ratio: 1682.32 / 1121.68; will-change: transform; }
+/* On small laptops the photo is wider than the screen (98.1g), so it always reaches the bottom; it is cut on
+   the left, which keeps the hang in view */
+.ad-connect__photo { position: absolute; left: min(-0.0214%, 100% - 98.1 * var(--g)); top: min(-3.0625 * var(--g), 52.3 * var(--g) - 52.7vw); width: max(100.1376%, 98.1 * var(--g)); aspect-ratio: 1682.32 / 1121.68; will-change: transform; }
 .ad-connect__photo img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .ad-connect__photo::before { content: ''; position: absolute; inset: 0; background: var(--ad-gold); mix-blend-mode: hue; }
 .ad-connect__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.7)); }
@@ -41,20 +43,15 @@
 .ad-connect__mark img { width: 100%; height: auto; }
 .ad-connect__text { color: var(--ad-text-secondary); }
 
-/* ---- Phones and tablets: a shorter frame; the photo is wider than the screen, showing the
-   right-hand hang over the stage ---- */
+/* ---- Phones and tablets (Figma 1907:29088, 390 × 460): shorter, the photo is wider than the screen and
+   the wordmark sits inside the margins ---- */
 @media (max-width: 991px) {
-  .ad-connect { height: 46em; }
-  .ad-connect__copy { padding: 5em var(--ad-margin) 0; }
-  .ad-connect__title { font-size: 2.5em; }
-  .ad-connect__photo { top: 14em; left: min(0%, 100% - 55em); width: max(60em, 100%); } /* keeps the right-hand hang in view */
-  .ad-connect__fade-top { top: 14em; height: 30em; }
-  /* the hang's top would show as a hard edge here (on desktop it's above the frame): fade it in */
-  .ad-connect__photo--hang {
-    -webkit-mask: var(--ad-connect-hang) 0 0 / 99.8834% 78.3307% no-repeat, linear-gradient(transparent, #000 10em);
-    -webkit-mask-composite: source-in;
-    mask: var(--ad-connect-hang) 0 0 / 99.8834% 78.3307% no-repeat intersect, linear-gradient(transparent, #000 10em);
-  }
-  .ad-connect__fade-bottom { top: 31em; height: 16em; }
-  .ad-connect__word { left: 0; width: 100%; bottom: 0; }
+  .ad-connect { height: 28.75em; }
+  .ad-connect__photo { top: -1.875em; left: calc(50% - 36.3125em); width: max(65.1875em, 110%); }
+  .ad-connect__photo--hang { display: none; } /* here the hang would cover the end of the wordmark */
+  .ad-connect__word { left: var(--ad-margin); bottom: 1.25em; width: calc(100% - 2 * var(--ad-margin)); }
+  .ad-connect__fade-top { top: -11.4375em; height: 36.5em; }
+  .ad-connect__fade-bottom { top: 12.125em; height: 19.875em; }
+  .ad-connect__copy { padding: 3em var(--ad-margin) 0; gap: 1em; }
+  .ad-connect__title { font-size: 1.875em; line-height: 1.1; }
 }

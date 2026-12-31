@@ -1,10 +1,11 @@
 ---
-// A page so far: the shared structure and its hero. The sections below the hero come next.
+// A page so far: the shared structure, its hero and the closing Let's connect. The sections between come next.
 import SitePage from './SitePage.astro';
 import PageHero from '../sections/page-hero/Section.astro';
 import SearchHero from '../sections/search-hero/Section.astro';
 import ContactHero from '../sections/contact-hero/Section.astro';
 import NotFoundHero from '../sections/not-found-hero/Section.astro';
+import Connect from '../sections/12-connect/Section.astro';
 import { heroes, searchHeroes } from '../heroes';
 import type { SitePage as Entry } from '../site';
 interface Props { page: Entry }
@@ -17,4 +18,5 @@ if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', '404'].includes(p
   {searchHeroes[page.id] && <SearchHero page={page.id} />}
   {page.id === 'contact' && <ContactHero />}
   {page.id === '404' && <NotFoundHero />}
+  {page.id !== 'contact' && <Connect />}
 </SitePage>
