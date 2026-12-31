@@ -7,7 +7,7 @@ At most 996px tall on large screens; the photo moves up with its width so the bo
 ## Layers (bottom to top, as in Figma)
 
 1. Photo (1682 × 1122 at -49px): gold hue overlay (`#8b6f4c`, `mix-blend-mode: hue`) and a clear → 70% black fade.
-2. "ADAMSON" wordmark (1685 × 284, on the bottom edge), three stacked copies as in Figma: white soft-light, `#564E81` at 20%, white soft-light. Drawn as CSS masks (`wordmark.svg`) so the blend modes act on the photo. They are siblings, not grouped: a wrapper would isolate the blend.
+2. "ADAMSON" wordmark (1685 × 284, on the bottom edge), frosted glass: one element masked with `wordmark.svg`. `backdrop-filter` blurs the photo behind it (32px at 1680, scales with the screen), brightens it and takes some colour out; a light tint goes on top. Figma stacks four layers for this (blur 64, white soft-light, `#564E81` at 20%, white soft-light). Browsers mix soft-light differently on a picture this dark, so the values are matched to the colours in Figma's render instead. Do not wrap it in a group with opacity, filter or a blend mode: it would no longer see the photo.
 3. Black fade over the top (black to 15%, then clear; Figma's flipped gradient).
 4. The line-array hang: a **second copy of the photo, masked** to the hang (`hang-mask.webp`), so it stands above the top fade. Figma's "Subtract" layer exports flattened on a solid tan background, so the mask was keyed out of that export.
 5. Bottom fade (513px from y 603, clear → black at 85%).
