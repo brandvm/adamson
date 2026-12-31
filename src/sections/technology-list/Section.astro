@@ -1,0 +1,30 @@
+---
+// Technology list: a heading, a button and two to four technologies with a line between them, white. One section
+// for five pages; what each shows is in src/technology-lists.ts.
+import './section.css';
+import Icon from '../../components/Icon.astro';
+import { technologyLists } from '../../technology-lists';
+import { url } from '../../site';
+interface Props { page: string }
+const t = technologyLists[Astro.props.page];
+---
+
+<section class="ad-techlist" data-section="technology-list" data-theme="light" aria-labelledby="ad-techlist-title">
+  <header class="ad-techlist__head" data-head>
+    <div>
+      <h2 class="ad-h2 ad-techlist__title" id="ad-techlist-title">{t.title}</h2>
+      <p class="ad-body-m ad-techlist__text">{t.text}</p>
+    </div>
+    <a class="ad-btn ad-btn--secondary" href={url('technology')}>Explore all technology<Icon name="arrow" /></a>
+  </header>
+
+  <ul class="ad-techlist__rows">
+    {t.items.map((i) => (
+      <li class="ad-techlist__row" data-row>
+        <p class="ad-eyebrow">{i.group}</p>
+        <h3 class="ad-techlist__name">{i.name}</h3>
+        <p class="ad-techlist__note">{i.text}</p>
+      </li>
+    ))}
+  </ul>
+</section>

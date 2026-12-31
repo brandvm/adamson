@@ -1,0 +1,26 @@
+/* Technology list (Figma 1907:106692 and four more): white, 120px above and below, 64px header → list,
+   rows in three columns (240, 520 and 704px, 40px apart) with 32px above and below the text. */
+.ad-techlist { --side: max(var(--ad-margin), (100% - var(--ad-container)) / 2); padding: 7.5em var(--side); background: var(--ad-bg-page); color: var(--ad-text-primary); }
+
+.ad-techlist__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2.5em; margin-bottom: 4em; }
+.ad-techlist__title { margin: 0; font-size: 4em; line-height: 0.9375; }
+.ad-techlist__text { margin: 1.5em 0 0; line-height: 1.375; color: var(--ad-text-secondary); }
+
+/* ---- Rows ---- */
+.ad-techlist__rows { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--ad-border-subtle); }
+.ad-techlist__row {
+  display: grid; grid-template-columns: minmax(0, 240fr) minmax(0, 520fr) minmax(0, 704fr); gap: 2.5em; align-items: start;
+  padding: 2em 0; border-top: 1px solid var(--ad-border-subtle);
+}
+.ad-techlist__row > * { margin: 0; }
+.ad-techlist__name { font: 400 1.75em/1.2 var(--ad-font); }
+.ad-techlist__note { font: 400 1.0625em/1.4 var(--ad-font); color: var(--ad-text-secondary); }
+
+/* ---- Phones and tablets: one column ---- */
+@media (max-width: 991px) {
+  .ad-techlist { padding-block: 3em; }
+  .ad-techlist__head { flex-direction: column; align-items: flex-start; gap: 1.5em; margin-bottom: 2em; }
+  .ad-techlist__title { font-size: 1.875em; line-height: 1.1; }
+  .ad-techlist__text { margin-top: 1.7143em; font-size: 0.875em; line-height: 1.4286; }
+  .ad-techlist__row { grid-template-columns: minmax(0, 1fr); gap: 1.5em; padding: 1.5em 0; }
+}
