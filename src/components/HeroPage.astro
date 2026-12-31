@@ -11,7 +11,9 @@ import ProductSlider from '../sections/product-slider/Section.astro';
 import News from '../sections/10-news/Section.astro';
 import VideoCards from '../sections/video-cards/Section.astro';
 import Numbers from '../sections/numbers/Section.astro';
+import TechnologyList from '../sections/technology-list/Section.astro';
 import CaseStudies from '../sections/case-studies/Section.astro';
+import { technologyLists } from '../technology-lists';
 import { numbers } from '../numbers';
 import { videoRows } from '../videos';
 import { newsRows } from '../news';
@@ -22,6 +24,7 @@ import type { SitePage as Entry } from '../site';
 interface Props { page: Entry }
 const { page } = Astro.props;
 const numbersLater = page.id === 'installed-sound'; // there the numbers come after the product slider
+const technologyFirst = page.id === 'touring'; // there the technology list comes before the case studies
 const regional = ['touring', 'installed-sound', 'performing-arts', 'stadiums-arenas', 'houses-of-worship'].includes(page.id);
 if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', '404'].includes(page.id)) throw new Error(`No hero for "${page.id}" in src/heroes.ts`);
 ---
@@ -34,7 +37,9 @@ if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', '404'].includes(p
   {numbers[page.id] && !numbersLater && <Numbers page={page.id} />}
   {productSliders[page.id] && <ProductSlider page={page.id} />}
   {numbersLater && <Numbers page={page.id} />}
+  {technologyLists[page.id] && technologyFirst && <TechnologyList page={page.id} />}
   {caseSliders[page.id] && <CaseStudies page={page.id} />}
+  {technologyLists[page.id] && !technologyFirst && <TechnologyList page={page.id} />}
   {videoRows[page.id] && <VideoCards page={page.id} />}
   {regional && <GlobalSupport view="regional" />}
   {page.id === 'contact' && <GlobalSupport view="contact" />}
