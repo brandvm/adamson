@@ -1,6 +1,6 @@
 ---
 // Global support (Figma 1907:28316): a centred title over a dotted world map, headquarters with a ripple
-// running out through the dots round it, and a pin with a glass label per region. Same section on seven pages; only the title and the
+// running out from it through the dots, and a pin with a glass label per region. Same section on seven pages; only the title and the
 // number of EMEA pins change ("view").
 //
 // Everything on the map is placed in % of Figma's map box (1494 × 685.7 at 93, 268), so it scales as one piece.
@@ -20,13 +20,11 @@ const emea = (x: number, y: number) => ({ key: 'emea', code: 'EMEA', area: 'Euro
 const emeas = { world: [emea(829, 334), emea(851, 446)], regional: [emea(780.9, 421)], contact: [emea(843, 317), emea(908, 388), emea(847, 456)] }[view];
 const places = [hq, amer, ...emeas, apac];
 
-// The dots within 200px of headquarters, as offsets from it: motion.js draws the ripple on them
-const REACH = 200;
+// Where every dot of the map is, a row at a time ("y:x x x|y:x x"): motion.js runs the ripple through them
 const svg = readFileSync('public/media/11-global-support/world-dots.svg', 'utf8');
-const near = [...svg.matchAll(/M([\d.]+) ([\d.]+)h/g)]
-  .map((d) => [+d[1] - 370.9, +d[2] - 202.4])
-  .filter(([x, y]) => Math.hypot(x, y) < REACH)
-  .map((d) => d.map((n) => +n.toFixed(1)).join(' ')).join(',');
+const rows: Record<string, string[]> = {};
+for (const [, x, y] of svg.matchAll(/M([\d.]+) ([\d.]+)h/g)) (rows[y] ??= []).push(x);
+const dots = Object.entries(rows).map(([y, xs]) => `${y}:${xs.join(' ')}`).join('|');
 
 const pc = (n: number) => +(n / 14.94).toFixed(3); // Figma px → % of the map's width
 // Labels left of their pin are placed by their right end, the others by their left end
@@ -39,7 +37,7 @@ const pos = (p: any) => `--x: ${pc(p.pin[0] - 93)}; --y: ${pc(p.pin[1] - 268)}; 
 
     <div class="ad-global__map">
       <img class="ad-global__dots" data-dots src={m('world-dots.svg')} alt="" width="1454" height="670" loading="lazy" decoding="async" />
-      <canvas class="ad-global__ripple" data-ripple={near} data-reach={REACH} aria-hidden="true"></canvas>
+      <canvas class="ad-global__ripple" data-ripple={dots} aria-hidden="true"></canvas>
 
       <ul class="ad-global__places">
         {places.map((p, i) => (

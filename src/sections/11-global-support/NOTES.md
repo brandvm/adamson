@@ -15,7 +15,7 @@ Everything on the map is placed in % of the map box (1494 × 685.7), so dots, ri
 | What | Trigger | Timing | Why |
 |---|---|---|---|
 | The map spreads out from Port Perry: a soft-edged circle (`--r` −12% → 110%) | once, map top at 65% of the screen | 2.4s `sine.inOut` | Support goes out from headquarters to the world |
-| Ripple: waves run out from headquarters through the map's own dots. A dot swells (radius 3.35 → 5.75px) and turns gold as the wave passes, weaker with distance, gone at 200px | from the arrival on, while the map is on screen | a wave every 2.4s, 62px a second | Sound leaving its source; marks headquarters among equal pins. Replaces Figma's three thin rings |
+| Ripple: waves run out from headquarters through the map's own dots, across every continent. A dot swells (radius 3.35 → 5.5px) and turns gold as the wave passes, a little weaker further out | from the arrival on, while the map is on screen | a wave every 3.2s, 210px a second: Europe after 2s, Asia Pacific after 4s | Support leaving headquarters and reaching every region. Replaces Figma's three thin rings |
 | Each pin, then its label (12px out from the pin), appears as the edge reaches it | same, by distance | 0.6s / 0.7s `power3.out` | Nearest first, Asia Pacific last |
 | Title fades in, rising 24px | once, title top at 85% | 0.8s `power3.out` | |
 | Label border turns gold, its text white, its pin lifts 6px | hover / focus | 0.3s / 0.5s | Shows which pin the label belongs to |
