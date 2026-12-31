@@ -15,7 +15,7 @@ The menu is a tool, so movement only answers "what opened?" and "where am I?". N
 | What | Trigger | Animation | Why |
 |---|---|---|---|
 | Glass background | Page scrolled more than 40px | Fades in, 0.6s; white glass and dark text over light sections | Keeps the links readable |
-| White bar stays white | A drop-down opens over a light page, not yet scrolled | Only the drop-down is black; once scrolled the bar turns black with it | The bar does not flash from white to black on hover |
+| White bar, white menu | A drop-down opens over a light page, not yet scrolled | Bar and menu are both white; once scrolled both are black | Nothing flashes from white to black on hover |
 | Hide / show | Scroll down past 200px / any scroll up | Slides out / in, 0.6s `cubic-bezier(0.2, 0.7, 0.2, 1)` | Gives the page the room, back on demand |
 | Panel opens | Hover for 0.1s, tap, or the chevron button | Fades in 0.2s while dropping 8px, 0.3s; chevron turns; bar goes black | Ties the panel to the bar it came from |
 | Page dims and blurs | A drop-down or search is open | A 60% black layer fades over the page while it blurs to 12px, 0.4s, and out when it closes; the bar and panel stay clear; it holds still while moving between entries | Puts the attention on the menu and separates it from dark pages |

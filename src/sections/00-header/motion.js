@@ -6,9 +6,14 @@ export default function init(root, { ScrollTrigger, lenis }) {
   const $$ = (s, el = root) => [...el.querySelectorAll(s)];
   const bar = root.querySelector('.ad-header__bar');
   const lights = [...document.querySelectorAll('[data-theme="light"]')];
+  const panels = $$('.ad-header__surface, .ad-mega, .ad-header__langs');
   const theme = () => {
     const y = bar.offsetHeight / 2;
-    root.classList.toggle('is-light', lights.some((s) => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; }));
+    const light = lights.some((s) => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+    root.classList.toggle('is-light', light);
+    // The menus are white with the white bar; once scrolled, bar and menus are black
+    const white = light && !root.classList.contains('is-scrolled');
+    panels.forEach((p) => { p.dataset.theme = white ? 'light' : 'dark'; });
   };
 
   // ---- Drop-down menus ----
