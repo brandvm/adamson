@@ -1,0 +1,66 @@
+/* Full-screen quotes (Figma 1907:106830, 1907:107765, 1907:30899): 942px tall, everything 68px from the bottom.
+   Quote and bars on the left, counter and arrows on the right. */
+.ad-quotes {
+  --side: max(var(--ad-margin), (100% - var(--ad-container)) / 2);
+  position: relative; isolation: isolate; overflow: hidden; box-sizing: border-box; min-height: 58.875em; padding: 7.5em var(--side) 4.25em;
+  display: grid; grid-template: 1fr auto / minmax(0, 1fr) auto; column-gap: 2.5em; row-gap: 2.5em; touch-action: pan-y;
+  background: #050505; color: var(--ad-text-primary);
+}
+.ad-quotes--plain { min-height: 0; } /* no photo: only as tall as the quote */
+.ad-quotes__photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+/* Figma's four shades: from the left, all around, from the top and in the bottom right corner */
+.ad-quotes:not(.ad-quotes--plain)::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(139deg, transparent 72%, #00000066 90%),
+    linear-gradient(#000 3%, transparent 42%),
+    radial-gradient(ellipse 51% 79% at 52% 38.5%, transparent, #0000000d 70%, #000000b3),
+    linear-gradient(90deg, #000, transparent);
+}
+
+/* ---- Quotes, stacked in one place ---- */
+.ad-quotes__stack { display: grid; align-items: end; }
+.ad-quotes__quote { grid-area: 1 / 1; margin: 0; visibility: hidden; }
+.ad-quotes__quote.is-active { visibility: visible; }
+.ad-quotes__mark { display: block; width: 5.1875em; height: 6.0125em; margin: 0 0 2em -0.0625em; opacity: 0.7; }
+.ad-quotes__text { margin: 0; font: 300 2.5em/1.25 var(--ad-font); letter-spacing: -0.02em; }
+.ad-quotes__text p { max-width: 16em; margin: 0; text-wrap: balance; }
+.ad-quotes figcaption { display: grid; gap: 0.375em; margin-top: 2.5em; }
+.ad-quotes__name { font: 500 1em/1.25 var(--ad-font); }
+.ad-quotes__role { font: 400 0.875em/1.2857 var(--ad-font); color: var(--ad-text-secondary); }
+
+/* ---- Bars: gold is where you are ---- */
+.ad-quotes__bars { display: flex; gap: 0.5em; width: 27.25em; max-width: 100%; }
+.ad-quotes__bars span { position: relative; flex: 1; height: 2px; overflow: hidden; background: #e8e3dc33; }
+.ad-quotes__bars span::after { content: ''; position: absolute; inset: 0; background: #9d896f; scale: 0 1; transform-origin: left; transition: scale 0.6s var(--ad-ease-out); }
+.ad-quotes__bars .is-active::after { scale: 1 1; }
+
+/* ---- Counter and arrows ---- */
+.ad-quotes__nav { grid-area: 1 / 2 / 3 / 3; align-self: end; display: flex; align-items: center; }
+.ad-quotes__counter { display: flex; align-items: baseline; gap: 0.25em; margin: 0 1em 0 0; font-variant-numeric: tabular-nums; }
+.ad-quotes__counter .ad-counter { display: inline-block; min-width: 1.18em; } /* so the arrows never shift */
+.ad-quotes__counter .ad-body-xs { color: var(--ad-text-muted); }
+.ad-quotes__arrow {
+  display: grid; place-items: center; width: 2.75em; height: 2.75em; padding: 0; border-radius: var(--ad-radius-full);
+  border: 1px solid var(--ad-border); background: #9d896f0a; color: inherit; font: inherit; cursor: pointer;
+  backdrop-filter: blur(var(--ad-blur-s)); -webkit-backdrop-filter: blur(var(--ad-blur-s));
+  transition: background-color var(--ad-dur-fast) ease, border-color var(--ad-dur-fast) ease, opacity var(--ad-dur-fast) ease;
+}
+.ad-quotes__arrow + .ad-quotes__arrow { margin-left: 0.625em; }
+.ad-quotes__arrow svg { width: 0.875em; height: 0.875em; }
+.ad-quotes__arrow:hover { background: var(--ad-action-secondary-hover); border-color: var(--ad-action-secondary-border-hover); }
+.ad-quotes__arrow[aria-disabled='true'] { opacity: 0.35; cursor: default; }
+
+/* ---- Phones and tablets: arrows under the bars ---- */
+@media (max-width: 991px) {
+  .ad-quotes { min-height: 32em; padding-block: 3.75em 1.25em; grid-template: 1fr auto auto / minmax(0, 1fr); row-gap: 1.25em; }
+  .ad-quotes--plain { min-height: 0; padding-bottom: 3.75em; }
+  .ad-quotes__photo { object-position: 70% 50%; }
+  .ad-quotes__mark { margin-bottom: 1.5em; }
+  .ad-quotes__text { font-size: 2em; }
+  .ad-quotes figcaption { margin-top: 1.5em; }
+  .ad-quotes__nav { grid-area: auto; }
+}
+
+.ad-reduced .ad-quotes__bars span::after { transition: none; }
+@media (prefers-reduced-motion: reduce) { .ad-quotes__bars span::after { transition: none; } }

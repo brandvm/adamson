@@ -1,0 +1,21 @@
+---
+// Audio first (Figma 1907:116546, Company): a statement over a dark photo and, bottom right, the usual approach next to ours.
+import './section.css';
+const columns = [
+  ['The usual approach', 'Economies of scale and incremental advances, with compromises in audio quality.'],
+  ['Our approach', 'The best sonic experience for audiences first. Then lighter, better and easier to use.'],
+];
+---
+
+<section class="ad-audio ad-surface-dark" data-section="audio-first" aria-labelledby="ad-audio-title">
+  <img class="ad-audio__photo" src={`${import.meta.env.BASE_URL}media/quotes/audio-first.webp`} alt="" loading="lazy" decoding="async" />
+  <h2 class="ad-h3 ad-audio__title" id="ad-audio-title" data-item>New advances in loudspeaker technology focus on economies of scale. We disagree. At&nbsp;Adamson, we are audio first.</h2>
+  <div class="ad-audio__columns">
+    {columns.map(([label, text]) => (
+      <div data-item>
+        <h3 class="ad-eyebrow ad-audio__label">{label}</h3>
+        <p class="ad-h5 ad-audio__text">{text}</p>
+      </div>
+    ))}
+  </div>
+</section>

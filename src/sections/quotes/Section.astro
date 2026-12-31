@@ -1,0 +1,40 @@
+---
+// Full-screen quotes: one quote at a time over a dark photo, bottom left; bars, counter and arrows when there are
+// more. One section for three pages; what each shows is in src/quotes.ts. All quotes are stacked in one place,
+// so the section never changes height.
+import './section.css';
+import { quoteSliders } from '../../quotes';
+interface Props { page: string }
+const { photo, quotes } = quoteSliders[Astro.props.page];
+const many = quotes.length > 1;
+const two = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class:list={['ad-quotes', 'ad-surface-dark', { 'ad-quotes--plain': !photo }]} data-section="quotes" aria-label="What engineers say">
+  {photo && <img class="ad-quotes__photo" src={`${import.meta.env.BASE_URL}media/quotes/${photo}.webp`} alt="" loading="lazy" decoding="async" draggable="false" />}
+
+  <div class="ad-quotes__stack" aria-live="polite" data-item>
+    {quotes.map((q, i) => (
+      <figure class:list={['ad-quotes__quote', { 'is-active': !i }]} data-quote>
+        <svg class="ad-quotes__mark" viewBox="-1 -1 83 96.2" aria-hidden="true">
+          <defs><linearGradient id={`ad-quotes-gold-${i}`} x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b6f4c" stop-opacity="0.5" /><stop offset="1" stop-color="#8b6f4c" /></linearGradient></defs>
+          <path d="M0 0h35.2v33.73H19.72l6.82 60.41H9.22L0 29.68V0ZM45.71 0h35.21v33.73H65.43l6.82 60.41H54.93l-9.22-64.46V0Z" fill="none" stroke={`url(#ad-quotes-gold-${i})`} />
+        </svg>
+        <blockquote class="ad-quotes__text"><p>{q.text}</p></blockquote>
+        <figcaption>
+          <span class="ad-quotes__name">{q.name}</span>
+          <span class="ad-quotes__role">{q.role}</span>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+
+  {many && (
+    <div class="ad-quotes__bars" aria-hidden="true" data-item>{quotes.map((_, i) => <span class:list={{ 'is-active': !i }} data-bar></span>)}</div>
+    <div class="ad-quotes__nav" data-item>
+      <p class="ad-quotes__counter" aria-hidden="true"><span class="ad-counter" data-current>01</span><span class="ad-body-xs">/ {two(quotes.length)}</span></p>
+      <button class="ad-quotes__arrow" type="button" data-step="-1" aria-label="Previous quote" aria-disabled="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3125" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.75 2.625 4.375 7l4.375 4.375" /></svg></button>
+      <button class="ad-quotes__arrow" type="button" data-step="1" aria-label="Next quote"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3125" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.25 2.625 9.625 7 5.25 11.375" /></svg></button>
+    </div>
+  )}
+</section>
