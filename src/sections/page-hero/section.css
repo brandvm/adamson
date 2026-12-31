@@ -107,7 +107,13 @@
 .is-lit .ad-page-hero__front { animation: ad-page-hero-light 1.6s 0.3s cubic-bezier(0.3, 0, 0.2, 1) both; }
 @keyframes ad-page-hero-light { from { opacity: 0; } }
 
-/* 2. FletcherMachine: the sounds travel once around the machine, then stay where Figma has them. */
+/* 2. Parallax: motion.js raises --shift while the hero scrolls away. The big word is further back, so it lags more. */
+.ad-page-hero__media { --shift: 0px; }
+.ad-page-hero__media :is(img, .ad-page-hero__orbits, .adamson-logo) { transform: translateY(var(--shift)); will-change: transform; }
+.ad-page-hero--stage .ad-page-hero__word { transform: translateY(calc(var(--shift) * 1.4)); }
+.ad-page-hero:not(.ad-page-hero--stage) .ad-page-hero__word { transform: translateY(var(--shift)); }
+
+/* 3. FletcherMachine: the sounds travel once around the machine, then stay where Figma has them. */
 @property --angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 .ad-page-hero__sound {
   --angle: 0deg; --a: calc(var(--from) + var(--angle));
