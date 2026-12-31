@@ -1,0 +1,85 @@
+/* Application form (Figma 1825:222493) */
+.ad-apply { margin-top: -1px; padding: 7.5em 0; background: var(--ad-bg-page); } /* -1px: no hairline between two white sections */
+.ad-apply__grid { display: grid; grid-template-columns: minmax(0, 480fr) minmax(0, 957fr); column-gap: calc(100% * 107 / 1544); align-items: start; }
+.ad-apply__title { margin: 0; font: 400 4em/0.9375 var(--ad-font); letter-spacing: -0.03em; }
+.ad-apply__text { margin: 1.5em 0 0; font: 400 1em/1.375 var(--ad-font); color: var(--ad-text-secondary); }
+.ad-apply__notes { margin-top: 2.5em; color: var(--ad-text-secondary); }
+.ad-apply__notes li { display: flex; gap: 0.35em; font: 400 0.875em/1.8571 var(--ad-font); }
+.ad-apply__notes li + li { margin-top: 0.5714em; }
+.ad-apply__notes li::before { content: '—'; }
+
+.ad-apply__card { padding: 4em; border-radius: var(--ad-radius-md); background: var(--ad-charcoal-50); }
+.ad-apply__form { display: grid; gap: 1.5625em; }
+.ad-apply__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5625em 1.5em; }
+.ad-apply__label { display: block; padding: 0; font: 500 0.625em/1.6 var(--ad-font); letter-spacing: 0.1em; text-transform: uppercase; }
+.ad-apply__field :is(input, select, textarea) {
+  display: block; width: 100%; height: 3.1111em; margin: 0.5556em 0 0; padding: 0 0.7778em; border: 1px solid var(--ad-border); border-radius: 0.4444em; background: #fff; appearance: none; outline: none;
+  font: 400 1.125em/1.4444 var(--ad-font); color: var(--ad-text-primary); transition: border-color var(--ad-dur-fast) ease;
+}
+.ad-apply__field textarea { height: auto; min-height: 5.7222em; padding-block: 0.7222em; resize: vertical; }
+.ad-apply__field :is(select, [type="date"]) { padding-right: 2.6em; cursor: pointer; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 13.17 16.95 8.22l1.41 1.41L12 16 5.64 9.64l1.41-1.42z'/%3E%3C/svg%3E") right 0.7778em center / 1.1111em no-repeat; }
+.ad-apply__field select:invalid, .ad-apply__field ::placeholder { color: var(--ad-text-secondary); opacity: 1; }
+.ad-apply__field option { color: #000; }
+.ad-apply__field :is(input, select, textarea):hover { border-color: #00000066; }
+.ad-apply__field :is(input, select, textarea):focus { border-color: var(--ad-gold); }
+
+/* Date: the browser's own picker opens from anywhere in the field; empty, it shows our text instead of mm/dd/yyyy */
+.ad-apply__date { position: relative; display: block; }
+.ad-apply__date input { position: relative; text-align: left; }
+.ad-apply__date input::-webkit-date-and-time-value { text-align: left; }
+.ad-apply__date input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.ad-apply__date.is-empty:not(:focus-within) input { color: transparent; }
+.ad-apply__date.is-empty:not(:focus-within)::after { content: attr(data-placeholder); position: absolute; left: 0.8333em; bottom: 0; font: 400 1.125em/3.1111 var(--ad-font); color: var(--ad-text-secondary); pointer-events: none; }
+
+.ad-apply__documents { min-width: 0; margin: 0; padding: 0; border: 0; }
+.ad-apply__files { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1em; margin-top: 0.625em; }
+.ad-apply__file { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 10.5625em; padding: 1.5em 1.25em; border: 1px dashed var(--ad-gold); border-radius: 0.5em; background: #fff; transition: background-color var(--ad-dur-fast) ease, border-color var(--ad-dur-fast) ease; }
+.ad-apply__file svg { flex: none; width: 1.5em; height: 1.5em; color: var(--ad-gold); }
+.ad-apply__doc { display: none; }
+.ad-apply__kind { margin-top: 1em; font: 400 1.125em/1.2778 var(--ad-font); }
+.ad-apply__hint { max-width: 100%; margin: 0.5em 0 0.7em; font: 400 0.8125em/1.4 var(--ad-font); color: var(--ad-text-secondary); overflow-wrap: anywhere; }
+.ad-apply__browse, .ad-apply__remove { margin-top: auto; padding: 0; border: 0; background: none; font: 400 0.8125em/1.25 var(--ad-font); color: var(--ad-gold); text-decoration: underline; text-underline-offset: 0.15em; }
+.ad-apply__file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+.ad-apply__file:is(:hover, .is-over) { background: #faf8f5; }
+.ad-apply__file.is-over { border-style: solid; }
+.ad-apply__file:focus-within:has(input:focus-visible) { outline: 2px solid var(--ad-gold); outline-offset: 2px; }
+.ad-apply__file.has-file { border: 1px solid var(--ad-border); }
+.ad-apply__file.has-file :is(.ad-apply__up, .ad-apply__browse) { display: none; }
+.ad-apply__file.has-file .ad-apply__doc { display: block; }
+.ad-apply__remove { position: relative; z-index: 1; cursor: pointer; }
+.ad-apply__remove::after { content: ''; position: absolute; inset: -0.9em; }
+.ad-apply__remove:hover { color: #000; }
+
+.ad-apply__consents { display: grid; gap: 0.75em; margin-top: 0.4em; }
+.ad-apply__consents label { display: flex; gap: 0.75em; cursor: pointer; }
+.ad-apply__consents span { font: 400 0.875em/1.8571 var(--ad-font); }
+.ad-apply__consents input { flex: none; width: 1.125em; height: 1.125em; margin: 0.25em 0 0; font-size: 1em; border: 1px solid #0000004d; border-radius: 0.25em; appearance: none; background: #fff center / 0.625em no-repeat; cursor: pointer; transition: background-color var(--ad-dur-fast) ease, border-color var(--ad-dur-fast) ease; }
+.ad-apply__consents input:checked { border-color: var(--ad-gold); background-color: var(--ad-gold); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8' fill='none' stroke='white' stroke-width='1.5'%3E%3Cpath d='m1 4 2.7 2.8L9 1'/%3E%3C/svg%3E"); }
+
+.ad-apply__submit { display: flex; align-items: center; gap: 1.5em; color: var(--ad-text-secondary); }
+.ad-apply .ad-btn--primary { color: #fff; }
+.ad-apply__form.is-checked :is(input, select, textarea):invalid, .ad-apply__form.is-checked .ad-apply__file:has(:invalid), .ad-apply__file.is-wrong { border-color: #b3261e; }
+.ad-apply__file.is-wrong .ad-apply__hint { color: #b3261e; }
+.ad-apply__sent { margin: 0; outline: none; }
+.ad-apply__form.is-sent { display: none; }
+.ad-reduced .ad-apply * { transition: none; }
+
+@media (max-width: 991px) {
+  .ad-apply { padding: 3em 0; }
+  .ad-apply__grid { grid-template-columns: minmax(0, 1fr); row-gap: 2em; }
+  .ad-apply__title { font-size: 1.875em; line-height: 1.1; }
+  .ad-apply__text { margin-top: 1em; }
+  .ad-apply__notes { margin-top: 1.5em; }
+  .ad-apply__card { padding: 2em; }
+  .ad-apply__submit .ad-btn { min-height: 3.1429em; }
+}
+@media (max-width: 600px) {
+  .ad-apply__card { padding: 2em 1.25em; margin-inline: -0.625em; }
+  .ad-apply__form, .ad-apply__fields { gap: 1em; }
+  .ad-apply__field :is(input, select, textarea) { font-size: 1em; height: 3.5em; margin-top: 0.625em; padding-inline: 0.875em; }
+  .ad-apply__field textarea { height: auto; min-height: 8em; }
+  .ad-apply__date.is-empty:not(:focus-within)::after { font-size: 1em; line-height: 3.5; left: 0.9375em; }
+  .ad-apply__fields, .ad-apply__files { grid-template-columns: minmax(0, 1fr); }
+  .ad-apply__file { min-height: 0; padding: 1em 1.25em; }
+  .ad-apply__kind { margin-top: 0.5em; }
+}

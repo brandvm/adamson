@@ -12,6 +12,8 @@ import News from '../sections/10-news/Section.astro';
 import VideoCards from '../sections/video-cards/Section.astro';
 import Overview from '../sections/overview/Section.astro';
 import StaffPhoto from '../sections/staff-photo/Section.astro';
+import OpenPositions from '../sections/open-positions/Section.astro';
+import ApplyForm from '../sections/apply-form/Section.astro';
 import Benefits from '../sections/benefits/Section.astro';
 import SoftwareCards from '../sections/software-cards/Section.astro';
 import Quotes from '../sections/quotes/Section.astro';
@@ -68,6 +70,8 @@ if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', '404'].includes(p
   {videoRows[page.id] && <VideoCards page={page.id} />}
   {regional && <GlobalSupport view="regional" />}
   {page.id === 'contact' && <GlobalSupport view="contact" />}
+  {page.id === 'careers' && <OpenPositions />}
+  {page.id === 'careers' && <ApplyForm />}
   {newsRows[page.id] && <News page={page.id} />}
   {page.id !== 'contact' && <Connect />}
 </SitePage>

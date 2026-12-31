@@ -83,7 +83,7 @@ for (const id of built) {
 
 // ---- Heroes and repeated sections of the inner pages: shared by many pages, so one markup file per page ----
 const homeIds = [...built];
-const heroIds = ['page-hero', 'search-hero', 'contact-hero', 'not-found-hero', 'product-slider', 'case-studies', 'video-cards', 'numbers', 'technology-list', 'overview', 'quotes', 'audio-first', 'benefits', 'software-cards', 'designed-space', 'application-cards', 'category-cards', 'staff-photo'];
+const heroIds = ['page-hero', 'search-hero', 'contact-hero', 'not-found-hero', 'product-slider', 'case-studies', 'video-cards', 'numbers', 'technology-list', 'overview', 'quotes', 'audio-first', 'benefits', 'software-cards', 'designed-space', 'application-cards', 'category-cards', 'staff-photo', 'open-positions', 'apply-form'];
 const inner = (await readdir(dist, { recursive: true })).filter((f) => f.endsWith('.html') && !f.startsWith('s/') && !f.split('/').pop().startsWith('._')).sort();
 for (const id of heroIds) {
   const src = join(root, 'src/sections', id);
