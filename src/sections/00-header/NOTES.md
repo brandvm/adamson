@@ -26,6 +26,9 @@ The menu is a tool, so movement only answers "what opened?" and "where am I?". N
 
 While a category is open, moving right towards its list doesn't switch category when the pointer crosses another row.
 
+## Moving fast between menus
+The surface and the content edge read one animated size (`--mega-w`, `--mega-h`, registered with `@property`), and a menu that is still closing counts as the one you came from. Keep both: separate timers for size and clipping drift apart when someone changes direction quickly.
+
 ## Keyboard and touch
 - Search: the cursor starts in the field, arrow keys move through the results, Enter opens the first one, Escape closes.
 - The name is a link to the page; the chevron next to it is a button that opens the menu. Tab goes row → its series → its product → next row. Escape closes and returns to the chevron.
