@@ -1,0 +1,27 @@
+/* Audio first (Figma 1907:116546): 942px tall, statement 120px from the top, two 360px columns 68px from the bottom right. */
+.ad-audio {
+  --side: max(var(--ad-margin), (100% - var(--ad-container)) / 2);
+  position: relative; isolation: isolate; overflow: hidden; box-sizing: border-box; min-height: 58.875em; padding: 7.5em var(--side) 4.25em;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 4em; background: #050505; color: var(--ad-text-primary);
+}
+.ad-audio__photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+.ad-audio::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse 82% 88.4% at 76.7% 86.8%, #000, transparent), linear-gradient(90deg, #000000e6 13%, #0000001a);
+}
+.ad-audio__title { max-width: 18.65em; margin: 0; text-wrap: pretty; }
+.ad-audio__columns { align-self: flex-end; display: flex; gap: 1.5em; }
+.ad-audio__columns > div { width: 22.5em; }
+.ad-audio__label { margin: 0 0 1.6em; font-size: 0.625em; line-height: 1.6; }
+.ad-audio__text { margin: 0; text-wrap: pretty; }
+
+/* ---- Phones and tablets ---- */
+@media (max-width: 991px) {
+  .ad-audio { min-height: 38em; padding-block: 3em; }
+  .ad-audio__photo { object-position: 85% 24%; }
+  .ad-audio__title { font-size: 1.75em; line-height: 1.2143; }
+  .ad-audio__columns { align-self: stretch; }
+  .ad-audio__columns > div { flex: 1; width: auto; }
+  .ad-audio__text { font-size: 1.25em; line-height: 1.3; }
+}
+@media (max-width: 599px) { .ad-audio__columns { flex-direction: column; gap: 2em; } }
