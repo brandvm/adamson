@@ -1,0 +1,61 @@
+/* Video cards (Figma 1907:106850 and three more): white, 120px above and 60px below, 64px header → cards,
+   three cards 24px apart with a 498 × 280 picture. */
+.ad-vcards { --side: max(var(--ad-margin), (100% - var(--ad-container)) / 2); padding: 7.5em var(--side) 3.75em; background: var(--ad-bg-page); color: var(--ad-text-primary); }
+
+.ad-vcards__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2.5em; margin-bottom: 4em; }
+.ad-vcards__eyebrow { margin: 0 0 2em; }
+.ad-vcards__title { margin: 0; font-size: 4em; line-height: 0.9375; }
+.ad-vcards__text { margin: 1.5em 0 0; line-height: 1.375; color: var(--ad-text-secondary); }
+
+/* ---- Cards ---- */
+.ad-vcards__row { display: flex; gap: 1.5em; margin: 0; padding: 0; list-style: none; }
+.ad-vcards__card {
+  position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; isolation: isolate;
+  border: 1px solid var(--ad-border); border-radius: var(--ad-radius-lg); background: #fff; transition: border-color 0.3s ease;
+}
+.ad-vcards__photo { position: relative; aspect-ratio: 498 / 280; overflow: hidden; }
+.ad-vcards__photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.8s var(--ad-ease-out); }
+/* Darker glass than in Figma, so the white triangle also shows on the white tutorial pictures */
+.ad-vcards__play {
+  position: absolute; inset: 0; margin: auto; width: 3.25em; height: 3.25em; display: grid; place-items: center;
+  border: 1px solid #ffffff33; border-radius: var(--ad-radius-full); background: #00000066; color: #fff;
+  backdrop-filter: blur(var(--ad-blur-s)); -webkit-backdrop-filter: blur(var(--ad-blur-s)); transition: background-color 0.3s ease;
+}
+.ad-vcards__play svg { width: 1.125em; height: 1.125em; }
+.ad-vcards__body { padding: 1.75em 1.75em 1.875em; }
+.ad-vcards__body > * { margin: 0; }
+.ad-vcards__name { margin-top: 0.5em; }
+.ad-vcards__name a { color: inherit; text-decoration: none; outline: none; }
+.ad-vcards__name a::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; } /* the whole card is the link */
+.ad-vcards__card:has(a:focus-visible) { outline: 2px solid var(--ad-gold); outline-offset: 4px; }
+.ad-vcards__credit { margin-top: 0.8571em; color: var(--ad-text-secondary); }
+
+/* ---- Hover: the picture pushes in a little, the play button turns gold ---- */
+@media (hover: hover) {
+  .ad-vcards__card:hover { border-color: var(--ad-gold-light); }
+  .ad-vcards__card:hover img { scale: 1.04; }
+  .ad-vcards__card:hover .ad-vcards__play { background: var(--ad-action-primary); }
+}
+
+/* ---- Phones and tablets: a row to swipe, 300px cards ---- */
+@media (max-width: 991px) {
+  .ad-vcards { padding-block: 3em; }
+  .ad-vcards__head { flex-direction: column; align-items: flex-start; gap: 1.5em; margin-bottom: 2em; }
+  .ad-vcards__eyebrow { margin-bottom: 1.2em; }
+  .ad-vcards__title { font-size: 1.875em; line-height: 1.1; }
+  .ad-vcards__text { margin-top: 1.1429em; font-size: 0.875em; line-height: 1.4286; }
+  .ad-vcards__row {
+    gap: 0.75em; margin-inline: calc(-1 * var(--ad-margin)); padding: 0 var(--ad-margin) 0.5em;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--ad-margin); scrollbar-width: none;
+  }
+  .ad-vcards__row::-webkit-scrollbar { display: none; }
+  .ad-vcards__card { flex: 0 0 clamp(17em, 38vw, 26em); scroll-snap-align: start; }
+  .ad-vcards__card:has(a:focus-visible) { outline-offset: -2px; }
+  .ad-vcards__body { padding: 1em 1em 1.25em; }
+  .ad-vcards__name { font-size: 1.25em; line-height: 1.3; }
+}
+@media (max-width: 767px) { .ad-vcards__card { flex-basis: min(18.75em, 82vw); } }
+
+/* ---- Reduced motion ---- */
+.ad-reduced .ad-vcards__photo img { transition: none; scale: none !important; }
+@media (prefers-reduced-motion: reduce) { .ad-vcards__photo img { transition: none; scale: none !important; } }
