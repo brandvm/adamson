@@ -31,6 +31,7 @@ export const pages: SitePage[] = [
   { id: 'stadiums-arenas', path: 'applications/installed-sound/stadiums-and-arenas', name: 'Stadiums & Arenas', figma: '1183:13540', parent: 'installed-sound' },
   { id: 'houses-of-worship', path: 'applications/installed-sound/houses-of-worship', name: 'Houses of Worship', figma: '1184:13810', parent: 'installed-sound' },
   { id: 'projects', path: 'applications/projects', name: 'Projects', figma: '1156:12141', parent: 'applications' },
+  { id: 'case-study', path: 'applications/projects/rock-werchter-2025', name: 'Rock Werchter 2025', figma: '1158:12194', parent: 'projects', note: 'Template for all case studies' },
 
   { id: 'support', path: 'support', name: 'Support', figma: '1186:14080' },
   { id: 'training', path: 'support/training', name: 'Training & Education', figma: '1187:14226', parent: 'support' },

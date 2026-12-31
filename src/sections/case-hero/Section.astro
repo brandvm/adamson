@@ -1,0 +1,26 @@
+---
+// Hero of a case study (Figma 1271:26750; 1271:26684 is the same hero scrolled). Tag, date, title, one line, then the
+// photo, leaning back. Scrolling stands it up straight: motion.js. Without motion it is straight from the start.
+import './section.css';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { caseStudy as c } from '../../case-study';
+import { url } from '../../site';
+const crumbs = [{ label: 'Applications', href: url('applications') }, { label: 'Projects', href: url('projects') }, { label: c.title }];
+---
+
+<section class="ad-case-hero" data-section="case-hero" aria-labelledby="ad-case-hero-title">
+  <div class="ad-container ad-case-hero__inner">
+    <div class="ad-case-hero__bar">
+      <Breadcrumb items={crumbs} />
+      <a class="ad-btn ad-btn--secondary ad-case-hero__back" href={url('projects')}><svg class="ad-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M5.2176 7.33339 8.79363 3.75738 7.85083 2.81458 2.6654 8.00006 7.85083 13.1855 8.79363 12.2427 5.2176 8.66672H13.33203V7.33339H5.2176Z" /></svg>Back to Projects</a>
+    </div>
+    <p class="ad-case-hero__meta"><span class="ad-label-tag ad-case-hero__tag">{c.tag}</span><span class="ad-body-s">{c.date}</span></p>
+    <h1 class="ad-h1 ad-case-hero__title" id="ad-case-hero-title">{c.title}</h1>
+    <p class="ad-body-l ad-case-hero__lead">{c.lead}</p>
+    <div class="ad-case-hero__stage">
+      <div class="ad-case-hero__photo" data-photo>
+        <img src={`${import.meta.env.BASE_URL}media/case-hero/${c.photo}.webp`} alt={c.photoAlt} width="1466" height="930" fetchpriority="high" />
+      </div>
+    </div>
+  </div>
+</section>

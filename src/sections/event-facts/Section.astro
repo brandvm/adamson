@@ -1,0 +1,28 @@
+---
+// Event facts (Figma 1175:16226): heading and headliners left, four big numbers right, two of them on photos. White.
+import './section.css';
+import { caseStudy, eventFacts as f } from '../../case-study';
+const m = (n: string) => `${import.meta.env.BASE_URL}media/event-facts/${n}.webp`;
+---
+
+<section class="ad-facts" id="facts" data-section="event-facts" data-theme="light" aria-labelledby="ad-facts-title">
+  <div class="ad-container ad-facts__inner">
+    <div class="ad-facts__head" data-item>
+      <p class="ad-eyebrow">{caseStudy.title}</p>
+      <h2 class="ad-h2" id="ad-facts-title">{f.title}</h2>
+      <p class="ad-body-s ad-facts__text">{f.text}</p>
+      <h3 class="ad-eyebrow ad-facts__label">Headliners</h3>
+      <div class="ad-facts__faces" aria-hidden="true">{f.headliners.map(([img]) => <img src={m(img)} alt="" width="80" height="80" loading="lazy" decoding="async" />)}</div>
+      <p class="ad-body-m ad-facts__names">{f.headliners.map(([, name]) => name.replace(' ', '\u00a0')).join(' · ')}</p>
+    </div>
+    <ul class="ad-facts__grid">
+      {f.facts.map((s) => (
+        <li class:list={['ad-facts__card', { 'ad-facts__card--photo ad-surface-dark': s.photo }]} data-item>
+          {s.photo && <img class={`ad-facts__photo ad-facts__photo--${s.photo}`} src={m(s.photo)} alt="" width="1100" height="968" loading="lazy" decoding="async" />}
+          <p class="ad-number-m ad-facts__number">{s.number}</p>
+          <p class="ad-h6 ad-facts__name">{s.label}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

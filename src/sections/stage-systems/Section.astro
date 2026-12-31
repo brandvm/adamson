@@ -1,0 +1,46 @@
+---
+// System breakdown (Figma 1159:12239): a tab per stage; each has a table of what hangs where and the products used. Black.
+import './section.css';
+import { stages, series, productHref } from '../../case-study';
+const base = import.meta.env.BASE_URL;
+// "24× E15 per side" → the product names become links
+const names = new RegExp(`(${Object.keys(series).sort((a, b) => b.length - a.length).join('|')})(?![\\w])`);
+---
+
+<section class="ad-stages" id="system" data-section="stage-systems" aria-labelledby="ad-stages-title">
+  <div class="ad-container">
+    <div class="ad-stages__head" data-item>
+      <p class="ad-eyebrow">System</p>
+      <h2 class="ad-h2" id="ad-stages-title">System breakdown</h2>
+      <p class="ad-body-m">Over 600 loudspeakers on four stages. Two stages ran VGt as the main PA.</p>
+    </div>
+    <div class="ad-stages__tabs" role="tablist" aria-label="Stages" data-item>
+      {stages.map((s, i) => <button class="ad-stages__tab" type="button" role="tab" id={`tab-${s.id}`} aria-controls={s.id} aria-selected={i ? 'false' : 'true'} tabindex={i ? -1 : undefined}>{s.name}</button>)}
+    </div>
+    <div class="ad-stages__panels" data-item>
+      {stages.map((s, i) => (
+        <div class="ad-stages__panel" role="tabpanel" id={s.id} aria-labelledby={`tab-${s.id}`} hidden={i > 0}>
+          <dl class="ad-stages__table">
+            {s.rows.map(([zone, text]) => (
+              <div class="ad-stages__row"><dt class="ad-body-m">{zone}</dt><dd class="ad-body-l">{text.split(names).map((t) => (series[t] ? <a href={productHref}>{t}</a> : t))}</dd></div>
+            ))}
+          </dl>
+          <div class:list={['ad-stages__side', { 'ad-stages__side--many': s.products.length > 5 }]}>
+            <h3 class="ad-body-s">Products {['the-barn', 'klub-c'].includes(s.id) ? 'in' : 'on'} {s.name}</h3>
+            <ul>
+              {s.products.map((p) => (
+                <li>
+                  <a class="ad-stages__product" href={productHref}>
+                    <img src={`${base}media/stage-systems/${p.toLowerCase()}.webp`} alt="" width="336" height="228" loading="lazy" decoding="async" />
+                    <span class="ad-stages__name"><span class="ad-h5">{p}</span><span class="ad-body-s">{series[p]}</span></span>
+                    <span class="ad-stages__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M10.7824 7.33339L7.20637 3.75738L8.14917 2.81458L13.3346 8.00006L8.14917 13.1855L7.20637 12.2427L10.7824 8.66672H2.66797V7.33339H10.7824Z" /></svg></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

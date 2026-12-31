@@ -24,7 +24,7 @@ const media = `${import.meta.env.BASE_URL}media/project-cards/`;
         <li class="ad-projects__card" data-item data-tag={p.tag}>
           <div class="ad-projects__photo"><img src={`${media}${p.photo}.webp`} alt="" width="504" height="284" loading="lazy" decoding="async" /></div>
           <div class="ad-projects__meta"><p class="ad-projects__tag">{p.tag}</p><p class="ad-projects__date">{p.date}</p></div>
-          <h3 class="ad-h5 ad-projects__name"><a href={p.href ?? '#'}>{p.title}</a></h3>
+          <h3 class="ad-h5 ad-projects__name"><a href={p.href}>{p.title}</a></h3>
           {p.system && <p class="ad-projects__system">{p.system}</p>}
         </li>
       ))}
