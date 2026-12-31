@@ -10,9 +10,11 @@ import GlobalSupport from '../sections/11-global-support/Section.astro';
 import ProductSlider from '../sections/product-slider/Section.astro';
 import News from '../sections/10-news/Section.astro';
 import VideoCards from '../sections/video-cards/Section.astro';
+import Overview from '../sections/overview/Section.astro';
 import Numbers from '../sections/numbers/Section.astro';
 import TechnologyList from '../sections/technology-list/Section.astro';
 import CaseStudies from '../sections/case-studies/Section.astro';
+import { overviews } from '../overviews';
 import { technologyLists } from '../technology-lists';
 import { numbers } from '../numbers';
 import { videoRows } from '../videos';
@@ -34,6 +36,7 @@ if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', '404'].includes(p
   {searchHeroes[page.id] && <SearchHero page={page.id} />}
   {page.id === 'contact' && <ContactHero />}
   {page.id === '404' && <NotFoundHero />}
+  {overviews[page.id] && <Overview page={page.id} />}
   {numbers[page.id] && !numbersLater && <Numbers page={page.id} />}
   {productSliders[page.id] && <ProductSlider page={page.id} />}
   {numbersLater && <Numbers page={page.id} />}
