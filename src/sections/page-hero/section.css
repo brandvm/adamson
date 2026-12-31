@@ -54,6 +54,12 @@
 /* ArrayIntelligence: the app window rising from the bottom edge */
 .ad-page-hero__screen { position: absolute; left: 50%; bottom: 0; width: 69.3%; max-width: none; height: auto; translate: -50%; border-radius: 0.625em 0.625em 0 0; }
 
+/* History & Patents: a big 40 at the top right, the title over the full width. The number stands still; the photo drifts. */
+.ad-page-hero--history { --shade: linear-gradient(#0000008c, #000000f2); }
+.ad-page-hero__number { position: absolute; z-index: 1; top: 0.02em; right: calc(var(--ad-margin) - var(--gutter)); font: 400 min(37cqw, 74svh - 4em)/0.86 var(--ad-font); letter-spacing: -0.06em; color: #ffffffeb; }
+.ad-page-hero--history .ad-page-hero__content { width: 100%; }
+.ad-page-hero--history .ad-page-hero__content .ad-page-hero__title { max-width: 17em; white-space: normal; }
+
 /* Company: the logo in the light */
 .ad-page-hero .adamson-logo { position: absolute; top: calc(50% + 0.6em); left: 50%; display: block; max-width: 33.875em; height: min(33.875em, 74%); translate: -50% -50%; }
 .ad-page-hero .adamson-logo path { fill: var(--logo-color); }
@@ -176,4 +182,9 @@
   .ad-page-hero__index { padding-block: 0.75em; }
   .ad-page-hero__index ol { grid-template-columns: 1fr; gap: 0; }
   .ad-page-hero__index li:first-child a { border-top: 0; }
+}
+@media (max-width: 991px) {
+  .ad-page-hero--photo.ad-page-hero--history { --shade: linear-gradient(#0000008c, #000000f2); }
+  .ad-page-hero__number { top: 0.32em; right: 0.625rem; font-size: min(58cqw, 22rem); }
+  .ad-page-hero--history .ad-page-hero__inner { min-height: max(35em, 58cqw + 20em); }
 }

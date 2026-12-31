@@ -1,0 +1,17 @@
+---
+// Vision and Mission (Figma 1164:12586): two halves, black and white.
+import './section.css';
+const parts = [
+  ['Vision', 'To provide the most innovative and technologically advanced professional audio equipment.'],
+  ['Mission', 'To design, develop, and manufacture innovative and technologically advanced professional loudspeaker systems.'],
+];
+---
+
+<section class="ad-vision" id="vision" data-section="vision-mission" aria-label="Vision and mission">
+  {parts.map(([name, text], i) => (
+    <div class:list={['ad-vision__half', { 'ad-vision__half--white': i === 1 }]}>
+      <h2 class="ad-eyebrow ad-vision__name" data-item>{name}</h2>
+      <p class="ad-vision__text" data-item>{text}</p>
+    </div>
+  ))}
+</section>

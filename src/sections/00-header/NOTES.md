@@ -44,7 +44,7 @@ Same behaviour, no transitions: panels and screens appear at once.
 - **Technology** has a menu but no chevron in Figma; one was added so it matches the others.
 - **Search** isn't designed in Figma. It opens in the menu panel (a full screen on phones) with quick links, then results grouped by section, five at most in each. It searches the page names and extra words listed in `Section.astro`.
 - **Language** list (English / Français) is a simple list in the menu style.
-- **Login** and **Service login** go to today's login page. **History & Patents** has no page yet (`#`).
+- **Login** and **Service login** go to today's login page.
 - All six series open the one series template (E Series). Electronics sub-links and Blueprint AV™ open their parent page. The project cards open Projects.
 - Products opens with Loudspeakers selected (asked for in review); Figma's default has nothing selected.
 - The VGt / XG8 / ArrayIntelligence logos are lined up with the text; in Figma they sit about 10px in.

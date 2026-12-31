@@ -1,4 +1,4 @@
-// Card slider: patents (Technology, Company) and photos of life at Adamson (Careers).
+// Card slider: patents (Technology, Company, History & Patents) and photos of life at Adamson (Careers).
 
 export interface Patent {
   no: string; title: string; year: string;
@@ -48,7 +48,8 @@ export interface CardSlider {
 
 /** By page id (src/site.ts). */
 export const cardSliders: Record<string, CardSlider> = {
-  technology: { id: 'patents', eyebrow: 'Research & Development', title: '13 patents since 1989', thing: 'patent', action: ['History & All Patents', 'company', '#history'], patents: patents.slice(0, 5) },
+  technology: { id: 'patents', eyebrow: 'Research & Development', title: '13 patents since 1989', thing: 'patent', action: ['History & All Patents', 'history', '#patents'], patents: patents.slice(0, 5) },
   company: { id: 'history', eyebrow: 'Research & Development', title: '13 patents since 1989', thing: 'patent', centred: true, patents },
+  history: { id: 'patents', eyebrow: 'Research & Development', title: '13 patents since 1989', thing: 'patent', centred: true, patents },
   careers: { id: 'life', eyebrow: 'Our culture', title: 'Life at Adamson', text: 'Social programs: Winding Roads Festival and Winding Roads Concert Series.', thing: 'photo', photos, open: 1 },
 };

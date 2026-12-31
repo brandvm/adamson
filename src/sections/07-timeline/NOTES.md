@@ -1,6 +1,6 @@
 # 07 · Timeline
 
-On the Company page only; the homepage no longer has it (Figma, December 2026).
+On Company and History & Patents; the homepage no longer has it (Figma, December 2026).
 
 Figma: 463:969 ("08 Timeline", 1680 × 880). Dark section: black with a warm gold glow bottom right. Huge stacked years on the left (Display / Number XL, 300/236): the current milestone's year in the middle in gold, the next above it (52px further right, as Figma's top row) and the last below it, both in grey (50%). Figma has the current year at the bottom; moved to the middle on request, 2026-12-14. Milestone text, **View Full Story**, counter and arrows on the right.
 
@@ -38,9 +38,8 @@ No reveal; everything visible. Stepping still works and swaps instantly (no tran
 
 ## To confirm with the designer
 
-- **Number of milestones**: Figma's counter reads "01 / 06", but only three years exist (1984, 2002, 2003) and only 1984 has text. The build uses the three, so the counter reads "/ 03"; add the other milestones to the `milestones` array in `Section.astro` (the counter updates itself).
-- **2002 and 2003 text** is placeholder.
-- **View Full Story** link: Figma's annotation says it may go to Wikipedia; the link needs confirming (`href="#"` for now). One button for every milestone, as designed.
+- **Milestones**: Figma's counter reads "01 / 06" but shows three years, with text for 1984 only. The six come from the hidden list on its History & Patents page (1164:12446): 1984, 2002, 2003, 2019, 2024, 2025. The wording is ours: confirm it and the choice of years.
+- **View Full Story** opens History & Patents; that page has the same section without the button. (Figma's annotation says it may go to Wikipedia.)
 - Figma sets the top year 52px right of the others; kept, and a year moving from the top row to the middle slides left into line. If that offset was a mistake, set `--far-x: 0` in `section.css`.
 
 ## Media (`media/07-timeline/`)
