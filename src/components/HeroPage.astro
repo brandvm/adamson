@@ -10,7 +10,9 @@ import GlobalSupport from '../sections/11-global-support/Section.astro';
 import ProductSlider from '../sections/product-slider/Section.astro';
 import News from '../sections/10-news/Section.astro';
 import VideoCards from '../sections/video-cards/Section.astro';
+import Numbers from '../sections/numbers/Section.astro';
 import CaseStudies from '../sections/case-studies/Section.astro';
+import { numbers } from '../numbers';
 import { videoRows } from '../videos';
 import { newsRows } from '../news';
 import { caseSliders } from '../case-studies';
@@ -19,6 +21,7 @@ import { heroes, searchHeroes } from '../heroes';
 import type { SitePage as Entry } from '../site';
 interface Props { page: Entry }
 const { page } = Astro.props;
+const numbersLater = page.id === 'installed-sound'; // there the numbers come after the product slider
 const regional = ['touring', 'installed-sound', 'performing-arts', 'stadiums-arenas', 'houses-of-worship'].includes(page.id);
 if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', '404'].includes(page.id)) throw new Error(`No hero for "${page.id}" in src/heroes.ts`);
 ---
@@ -28,7 +31,9 @@ if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', '404'].includes(p
   {searchHeroes[page.id] && <SearchHero page={page.id} />}
   {page.id === 'contact' && <ContactHero />}
   {page.id === '404' && <NotFoundHero />}
+  {numbers[page.id] && !numbersLater && <Numbers page={page.id} />}
   {productSliders[page.id] && <ProductSlider page={page.id} />}
+  {numbersLater && <Numbers page={page.id} />}
   {caseSliders[page.id] && <CaseStudies page={page.id} />}
   {videoRows[page.id] && <VideoCards page={page.id} />}
   {regional && <GlobalSupport view="regional" />}
