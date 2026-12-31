@@ -1,0 +1,16 @@
+/* Vision (black) and Mission (white): 760px tall, label at the top, text at the bottom, 96px from both edges.
+   The white half has no data-theme: the navbar would turn dark over the black half too. */
+.ad-vision { display: grid; grid-template-columns: 1fr 1fr; min-height: 47.5em; }
+.ad-vision__half { box-sizing: border-box; padding: 6em var(--ad-margin); display: flex; flex-direction: column; justify-content: space-between; gap: 4em; background: #000; color: #fff; }
+@media (min-width: 992px) { .ad-vision__half:first-child { padding-left: max(var(--ad-margin), (100vw - var(--ad-container)) / 2); } }
+.ad-vision__half--white { --ad-text-accent: var(--ad-gold); background: #fff; color: #000; }
+.ad-vision__name { margin: 0; }
+.ad-vision__text { margin: 0; max-width: 11em; font: 400 4em/0.9375 var(--ad-font); letter-spacing: -0.03em; text-wrap: balance; }
+
+@media (max-width: 1279px) { .ad-vision__text { font-size: 3em; line-height: 1; } }
+@media (max-width: 991px) {
+  .ad-vision { min-height: 0; }
+  .ad-vision__half { padding-block: 4em; gap: 3em; }
+  .ad-vision__text { font-size: 2.25em; line-height: 1.05; }
+}
+@media (max-width: 767px) { .ad-vision { grid-template-columns: minmax(0, 1fr); } }

@@ -36,7 +36,7 @@ Markup and a sent state only: **nothing is sent**. Connect it to the real provid
 
 ## To confirm
 
-- History & Patents and Privacy have no page yet (`#`). Service login goes to today's address.
+- Privacy has no page yet (`#`). Service login goes to today's address.
 - The language list doesn't switch yet.
 - Logo gold: #ac885d, sampled from the logo in Figma. It is lighter than `--ad-gold`, and the proof of concept used #816d4d. Confirm the brand value.
 

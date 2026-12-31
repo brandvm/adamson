@@ -79,7 +79,7 @@ const menu: Menu[] = [
   },
   {
     id: 'company', label: 'Company', page: url('company'),
-    links: [{ label: 'Company', href: url('company') }, { label: 'History & Patents', href: '#' }, { label: 'Manufacturing & Innovation', href: url('manufacturing') }, { label: 'Careers', href: url('careers') }],
+    links: [{ label: 'Company', href: url('company') }, { label: 'History & Patents', href: url('history') }, { label: 'Manufacturing & Innovation', href: url('manufacturing') }, { label: 'Careers', href: url('careers') }],
     contact: true,
     cards: [
       { img: 'port-perry.webp', eyebrow: 'Who we are', title: 'Port Perry, Canada', href: url('company') },
@@ -102,7 +102,7 @@ const words: Record<string, string> = {
   'electronics-product': 'xg 8 integration amplifier', software: 'app download control prediction', arrayintelligence: 'array intelligence software prediction control free windows', fletchermachine: 'fletcher machine immersive spatial audio',
   touring: 'concert tour rental festival', 'installed-sound': 'installation venue', 'performing-arts': 'theatre concert hall', 'stadiums-arenas': 'sports', 'houses-of-worship': 'church', projects: 'case studies references', 'case-study': 'case study festival touring',
   support: 'help service repair warranty customer', training: 'course seminar certification learn', videos: 'tutorial watch', downloads: 'spec sheet manual data drawing cad firmware brochure pdf',
-  company: 'about history team', manufacturing: 'factory production canada', careers: 'jobs work hiring', contact: 'distributor dealer sales email phone address quote', technology: 'innovation research',
+  company: 'about team', history: 'timeline milestones awards vision mission 1984', manufacturing: 'factory production canada', careers: 'jobs work hiring', contact: 'distributor dealer sales email phone address quote', technology: 'innovation research',
 };
 const top = (id: string): string => { const p = pages.find((x) => x.id === id)!; return p.parent ? top(p.parent) : p.name; };
 const results: Result[] = [

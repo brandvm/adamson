@@ -69,7 +69,7 @@
 .ad-tl__year:is([data-depth='gone'], [data-depth='off']) .ad-tl__num { transition-duration: 0.5s; }
 
 /* ---- Milestone text: 949px in, 300px down, 444px wide ---- */
-.ad-tl__texts { position: absolute; top: 18.75em; left: calc(59.3125 * var(--x)); width: 27.75em; display: grid; }
+.ad-tl__texts { position: absolute; top: 18.75em; left: calc(59.3125 * var(--x)); right: 0; max-width: 27.75em; display: grid; }
 .ad-tl__text {
   grid-area: 1 / 1; display: grid; gap: 1em; align-content: start; justify-items: start;
   opacity: 0; translate: 0 -0.5em;
@@ -88,7 +88,7 @@
 /* ---- Controls: button under the text, counter + arrows on the right, all on the stage's bottom ---- */
 .ad-tl__controls { position: absolute; left: calc(59.3125 * var(--x)); right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 2em; }
 .ad-tl__btn { margin-bottom: 0; }
-.ad-tl__nav { display: flex; align-items: center; gap: 1em; }
+.ad-tl__nav { margin-left: auto; display: flex; align-items: center; gap: 1em; }
 .ad-tl__counter { display: flex; align-items: flex-end; gap: 0.25em; margin: 0; white-space: nowrap; }
 .ad-tl__current { display: inline-block; font-variant-numeric: tabular-nums; }
 .ad-tl__total { color: var(--ad-text-muted); }

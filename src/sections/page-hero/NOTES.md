@@ -25,3 +25,7 @@ One section, three layouts: `photo`, `product`, `stage`. Content per page is in 
 - Buttons are 44px high on phones (36 in Figma), to be tapped.
 
 Big word: `word-<name>.svg` is the letters' outline used as a mask over four stacked layers (blur of what is behind, white soft-light, 20% grey, 40% white soft-light), as in Figma. The layers blend with the picture, so do not put `opacity`, `transform`, `filter` or `z-index` on `.ad-page-hero__word` itself.
+
+## History & Patents
+
+Figma 1164:12437 is an older, full-width hero with a big "40". Built in the panel that all other heroes have, with the same photo parallax. The number and the text stand still. The photo in Figma is only 800px wide: soft, but it sits under a dark shade.

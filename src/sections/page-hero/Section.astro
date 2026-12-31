@@ -44,6 +44,7 @@ const index = [['Our Story', '#our-story'], ['History & Patents', '#history'], [
             <img class="ad-page-hero__back" src={m(`${page}.webp`)} alt="" width={size[0]} height={size[1]} fetchpriority={lit ? undefined : 'high'} />
           </picture>
           {h.word && <Word word={h.word} />}
+          {h.number && <span class="ad-page-hero__number">{h.number}</span>}
           {h.layout === 'stage' && page !== 'arrayintelligence' && <span class="ad-page-hero__fade"></span>}
           {page === 'fletchermachine' && (
             <svg class="ad-page-hero__orbits" viewBox="0 0 1640 964" preserveAspectRatio="xMidYMid slice" fill="none">

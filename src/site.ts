@@ -39,6 +39,7 @@ export const pages: SitePage[] = [
   { id: 'downloads', path: 'support/downloads', name: 'Downloads', figma: '1314:17511', parent: 'support' },
 
   { id: 'company', path: 'company', name: 'Company', figma: '1207:15303' },
+  { id: 'history', path: 'company/history-and-patents', name: 'History & Patents', figma: '1164:12400', parent: 'company' },
   { id: 'manufacturing', path: 'company/manufacturing', name: 'Manufacturing & Innovation', figma: '1191:14957', parent: 'company' },
   { id: 'careers', path: 'company/careers', name: 'Careers', figma: '1190:14793', parent: 'company' },
   { id: 'contact', path: 'company/contact', name: 'Contact', figma: '1192:15078', parent: 'company' },

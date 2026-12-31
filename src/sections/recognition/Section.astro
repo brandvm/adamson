@@ -1,0 +1,26 @@
+---
+// Recognition (Figma 1164:12571): two awards, each a card with its year in large figures.
+import './section.css';
+import { url } from '../../site';
+const media = `${import.meta.env.BASE_URL}media/recognition`;
+const awards = [
+  { year: '2019', title: 'Parnelli Audio Innovator Award', text: 'Brock Adamson · watch the video', img: 'parnelli', size: [1600, 1067], href: url('videos') },
+  { year: '2025', title: 'Best of Show · ISE 2025', text: 'VGt', img: 'ise', size: [1600, 933], href: url('loudspeaker-product') },
+];
+---
+
+<section class="ad-recog" id="recognition" data-section="recognition" aria-labelledby="ad-recog-title">
+  <h2 class="ad-recog__sr" id="ad-recog-title">Recognition</h2>
+  <ul class="ad-container ad-recog__row">
+    {awards.map((a) => (
+      <li data-item>
+        <a class="ad-recog__card" href={a.href}>
+          <img src={`${media}/${a.img}.webp`} alt="" width={a.size[0]} height={a.size[1]} loading="lazy" decoding="async" />
+          <span class="ad-recog__year">{a.year}</span>
+          <h3 class="ad-h5 ad-recog__name">{a.title}</h3>
+          <p class="ad-body-m ad-recog__text">{a.text}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

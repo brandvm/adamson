@@ -1,11 +1,12 @@
 # Card slider
 
-One section on three pages; the content is in `src/card-slider.ts`, pictures in `media/card-slider/`.
+One section on four pages; the content is in `src/card-slider.ts`, pictures in `media/card-slider/`.
 
 | Page | Figma | What it shows |
 |---|---|---|
 | Technology, `#patents` | 1112:11562 | The five newest patents in a row |
 | Company, `#history` | 1276:27542 | All 13 patents, five per row |
+| History & Patents, `#patents` | 1224:15663 | The same 13. Its Figma layer still has an older list of 10 US patents since 1988 |
 | Careers, `#life` | 1307:36414 | Five photos: one open wide, the others narrow |
 
 In WordPress, make each patent a post (number, title, year, drawing); Technology shows the newest five. A patent card is one link and opens Espacenet in a new tab.

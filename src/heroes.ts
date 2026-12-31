@@ -21,6 +21,7 @@ export interface Hero {
   actions?: Action[];
   crumbs?: Crumb[];
   specs?: [value: string, label: string][];
+  number?: string;         // big number at the top right
   word?: Word;             // big frosted-glass word
   light?: boolean;         // the page itself is white around the panel
   middle?: boolean;        // text halfway up instead of at the bottom
@@ -148,6 +149,11 @@ export const heroes: Record<string, Hero> = {
     layout: 'photo', middle: true, small: true, eyebrow: 'Company',
     title: 'Since 1984, Adamson has had one goal: To advance the technology of professional audio products.',
     actions: [main('Our story', '#our-story'), to('History & Patents', '#history')],
+  },
+  history: {
+    layout: 'photo', eyebrow: 'History & Patents', crumbs: trail('history'), number: '40',
+    title: 'Driving the evolution of sound reinforcement for over 40 years.',
+    text: 'Since 1984 · Port Perry, Ontario, Canada',
   },
   manufacturing: {
     layout: 'photo', middle: true, small: true, title: 'Every component developed, manufactured and assembled under one roof in Port Perry.',

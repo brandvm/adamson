@@ -4,17 +4,24 @@
 // arrows. The section pins and scrolling steps through the milestones: the year column slides down
 // one row, the colours cross-fade and the text swaps. The arrows, a swipe or ← → do the same.
 import './section.css';
+import { url } from '../../site';
 
 const base = import.meta.env.BASE_URL;
 const m = (f: string) => `${base}media/07-timeline/${f}`;
 const pad = (n: number) => String(n).padStart(2, '0');
 
-// Figma shows three years and a "01 / 06" counter, with text for 1984 only.
-// 2002 and 2003 have placeholder text; the other three milestones are still to come.
+interface Props { page: string }
+const { page } = Astro.props;
+
+// Figma's counter says six. The years and facts after 1984 come from the hidden list on its History & Patents page
+// (1164:12446) and from the patents themselves; the wording is ours, to be confirmed.
 const milestones = [
   { year: '1984', title: 'Adamson is founded', text: 'Brock Adamson starts building loudspeakers for professional audio in Vancouver.' },
-  { year: '2002', title: 'Milestone title', text: 'Placeholder: Figma shows the year only. Replace with the 2002 milestone.' },
-  { year: '2003', title: 'Milestone title', text: 'Placeholder: Figma shows the year only. Replace with the 2003 milestone.' },
+  { year: '2002', title: 'Mid and high on one axis', text: 'The patent application for Axially Propagating Mid and High Frequency Loudspeaker Systems is published.' },
+  { year: '2003', title: 'Wave Shaping Sound Chamber', text: 'Adamson’s Wave Shaping Sound Chamber is patented as US 6581719 B2.' },
+  { year: '2019', title: 'Parnelli Audio Innovator Award', text: 'Brock Adamson receives the Parnelli Audio Innovator Award.' },
+  { year: '2024', title: '40 years of Adamson', text: 'Adamson celebrates its 40th anniversary.' },
+  { year: '2025', title: 'Best of Show at ISE', text: 'VGt is named Best of Show at ISE 2025.' },
 ];
 
 // A year's place, counted up from the current one, and its row from the bottom (motion.js has the same)
@@ -55,7 +62,7 @@ const place = (d: number) => (d === 0 ? ['now', 1] : d === 1 ? ['next', 2] : ['o
     </div>
 
     <div class="ad-tl__controls" data-reveal>
-      <a class="ad-btn ad-btn--secondary ad-tl__btn" href="#">View Full Story</a>
+      {page !== 'history' && <a class="ad-btn ad-btn--secondary ad-tl__btn" href={url('history')}>View Full Story</a>}
       <div class="ad-tl__nav">
         <p class="ad-tl__counter"><span class="ad-counter ad-tl__current">01</span><span class="ad-body-xs ad-tl__total">/ {pad(milestones.length)}</span></p>
         <button class="ad-tl__arrow" type="button" data-step="-1" aria-disabled="true" aria-label="Previous milestone"><img src={m('icon-prev.svg')} alt="" width="14" height="14" /></button>

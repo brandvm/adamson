@@ -32,7 +32,7 @@ No reveals, counters or parallax (motion.js returns early; final numbers are in 
 ## Content to confirm
 
 - Patents description is a placeholder in Figma: "[ Text needs to be provided ]".
-- Links: since 1984 → Company, Timeline; +100k ft² → Manufacturing & Innovation; 13 → Company, History & Patents; 2,000+ → YouTube channel (new tab); About Adamson → Company, Our story (Figma's note says History & Patents).
+- Links: since 1984 → Company, Timeline; +100k ft² → Manufacturing & Innovation; 13 → History & Patents, the patents; 2,000+ → YouTube channel (new tab); About Adamson → Company, Our story (Figma's note says History & Patents).
 - The Figma button uses a 5px background blur (the shared token is 10px); kept 5px here.
 
 ## Media (`media/06-why-adamson/`)
