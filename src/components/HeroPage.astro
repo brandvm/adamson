@@ -11,11 +11,14 @@ import ProductSlider from '../sections/product-slider/Section.astro';
 import News from '../sections/10-news/Section.astro';
 import VideoCards from '../sections/video-cards/Section.astro';
 import Overview from '../sections/overview/Section.astro';
+import Benefits from '../sections/benefits/Section.astro';
+import SoftwareCards from '../sections/software-cards/Section.astro';
 import Quotes from '../sections/quotes/Section.astro';
 import AudioFirst from '../sections/audio-first/Section.astro';
 import Numbers from '../sections/numbers/Section.astro';
 import TechnologyList from '../sections/technology-list/Section.astro';
 import CaseStudies from '../sections/case-studies/Section.astro';
+import { benefits } from '../benefits';
 import { quoteSliders } from '../quotes';
 import { overviews } from '../overviews';
 import { technologyLists } from '../technology-lists';
@@ -28,7 +31,7 @@ import { heroes, searchHeroes } from '../heroes';
 import type { SitePage as Entry } from '../site';
 interface Props { page: Entry }
 const { page } = Astro.props;
-const numbersLater = page.id === 'installed-sound'; // there the numbers come after the product slider
+const numbersLater = page.id === 'installed-sound'; // there the benefits and numbers come after the product slider
 const technologyFirst = page.id === 'touring'; // there the technology list comes before the case studies
 const regional = ['touring', 'installed-sound', 'performing-arts', 'stadiums-arenas', 'houses-of-worship'].includes(page.id);
 if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', '404'].includes(page.id)) throw new Error(`No hero for "${page.id}" in src/heroes.ts`);
@@ -40,9 +43,12 @@ if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', '404'].includes(p
   {page.id === 'contact' && <ContactHero />}
   {page.id === '404' && <NotFoundHero />}
   {overviews[page.id] && <Overview page={page.id} />}
+  {benefits[page.id] && !numbersLater && <Benefits page={page.id} />}
   {numbers[page.id] && !numbersLater && <Numbers page={page.id} />}
   {productSliders[page.id] && <ProductSlider page={page.id} />}
+  {numbersLater && <Benefits page={page.id} />}
   {numbersLater && <Numbers page={page.id} />}
+  {['technology', 'installed-sound'].includes(page.id) && <SoftwareCards />}
   {technologyLists[page.id] && technologyFirst && <TechnologyList page={page.id} />}
   {caseSliders[page.id] && <CaseStudies page={page.id} />}
   {technologyLists[page.id] && !technologyFirst && <TechnologyList page={page.id} />}

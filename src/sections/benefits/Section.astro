@@ -1,0 +1,25 @@
+---
+// Benefits: a heading and three numbered reasons under a thin line. One section for two pages; the texts are in
+// src/benefits.ts.
+import './section.css';
+import { benefits } from '../../benefits';
+interface Props { page: string }
+const b = benefits[Astro.props.page];
+---
+
+<section class="ad-benefits" id="benefits" data-section="benefits" data-theme="light" aria-labelledby="ad-benefits-title">
+  <header class="ad-benefits__head" data-head>
+    <h2 class="ad-h2 ad-benefits__title" id="ad-benefits-title">{b.title}</h2>
+    <p class="ad-body-m ad-benefits__text">{b.text}</p>
+  </header>
+
+  <ol class="ad-benefits__row" data-row>
+    {b.items.map((item, i) => (
+      <li class="ad-benefits__item" data-card>
+        <span class="ad-eyebrow ad-benefits__number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <h3 class="ad-h4 ad-benefits__name">{item.name}</h3>
+        <p class="ad-body-m ad-benefits__text">{item.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
