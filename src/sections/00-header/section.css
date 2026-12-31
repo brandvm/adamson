@@ -100,13 +100,13 @@
 }
 .ad-mega {
   width: min(80.25em, 100% - 2em);
-  max-height: calc(100vh - 7.5em); overflow-y: auto; overscroll-behavior: contain;
+  pointer-events: none; max-height: calc(100vh - 7.5em); overflow-y: auto; overscroll-behavior: contain;
   padding: 3em 4.25em 4em; color: #fff; cursor: default;
   transition: opacity var(--ad-dur-fast) ease, transform 0.4s var(--ad-ease-out), clip-path 0.4s var(--ad-ease-out), visibility 0s var(--ad-dur-fast);
 }
 .ad-header__item.is-open > .ad-mega, .ad-header__surface.is-open { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 .ad-header__surface.is-open { transition-delay: 0s; }
-.ad-header__item.is-open > .ad-mega { transition-duration: 0.3s, 0.4s, 0.4s, 0s; transition-delay: 0s; }
+.ad-header__item.is-open > .ad-mega { pointer-events: auto; transition-duration: 0.3s, 0.4s, 0.4s, 0s; transition-delay: 0s; }
 /* Switching: the old content is gone before the new one shows, so they never overlap */
 .ad-header.is-switching .ad-mega { transition-duration: 0.12s, 0.4s, 0.4s, 0s; transition-delay: 0s, 0s, 0s, 0.12s; }
 .ad-header.is-switching .ad-header__item.is-open > .ad-mega { transition-duration: 0.3s, 0.4s, 0.4s, 0s; transition-delay: 0.1s, 0s, 0s, 0s; }
@@ -123,11 +123,36 @@
 .ad-mega--products .ad-mega__body { min-height: 26.25em; }
 .ad-mega--products .ad-mega__main { flex: none; width: 29.11%; }
 .ad-mega__detail { opacity: 0; visibility: hidden; transition: opacity var(--ad-dur-fast) ease, visibility 0s var(--ad-dur-fast); }
-.ad-menu__cat.is-active .ad-mega__detail { opacity: 1; visibility: visible; transition-delay: 0s; }
+.ad-menu__cat.is-active .ad-mega__detail { opacity: 1; visibility: inherit; /* not visible: that would show through a closed panel and catch the pointer */ transition-delay: 0s; }
 .ad-mega__sub { position: absolute; top: 1em; left: 34.59%; width: 29.11%; }
 .ad-mega__feature { position: absolute; top: 0; right: 0; width: 30.82%; }
 .ad-menu__list.has-active .ad-menu__cat:not(.is-active) > .ad-menu__row { color: var(--ad-text-muted); }
 .ad-menu__list.has-active .ad-menu__cat.is-active > .ad-menu__row { color: #fff; }
+
+/* ---- Search: same panel, field on top, groups of links below ---- */
+.ad-mega--search { padding-block: 2.25em 3em; }
+.ad-search [hidden] { display: none; }
+.ad-search__field { display: flex; align-items: center; gap: 1em; border-bottom: 1px solid var(--ad-border); transition: border-color var(--ad-dur-fast) ease; }
+.ad-search__field:focus-within { border-color: var(--ad-gold-light); }
+.ad-search__field img { flex: none; width: 1.25em; height: auto; }
+.ad-search__input {
+  flex: 1; min-width: 0; padding: 0.6667em 0; border: 0; border-radius: 0; background: none; outline: none; appearance: none;
+  font: 400 1.5em/1.25 var(--ad-font); letter-spacing: -0.02em; color: #fff; caret-color: var(--ad-gold-light);
+}
+.ad-search__input::placeholder { color: var(--ad-text-muted); opacity: 1; }
+.ad-search__input::-webkit-search-cancel-button { display: none; }
+.ad-search__status { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ad-search__results { display: grid; gap: 1em; margin-top: 1.5em; }
+.ad-search__group { display: grid; grid-template-columns: 10em 1fr; }
+.ad-search__group + .ad-search__group:not([hidden]) { padding-top: 1em; }
+.ad-search__group > p { padding-top: 1.2em; }
+.ad-search__label { color: #fff; }
+.ad-menu__row:hover .ad-search__label { color: var(--ad-gold-light); }
+.ad-search__label { margin-right: auto; }
+.ad-search__meta { font-size: 0.875em; color: var(--ad-text-muted); }
+.ad-search__none p { margin: 0 0 0.4em; }
+.ad-search__none .ad-body-s { color: var(--ad-text-secondary); }
+.ad-search__none > div { display: flex; flex-wrap: wrap; gap: 0.75em; margin-top: 1.5em; }
 
 /* ---- Over a light section ([data-theme="light"] under the bar): white glass, dark text ---- */
 .ad-header__bar::before, .ad-header__link, .ad-header__toggle::before, .ad-header__search img, .ad-header__login img, .ad-header__more::after, .ad-header__burger, .ad-header__bar .ad-btn--contrast {
@@ -186,6 +211,10 @@
     font: 400 0.875em/1.4286 var(--ad-font); color: var(--ad-text-secondary);
   }
   .ad-phone .ad-phone__contact { width: 100%; min-height: 3em; margin-top: 1.4286em; }
+  .ad-phone .ad-search { width: 100%; }
+  .ad-phone .ad-search__input { font-size: 1.125em; }
+  .ad-phone .ad-search__group { grid-template-columns: 1fr; gap: 0.25em; }
+  .ad-phone .ad-search__group > p { padding-top: 0; }
   .ad-phone__foot { width: 100%; margin-top: 1em; display: flex; justify-content: space-between; }
   .ad-phone .ad-menu__card { width: 100%; max-width: 30em; gap: 1em; margin-top: 1.25em; }
   .ad-phone .ad-menu__title { font-size: 1.25em; line-height: 1.3; }

@@ -1,6 +1,6 @@
 // Header: hide on scroll down, show on scroll up, glass background after 40px, a light version
 // (dark text on white glass) while a [data-theme="light"] section is under the bar, the drop-down
-// menus (hover, touch, keyboard) and the phone menu. All movement is CSS; this only sets classes.
+// menus (hover, touch, keyboard), search and the phone menu. All movement is CSS; this only sets classes.
 // Runs with or without Lenis (ScrollTrigger reads the real scroll position).
 export default function init(root, { ScrollTrigger, lenis }) {
   const $$ = (s, el = root) => [...el.querySelectorAll(s)];
@@ -60,25 +60,32 @@ export default function init(root, { ScrollTrigger, lenis }) {
     current = item;
     items.forEach((i) => {
       i.classList.toggle('is-open', i === item);
-      i.querySelector('.ad-header__toggle').setAttribute('aria-expanded', String(i === item));
+      i.querySelector('[data-toggle]').setAttribute('aria-expanded', String(i === item));
     });
     surface.classList.toggle('is-open', !!item);
     root.classList.toggle('is-open', !!item);
   }
   addEventListener('resize', () => { if (current) instantly(surface, () => fit(panelOf(current))); });
 
+  const searchItem = root.querySelector('[data-menu="search"]');
   items.forEach((item) => {
     const link = item.querySelector('.ad-header__link');
-    const toggle = item.querySelector('.ad-header__toggle');
+    const toggle = item.querySelector('[data-toggle]');
     let touch = false;
+    toggle.addEventListener('click', () => {
+      show(current === item ? null : item);
+      if (current === searchItem) searchItem.querySelector('input').focus({ preventScroll: true });
+    });
+    item.addEventListener('focusout', (e) => { if (current === item && e.relatedTarget && !item.contains(e.relatedTarget)) show(null); });
+    // Search opens and closes by click only: the pointer may rest anywhere while someone types
+    if (item === searchItem) { item.addEventListener('pointerenter', () => clearTimeout(timer)); return; }
+
     // Short waits: opening ignores a pointer passing through, closing forgives a slip off the panel
-    item.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') later(() => show(item), 100); });
-    item.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') later(() => show(null), 250); });
+    item.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') later(() => show(item), current === searchItem ? 300 : 100); });
+    item.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; if (current === searchItem) clearTimeout(timer); else later(() => show(null), 250); });
     // Touch: the first tap opens, the second follows the link
     link.addEventListener('pointerdown', (e) => { touch = e.pointerType !== 'mouse'; });
     link.addEventListener('click', (e) => { if (touch && current !== item) { e.preventDefault(); show(item); } touch = false; });
-    toggle.addEventListener('click', () => show(current === item ? null : item));
-    item.addEventListener('focusout', (e) => { if (current === item && e.relatedTarget && !item.contains(e.relatedTarget)) show(null); });
 
     $$('[data-cat]', item).forEach((cat) => {
       const row = cat.querySelector('.ad-menu__row');
@@ -100,6 +107,67 @@ export default function init(root, { ScrollTrigger, lenis }) {
     });
   });
 
+  // ---- Search ----
+  // Every typed word must start a word of the name or of its extra words ("line arr", "spec").
+  // Best match first: name starts with it, then a word of the name does, then the extra words.
+  const plain = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f™®]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  $$('[data-search]').forEach((form) => {
+    const input = form.querySelector('input');
+    const status = form.querySelector('.ad-search__status');
+    const quick = form.querySelector('[data-quick]');
+    const none = form.querySelector('[data-none]');
+    const holder = quick.parentElement;
+    const groups = $$('[data-group]', form).map((el) => ({
+      el,
+      list: el.querySelector('ul'),
+      items: $$('[data-result]', el).map((li) => ({ li, name: plain(li.querySelector('.ad-search__label').textContent), words: plain(li.dataset.result) })),
+    }));
+    const score = (it, q) => {
+      if (it.name.startsWith(q) || it.name.replaceAll(' ', '').startsWith(q.replaceAll(' ', ''))) return 3;
+      const starts = (text, w) => ` ${text}`.includes(` ${w}`);
+      const terms = q.split(' ');
+      if (terms.every((w) => starts(it.name, w))) return 2;
+      return terms.every((w) => starts(it.name, w) || starts(it.words, w)) ? 1 : 0;
+    };
+    const links = () => $$('a', holder).filter((a) => a.offsetParent);
+    const render = () => {
+      const q = plain(input.value);
+      const typed = input.value.trim() !== '';
+      let count = 0;
+      groups.forEach((g) => {
+        g.items.forEach((it) => { it.score = q ? score(it, q) : 0; it.li.hidden = !it.score; });
+        const hits = g.items.filter((it) => it.score).sort((a, b) => b.score - a.score);
+        hits.slice(5).forEach((it) => { it.li.hidden = true; }); // five per group is plenty to scan
+        hits.forEach((it) => g.list.append(it.li));
+        g.best = hits.length ? hits[0].score : 0;
+        g.el.hidden = !hits.length;
+        count += Math.min(5, hits.length);
+      });
+      [...groups].sort((a, b) => b.best - a.best).forEach((g) => holder.append(g.el));
+      quick.hidden = typed;
+      none.hidden = !typed || count > 0;
+      form.querySelector('[data-term]').textContent = input.value.trim();
+      status.textContent = typed ? `${count} result${count === 1 ? '' : 's'}` : '';
+    };
+    input.addEventListener('input', () => {
+      const panel = form.closest('.ad-mega');
+      if (!panel) { render(); return; }
+      const h = surface.offsetHeight;
+      render();
+      // The panel grows or shrinks to the new list, uncovering it on the way
+      instantly(panel, () => { panel.style.clipPath = inset(panel, surface.offsetWidth, h); });
+      panel.style.clipPath = 'inset(0px 0px 0px 0px)';
+      fit(panel);
+    });
+    form.addEventListener('submit', (e) => { e.preventDefault(); if (input.value.trim() && none.hidden) links()[0]?.click(); });
+    form.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      const all = [input, ...links()];
+      const next = all[all.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1)];
+      if (next) { e.preventDefault(); next.focus(); }
+    });
+  });
+
   // ---- Language list ----
   const langs = $$('[data-lang]');
   const setLang = (el, on) => { el.classList.toggle('is-open', on); el.querySelector('button').setAttribute('aria-expanded', String(on)); };
@@ -111,6 +179,8 @@ export default function init(root, { ScrollTrigger, lenis }) {
 
   // ---- Phone menu ----
   const burger = root.querySelector('.ad-header__burger');
+  const finder = root.querySelector('.ad-header__search--phone');
+  let opener = burger;
   const phone = root.querySelector('.ad-phone');
   const levels = $$('.ad-phone__level');
   const behind = document.querySelectorAll('.ad-main, .ad-footer');
@@ -129,10 +199,16 @@ export default function init(root, { ScrollTrigger, lenis }) {
     const target = depth(id) > depth(from.dataset.level) ? to.querySelector('.ad-phone__back') : to.querySelector(`[data-to="${from.dataset.level}"]`);
     target?.focus({ preventScroll: true });
   }
-  function setPhone(on) {
+  function setPhone(on, level = 'main') {
     if (on === phoneOpen) return;
     phoneOpen = on;
-    if (on) go('main', false);
+    if (on) {
+      levels.forEach((l) => { l.style.transition = 'none'; }); // already in place when the menu fades in
+      go(level, false);
+      phone.getBoundingClientRect();
+      levels.forEach((l) => { l.style.transition = ''; });
+    }
+    finder.setAttribute('aria-expanded', String(on && level === 'search'));
     root.classList.remove('is-hidden');
     root.classList.toggle('is-open', on);
     burger.setAttribute('aria-expanded', String(on));
@@ -142,7 +218,12 @@ export default function init(root, { ScrollTrigger, lenis }) {
     langs.forEach((l) => setLang(l, false));
     if (lenis) on ? lenis.stop() : lenis.start();
   }
-  burger.addEventListener('click', () => setPhone(!phoneOpen));
+  burger.addEventListener('click', () => { opener = phoneOpen ? opener : burger; setPhone(!phoneOpen); });
+  finder.addEventListener('click', () => {
+    opener = finder;
+    setPhone(true, 'search');
+    phone.querySelector('.ad-search__input').focus({ preventScroll: true });
+  });
   $$('[data-to]').forEach((b) => b.addEventListener('click', () => go(b.dataset.to)));
   phone.addEventListener('click', (e) => { if (e.target.closest('a[href*="#"]')) setPhone(false); }); // links within the same page
   matchMedia('(min-width: 992px)').addEventListener('change', () => { setPhone(false); show(null); });
@@ -156,10 +237,10 @@ export default function init(root, { ScrollTrigger, lenis }) {
     if (e.key !== 'Escape') return;
     const lang = langs.find((l) => l.classList.contains('is-open'));
     if (lang) { setLang(lang, false); lang.querySelector('button').focus(); }
-    else if (current) { const t = current.querySelector('.ad-header__toggle'); if (current.contains(document.activeElement)) t.focus(); show(null); }
+    else if (current) { const t = current.querySelector('[data-toggle]'); if (current.contains(document.activeElement)) t.focus(); show(null); }
     else if (phoneOpen) {
       const back = phone.querySelector('.is-current .ad-phone__back');
-      if (back) go(back.dataset.to); else { setPhone(false); burger.focus(); }
+      if (back) go(back.dataset.to); else { setPhone(false); opener.focus(); }
     }
   });
   // Back button of the browser restores the page as it was left: start closed
