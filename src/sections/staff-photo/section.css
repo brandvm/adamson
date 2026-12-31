@@ -1,0 +1,11 @@
+/* Staff photo (Figma 1207:15389, 1307:36290): the full width, 1680 × 927, no higher than 62em on very wide screens. */
+.ad-staff { position: relative; overflow: hidden; aspect-ratio: 1680 / 927; max-height: 62em; width: 100%; background: #000; }
+.ad-staff__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ad-staff--company .ad-staff__photo { object-position: 50% 98%; }
+.ad-staff::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0000 18%, #000000e2 80.6%, #000 97.7%); pointer-events: none; }
+
+/* Phones: 390 × 240 */
+@media (max-width: 767px) {
+  .ad-staff { aspect-ratio: 390 / 240; }
+  .ad-staff--company .ad-staff__photo { object-position: 50%; }
+}

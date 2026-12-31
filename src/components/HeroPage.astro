@@ -11,6 +11,7 @@ import ProductSlider from '../sections/product-slider/Section.astro';
 import News from '../sections/10-news/Section.astro';
 import VideoCards from '../sections/video-cards/Section.astro';
 import Overview from '../sections/overview/Section.astro';
+import StaffPhoto from '../sections/staff-photo/Section.astro';
 import Benefits from '../sections/benefits/Section.astro';
 import SoftwareCards from '../sections/software-cards/Section.astro';
 import Quotes from '../sections/quotes/Section.astro';
@@ -50,6 +51,7 @@ if (!heroes[page.id] && !searchHeroes[page.id] && !['contact', '404'].includes(p
   {page.id === '404' && <NotFoundHero />}
   {categoryCards[page.id] && <CategoryCards page={page.id} />}
   {overviews[page.id] && <Overview page={page.id} />}
+  {(page.id === 'company' || page.id === 'careers') && <StaffPhoto page={page.id} />}
   {benefits[page.id] && !numbersLater && <Benefits page={page.id} />}
   {numbers[page.id] && !numbersLater && <Numbers page={page.id} />}
   {productSliders[page.id] && <ProductSlider page={page.id} />}
