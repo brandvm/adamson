@@ -1,15 +1,15 @@
-/* Footer (Figma 486:399): 1680 × 477. Black, 1px border/default on top; 80px top padding
-   (+36px row padding), 40px bottom; 80px between the top row and the legal row. */
-.ad-footer { position: relative; background: var(--ad-bg-page); color: var(--ad-text-primary); border-top: 1px solid var(--ad-border); padding: 5em 0 2.5em; }
-.ad-footer__inner { width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); margin: 0 auto; display: grid; gap: 5em; }
+/* Footer (Figma "Footer · V2" 1604:537): 1680 × 664. Black, 1px line on top, 80px top / 40px bottom
+   padding, 64px between the rows. Phone (1775:26690): 390 wide, 40 / 24px padding, 32px between rows. */
+.ad-footer { position: relative; background: var(--ad-bg-page); color: var(--ad-text-primary); border-top: 1px solid var(--ad-border-subtle); padding: 5em 0 2.5em; }
+.ad-footer__inner { width: min(var(--ad-container), 100% - 2 * var(--ad-margin)); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4em; }
 .ad-footer p, .ad-footer address { margin: 0; font-style: normal; }
 
-/* ---- Top row: brand (340) · link columns · newsletter (344), spread with space-between ---- */
-.ad-footer__top { display: flex; justify-content: space-between; align-items: flex-start; padding-top: 2.25em; }
-.ad-footer__brand { width: 21.25em; display: grid; gap: 0.875em; justify-items: start; }
-.ad-footer__logo { display: flex; align-items: center; width: 7.0625em; aspect-ratio: 1; }  /* 113 square, as the Figma image */
+/* ---- Row 1: brand (320) · five link columns, 64px apart, set to the right ---- */
+.ad-footer__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 3em; }
+.ad-footer__brand { flex: 0 1 20em; display: grid; gap: 2em; justify-items: start; }
+.ad-footer__logo { display: flex; align-items: center; width: 5.5em; aspect-ratio: 1; }  /* 88 square, as the Figma image */
 
-/* Logo "volume up" intro (from the POC's AdamsonLogo). It plays once when motion.js adds
+/* Logo "volume up" intro (from the POC's AdamsonLogo). It plays once per visit, when motion.js adds
    .is-played; until then (and with no JS / reduced motion) the logo is simply shown.
    1. The striped mark is revealed by a triangle anchored at its bottom-right corner that grows to
       full size, so the stripes appear right to left like a volume ramp (1.6s).
@@ -19,7 +19,7 @@
   --ease: cubic-bezier(0.64, 0.05, 0, 1);
   --mark-dur: 1.6s; --word-dur: 0.9s; --stagger: 0.04s; --slide: 0.35;
   --word-delay: calc(var(--mark-dur) - var(--word-dur) - 6 * var(--stagger));
-  display: block; width: 100%; height: auto; overflow: visible; fill: var(--ad-gold);
+  display: block; width: 100%; height: auto; overflow: visible; fill: #ac885d; /* the gold of the logo file */
 }
 .ad-footer__logo-svg.is-waiting .ad-footer__logo-mark { clip-path: polygon(101% 101%, 101% 101%, 101% 101%); }
 .ad-footer__logo-svg.is-waiting .ad-footer__logo-letter { clip-path: inset(-2% 100% -2% 0); }
@@ -35,85 +35,123 @@
   from { transform: translateX(calc(var(--w) * var(--slide) * -1)); clip-path: inset(-2% 100% -2% 0); }
   to   { transform: translateX(0); clip-path: inset(-2% -2% -2% 0); }
 }
-.ad-footer__address { color: var(--ad-text-muted); }
+.ad-footer__hq { display: grid; gap: 0.5em; justify-items: start; }
+.ad-footer__hq address { color: var(--ad-text-secondary); }
+.ad-footer__phone { color: var(--ad-text-primary); }
 
-/* Column title: Figma "Label/Footer", 10/14, Medium, 40% tracking, accent gold */
+/* Small titles: Figma "Label/Footer", 10/14, Medium, 40% tracking, accent gold */
 .ad-footer__label { font: 500 0.625em/1.4 var(--ad-font); letter-spacing: 0.4em; text-transform: uppercase; color: var(--ad-text-accent); }
 
-.ad-footer__nav { display: flex; gap: 4em; }
-.ad-footer__col { display: grid; gap: 0.75em; justify-items: start; }
-.ad-footer__list { display: grid; gap: 0.75em; justify-items: start; }
-.ad-footer__list .ad-footer__link { color: var(--ad-text-secondary); }
+.ad-footer__nav { flex: none; display: flex; gap: 4em; }
+.ad-footer__toggle { display: none; }
+.ad-footer__title { margin-bottom: 1em; }
+/* 32px from link to link; the padding makes each one easier to hit */
+.ad-footer__list { display: grid; justify-items: start; margin: 0.625em 0 -0.375em; }
+.ad-footer__list li { display: flex; }
+.ad-footer__list .ad-footer__link { padding-block: 0.4286em; color: var(--ad-text-secondary); }
 
 /* Links: a fine underline draws in from the left and the text brightens to white */
 .ad-footer__link {
   color: inherit; text-decoration: none; white-space: nowrap;
-  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat content-box;
   transition: color var(--ad-dur-fast) ease, background-size 0.4s var(--ad-ease-out);
 }
 .ad-footer__link:hover, .ad-footer__link:focus-visible { color: var(--ad-text-primary); background-size: 100% 1px; }
 
-/* ---- Newsletter + socials (344 wide, 40px apart) ---- */
-.ad-footer__aside { width: 21.5em; display: grid; gap: 2.5em; }
-.ad-footer__news { display: grid; gap: 1.5em; }
-.ad-footer__news-text { display: grid; gap: 0.75em; }
-.ad-footer__muted { color: var(--ad-text-muted); }
-
-/* Email field: 48px pill, 20px left / 5px right inset, the white Subscribe button (S, 36px) inside */
-.ad-footer__form {
-  display: flex; align-items: center; gap: 0.5em; height: 3em; padding: 0.3125em 0.3125em 0.3125em 1.25em;
-  border: 1px solid var(--ad-border); border-radius: var(--ad-radius-full);
-  transition: border-color var(--ad-dur-fast) ease;
-}
-.ad-footer__form:hover { border-color: #ffffff4d; }
-.ad-footer__form:focus-within { border-color: var(--ad-action-secondary-border-hover); }
-.ad-footer__input {
-  flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; outline: none;
-  color: var(--ad-text-primary); font-family: var(--ad-font);
-}
-.ad-footer__input::placeholder { color: var(--ad-text-muted); opacity: 1; }
-.ad-footer__submit { flex: none; }
-.ad-footer__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-/* Social buttons: Figma "Social button", 44px round, action/secondary fill, border/default, 13px apart */
+/* Social buttons: Figma "Social button", 44px round, 13px apart */
 .ad-footer__socials { display: flex; gap: 0.8125em; }
 .ad-footer__social {
   display: flex; align-items: center; justify-content: center; width: 2.75em; height: 2.75em;
-  border: 1px solid var(--ad-border); border-radius: var(--ad-radius-full);
-  background: var(--ad-action-secondary); backdrop-filter: blur(var(--ad-blur-s));
+  border: 1px solid var(--ad-border); border-radius: var(--ad-radius-full); background: var(--ad-action-secondary);
   transition: background-color var(--ad-dur-fast) ease, border-color var(--ad-dur-fast) ease;
 }
-.ad-footer__social img { width: 1.25em; height: 1.25em; transition: transform 0.4s var(--ad-ease-out); }
+.ad-footer__social img { width: 1.25em; height: 1.25em; }
 .ad-footer__social:hover { background: var(--ad-action-secondary-hover); border-color: var(--ad-action-secondary-border-hover); }
-.ad-footer__social:hover img { transform: scale(1.08); }
 
-/* ---- Legal row: Body/XS, muted; the links are separated by " · " ---- */
-.ad-footer__bottom { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5em; color: var(--ad-text-muted); }
-/* Copyright, then the site credit after a dot (stacked on phones) */
-.ad-footer__credits { display: flex; flex-wrap: wrap; }
-.ad-footer__credits > p { margin: 0; }
-.ad-footer__by::before { content: '\00a0·\00a0'; }
-.ad-footer__legal { display: flex; flex-wrap: wrap; }
-.ad-footer__legal li:not(:last-child)::after { content: '\00a0·\00a0'; }
+/* ---- Row 2: newsletter, a line above, text left and field (440) right ---- */
+.ad-footer__news { display: flex; justify-content: space-between; align-items: center; gap: 1.5em 3em; padding-top: 2.5em; border-top: 1px solid var(--ad-border-subtle); }
+.ad-footer__news-text { display: grid; gap: 0.5em; }
+.ad-footer__signup { position: relative; flex: 0 0 27.5em; min-width: 0; }
+.ad-footer__form {
+  display: flex; align-items: center; gap: 0.5em; height: 3em; padding: 0.3125em 0.3125em 0.3125em 1.25em;
+  border: 1px solid var(--ad-border); border-radius: 0.5em;
+  transition: border-color var(--ad-dur-fast) ease, opacity var(--ad-dur-fast) ease;
+}
+.ad-footer__form:hover { border-color: #ffffff4d; }
+.ad-footer__form:focus-within { border-color: var(--ad-gold-light); }
+.ad-footer__input {
+  flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; outline: none; appearance: none;
+  color: var(--ad-text-primary); font: 400 0.875em/1.4286 var(--ad-font);
+}
+.ad-footer__input::placeholder { color: var(--ad-text-muted); opacity: 1; }
+.ad-footer__submit { flex: none; }
+/* Sent: the message takes the field's place, same height, so nothing moves */
+.ad-footer__thanks { position: absolute; inset: 0; display: flex; align-items: center; pointer-events: none; opacity: 0; transition: opacity var(--ad-dur-fast) ease var(--ad-dur-fast); }
+.ad-footer__signup.is-sent .ad-footer__form { opacity: 0; visibility: hidden; }
+.ad-footer__signup.is-sent .ad-footer__thanks { opacity: 1; }
+.ad-footer__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ---- Under 992px: brand, link columns (3 across), newsletter, then the legal row stacked ---- */
+/* ---- Row 3: legal, 13/18 muted, 24px apart; language on the right ---- */
+.ad-footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 1.5em; }
+.ad-footer__legal { display: flex; flex-wrap: wrap; gap: 0.5em 1.5em; color: var(--ad-text-muted); }
+.ad-footer__legal > * { font: 400 0.8125em/1.3846 var(--ad-font); margin: 0; }
+.ad-footer__under { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; transition: color var(--ad-dur-fast) ease; }
+.ad-footer__under:hover { color: var(--ad-text-primary); }
+.ad-footer__lang { position: relative; }
+.ad-footer__lang button { display: flex; align-items: center; gap: 0.4286em; height: 2.8571em; padding: 0 1em; border: 0; background: none; color: var(--ad-text-primary); cursor: pointer; }
+.ad-footer__lang img { width: 0.8571em; height: auto; transition: transform 0.3s var(--ad-ease-out); }
+.ad-footer__lang.is-open img { transform: rotate(180deg); }
+/* Opens upwards: the footer is the end of the page */
+.ad-footer__lang ul {
+  position: absolute; right: 0; bottom: 100%; min-width: 8em; padding: 0.5em; border: 1px solid var(--ad-border-subtle); border-radius: var(--ad-radius-sm); background: #000;
+  opacity: 0; visibility: hidden; transition: opacity var(--ad-dur-fast) ease, visibility 0s var(--ad-dur-fast);
+}
+.ad-footer__lang.is-open ul { opacity: 1; visibility: visible; transition-delay: 0s; }
+.ad-footer__lang a { display: block; padding: 0.5714em 0.8571em; color: var(--ad-text-secondary); text-decoration: none; }
+.ad-footer__lang a:hover, .ad-footer__lang a[aria-current] { color: var(--ad-text-primary); }
+
+/* Small laptops and landscape tablets: closer together, so all five columns still fit */
+@media screen and (min-width: 992px) and (max-width: 1279px) {
+  .ad-footer__top { gap: 2em; }
+  .ad-footer__brand { flex-basis: 13.5em; }
+  .ad-footer__nav { gap: 1.75em; }
+}
+
+/* ---- 991px and below: one column, the link columns become an accordion ---- */
 @media screen and (max-width: 991px) {
-  .ad-footer { padding: 3.5em 0 2em; }
-  .ad-footer__inner { gap: 3em; }
-  .ad-footer__top { flex-direction: column; gap: 3em; padding-top: 0; }
-  .ad-footer__brand { width: auto; }
-  .ad-footer__logo { width: 5.5em; }
-  .ad-footer__nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 2.5em; width: 100%; }
-  .ad-footer__aside { width: 100%; max-width: 30em; }
-  .ad-footer__bottom { flex-direction: column; gap: 0.75em; }
-  .ad-footer__credits { flex-direction: column; gap: 0.25em; }
-  .ad-footer__by::before { content: none; }
-}
-@media screen and (max-width: 479px) {
-  .ad-footer__nav { grid-template-columns: repeat(3, 1fr); gap: 1.25em; }
+  .ad-footer { padding: 2.5em 0 1.5em; }
+  .ad-footer__inner { gap: 2em; }
+  .ad-footer__top { flex-direction: column; align-items: stretch; gap: 0.5em; }
+  .ad-footer__brand { flex: none; grid-template-columns: auto minmax(0, 1fr); gap: 1.5em; }
+  .ad-footer__socials { grid-column: 1 / -1; }
+
+  .ad-footer__nav { display: block; }
+  .ad-footer__col { border-bottom: 1px solid var(--ad-border); }
+  .ad-footer__title { display: none; }
+  .ad-footer__toggle { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 1.8em 0; border: 0; background: none; text-align: left; cursor: pointer; }
+  .ad-footer__toggle img { width: 1.6em; height: auto; transition: transform 0.3s var(--ad-ease-out); }
+  .ad-footer__toggle[aria-expanded="true"] img { transform: rotate(180deg); }
+  .ad-footer__list { margin: -0.875em 0 0; padding-bottom: 0.75em; overflow: hidden; min-height: 0; }
+  /* Folds only once motion.js is running; without it every list stays open */
+  .ad-footer__fold { display: grid; }
+  .ad-footer.is-ready .ad-footer__fold { grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.3s var(--ad-ease-out), visibility 0s 0.3s; }
+  .ad-footer.is-ready .ad-footer__col:not(.is-open) .ad-footer__list { margin-top: 0; padding-bottom: 0; }
+  .ad-footer.is-ready .ad-footer__col.is-open .ad-footer__fold { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+  .ad-footer__list { transition: margin 0.3s var(--ad-ease-out), padding 0.3s var(--ad-ease-out); }
+
+  .ad-footer__news { flex-direction: column; align-items: stretch; gap: 1.25em; padding-top: 2em; }
+  .ad-footer__news-text .ad-body-l { font-size: 1em; line-height: 1.5; }
+  .ad-footer__signup { flex: none; width: 100%; max-width: 27.5em; }
+  .ad-footer__input { font-size: 1em; } /* 16px: iPhones zoom into smaller fields */
+  .ad-footer__bottom { align-items: flex-end; }
+  .ad-footer__legal { flex: 1; min-width: 0; flex-wrap: nowrap; flex-direction: column; align-items: flex-start; }
+  .ad-footer__lang button { padding-right: 0; }
 }
 
+@media screen and (max-width: 359px) { .ad-footer__brand { column-gap: 0.75em; } }
+
+.ad-reduced .ad-footer *, .ad-reduced .ad-footer { transition: none !important; animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .ad-footer__logo-svg * { animation: none !important; clip-path: none !important; }
-  .ad-footer__link, .ad-footer__social, .ad-footer__social img, .ad-footer__form { transition: none; }
+  .ad-footer * { transition: none !important; }
 }

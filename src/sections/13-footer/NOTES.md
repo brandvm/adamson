@@ -1,40 +1,45 @@
 # 13 · Footer
 
-Figma: 486:399 (component "Footer" 486:398; parts: Footer / Link column 486:338, Social button 486:316, Input / Email + button 482:23). Root is `<footer class="ad-footer" data-section="13-footer">`. Dark (black, 1px `--ad-border` line on top), 1680 × 477 at the frame.
+Figma: "Footer · V2" 1604:537 (1680 × 664), phone 1775:26690 (390 × 935). Same footer on every page. Root is `<footer class="ad-footer" data-section="13-footer">`.
 
-Layout: 80px top padding + 36px row padding; top row is brand (340px: logo 113px, address) · three link columns 64px apart · newsletter + socials (344px), spread with `space-between`; 80px below, the legal row (Body/XS, muted); 40px bottom padding.
+Rows, 64px apart: brand (logo 88px, headquarters, socials) and five link columns 64px apart · newsletter under a thin line · legal row with the language switcher. Links go where the navbar's menus go.
 
 ## Motion
 
-| # | What | Trigger | Timing / easing |
+The footer is on every page and people come to it for a link, so it stands still. One brand moment:
+
+| What | Trigger | Timing | Why |
 |---|---|---|---|
-| 1 | Brand, the three link columns, the newsletter block and the legal row rise 24px and fade in, 0.08s apart | once, footer top at 90% of the viewport | 1s `power3.out` (GSAP) |
-| 1b | Logo "volume up" intro (ported from the POC's `AdamsonLogo`): the striped mark is uncovered by a triangle growing from its bottom-right corner (stripes appear right to left like a volume ramp), then ADAMSON slides in letter by letter, each inside its own clip, timed so the N lands as the mark finishes | 0.15s after #1 starts (JS adds `.is-played`) | mark 1.6s; letters 0.9s each, 0.04s apart; `cubic-bezier(0.64, 0.05, 0, 1)` (CSS keyframes) |
-| 2 | Links (columns, phone, legal): text brightens to white and a 1px underline draws in from the left | hover / focus-visible | colour 0.2s ease, underline 0.4s `--ad-ease-out` (CSS) |
-| 3 | Social buttons: fill → `--ad-action-secondary-hover`, border → gold 40%; icon scales to 1.08 | hover | 0.2s ease / 0.4s `--ad-ease-out` (CSS) |
-| 4 | Email field: border brightens on hover, turns gold 40% while focused. Subscribe uses `.ad-btn--contrast` hover | hover / focus | 0.2s (CSS) |
+| Logo "volume up": the stripes appear right to left like a volume ramp, then ADAMSON slides in letter by letter | Logo comes into view, **once per visit** (sessionStorage) | mark 1.6s; letters 0.9s, 0.04s apart; `cubic-bezier(0.64, 0.05, 0, 1)` | Says what Adamson does at the page's sign-off; once, so it never gets in the way |
+| Links: white text and an underline from the left | hover, keyboard focus | 0.2s / 0.4s | Shows what you're on |
+| Social buttons and email field: border and fill | hover, focus | 0.2s | Same |
+| Phone accordion | tap a title | 0.3s | Shows where the links came from |
 
-No large wordmark in the design, so the POC's frosted `Wordmark` was not used; the logo intro is the footer's one signature moment.
+Removed from the first version: the blocks rising and fading in on scroll, and the social icons growing.
 
-## Mobile (< 992px)
+## 991px and below
 
-Single column: logo (88px) + address, the three link columns side by side, newsletter (full width, max 480px), socials, then copyright above the legal links (they wrap; each separator stays with the link before it). 56px top / 32px bottom padding. Checked at 390px: no horizontal overflow.
+One column. The link columns fold into an accordion with Products open; each opens on its own. Without JavaScript all lists are open.
 
 ## Reduced motion
 
-No reveal and no logo intro (everything visible at once); hover transitions are instant. Without JS the logo is simply shown (the hidden start state is only set by motion.js).
+No logo intro, and every change is instant.
+
+## Newsletter
+
+Markup and a sent state only: **nothing is sent**. Connect it to the real provider (Elementor Form, Mailchimp…) and show the thank-you text on success. The provider is still to be confirmed.
+
+## Not in Figma
+
+- "Website by: Brand Vision", after the copyright. Opens https://www.brandvm.com in a new tab.
+- The thank-you message, and the open language list (it opens upwards).
 
 ## To confirm
 
-- Newsletter form is markup only (`action="#"`); hook it up to the real provider (Elementor Form / Mailchimp) in the build.
-- Legal row: Figma lists Instagram · LinkedIn · Facebook · **Vimeo**, while the social buttons are LinkedIn · Instagram · Facebook · **YouTube**. Confirm which video channel.
-- All links are `#`; phone links to `tel:+19059820520`.
+- History & Patents and Privacy have no page yet (`#`). Service login goes to today's address.
+- The language list doesn't switch yet.
+- Logo gold: #ac885d, sampled from the logo in Figma. It is lighter than `--ad-gold`, and the proof of concept used #816d4d. Confirm the brand value.
 
 ## Media
 
-- Logo: inline SVG in Section.astro (viewBox 600×580; mark + 7 letter paths from the POC's `AdamsonLogo.astro`), fill `#ac885d` sampled from the Figma logo image (the same PNG as `media/shared/logo-mark.png`). 113px wide in a 113px square box, as the Figma image. The POC used a darker gold (#816d4d); confirm which is the brand value.
-- `media/13-footer/icon-linkedin.svg`, `icon-instagram.svg`, `icon-facebook.svg`, `icon-youtube.svg` (20px, white, from Figma).
-
-## Site credit
-
-"Website by: Brand Vision" sits after the copyright in the legal row (under it on phones). Brand Vision links to https://www.brandvm.com in a new tab (`target="_blank" rel="noopener"`; screen readers hear "opens in a new tab"). Not in Figma.
+Logo is inline SVG in Section.astro. `media/13-footer/icon-*.svg` (20px, white), chevron from `media/shared/`.
