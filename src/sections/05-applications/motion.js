@@ -30,7 +30,7 @@ export default function init(root, { gsap, ScrollTrigger, reduced }) {
     // GSAP moves the layer wrappers only: it sets inline `scale: none` on what it animates, and
     // the hover zoom (CSS `scale`) lives on the <img> inside.
     const bgWrap = card.querySelector('.ad-apps__bg');
-    const fgWrap = card.querySelector('.ad-apps__fg');
+    const fgWrap = card.querySelector('.ad-apps__fg'); // Install only
     const row = card.querySelector('.ad-apps__row');
     // The same letters of the stacked word layers move together. Only the letters move (never
     // the word's <p>), so the soft-light layers keep blending with the photo.
@@ -39,7 +39,7 @@ export default function init(root, { gsap, ScrollTrigger, reduced }) {
     // ---- 2. Reveal ----
     gsap.set(card, { opacity: 0, y: 60 });
     gsap.set(bgWrap, { scale: 1.05 * 1.12 }); // settles to 1.05, the depth zoom (3)
-    gsap.set(fgWrap, { scale: 1.08, transformOrigin: '50% 100%' });
+    if (fgWrap) gsap.set(fgWrap, { scale: 1.08, transformOrigin: '50% 100%' });
     layers.forEach((chars) => gsap.set(chars, { yPercent: -105 }));
     gsap.set(row, { opacity: 0, y: 16 });
 
@@ -49,8 +49,8 @@ export default function init(root, { gsap, ScrollTrigger, reduced }) {
       defaults: { ease: 'power3.out' },
     });
     tl.to(card, { opacity: 1, y: 0, duration: 1.2 }, 0)
-      .to(bgWrap, { scale: 1.05, duration: 1.8 }, 0)
-      .to(fgWrap, { scale: 1, duration: 1.6 }, 0.05);
+      .to(bgWrap, { scale: 1.05, duration: 1.8 }, 0);
+    if (fgWrap) tl.to(fgWrap, { scale: 1, duration: 1.6 }, 0.05);
     layers.forEach((chars) => tl.to(chars, { yPercent: 0, duration: 1.1, stagger: 0.05, ease: 'power4.out' }, 0.35));
     tl.to(row, { opacity: 1, y: 0, duration: 0.9 }, 0.6);
     tl.eventCallback('onComplete', () => gsap.set(card, { clearProps: 'opacity,transform' }));

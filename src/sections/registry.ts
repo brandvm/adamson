@@ -1,4 +1,4 @@
-// The homepage, top to bottom. Each entry is one Elementor section in the final build.
+// The homepage, top to bottom (07-timeline is on Company only). Each entry is one Elementor section in the final build.
 //
 // A built section is a folder `src/sections/<id>/` holding:
 //   Section.astro  markup (and `import './section.css'`)
@@ -16,7 +16,6 @@ import Technology from './03-technology/Section.astro';
 import ProductsInAction from './04-products-in-action/Section.astro';
 import Applications from './05-applications/Section.astro';
 import WhyAdamson from './06-why-adamson/Section.astro';
-import Timeline from './07-timeline/Section.astro';
 import Trusted from './08-trusted/Section.astro';
 import Videos from './09-videos/Section.astro';
 import News from './10-news/Section.astro';
@@ -44,7 +43,6 @@ export const sections: SectionEntry[] = [
   { id: '04-products-in-action', name: 'Products in action · horizontal scroll', figma: '463:767', status: 'in-progress', component: ProductsInAction },
   { id: '05-applications', name: 'Applications', figma: '463:871', status: 'in-progress', component: Applications },
   { id: '06-why-adamson', name: 'Why Adamson', figma: '463:922', status: 'in-progress', component: WhyAdamson },
-  { id: '07-timeline', name: 'Timeline', figma: '463:969', status: 'in-progress', component: Timeline },
   { id: '08-trusted', name: 'Trusted by top engineers', figma: '463:1002', status: 'in-progress', component: Trusted },
   { id: '09-videos', name: 'Featured videos', figma: '1907:28266', status: 'in-progress', component: Videos },
   { id: '10-news', name: 'News', figma: '1907:28310', status: 'in-progress', component: News },

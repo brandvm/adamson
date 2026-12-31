@@ -1,9 +1,11 @@
 ---
-// Technology · "Audio first" (Figma 463:894). A light section: heading, then three feature cards
+// Technology (Figma 463:894). A light section: heading, line and button, then three feature cards
 // in one row. The open card is wide (760 of 1544px at the frame) and shows its description and
 // button; the other two are narrow (376px) and dimmed to 40%. Hovering or focusing a card opens
 // it; the last one opened stays open. Transducers is open to start, as in Figma.
 import './section.css';
+import Icon from '../../components/Icon.astro';
+import { url } from '../../site';
 
 const base = import.meta.env.BASE_URL;
 const m = (f: string) => `${base}media/03-technology/${f}`;
@@ -32,8 +34,12 @@ const cards = [
 <section id="technology" class="ad-tech" data-section="03-technology" data-theme="light" aria-labelledby="ad-tech-title">
   <div class="ad-tech__inner">
     <header class="ad-tech__head">
-      <p class="ad-eyebrow ad-tech__eyebrow" data-reveal>Technology</p>
-      <h2 id="ad-tech-title" class="ad-h1 ad-tech__title" data-reveal>Audio first</h2>
+      <div class="ad-tech__heading">
+        <h2 id="ad-tech-title" class="ad-h2 ad-tech__title" data-reveal>Adamson’s Technology</h2>
+        <!-- Figma: "One short line that explains the section." This one is from the Technology page's hero -->
+        <p class="ad-body-m ad-tech__lead" data-reveal>Reproduce audio as naturally as possible, through fundamental loudspeaker design.</p>
+      </div>
+      <a class="ad-btn ad-btn--secondary ad-tech__all" href={url('technology')} data-reveal>Explore Technology<Icon name="arrow" /></a>
     </header>
 
     <div class="ad-tech__row">
@@ -51,7 +57,7 @@ const cards = [
             <div class="ad-tech__more">
               <div class="ad-tech__more-inner">
                 <p class="ad-body-s ad-tech__text">{c.text}</p>
-                <a class="ad-btn ad-btn--secondary ad-tech__btn" href="#">Learn More<span class="ad-tech__sr"> about {c.title}</span></a>
+                <a class="ad-btn ad-btn--secondary ad-tech__btn" href={`${url('technology')}#${c.key}`}>Learn More<span class="ad-tech__sr"> about {c.title}</span><Icon name="arrow" /></a>
               </div>
             </div>
           </div>

@@ -1,12 +1,13 @@
 ---
 // Applications (Figma 463:871). Two photo cards side by side, Touring and Install. Each card is
-// four layers, back to front: the photo, a huge word (TOURING / INSTALL) cut off by the card's
-// top edge, a cut-out of the subject so the word sits *behind* the performer / the speaker
-// stack, then a dark gradient. The label and round arrow sit bottom left / right.
+// layers, back to front: the photo, a huge word (TOURING / INSTALL) cut off by the card's top edge,
+// on Install a cut-out so the word sits *behind* the speaker stack, then a dark gradient. The label,
+// a line of text and the round arrow sit at the bottom.
 //
 // Every position inside a card is in Figma px × --u (one Figma px of that card, from its width:
 // cards are container-query containers), so a card scales as one picture at any width, phones too.
 import './section.css';
+import { url } from '../../site';
 
 const base = import.meta.env.BASE_URL;
 const m = (f: string) => `${base}media/05-applications/${f}`;
@@ -16,11 +17,14 @@ const m = (f: string) => `${base}media/05-applications/${f}`;
 // tint: the word's middle (normal-blend) layer; it sits between two soft-light white layers.
 const cards = [
   {
-    key: 'touring', word: 'TOURING', label: 'Applications', w: 765,
-    dx: 2, top: -29, size: 175.44, track: -3.5088, tint: '#564e8133', soft: '#ffffff99',
+    key: 'touring', word: 'TOURING', label: 'Touring', w: 765, href: url('touring'),
+    // Figma has Lorem ipsum on both cards: these lines are from the two pages' heroes
+    text: 'Adamson systems carry top-grossing global tours, from D-\u2060Block Europe to Rock Werchter 2025.',
+    dx: 2, top: -29, size: 175.44, track: -3.5088, tint: '#8a6e4b55', soft: '#ffffff99',
   },
   {
-    key: 'install', word: 'INSTALL', label: 'Installed sound', w: 763,
+    key: 'install', word: 'INSTALL', label: 'Installed sound', w: 763, href: url('installed-sound'), cutout: true,
+    text: 'The rider acceptance and performance of Adamson’s touring products, built for permanent installations.',
     dx: -1, top: -28, size: 175.202, track: 14.229, tint: '#9e583733', soft: '#fff',
   },
 ];
@@ -34,7 +38,7 @@ const layers = ['frost', 'soft', 'tint', 'soft'];
     {cards.map((c) => (
       <a
         class:list={['ad-apps__card', `ad-apps__card--${c.key}`]}
-        href="#"
+        href={c.href}
         style={`--frost: url(${m(`${c.key}-frost.webp`)}); --w: ${c.w}; --dx: ${c.dx}; --top: ${c.top}; --size: ${c.size}; --track: ${c.track}; --tint: ${c.tint}; --soft: ${c.soft}`}
       >
         <div class="ad-apps__bg" aria-hidden="true">
@@ -47,12 +51,17 @@ const layers = ['frost', 'soft', 'tint', 'soft'];
             </span>
           ))}
         </p>
-        <div class="ad-apps__fg" aria-hidden="true">
-          <img src={m(`${c.key}-fg.webp`)} alt="" loading="lazy" decoding="async" />
-        </div>
+        {c.cutout && (
+          <div class="ad-apps__fg" aria-hidden="true">
+            <img src={m(`${c.key}-fg.webp`)} alt="" loading="lazy" decoding="async" />
+          </div>
+        )}
         <div class="ad-apps__shade" aria-hidden="true"></div>
         <div class="ad-apps__row">
-          <h3 class="ad-h4 ad-apps__title">{c.label}</h3>
+          <div class="ad-apps__copy">
+            <h3 class="ad-h4 ad-apps__title">{c.label}</h3>
+            <p class="ad-body-s ad-apps__text">{c.text}</p>
+          </div>
           <span class="ad-apps__arrow" aria-hidden="true">
             <img src={m('icon-arrow-right.svg')} alt="" width="20" height="20" />
           </span>

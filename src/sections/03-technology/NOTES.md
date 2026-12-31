@@ -1,4 +1,4 @@
-# 03 · Technology · "Audio first"
+# 03 · Technology · "Adamson’s Technology"
 
 Figma: 463:894 (cards: Card / Feature 486:568); open cards from the review page: 1342:1406, 1342:1421, 1342:1429. Light section (`data-theme="light"`, white, black heading).
 
@@ -6,7 +6,7 @@ Figma: 463:894 (cards: Card / Feature 486:568); open cards from the review page:
 
 | # | What | Trigger / timing |
 |---|---|---|
-| 1 | Heading (eyebrow, title) and the three cards rise 40px and fade in, 0.1s apart, 1s `power3.out` | once, when each reaches 85% down the screen |
+| 1 | Title, line, button and the three cards rise 40px and fade in, 0.1s apart, 1s `power3.out` | once, when each reaches 85% down the screen |
 | 2 | **Hover to open**: hovering (or keyboard-focusing) a card opens it; the last one opened stays open. Transducers is open to start | hover / focus |
 | 3 | Widths: cards are `flex-grow` 760 (open) / 376 (closed) with 16px gaps, so at 1680 they are exactly 760 / 376 / 376 px, and they animate together: 0.7s `cubic-bezier(0.65, 0, 0.35, 1)` | 0.7s |
 | 4 | Picture: closed cards' picture (photo, glows, render) sits at 40% opacity, open at 100% (0.7s). The render keeps the card's height and its proportions; only its position across the card moves (`left`, same 0.7s curve), so it never rescales | 0.7s |
@@ -18,6 +18,8 @@ Figma: 463:894 (cards: Card / Feature 486:568); open cards from the review page:
 - The site header turns light (white glass, dark text and icons, black Contact Us) while this section is under it. See 00-header.
 
 ## Copy to confirm
+
+The line under the title is a placeholder in Figma ("One short line that explains the section."); the one here is from the Technology page's hero.
 
 Figma only has the open-state text for Transducers. The Amplification and Software descriptions are placeholders taken from existing copy (the Electronics category and the POC's software card).
 

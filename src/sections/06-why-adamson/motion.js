@@ -22,7 +22,7 @@ export default function init(root, { gsap, ScrollTrigger, reduced }) {
   // beside it stays put while the digits run. Until then the final number shows (card hidden).
   const counts = cards.map((card) => {
     const el = card.querySelector('[data-count]');
-    return { el, to: Number(el.dataset.count) };
+    return el && { el, to: Number(el.dataset.count) }; // "since 1984" isn't counted
   });
   const runCount = ({ el, to }, delay) => {
     const fs = parseFloat(getComputedStyle(el).fontSize);
@@ -48,7 +48,8 @@ export default function init(root, { gsap, ScrollTrigger, reduced }) {
       gsap.to(card, { opacity: 1, y: 0, duration: 1.1, ease, delay });
       const media = card.querySelector('.ad-why__media');
       if (media) gsap.to(media, { scale: 1, duration: 1.8, ease: 'power2.out', delay });
-      runCount(counts[cards.indexOf(card)], delay + 0.15);
+      const count = counts[cards.indexOf(card)];
+      if (count) runCount(count, delay + 0.15);
     }),
   });
 
