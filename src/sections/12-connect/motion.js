@@ -1,27 +1,26 @@
-// Let's connect: the copy rises in once; while the section crosses the screen the photo and its
-// hang drift up slower than the page (parallax) and settle from a slight zoom, and the ADAMSON
-// wordmark rises up out of the bottom edge, landing as the section's foot reaches the screen's.
+// Let's connect, at the foot of every page. The ADAMSON wordmark rises out of the bottom edge as the page
+// ends; behind it the photo drifts a little slower than the page. The copy fades in once, as one piece.
 export default function init(root, { gsap, ScrollTrigger, reduced }) {
   if (reduced) return;
 
-  // 1 · Copy: mark, title, line, button
-  const parts = root.querySelectorAll('[data-reveal]');
-  gsap.set(parts, { opacity: 0, y: 32 });
+  // 1 · Copy
+  const copy = root.querySelector('[data-copy]');
+  gsap.set(copy, { opacity: 0, y: 24 });
   ScrollTrigger.create({
     trigger: root,
-    start: 'top 70%',
+    start: 'top 75%',
     once: true,
-    onEnter: () => gsap.to(parts, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.1 }),
+    onEnter: () => gsap.to(copy, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }),
   });
 
-  // 2 · Photo + hang (the masked copy): one tween for both so the hang never slips off the photo
-  const media = root.querySelectorAll('.ad-connect__photo');
-  gsap.fromTo(media,
-    { y: '6em', scale: 1.06 },
-    { y: 0, scale: 1, ease: 'none', transformOrigin: '50% 0%',
-      scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom bottom', scrub: true } });
+  // 2 · Photo + hang (the masked copy): one tween for both so the hang never slips off the photo.
+  // The distance is what the photo has to spare above the frame, so its top edge never shows.
+  gsap.fromTo(root.querySelectorAll('.ad-connect__photo'),
+    { y: () => (innerWidth < 992 ? '1.875em' : '3em') },
+    { y: 0, ease: 'none',
+      scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
 
-  // 3 · Wordmark rises out of the bottom edge
+  // 3 · Wordmark
   gsap.fromTo(root.querySelectorAll('.ad-connect__word'),
     { yPercent: 70, opacity: 0.3 },
     { yPercent: 0, opacity: 1, ease: 'power1.out',

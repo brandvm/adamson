@@ -6,6 +6,7 @@
 // the top · the line-array hang (the photo again, masked, so it stands above that fade) · bottom
 // fade · copy.
 import './section.css';
+import { url } from '../../site';
 
 const base = import.meta.env.BASE_URL;
 const m = (f: string) => `${base}media/12-connect/${f}`;
@@ -26,10 +27,10 @@ const m = (f: string) => `${base}media/12-connect/${f}`;
   </div>
   <div class="ad-connect__fade-bottom" aria-hidden="true"></div>
 
-  <div class="ad-connect__copy">
-    <span class="ad-connect__mark" data-reveal><img src={m('logo-mark.svg')} alt="" width="65" height="56" /></span>
-    <h2 id="ad-connect-title" class="ad-h2 ad-connect__title" data-reveal>Let’s connect</h2>
-    <p class="ad-body-m ad-connect__text" data-reveal>We’re here to collaborate, answer questions, and problem solve.</p>
-    <a class="ad-btn ad-btn--lg ad-btn--contrast ad-connect__btn" href="#" data-reveal>Contact Us</a>
+  <div class="ad-connect__copy" data-copy>
+    <span class="ad-connect__mark"><img src={m('logo-mark.svg')} alt="" width="65" height="56" /></span>
+    <h2 id="ad-connect-title" class="ad-h2 ad-connect__title">Let’s connect</h2>
+    <p class="ad-body-m ad-connect__text">We’re here to collaborate, answer questions, and solve problems.</p>
+    <a class="ad-btn ad-btn--lg ad-btn--contrast ad-connect__btn" href={url('contact')}>Contact Us</a>
   </div>
 </section>

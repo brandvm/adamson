@@ -15,20 +15,28 @@ At most 996px tall on large screens; the photo moves up with its width so the bo
 
 ## Motion
 
-| # | What | Trigger | Timing / easing |
+The same section closes every page, so it makes one gesture and stays quiet otherwise.
+
+| What | Trigger | Timing | Why |
 |---|---|---|---|
-| 1 | Copy (mark, title, line, button) rises 32px and fades in, 0.1s apart | once, section top at 70% of the screen | 1s `power3.out` |
-| 2 | Photo + hang parallax: from 6em lower and scale 1.06 (origin top) to their Figma place, scale 1. Both copies get the same tween, so the hang never slips | scrubbed, section top at screen bottom → section bottom at screen bottom | linear to scroll |
-| 3 | Wordmark rises out of the bottom edge: from 70% of its height down and 30% opacity to its place | scrubbed, section top at 60% → section bottom at screen bottom | `power1.out` over the scrub |
-| 4 | Contact Us hover: white → `#e9e2d8` (global `.ad-btn--contrast`) | hover | 0.2s |
+| "ADAMSON" rises out of the bottom edge: from 70% of its height down and 30% opacity | scrubbed, section top at 60% of the screen → section bottom at screen bottom | `power1.out` over the scrub | The page signs off with the name; it is complete exactly when you reach the end |
+| Photo + hang drift 48px (30px on phones), slower than the page | scrubbed, section enters → its bottom reaches the screen bottom | linear to scroll | Same depth as the heroes: a page opens and closes the same way |
+| Copy fades in, rising 24px, as one piece | once, section top at 75% of the screen | 0.8s `power3.out` | Brings the eye to the button |
+| Contact Us: white → `#e9e2d8` | hover | 0.2s | |
 
-Everything lands exactly on the Figma layout when the section's foot reaches the bottom of the screen.
+Removed when it went onto every page: the photo's zoom and the line-by-line reveal. They repeated 26 times without saying anything.
 
-POC ideas not used: the POC's glowing gold ring (it was drawn because that Figma version had a ring; the current Figma has none) and the Chladni sand / sound-wave canvases (hero effects, too heavy for a closing CTA).
+Everything lands on the Figma layout when the section's foot reaches the bottom of the screen.
 
-## Mobile (under 992px)
+## Phones and tablets (under 992px)
 
-Section 736px tall; copy from 80px with 20px side margins, title 40px, line wraps to two. The photo is 960px wide (or the screen width, if wider) and placed so the right-hand hang stays in view, from 224px down; the hang copy also fades in over its top 160px (on desktop its top is above the frame). Wordmark spans the width on the bottom edge. Same motion.
+Figma 1907:29088: 460px tall, copy from 48px, title 30px, wordmark inside the 20px margins and 20px off the bottom. The line array is outside the picture on phones and comes into view on tablets, behind the wordmark (the cut-out copy is off here, or it would cover the last letters).
+
+Small laptops (992 to about 1340px): the photo is a little wider than the screen, cut on the left, so it always reaches the bottom.
+
+## Where it is used
+
+Every page except Contact Us (Figma has none there), always just before the footer. In Elementor: save it once as a global section or template and place it on each page.
 
 ## Reduced motion
 
@@ -36,7 +44,7 @@ No reveal, no parallax: everything shows in its Figma place. Button hover colour
 
 ## To confirm
 
-- Contact Us links to the Contact Us page (`#` for now).
+- Wording: the homepage and every phone screen say "solve problems", the other desktop screens still say "problem solve". Built with "solve problems" everywhere.
 - The hang mask was keyed from a flattened export; on very large screens check its smoky edges against Figma. A clean alpha cut-out from the designer would be better.
 
 ## Media (`media/12-connect/`)
