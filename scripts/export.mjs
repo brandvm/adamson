@@ -81,9 +81,9 @@ for (const id of built) {
   }
 }
 
-// ---- Heroes of the inner pages: one section shared by many pages, so one markup file per page ----
+// ---- Heroes and repeated sections of the inner pages: shared by many pages, so one markup file per page ----
 const homeIds = [...built];
-const heroIds = ['page-hero', 'search-hero', 'contact-hero', 'not-found-hero'];
+const heroIds = ['page-hero', 'search-hero', 'contact-hero', 'not-found-hero', 'product-slider'];
 const inner = (await readdir(dist, { recursive: true })).filter((f) => f.endsWith('.html') && !f.startsWith('s/') && !f.split('/').pop().startsWith('._')).sort();
 for (const id of heroIds) {
   const src = join(root, 'src/sections', id);
@@ -146,7 +146,7 @@ for (const version of [1, 2]) {
 }
 
 // ---- MOTION.md + README.md ----
-await writeFile(join(out, 'MOTION.md'), `# Adamson · motion spec\n\nExported ${stamp}. One part per section: the homepage in page order, then the heroes of the other pages.\n\n---\n\n${notes.join('\n\n---\n\n')}\n`);
+await writeFile(join(out, 'MOTION.md'), `# Adamson · motion spec\n\nExported ${stamp}. One part per section: the homepage in page order, then the heroes and repeated sections of the other pages.\n\n---\n\n${notes.join('\n\n---\n\n')}\n`);
 const readme = (await readFile(join(root, 'src/handoff/README.md'), 'utf8'))
   .replaceAll('{{DATE}}', stamp)
   .replaceAll('{{CDN}}', CDN.map((u) => `<script src="${u}"></script>`).join('\n'))
